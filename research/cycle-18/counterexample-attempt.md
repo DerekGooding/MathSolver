@@ -1,0 +1,3 @@
+# Counterexample Attempt
+We look for counterexamples in dimensions 2 and 4.
+Specifically, exotic spheres might pose a problem...
