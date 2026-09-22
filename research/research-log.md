@@ -28,9 +28,13 @@ The variance anomaly mechanism is **FALSE**. Conflation of local vs. global stat
 
 ## 2026-09-22 14:26
 **Cycle 7: Local Analytic Rigidity**:
-**Objective**: Determine if the structure of $\Xi(z)$ imposes a local geometric/analytic constraint on every zero that forbids off-axis zeros (e.g. TurAn inequalities, Herglotz constraints, local harmonicity).
+The local analytic rigidity route is a **DEAD END (Clean Kill)**. All proposed constraints are either trivially false for off-line zeros or strictly equivalent to RH globally, because synthetic counterexamples share all local analytic properties of $\Xi(z)$ in the critical strip but possess off-axis zeros.
+
+## 2026-09-22 14:35
+**Cycle 8: Arithmetic Phase Rigidity**:
+**Objective**: Determine if the exact multiplicative structure of the Euler product imposes a global-to-local phase or consistency constraint that makes an off-line zero impossible.
 **Findings**:
-1. Constructed synthetic entire functions that are even, real, order 1, and Fourier transforms of strictly positive kernels, but which possess off-axis zeros.
-2. Because these synthetic functions share all local analytic properties of $\Xi(z)$ in the critical strip, no local analytic inequality can possibly force zeros to be real.
-3. The only distinguishing feature of $\Xi(z)$ is the global Euler product, which diverges inside the critical strip and therefore cannot impose local analytic rigidity.
-**Result**: The local analytic rigidity route is a **DEAD END (Clean Kill)**. All proposed constraints are either trivially false for off-line zeros or strictly equivalent to RH globally. Stop condition reached.
+1. To distinguish an off-line shift $\delta > 0$ using arithmetic information, the amplification factor $X^\delta$ must be $O(1)$, requiring prime information up to scale $X \sim e^{c/\delta}$.
+2. Controlling primes up to $e^{c/\delta}$ unconditionally as $\delta \to 0$ is impossible without already assuming RH.
+3. The mechanism fails the information-theoretic stress test.
+**Result**: The arithmetic phase rigidity route is a **DEAD END (Clean Kill)**. The fundamental resolution barrier ($X \sim e^{c/\delta}$) proves that multiplicativity encodes the critical line globally, but evaluating this constraint unconditionally leads to circularity. Stop condition reached.
