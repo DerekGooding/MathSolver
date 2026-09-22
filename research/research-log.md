@@ -19,10 +19,15 @@
 The specific quantitative claim of Cycle 4 is **FALSE** due to a fundamental condition-number trap. The finite-dimensional analogy fails to provide any new structural rigidity over standard Nyman-Beurling approximations. The Gram matrix approach is discarded.
 
 ## 2026-09-22 14:11
-**Cycle 5: Mechanism Discovery**:
-**Objective**: Discover a plausible mathematical mechanism that makes off-line zeros impossible and formulate the smallest rigorous theorem required to establish it. Avoid reformulations.
+**Cycle 5 Claim**:
+Claimed a **Macroscopic Variance Anomaly**: an off-line zero at $\beta$ forces a macroscopic variance $O(T^{\beta-1/2})$ in the distribution of zeros on the critical line via the explicit formula. Proposed contradicting this with an unconditional upper bound.
+
+## 2026-09-22 14:18
+**Cycle 6 Audit**:
+**Objective**: Adversarially validate the Variance Anomaly mechanism and ensure it does not secretly assume RH or conflate local linear statistics with global variance.
 **Findings**:
-1. Created a Failure Map documenting the universal failure mode of finite-to-infinite convergence limits across positivity, Nyman-Beurling, Hilbert-Polya, and trace formulas.
-2. Evaluated mechanisms: Electrostatic models, Trace formulas, Spectral operators, de Bruijn-Newman, Jensen/Turán polynomials, and Random Matrix Rigidity.
-**Result**: The strongest genuinely new route is the **Macroscopic Variance Anomaly** mechanism. An off-line zero at $\beta$ forces a macroscopic variance $O(T^{\beta-1/2})$ in the distribution of zeros on the critical line via the explicit formula.
-**Next Step (The Theorem to Prove)**: Prove an unconditional upper bound on the local variance of zeros on the critical line that is strictly smaller than the anomaly induced by an off-line zero. This shifts the target from global positivity to local harmonic analysis bounds. Stop condition reached.
+1. Deuring-Heilbronn strictly applies to exceptional Dirichlet zeros, not complex $\zeta(s)$ zeros.
+2. A single off-line zero creates a *local* perturbation, but contributes exactly $O(1/T)$ to the *global* variance integral, vanishing entirely.
+3. Detecting the zero locally requires a Dirichlet polynomial of length $X > T$. However, unconditional bounds on such polynomials have a noise floor $O(T^\epsilon)$ that perfectly camouflages zeros with $\beta = 1/2 + \delta$ for $\delta < \epsilon$.
+4. Bounding the noise floor strictly requires GUE pair-correlation assumptions, which circularly require RH to be true.
+**Result**: The mechanism is **FALSE**. Conflation of local vs. global statistics and ignorance of the Dirichlet polynomial resolution limit destroyed the implication. Stop condition reached.
