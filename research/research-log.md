@@ -32,9 +32,13 @@ The local analytic rigidity route is a **DEAD END (Clean Kill)**. All proposed c
 
 ## 2026-09-22 14:35
 **Cycle 8: Arithmetic Phase Rigidity**:
-**Objective**: Determine if the exact multiplicative structure of the Euler product imposes a global-to-local phase or consistency constraint that makes an off-line zero impossible.
+The arithmetic phase rigidity route is a **DEAD END (Clean Kill)**. The fundamental resolution barrier ($X \sim e^{c/\delta}$) proves that multiplicativity encodes the critical line globally, but evaluating this constraint unconditionally leads to circularity. 
+
+## 2026-09-22 14:40
+**Cycle 9: Finite-to-Infinite Convergence Obstruction**:
+**Objective**: Determine if the passage from finite approximations (spectral or arithmetic) to the infinite object loses the critical-line property, and what exact convergence condition prevents this.
 **Findings**:
-1. To distinguish an off-line shift $\delta > 0$ using arithmetic information, the amplification factor $X^\delta$ must be $O(1)$, requiring prime information up to scale $X \sim e^{c/\delta}$.
-2. Controlling primes up to $e^{c/\delta}$ unconditionally as $\delta \to 0$ is impossible without already assuming RH.
-3. The mechanism fails the information-theoretic stress test.
-**Result**: The arithmetic phase rigidity route is a **DEAD END (Clean Kill)**. The fundamental resolution barrier ($X \sim e^{c/\delta}$) proves that multiplicativity encodes the critical line globally, but evaluating this constraint unconditionally leads to circularity. Stop condition reached.
+1. Finite Euler products possess no zeros; thus, by Hurwitz's Theorem, their uniform convergence to $\zeta$ must completely break down in the critical strip.
+2. Finite-dimensional self-adjoint operators naturally have real spectra, but avoiding spectral pollution in the infinite limit requires *norm-resolvent convergence*.
+3. The minimal uniform convergence bound required to preserve zero-location geometry through the limit is strictly **equivalent to RH**.
+**Result**: The finite-approximation route is a **DEAD END (Clean Kill)**. The convergence obstruction is not a technical difficulty; it is a mathematically exact restatement of RH. Finite methods cannot bypass RH; they merely delay it to the convergence step. Stop condition reached.
