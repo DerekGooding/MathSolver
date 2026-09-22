@@ -16,11 +16,13 @@
 
 ## 2026-09-22 14:02
 **Cycle 4.5 Audit**:
-**Objective**: Determine whether the proposed Li-Hankel / Nyman-Beurling finite-dimensional connection is mathematically rigorous and survives the infinite-dimensional limit.
-**Findings**: 
-1. The Báez-Duarte Gram matrix $G_N$ is exponentially ill-conditioned ($\sigma_{\min} \sim e^{-cN}$).
-2. The prime truncation noise at $P=N$ is polynomial ($\sim N^{-1/2}$).
-3. The perturbation from the prime sums exponentially overwhelms the true spectral signal of the Nyman-Beurling Gram matrix, destroying the inverse needed to compute projection distances.
-4. The infinite-dimensional algebraic connections are KNOWN RESULTS (Burnol, Bombieri-Lagarias).
-**Result**: The specific quantitative claim is **FALSE** due to a fundamental condition-number trap. The finite-dimensional analogy fails to provide any new structural rigidity over standard Nyman-Beurling approximations.
-**Next Step**: The Gram matrix approach is discarded. Stop condition reached.
+The specific quantitative claim of Cycle 4 is **FALSE** due to a fundamental condition-number trap. The finite-dimensional analogy fails to provide any new structural rigidity over standard Nyman-Beurling approximations. The Gram matrix approach is discarded.
+
+## 2026-09-22 14:11
+**Cycle 5: Mechanism Discovery**:
+**Objective**: Discover a plausible mathematical mechanism that makes off-line zeros impossible and formulate the smallest rigorous theorem required to establish it. Avoid reformulations.
+**Findings**:
+1. Created a Failure Map documenting the universal failure mode of finite-to-infinite convergence limits across positivity, Nyman-Beurling, Hilbert-Polya, and trace formulas.
+2. Evaluated mechanisms: Electrostatic models, Trace formulas, Spectral operators, de Bruijn-Newman, Jensen/Turán polynomials, and Random Matrix Rigidity.
+**Result**: The strongest genuinely new route is the **Macroscopic Variance Anomaly** mechanism. An off-line zero at $\beta$ forces a macroscopic variance $O(T^{\beta-1/2})$ in the distribution of zeros on the critical line via the explicit formula.
+**Next Step (The Theorem to Prove)**: Prove an unconditional upper bound on the local variance of zeros on the critical line that is strictly smaller than the anomaly induced by an off-line zero. This shifts the target from global positivity to local harmonic analysis bounds. Stop condition reached.
