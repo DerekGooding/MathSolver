@@ -22,10 +22,14 @@ Historical Error: de Bruijn (1950) upper bound of 1/2 is *not* the modern fronti
 ## 2026-09-23 11:02 -- Cycle 29
 THETA KERNEL FRONTIER: 
 Corrected the historical record. The modern frontier is $\Lambda \le 0.22$ (Polymath 15) and $\le 0.2$ (Platt-Trudgian verification), with newer computational limits approaching $0.1965$.
-- The mechanism: The $n^2$ sequence inside the exact Riemann theta kernel $\Phi(u)$ provides a massive spectral gap ($1^2=1$ vs $2^2=4$). This gap allows the forward heat flow ($e^{tu^2}$) to analytically bound the complex plane's outer regions.
-- The barrier: As $t \to 0$, the analytic outer regions recede to infinity. Bounding the inner region at $t=0$ requires numerically verifying an infinitely large box—which is exactly equivalent to proving RH. 
-- Rigidity audits: Backward heat flow is anti-smoothing and destroys the $\mathcal{LP}$ class (circular). Pólya Frequency class and infinite Turán inequalities are mathematically identical to RH (circular).
-
 Result: QUANTITATIVE BARRIER IDENTIFIED (Outcome E). Asymptotic decay driven by $n^2$ cannot solve the global, non-asymptotic zero locations inside the inner region.
 
-Next question for Cycle 30: Does the *exact* configuration of the smallest primes ($2, 3, 5, \dots$) contain a non-asymptotic rigidity principle missed by all limiting distributions?
+## 2026-09-23 11:14 -- Cycle 30
+EXACT-PRIME RIGIDITY ATTACK:
+Tested whether the exact finite-prime arithmetic (2, 3, 5...) contains a horizontal rigidity mechanism.
+- Experiment 1 (Euler Perturbation) proved multiplying/dividing by finite Euler factors leaves the existing non-trivial zeros strictly unchanged in horizontal location.
+- Phase alignment sums diverge and oscillate, capturing vertical zero heights ($t$) but remaining utterly agnostic to horizontal offsets ($\sigma$).
+- Any finite subset of primes can be embedded into a generalized Beurling system that violently violates RH.
+Result: GLOBAL INFORMATION BARRIER (Outcome E). Finite prime arrays contain purely local, vertical, and magnitude information; they are algebraically transparent to global horizontal zero locations.
+
+Next question for Cycle 31: If asymptotics (Cycle 29) and finite primes (Cycle 30) fail, does a global operator spectrum (e.g., Connes' Hilbert-Polya realization) provide a self-adjointness condition that doesn't circularly reduce to the Weil explicit formula?
