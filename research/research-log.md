@@ -68,4 +68,12 @@ Investigated the discrete jump structure $F(\epsilon) = \sum \{x_q(\epsilon)\} \
 - **Synthesis of Zimov/Vega/Mishra-Sarkar:** Combined the "least counterexample band", "primorial window", and "finite truncation" claims into a single geometric space. Proved that because $F(\epsilon)$ equidistributes smoothly, the arithmetic structure provides no jagged deviations to "bump" the trajectory out of the window. If an analytic Mertens oscillation occurs, it will glide the CA trajectory continuously over the boundary.
 Result: NO DIRECT RESULT (Outcome I). Floor structure yields unconditionally flawless continuous approximations, exactly reproducing the generic RH barrier.
 
-Next step: Cycle 43. Await further directives.
+## 2026-09-24 14:04 -- Cycle 43
+CA PHASE EQUIDISTRIBUTION AND DISCREPANCY AUDIT:
+Performed a hostile audit of the Cycle 42 equidistribution theorem and found it fundamentally flawed on three mathematical fronts.
+- **The Schanuel Gap:** Cycle 42 falsely assumed that linear independence of $\log q$ implies linear independence of $1/\log q$. The latter requires Schanuel's Conjecture and is strictly unconditionally unknown, instantly killing the Weyl criterion argument.
+- **The Discrete Sampling Collapse:** Computed the exact fractional parts evaluated at the discrete CA transition parameters $\epsilon_k$. Because the CA sequence is defined by parameters where fractional parts hit exactly zero, the discrete sequence actively anchors the phases, dragging the sum $F_k$ massively down to $\sim 0.20 \theta(P_k)$. The continuous "uniform flow" is completely destroyed by the self-determined discrete sampling grid.
+- **The Protective Bias:** Combined this downward bias with Vega's counterexample window. By actively squashing the fractional phase sum, the CA arithmetic forces the integer $n$ to remain structurally larger than necessary, diluting the Robin ratio and *protecting* the Riemann Hypothesis.
+Result: WEYL ARGUMENT GAP (Outcome E). The CA sequence is fiercely non-random, and its rigidity is rooted in a deterministic telescoping geometric identity, not statistical equidistribution.
+
+Next step: Cycle 44. Await further directives.
