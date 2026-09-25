@@ -6,20 +6,20 @@ A primary goal of Research Cycle 50 was to formalize the common mathematical bot
 
 ---
 
-### Theorem (The Restricted Riemann Rigidity Obstruction)
+### The Restricted Riemann Rigidity Representation Map
 
 **Definitions:**
 Let $\mathcal{A}$ be the class of RH proof architectures (encompassing classical analytic traces, spectral operator constructions, functional theta-deformations, and distributional criterion approximations) that satisfy the following conditions:
-1. The architecture maps the distribution of Riemann zeros $\rho$ to a corresponding dual arithmetic quantity over the prime numbers.
+1. The architecture maps the distribution of Riemann zeros $\rho$ to a corresponding dual arithmetic quantity over the generalized prime numbers.
 2. The final zero-localization step (forcing $\text{Re}(\rho) = 1/2$) is achieved by evaluating a continuous linear, quadratic, or spectral transform applied to the Weil explicit formula.
 3. The functional constraints utilized by the architecture are strictly limited to the classical functional equation (symmetry $s \to 1-s$), analytic continuation (meromorphy), and standard polynomial/exponential Euler product growth bounds.
 
 **Statement:**
-Within architecture class $\mathcal{A}$, the combined symmetry and growth constraints are mathematically insufficient to force horizontal zero localization. The system of axioms admits synthetic Davenport-Heilbronn and Beurling generalized prime countermodels possessing off-line zeros. 
+Within architecture class $\mathcal{A}$, the combined symmetry and growth constraints are mathematically insufficient to force horizontal zero localization unless the *exact discrete prime integers* $\mathbb{Z}$ are specified. The system of continuous analytic axioms admits synthetic Davenport-Heilbronn and Beurling generalized prime countermodels possessing off-line zeros. 
 
-Therefore, any successful proof of the Riemann Hypothesis strictly within class $\mathcal{A}$ is mathematically equivalent to establishing the global non-negativity of the Weil distributional kernel. 
+Therefore, any successful proof of the Riemann Hypothesis strictly within class $\mathcal{A}$ is mathematically equivalent to establishing the global non-negativity of the Weil distributional kernel over the exact integers. 
 
-Because the explicit formula itself contains no internal mechanism to evaluate its own sign, the proof *must* import an independent external rigidity theorem—such as unconditional self-adjointness with proven completeness, or a global arithmetic purity/Hodge index theorem—that structurally enforces this positivity.
+Because the explicit formula itself contains no internal analytic mechanism to evaluate its own sign independent of the primes, the proof *must* import an independent external rigidity theorem—such as unconditional self-adjointness with proven completeness, or a global arithmetic purity/Hodge index theorem—that structurally captures the discrete combinatorics of $\mathbb{Z}$ to enforce this positivity.
 
 ---
 

@@ -56,7 +56,7 @@ graph TD
    The entire left/center cluster (Explicit Formula, Weil, Li, Nyman-Beurling, Spectral Operators, De Bruijn-Newman) is mathematically tightly bound. They are structurally isomorphic transformations of the same underlying Fourier analysis. None of these mechanisms can generate the required rigidity *internally*. They represent the problem perfectly, but they all wait for an external theorem to inject the equivalent of "Quadratic Positivity."
 
 2. **The Countermodel Boundary:**
-   The "Synthetic Systems" box demonstrates the most critical negative result of the program. If an architecture relies *only* on the Functional Equation and the Euler Product bounds, it will fail. Synthetic L-functions satisfy these exact axioms but have off-line zeros. Therefore, the "Rigidity" node must be supplied by an ingredient strictly unique to the integer primes $\mathbb{Z}$.
+   The "Synthetic Systems" box demonstrates the strict boundary of continuous analytic techniques. If an architecture relies *only* on the Functional Equation and continuous Euler Product growth bounds (without specifying the exact integer primes), it will fail. Synthetic L-functions and Beurling generalized prime systems satisfy these exact axioms but have off-line zeros. If the exact discrete primes $\mathbb{Z}$ are specified (e.g., Selberg Class degree 1), no countermodels are known. Therefore, the "Rigidity" node is not a generic analytic property; it is a structural property unique to the discrete factorization lattice of $\mathbb{Z}$.
 
 3. **The Escape Architectures:**
    The rightmost branches represent genuine escapes from the analytic explicit-formula bottleneck:

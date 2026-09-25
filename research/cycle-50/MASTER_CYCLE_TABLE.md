@@ -20,13 +20,13 @@ Below is the exhaustive classification of the 50 research cycles conducted to ma
 | 36-37 | Mollifiers | Dirichlet polys | Levinson/Conrey | Moment bounds | KNOWN RESULT: > 41% (historically) |
 | 38 | Threshold Bounding | De Bruijn-Newman | Quantitative limits | Exact threshold | THEOREM: Limit maps exactly to explicit formula |
 | 39 | Proof-Theoretic | ZFC length | Short Proof Search | Structural Compression| UNKNOWN: Logically possible, computationally hard |
-| 40-42 | Arithmetic Extremal| Robin / Lagarias | Prime product bound | Discrete maximum | NEW VERIFIED RESULT: Strict reduction to CA integers |
+| 40-42 | Arithmetic Extremal| Robin / Lagarias | Prime product bound | Discrete maximum | LITERATURE RESULT: Strict reduction to CA integers |
 | 43-44 | Discrete Phase | CA Exponents | Fractional equidist | Deterministic Integration | BARRIER: Prime gap bounds block recursion |
 | 45 | Zeta Spectral Triples| CC Rank-1 Operator| Finite spectral matching| Infinite Trace Limit | BARRIER: Convergence missing |
 | 46 | Automorphic / Langlands| GL(n) Transfer | Ramanujan bounds | Local Temperedness | BARRIER: Temperedness does not yield Purity |
 | 47 | IUT / Deformation | Weight 1/2 analogy| Absolute geometry | Theta scaling | REPRESENTATIONAL: Reduces to classical FE |
 | 48 | Independence / Metamath| Forcing / ZFC | Measurable cardinals | Con(ZFC+~RH) | LITERATURE CORRECTION: Independence falsified via absoluteness |
-| 49 | Computational Complexity| Bounded evaluation | P vs NP / EXPSPACE | Certificate length | LITERATURE CORRECTION: Bounded RH is NP ∩ coNP |
-| 50 | Global Synthesis | Master Map | Obstruction extraction| Restricted Theorem | THEOREM: Common rigidity barrier established |
+| 49 | Computational Complexity| Bounded evaluation | P vs NP / EXPSPACE | Certificate length | LITERATURE CORRECTION: Bounded RH is strictly in coNP |
+| 50 | Global Synthesis | Master Map | Obstruction extraction| Restricted Map | TAXONOMY: Common rigidity representation established |
 
 *(Note: "BARRIER" indicates a structural limit mapped by the project. "CIRCULAR" indicates a mathematical equivalence to RH without an independent proof mechanism. "LITERATURE CORRECTION" indicates a specific external publication was audited and mathematically refuted.)*
