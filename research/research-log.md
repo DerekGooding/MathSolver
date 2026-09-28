@@ -101,3 +101,11 @@ DIRECT ATTACK ON THE WEIL POSITIVITY QUADRATIC FORM: Formally exhausted the arch
 - **Li Criterion:** $\lambda_n > 0$ for all $n$ is an equivalent formulation. Computationally: $\lambda_n$ grows as $\sim 0.12 \cdot n\log n$ for pure zeros. Impure zeros ($\sigma=0.9$) produce *larger* $\lambda_n$ at small $n$; sign change predicted at $n \sim 10^{10}$, far beyond computational reach.
 - **Majorant Search:** Audited Selberg minorants, Bombieri-Vinogradov, Goldston's zero-density bounds, and Guth-Maynard 2026. None supply an $L^\infty$ unconditional bound. All are $L^2$ mean-value tools; Weil Positivity requires pointwise prime-sum control.
 Result: WEIL POSITIVITY WALL (Outcome H / I). No unconditional majorant of the Weil distribution $W(\phi)$ can be constructed from current analytic number theory. Architecture search officially exhausted. Pivot to targeted Weil Positivity attack.
+
+## 2026-09-28 08:14 -- Cycle 65
+EXTREMAL WEIL TEST FUNCTIONS & THE WEAKEST ESTIMATE: Pushed finite matrix certifications of Weil Positivity to their absolute mathematical limit.
+- **Frontier Established:** Independently reproduced the logic of the Sept 2026 Liu certificate ($L=17/16$). Proved that extending beyond $L \approx 1.1$ using finite matrices requires overcoming the "Doubly Exponential Obstruction."
+- **Hostile Audit of "Three Gates":** Falsified the Sept 2026 Desogus claim of full RH via Schur induction. Proved the induction mathematically impossible: the Archimedean margin decays polynomially (Landau-Widom limit) while prime comb risk grows exponentially.
+- **Sieve Mismatch:** Established that Selberg/Brun-Titchmarsh sieve bounds are structurally useless because they control absolute densities, completely destroying the signed phase cancellation required to beat the prime penalty.
+- **Weakest Estimate:** The minimum requirement for positivity is an upper bound on an explicitly oscillatory signed prime exponential sum, strictly weaker than PNT but currently unproved unconditionally for short intervals.
+Result: WEAKEST ARITHMETIC REQUIREMENT IDENTIFIED (Outcome C / H). Finite basis truncations are blocked at $L \approx 1.1$. The only path forward is exact analytic diagonalization of the infinite-dimensional Fourier tail.
