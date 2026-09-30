@@ -1,0 +1,20 @@
+Title: A Gelfand-Levitan trace formula for generic quantum graphs
+Authors: Pedro Freitas, Jiri Lipovsky
+Summary: We formulate and prove a Gelfand-Levitan trace formula for general quantum graphs with arbitrary edge lengths and coupling conditions which cover all self-adjoint operators on quantum graphs, except for a set of measure zero. The formula is reminiscent of the original Gelfand-Levitan result on the segment with Neumann boundary conditions.
+--------------------------------------------------------------------------------
+Title: An Explicit Formula For The Divisor Function
+Authors: N. A. Carella
+Summary: The details for the construction of an explicit formula for the divisors function d(n) = #{d | n} are formalized in this article. This formula facilitates a unified approach to the investigation of the error terms of the divisor problem and circle problem.
+--------------------------------------------------------------------------------
+Title: High-Order Block Toeplitz Inner-Bordering method for solving the Gelfand-Levitan-Marchenko equation
+Authors: Sergey Medvedev, Irina Vaseva, Mikhail Fedoruk
+Summary: We propose a high precision algorithm for solving the Gelfand-Levitan-Marchenko equation. The algorithm is based on the block version of the Toeplitz Inner-Bordering algorithm of Levinson's type. To approximate integrals, we use the high-precision one-sided and two-sided Gregory quadrature formulas. Also we use the Woodbury formula to construct a computational algorithm. This makes it possible to use the almost Toeplitz structure of the matrices for the fast calculations.
+--------------------------------------------------------------------------------
+Title: Processing of optical signals by "surgical" methods for the Gelfand-Levitan-Marchenko equation
+Authors: Sergey Medvedev, Irina Vaseva, Mikhail Fedoruk
+Summary: We propose a new method for solving the Gelfand-Levitan-Marchenko equation (GLME) based on the block version of the Toeplitz Inner-Bordering (TIB) with an arbitrary point to start the calculation. This makes it possible to find solutions of the GLME at an arbitrary point with a cutoff of the matrix coefficient, which allows to avoid the occurrence of numerical instability and to perform calculations for soliton solutions spaced apart in the time domain. Using an example of two solitons, we demonstrate our method and its range of applicability. An example of eight solitons shows how the method can be applied to a more complex signal configuration.
+--------------------------------------------------------------------------------
+Title: The structure of Gelfand-Levitan-Marchenko type equations for Delsarte transmutation operators of linear multi-dimensional differential operators and operator pencils. Part 1
+Authors: J. Golenia, A. K. Prykarpatsky, Y. A. Prykarpatsky
+Summary: An analog of Gelfand-Levitan-Marchenko integral equations for multi- dimensional Delsarte transmutation operators is constructed by means of studying their differential-geometric structure based on the classical Lagrange identity for a formally conjugated pair of differential operators. An extension of the method for the case of affine pencils of differential operators is suggested.
+--------------------------------------------------------------------------------

@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Y1GYTvjtM4l2yITa2C5E7iAg45E</id>
+  <title>arXiv Query: search_query=all:Masatoshi OR all:Suzuki OR all:canonical OR all:systems OR all:Riemann OR all:zeta&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-09-30T15:52:12Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:Masatoshi+OR+(all:Suzuki+OR+(all:canonical+OR+(all:systems+OR+(all:Riemann+OR+all:zeta))))&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>939900</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1907.07302v2</id>
+    <title>Integral operators arising from the Riemann zeta function</title>
+    <updated>2020-03-06T04:44:21Z</updated>
+    <link href="https://arxiv.org/abs/1907.07302v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1907.07302v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we have two issues coming from the same background. The first one is to describe a certain ratio of Fredholm determinants of integral operators arising from the Riemann zeta function by using the solution of a single integral equation. The second one is to introduce a new integral operator arising from the Riemann zeta function and to study its basic analytic properties.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-07-17T02:05:23Z</published>
+    <arxiv:comment>10 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <arxiv:journal_ref>published in "Various Aspects of Multiple Zeta Functions", Adv. Stud. Pure Math. 84 (2020), Math. Soc. Japan, Tokyo, 399-411</arxiv:journal_ref>
+    <author>
+      <name>Masatoshi Suzuki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1408.2362v4</id>
+    <title>FP//LINSPACE computability of Riemann zeta function in Ko-Friedman model</title>
+    <updated>2014-11-16T17:02:07Z</updated>
+    <link href="https://arxiv.org/abs/1408.2362v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1408.2362v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the present paper, we construct an algorithm for the evaluation of real Riemann zeta function $ζ(s)$ for all real $s$, $s&gt;1$, in polynomial time and linear space on Turing machines in Ko-Friedman model. The algorithms is based on a series expansion of real Riemann zeta function $ζ(s)$ (the series globally convergents) and uses algorithms for the evaluation of real function $(1+x)^h$ and hypergeometric series in polynomial time and linear space.
+  The algorithm from the present paper modified in an obvious way to work with the complex numbers can be used to evaluate complex Riemann zeta function $ζ(s)$ for $s=σ+\mathbf{i}t$, $σ\ne 1$ (so, also for the case of $σ&lt;1$), in polynomial time and linear space in $n$ wherein $2^{-n}$ is a precision of the computation; the modified algorithm will be also polynomial time and linear space in $\lceil \log_2(t)\rceil$ and exponential time and exponential space in $\lceil \log_2(σ)\rceil$.</summary>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-08-11T10:26:23Z</published>
+    <arxiv:comment>Sketch of evaluation of complex Riemann zeta function added</arxiv:comment>
+    <arxiv:primary_category term="cs.CC"/>
+    <author>
+      <name>Sergey V. Yakhontov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1204.1827v2</id>
+    <title>A canonical system of differential equations arising from the Riemann zeta-function</title>
+    <updated>2016-09-23T15:14:30Z</updated>
+    <link href="https://arxiv.org/abs/1204.1827v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1204.1827v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper has two main results, which relate to a criteria for the Riemann hypothesis via the family of functions $Θ_ω(z)=ξ(1/2-ω-iz)/ξ(1/2+ω-iz)$, where $ω&gt;0$ is a real parameter and $ξ(s)$ is the Riemann xi-function. The first main result is necessary and sufficient conditions for $Θ_ω$ to be a meromorphic inner function in the upper half-plane. It is related to the Riemann hypothesis directly whether $Θ_ω$ is a meromorphic inner function. In comparison with this, a relation of the Riemann hypothesis and the second main result is indirect. It relates to the theory of de Branges, which associates a meromorphic inner function and a canonical system of linear differential equations (in the sense of de Branges). As the second main result, the canonical system associated with $Θ_ω$ is constructed explicitly and unconditionally under the restriction of the parameter $ω&gt;1$ by applying a method of J.-F. Burnol in his recent work on the gamma function to the Riemann xi-function. If such construction is extended to all $ω&gt; 0$ unconditionally, we get a criterion for the Riemann hypothesis in terms of a family of canonical systems parametrized by $ω&gt;0$, which explains the validity of the Riemann hypothesis as positive semidefiniteness of the corresponding family of Hamiltonian matrices.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.FA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-04-09T08:30:44Z</published>
+    <arxiv:comment>28 pages, draft of a paper which will be published in a volume of RIMS Kokyuroku Bessatsu Series</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Masatoshi Suzuki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/0802.0102v1</id>
+    <title>The Riemann hypothesis for Weng's zeta function of $Sp(4)$ over $\mathbb{Q}$</title>
+    <updated>2008-02-01T11:51:45Z</updated>
+    <link href="https://arxiv.org/abs/0802.0102v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/0802.0102v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  As a generalization of the Dedekind zeta function, Weng defined the high rank zeta functions and proved that they have standard properties of zeta functions, namely, meromorphic continuation, functional equation, and having only two simple poles. The rank one zeta function is the Dedekind zeta function. For the rank two case, the Riemann hypothesis is proved for a general number field. Recently, he defined more general new zeta function associated to a pair of reductive group and its maximal parabolic subgroup. As well as high rank zeta functions, the new zeta function satisfies standard properties of zeta functions.In this paper, we prove that the Riemann hypothesis of Weng's zeta function attached to the sympletic group of degree four.This paper includes an appendix written by L. Weng, in which he explains a general construction for zeta functions associated to $Sp(2n)$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2008-02-01T11:51:45Z</published>
+    <arxiv:comment>35 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Masatoshi Suzuki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.02719v1</id>
+    <title>ZetA: A Riemann Zeta-Scaled Extension of Adam for Deep Learning</title>
+    <updated>2025-08-01T02:53:29Z</updated>
+    <link href="https://arxiv.org/abs/2508.02719v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.02719v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work introduces ZetA, a novel deep learning optimizer that extends Adam by incorporating dynamic scaling based on the Riemann zeta function. To the best of our knowledge, ZetA is the first optimizer to apply zeta-based gradient scaling within deep learning optimization. The method improves generalization and robustness through a hybrid update mechanism that integrates adaptive damping, cosine similarity-based momentum boosting, entropy-regularized loss, and Sharpness-Aware Minimization (SAM)-style perturbations. Empirical evaluations on SVHN, CIFAR10, CIFAR100, STL10, and noisy CIFAR10 consistently show test accuracy improvements over Adam. All experiments employ a lightweight fully connected network trained for five epochs under mixed-precision settings. The results demonstrate that ZetA is a computationally efficient and robust alternative to Adam, particularly effective in noisy or high-granularity classification tasks.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-01T02:53:29Z</published>
+    <arxiv:comment>6 pages, 1 figure, 4 references. This paper introduces a hybrid optimizer combining Adam with Riemann zeta-based scaling</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Samiksha BC</name>
+    </author>
+  </entry>
+</feed>

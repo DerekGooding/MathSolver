@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/NkqVGuwgQ7drtGB9BxLb/li3gEc</id>
+  <title>arXiv Query: search_query=all:Gelfand-Levitan-Marchenko OR all:Riemann OR all:zeta&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-09-30T15:55:52Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:Gelfand-Levitan-Marchenko+OR+(all:Riemann+OR+all:zeta)&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>21877</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1408.2362v4</id>
+    <title>FP//LINSPACE computability of Riemann zeta function in Ko-Friedman model</title>
+    <updated>2014-11-16T17:02:07Z</updated>
+    <link href="https://arxiv.org/abs/1408.2362v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1408.2362v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the present paper, we construct an algorithm for the evaluation of real Riemann zeta function $ζ(s)$ for all real $s$, $s&gt;1$, in polynomial time and linear space on Turing machines in Ko-Friedman model. The algorithms is based on a series expansion of real Riemann zeta function $ζ(s)$ (the series globally convergents) and uses algorithms for the evaluation of real function $(1+x)^h$ and hypergeometric series in polynomial time and linear space.
+  The algorithm from the present paper modified in an obvious way to work with the complex numbers can be used to evaluate complex Riemann zeta function $ζ(s)$ for $s=σ+\mathbf{i}t$, $σ\ne 1$ (so, also for the case of $σ&lt;1$), in polynomial time and linear space in $n$ wherein $2^{-n}$ is a precision of the computation; the modified algorithm will be also polynomial time and linear space in $\lceil \log_2(t)\rceil$ and exponential time and exponential space in $\lceil \log_2(σ)\rceil$.</summary>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-08-11T10:26:23Z</published>
+    <arxiv:comment>Sketch of evaluation of complex Riemann zeta function added</arxiv:comment>
+    <arxiv:primary_category term="cs.CC"/>
+    <author>
+      <name>Sergey V. Yakhontov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.02719v1</id>
+    <title>ZetA: A Riemann Zeta-Scaled Extension of Adam for Deep Learning</title>
+    <updated>2025-08-01T02:53:29Z</updated>
+    <link href="https://arxiv.org/abs/2508.02719v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.02719v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work introduces ZetA, a novel deep learning optimizer that extends Adam by incorporating dynamic scaling based on the Riemann zeta function. To the best of our knowledge, ZetA is the first optimizer to apply zeta-based gradient scaling within deep learning optimization. The method improves generalization and robustness through a hybrid update mechanism that integrates adaptive damping, cosine similarity-based momentum boosting, entropy-regularized loss, and Sharpness-Aware Minimization (SAM)-style perturbations. Empirical evaluations on SVHN, CIFAR10, CIFAR100, STL10, and noisy CIFAR10 consistently show test accuracy improvements over Adam. All experiments employ a lightweight fully connected network trained for five epochs under mixed-precision settings. The results demonstrate that ZetA is a computationally efficient and robust alternative to Adam, particularly effective in noisy or high-granularity classification tasks.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-01T02:53:29Z</published>
+    <arxiv:comment>6 pages, 1 figure, 4 references. This paper introduces a hybrid optimizer combining Adam with Riemann zeta-based scaling</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Samiksha BC</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.08121v2</id>
+    <title>Moments of derivatives of the Riemann zeta function: Characteristic polynomials and the hybrid formula</title>
+    <updated>2025-09-09T14:01:28Z</updated>
+    <link href="https://arxiv.org/abs/2406.08121v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.08121v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We conjecture results about the moments of mixed derivatives of the Riemann zeta function, evaluated at the non-trivial zeros of the Riemann zeta function. We do this in two different ways, both giving us the same conjecture. In the first, we find asymptotics for the moments of derivatives of the characteristic polynomials of matrices in the Circular Unitary Ensemble. In the second, we consider the hybrid model approach first proposed by Gonek, Hughes and Keating.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-12T11:59:38Z</published>
+    <arxiv:comment>The work in this paper has been superseded by two new papers. One method of proof has been removed, and the remaining results are split between Complex Moments of the Derivative of the Riemann zeta function (arXiv:2509.07788) and Integer Moments of the Derivatives of the Riemann zeta function (arXiv:2509.07792). These also include alternative methods justifying the original conjectures/RMT</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Christopher Hughes</name>
+    </author>
+    <author>
+      <name>Andrew Pearce-Crump</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.12537v1</id>
+    <title>Processing of optical signals by "surgical" methods for the Gelfand-Levitan-Marchenko equation</title>
+    <updated>2021-11-24T15:15:20Z</updated>
+    <link href="https://arxiv.org/abs/2111.12537v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.12537v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a new method for solving the Gelfand-Levitan-Marchenko equation (GLME) based on the block version of the Toeplitz Inner-Bordering (TIB) with an arbitrary point to start the calculation. This makes it possible to find solutions of the GLME at an arbitrary point with a cutoff of the matrix coefficient, which allows to avoid the occurrence of numerical instability and to perform calculations for soliton solutions spaced apart in the time domain. Using an example of two solitons, we demonstrate our method and its range of applicability. An example of eight solitons shows how the method can be applied to a more complex signal configuration.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-24T15:15:20Z</published>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Sergey Medvedev</name>
+    </author>
+    <author>
+      <name>Irina Vaseva</name>
+    </author>
+    <author>
+      <name>Mikhail Fedoruk</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.00529v1</id>
+    <title>High-Order Block Toeplitz Inner-Bordering method for solving the Gelfand-Levitan-Marchenko equation</title>
+    <updated>2024-05-01T14:01:48Z</updated>
+    <link href="https://arxiv.org/abs/2405.00529v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.00529v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a high precision algorithm for solving the Gelfand-Levitan-Marchenko equation. The algorithm is based on the block version of the Toeplitz Inner-Bordering algorithm of Levinson's type. To approximate integrals, we use the high-precision one-sided and two-sided Gregory quadrature formulas. Also we use the Woodbury formula to construct a computational algorithm. This makes it possible to use the almost Toeplitz structure of the matrices for the fast calculations.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-01T14:01:48Z</published>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Sergey Medvedev</name>
+    </author>
+    <author>
+      <name>Irina Vaseva</name>
+    </author>
+    <author>
+      <name>Mikhail Fedoruk</name>
+    </author>
+  </entry>
+</feed>
