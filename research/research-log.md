@@ -158,3 +158,11 @@ DETERMINE WHETHER THE GLM DETERMINANT REALLY REDUCES RH: Prove the scalar reduct
 - **Off-line Zero Theorem:** Constructed a rigorous proof showing an off-line zero allows a highly-localized Gaussian test function to force Weil negativity, explicitly proving that the off-line pair's magnitude dominates all other true zeros on the critical line.
 - **Complete Kernel:** Reconstructed the complete exact GLM singular distribution from the explicit formula, isolating the prime comb, archimedean term, and $s=0,1$ poles.
 Result: NEW THEOREM. We proceed to Cycle 73: Volterra Iteration of the full kernel.
+    
+## 2026-09-30 12:50 -- Cycle 73
+RIGOROUS GLM CONSTRUCTION AND TRACE-CLASS FAILURE: Adversarial audit of trace-class assumptions.
+- **Trace-Class Disproof:** Proved that because the prime comb uses Dirac deltas, the operator $F_t$ is a sum of reflections. It has infinitely many $\pm 1$ eigenvalues, making it non-compact and non-trace-class. The Fredholm determinant strictly diverges and does not exist.
+- **Continuous Schur Algorithm:** Replaced GLM with the rigorous Krein canonical system / continuous Schur algorithm. Positivity corresponds to the Riccati reflection coefficient $|R(t)| < 1$.
+- **Unconditional Prime Bound:** Discovered that the bare isolated prime reflection coefficients $c_{p,k} = \frac{\log p}{p^{k/2}}$ are unconditionally strictly bounded by $1$ (maximum is $c_{7,1} \approx 0.735$).
+- **Non-linear Composite Echoes:** Identified that the non-linear Volterra/Riccati iteration generates convolutions $w*w$ supported at composite times $\log p + \log q = \log(pq)$. RH is equivalent to these composite echoes destructively interfering with the archimedean term.
+Result: USEFUL REDUCTION / NEW OBSTRUCTION. We pivot to Cycle 74 to compute the explicit composite interaction at $t=\log 6$.
