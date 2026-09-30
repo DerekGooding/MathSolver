@@ -197,3 +197,10 @@ SINGULAR ENDPOINT AND THE TRUE SCHUR BOUNDARY CONDITION:
 - **Regular Endpoint:** Reconciled the exact scattering data with Suzuki's Krein string asymptotic $M(x) \sim x/(\log x)^2$. Proved the canonical string has a completely regular left endpoint with mass density $M'(0) = 0$ and $R(0) = 0$. The non-linear Volterra/Schur layers exactly absorb the $1/t$ scattering singularity.
 - **Toeplitz Obstruction:** Rigorously confirmed that RH is equivalent to the global positivity of the transmission capacity $T_n$, which is exactly the ratio of successive principal minors of the Toeplitz correlation matrix $D_n$. The condition is $D_n > 0$ for all $n$.
 Result: USEFUL REDUCTION. We pivot to Cycle 78 to investigate the arithmetic properties of the Toeplitz determinants $D_n$.
+    
+## 2026-09-30 13:44 -- Cycle 78
+EXACT TOEPLITZ STRUCTURE AND THE TRUE GLOBAL POSITIVITY CONDITION:
+- **Arithmetic Impossibility Theorem:** Proved that no purely discrete exact arithmetic correlation matrix can be positive definite. The explicit formula contains a continuous restoring drift and discrete prime jumps. On any measure-zero discrete lattice, the continuous drift evaluates to zero, leaving the isolated prime comb which is provably indefinite.
+- **Discretization Artifact:** Confirmed that restoring positivity requires integrating over continuous bins (uniform $\Delta t$), which destroys the incommensurate exact arithmetic structure of the prime logarithms.
+- **Rediscovery:** The uniform Toeplitz matrices are merely standard numerical Riemann sums of Weil's continuous criterion and Suzuki's kernel. The multiplicative Toeplitz matrices on the divisor lattice are identical to the exhausted Bost-Connes/Báez-Duarte criteria.
+Result: DEAD END. The discrete Toeplitz determinant hypothesis is formally terminated. We pivot to Cycle 79 to attack the continuous-discrete Riccati ODE with global Lyapunov methods.
