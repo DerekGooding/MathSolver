@@ -204,3 +204,10 @@ EXACT TOEPLITZ STRUCTURE AND THE TRUE GLOBAL POSITIVITY CONDITION:
 - **Discretization Artifact:** Confirmed that restoring positivity requires integrating over continuous bins (uniform $\Delta t$), which destroys the incommensurate exact arithmetic structure of the prime logarithms.
 - **Rediscovery:** The uniform Toeplitz matrices are merely standard numerical Riemann sums of Weil's continuous criterion and Suzuki's kernel. The multiplicative Toeplitz matrices on the divisor lattice are identical to the exhausted Bost-Connes/Báez-Duarte criteria.
 Result: DEAD END. The discrete Toeplitz determinant hypothesis is formally terminated. We pivot to Cycle 79 to attack the continuous-discrete Riccati ODE with global Lyapunov methods.
+    
+## 2026-09-30 14:07 -- Cycle 79
+EXACT HYBRID RICCATI SYSTEM, PRIME JUMPS, AND GLOBAL CONTRACTIVITY:
+- **PDE Formulation:** Replaced the scalar Riccati ODE (which only models the zero-frequency forward state) with the exact 2D Gopinath-Sondhi / continuous Schur integro-differential equation.
+- **The Cancellation Mechanism:** Discovered that because any reflection (positive or negative) reduces transmission capacity, the Archimedean drift stabilizes the string *not* by pushing the capacity up, but by canceling the prime reflections. The strictly positive continuous data and strictly negative prime data destructively interfere in the inverse scattering map, bounding the internal reflection state $R(x, 0^+)$ near $0$ and minimizing transmission loss.
+- **Arithmetic Threshold:** Established that RH is exactly equivalent to the condition that this continuous-discrete acoustic cancellation is strong enough to keep $T(x)$ above the required prime jump amplitudes at every event.
+Result: USEFUL REDUCTION. We pivot to Cycle 80 to test the arithmetic threshold against analytic prime distribution bounds.
