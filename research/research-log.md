@@ -182,3 +182,11 @@ ARCHIMEDEAN DRIFT, RICCATI EVOLUTION, AND GLOBAL SCHUR STABILITY:
 - **Numerical Proof of Drift Necessity:** Proved numerically that the pure prime discrete string (without drift) algebraically snaps at $t = \log 4$ ($r_3 \approx -1.50 > 1$). The drift perfectly restores the capacity between jumps, keeping $R$ bounded.
 - **Transmission Capacity Obstruction:** RH is now rigorously equivalent to the statement that the Archimedean drift strictly majorizes the rational prime-power echo fluctuations, preventing the continuous reflection coefficient from ever escaping the unit disk $[-1, 1]$.
 Result: BREAKTHROUGH. We pivot to Cycle 76 to construct a global Lyapunov function for the Riccati flow.
+    
+## 2026-09-30 13:30 -- Cycle 76
+EXACT SCHUR VARIABLES, LAYER PEELING, AND LOCALIZATION OF THE RH OBSTRUCTION:
+- **Paradox Resolved:** Distinguished the forward map (which uses potential jumps and unconditionally preserves the unit disk) from the inverse layer-peeling map (which uses scattering amplitudes $w_n$ and can produce $|r_n| > 1$). The obstruction to Weil positivity is entirely localized in the inverse map $r_n = \frac{w_n - \text{echoes}}{T_n}$.
+- **Prime Coefficients:** Clarified that the bare explicit formula coefficients $c_{p,k} = \frac{\log p}{p^{k/2}}$ are exactly the initial scattering amplitudes $w_n$, NOT the physical Schur parameters $r_n$.
+- **Rational Support Correction:** Proved that because inverse peeling is causal, the interaction of primes is restricted to a finite set on any compact interval, meaning the generated rational string is strictly locally finite (purely discrete), NOT dense. 
+- **Boundary Singularity:** Demonstrated mathematically and computationally that the Archimedean drift possesses a $1/t$ singularity near $t=0$, meaning $R(t)$ must obey the singular boundary condition $R(0) = 1$.
+Result: USEFUL REDUCTION. We pivot to Cycle 77 to regularize the boundary singularity and bound the transmission capacity.
