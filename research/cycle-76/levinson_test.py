@@ -80,15 +80,18 @@ def run_test(use_arch):
     
     rho = np.zeros(N)
     if use_arch:
-        W_arch = -np.exp(t/2) / (np.exp(2*t) - 1)
-        rho += W_arch * dt
+        W_arch = np.exp(t/2) / (np.exp(2*t) - 1)
+        # Also add the pole term! 
+        # The full explicit formula data q(t) = W_poles + W_arch + W_primes
+        W_poles = 2 * np.cosh(t/2)
+        rho += (W_arch + W_poles) * dt
         
     primes = [
-        (math.log(2), -math.log(2)/math.sqrt(2)),
-        (math.log(3), -math.log(3)/math.sqrt(3)),
-        (math.log(4), -math.log(2)/2.0),
-        (math.log(5), -math.log(5)/math.sqrt(5)),
-        (math.log(7), -math.log(7)/math.sqrt(7))
+        (math.log(2), math.log(2)/math.sqrt(2)),
+        (math.log(3), math.log(3)/math.sqrt(3)),
+        (math.log(4), math.log(2)/2.0),
+        (math.log(5), math.log(5)/math.sqrt(5)),
+        (math.log(7), math.log(7)/math.sqrt(7))
     ]
     
     for pt, c in primes:
@@ -109,7 +112,7 @@ def run_test(use_arch):
         r[i] = delta / E
         max_r = max(max_r, abs(r[i]))
         
-        if i < 5 and use_arch:
+        if use_arch and (0.68 < t[i] < 0.71):
             print(f"t={t[i]:.4f} rho={rho[i]:.4f} delta={delta:.4f} E={E:.4f} r={r[i]:.4f}")
         if abs(r[i]) >= 1.0:
             print(f"[{'WITH' if use_arch else 'NO'} ARCH] STRING SNAPPED at t = {t[i]:.4f} with r = {r[i]:.4f}")
