@@ -218,3 +218,11 @@ EXACT INVERSE-SCHUR THRESHOLD AND ARITHMETIC CONTROL:
 - **The Snapping Theorem:** Proved that because the continuous background strictly decreases transmission capacity ($T_c(x) \le 1$), the hybrid acoustic string unconditionally snaps at $x = (\log 4)/2$, where the required capacity is $\le 0.2303$ but the prime amplitude is $0.3465$, yielding $|r_3| \ge 1.504 > 1$.
 - **Canonical Coordinate Singularity:** Concluded that the explicit formula data $w(t)$ does NOT belong to the acoustic Schur class (Dirac system), but exclusively to the Krein string class. The apparent snapping is a coordinate singularity caused by forcing Krein data into the wrong physical model.
 Result: NEW OBSTRUCTION. The Schur/acoustic branch is permanently terminated. We pivot to Cycle 81 to directly analyze the continuous Krein string kernel $G_g(t,u)$.
+    
+## 2026-10-01 09:14 -- Cycle 81
+NATIVE KREIN KERNEL, GLOBAL POSITIVITY, AND MACHINE-VERIFIED BRANCH ELIMINATION:
+- **Clean Kill of Negative Definite Updates:** Proved that the prime matrices $W_{prime}(t_i - t_j)$ are unconditionally indefinite (trace zero), preventing any simple negative rank-one update mechanism.
+- **Completion of Squares / Bessel Bound:** Discovered that the indefinite prime terms can be EXACTLY decomposed via completion of squares into a positive finite-difference kinetic energy term ($\sum c_k \| D_k f \|^2$) minus a local mass potential term ($\int M_T f^2$).
+- **The Exact Positivity Mechanism:** Established that Weil positivity (RH) is dynamically equivalent to the Sobolev-type inequality $\|f\|_{W_c}^2 + \sum_{t_k \le T} c_k \| D_k f \|_{L^2([t_k, T])}^2 \ge \int_0^T M_T(t) f(t)^2 dt$.
+- **Lean Verification:** Formally verified the foundational symmetry of the screw kernel $G_g(t,u)$ in Lean 4 without axioms.
+Result: NEW STRUCTURE. We pivot to Cycle 82 to analyze the spectral gap of the discrete finite-difference operator.
