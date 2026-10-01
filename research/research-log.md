@@ -211,3 +211,10 @@ EXACT HYBRID RICCATI SYSTEM, PRIME JUMPS, AND GLOBAL CONTRACTIVITY:
 - **The Cancellation Mechanism:** Discovered that because any reflection (positive or negative) reduces transmission capacity, the Archimedean drift stabilizes the string *not* by pushing the capacity up, but by canceling the prime reflections. The strictly positive continuous data and strictly negative prime data destructively interfere in the inverse scattering map, bounding the internal reflection state $R(x, 0^+)$ near $0$ and minimizing transmission loss.
 - **Arithmetic Threshold:** Established that RH is exactly equivalent to the condition that this continuous-discrete acoustic cancellation is strong enough to keep $T(x)$ above the required prime jump amplitudes at every event.
 Result: USEFUL REDUCTION. We pivot to Cycle 80 to test the arithmetic threshold against analytic prime distribution bounds.
+    
+## 2026-10-01 08:42 -- Cycle 80
+EXACT INVERSE-SCHUR THRESHOLD AND ARITHMETIC CONTROL:
+- **Separation Theorem:** Proved via the Born series that the continuous Archimedean background contributes exactly zero discrete echoes to the acoustic inverse-scattering numerator $N_j$.
+- **The Snapping Theorem:** Proved that because the continuous background strictly decreases transmission capacity ($T_c(x) \le 1$), the hybrid acoustic string unconditionally snaps at $x = (\log 4)/2$, where the required capacity is $\le 0.2303$ but the prime amplitude is $0.3465$, yielding $|r_3| \ge 1.504 > 1$.
+- **Canonical Coordinate Singularity:** Concluded that the explicit formula data $w(t)$ does NOT belong to the acoustic Schur class (Dirac system), but exclusively to the Krein string class. The apparent snapping is a coordinate singularity caused by forcing Krein data into the wrong physical model.
+Result: NEW OBSTRUCTION. The Schur/acoustic branch is permanently terminated. We pivot to Cycle 81 to directly analyze the continuous Krein string kernel $G_g(t,u)$.
