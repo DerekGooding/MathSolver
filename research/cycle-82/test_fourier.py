@@ -88,9 +88,9 @@ def analyze_gap(T, N_basis=10):
     
     for i, n in enumerate(n_vals):
         for j, m in enumerate(n_vals):
-            # Pole terms
-            term1 = hat_phi_imag(n, 0.5) * np.conj(hat_phi_imag(m, 0.5))
-            term2 = hat_phi_imag(n, -0.5) * np.conj(hat_phi_imag(m, -0.5))
+            # Correct pole term: hat_f(i/2) * conj(hat_f(-i/2)) + hat_f(-i/2) * conj(hat_f(i/2))
+            term1 = hat_phi_imag(n, 0.5) * np.conj(hat_phi_imag(m, -0.5))
+            term2 = hat_phi_imag(n, -0.5) * np.conj(hat_phi_imag(m, 0.5))
             
             # Integral term
             def integrand(xi):
