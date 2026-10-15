@@ -1,0 +1,117 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{GHW05}
+
+\bibitem[Ada94]{Ada94}
+S.~Adams, \emph{Boundary amenability for word hyperbolic groups and an
+  application to smooth dynamics of simple groups}, Topology \textbf{33}
+  (1994), no.~4, 765--783. \MR{1293309}
+
+\bibitem[Bla06]{Bla06}
+B.~Blackadar, \emph{Operator algebras}, Encyclopaedia of Mathematical Sciences,
+  vol. 122, Springer-Verlag, Berlin, 2006, Theory of $C^*$-algebras and von
+  Neumann algebras, Operator Algebras and Non-commutative Geometry, III.
+  \MR{2188261}
+
+\bibitem[BO08]{BO08}
+Nathanial~P. Brown and Narutaka Ozawa, \emph{{$C^*$}-algebras and
+  finite-dimensional approximations}, Graduate Studies in Mathematics, vol.~88,
+  American Mathematical Society, Providence, RI, 2008. \MR{2391387}
+
+\bibitem[CN05]{CN05}
+Sarah Campbell and Graham~A. Niblo, \emph{Hilbert space compression and
+  exactness of discrete groups}, J. Funct. Anal. \textbf{222} (2005), no.~2,
+  292--305. \MR{2132393}
+
+\bibitem[Con76]{Con76}
+A.~Connes, \emph{Classification of injective factors. {C}ases {$II_{1},$}
+  {$II_{\infty },$} {$III_{\lambda },$} {$\lambda \not=1$}}, Ann. of Math. (2)
+  \textbf{104} (1976), no.~1, 73--115. \MR{454659}
+
+\bibitem[GHW05]{GHW05}
+Erik Guentner, Nigel Higson, and Shmuel Weinberger, \emph{The {N}ovikov
+  conjecture for linear groups}, Publ. Math. Inst. Hautes \'{E}tudes Sci.
+  (2005), no.~101, 243--268. \MR{2217050}
+
+\bibitem[GK02]{GK02}
+Erik Guentner and Jerome Kaminker, \emph{Exactness and the {N}ovikov
+  conjecture}, Topology \textbf{41} (2002), no.~2, 411--418. \MR{1876896}
+
+\bibitem[Gro93]{Gro93}
+M.~Gromov, \emph{Asymptotic invariants of infinite groups}, Geometric group
+  theory, {V}ol. 2 ({S}ussex, 1991), London Math. Soc. Lecture Note Ser., vol.
+  182, Cambridge Univ. Press, Cambridge, 1993, pp.~1--295. \MR{1253544}
+
+\bibitem[Gue02]{Gue02}
+Erik Guentner, \emph{Exactness of the one relator groups}, Proc. Amer. Math.
+  Soc. \textbf{130} (2002), no.~4, 1087--1093. \MR{1873783}
+
+\bibitem[Haa16]{Haa16}
+Uffe Haagerup, \emph{Group {$C^*$}-algebras without the completely bounded
+  approximation property}, J. Lie Theory \textbf{26} (2016), no.~3, 861--887.
+  \MR{3476201}
+
+\bibitem[Hig00]{Hig00}
+N.~Higson, \emph{Bivariant {$K$}-theory and the {N}ovikov conjecture}, Geom.
+  Funct. Anal. \textbf{10} (2000), no.~3, 563--581. \MR{1779613}
+
+\bibitem[IPR19]{IPR19}
+Ishan Ishan, Jesse Peterson, and Lauren Ruth, \emph{Von {N}eumann equivalence
+  and properly proximal groups}, \url{arxiv:1910.08682}, 2019.
+
+\bibitem[Ish21]{Ish21}
+Ishan Ishan, \emph{Von {N}eumann equivalence and group approximation
+  properties}, \url{arxiv:1910.08682}, 2021.
+
+\bibitem[Jol15]{Jol15}
+Paul Jolissaint, \emph{Proper cocycles and weak forms of amenability}, Colloq.
+  Math. \textbf{138} (2015), no.~1, 73--88. \MR{3310701}
+
+\bibitem[KW99]{KW99}
+Eberhard Kirchberg and Simon Wassermann, \emph{Exact groups and continuous
+  bundles of {$C^*$}-algebras}, Math. Ann. \textbf{315} (1999), no.~2,
+  169--203. \MR{1721796}
+
+\bibitem[OW80]{OW80}
+Donald~S. Ornstein and Benjamin Weiss, \emph{Ergodic theory of amenable group
+  actions. {I}. {T}he {R}ohlin lemma}, Bull. Amer. Math. Soc. (N.S.) \textbf{2}
+  (1980), no.~1, 161--164. \MR{551753}
+
+\bibitem[Oza00]{Oz00}
+Narutaka Ozawa, \emph{Amenable actions and exactness for discrete groups}, C.
+  R. Acad. Sci. Paris S\'{e}r. I Math. \textbf{330} (2000), no.~8, 691--695.
+  \MR{1763912}
+
+\bibitem[Oza06]{Oz06}
+\bysame, \emph{Boundary amenability of relatively hyperbolic groups}, Topology
+  Appl. \textbf{153} (2006), no.~14, 2624--2630. \MR{2243738}
+
+\bibitem[Oza07]{Oz07}
+\bysame, \emph{Weakly exact von {N}eumann algebras}, J. Math. Soc. Japan
+  \textbf{59} (2007), no.~4, 985--991. \MR{2370001}
+
+\bibitem[Oza12]{Oz12}
+\bysame, \emph{Examples of groups which are not weakly amenable}, Kyoto J.
+  Math. \textbf{52} (2012), no.~2, 333--344. \MR{2914879}
+
+\bibitem[Pis01]{Pis01}
+Gilles Pisier, \emph{Similarity problems and completely bounded maps}, expanded
+  ed., Lecture Notes in Mathematics, vol. 1618, Springer-Verlag, Berlin, 2001,
+  Includes the solution to ``The Halmos problem''. \MR{1818047}
+
+\bibitem[Pis03]{Pis03}
+\bysame, \emph{Introduction to operator space theory}, London Mathematical
+  Society Lecture Note Series, vol. 294, Cambridge University Press, Cambridge,
+  2003. \MR{2006539}
+
+\bibitem[Wil09]{Wil09}
+Rufus Willett, \emph{Some notes on property {A}}, Limits of graphs in group
+  theory and computer science, EPFL Press, Lausanne, 2009, pp.~191--281.
+  \MR{2562146}
+
+\end{thebibliography}

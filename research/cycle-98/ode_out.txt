@@ -1,0 +1,10 @@
+﻿=== N_active=200, N_tail=200 (event stop t=-0.13074) ===
+  t=+0.000: z34=222.059071 z35=223.749318 gap=1.690247
+  t=-0.050: z34=222.136698 z35=223.720611 gap=1.583913
+  t_c (near-collision quadratic fit) = nan
+  t_c (old early linear fit, t>=-0.16) = nan
+=== N_active=200, N_tail=5000 (event stop t=-0.13102) ===
+  t=+0.000: z34=222.059071 z35=223.749318 gap=1.690247
+  t=-0.050: z34=222.157604 z35=223.741685 gap=1.584081
+  t_c (near-collision quadratic fit) = nan
+  t_c (old early linear fit, t>=-0.16) = nan

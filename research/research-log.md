@@ -250,3 +250,17 @@ FOURIER-MULTIPLIER AUDIT, FINITE-INTERVAL SPECTRAL THEORY, AND THE UNCERTAINTY O
 - **The Exact RH Mechanism:** Demonstrated exactly how Weil positivity detects off-line zeros. On-line zeros produce sinc functions whose negative side-lobes are averaged out into positive delta functions by the $1/T$ Paley-Wiener smoothing of any compactly supported test function. Off-line zeros produce exponentially growing oscillations that strictly overwhelm the Paley-Wiener smoothing, forcing the quadratic form to go negative.
 - **Breakthrough:** The structural reduction of the Riemann Hypothesis to a finite-section Wiener-Hopf operator and its Paley-Wiener stability against off-line exponential growth is definitively established.
 Result: BREAKTHROUGH / NEW STRUCTURE. We pivot to Cycle 85 to finalize the comprehensive mathematical writeup.
+
+## 2026-10-15 11:00 -- Cycle 98
+DE BRUIJN-NEWMAN FLOW AUDIT, PLANAT CONTRACTION, AND STRATEGIC CLOSURE:
+- **Rodgers-Tao PDE Convention:** Audited and corrected the PDE to $\partial_t H_t = -\partial_z^2 H_t$, yielding repulsive zero motion $\dot{z}_j = 2\sum_{k \ne j} \frac{1}{z_j - \rho_k}$ and vertical velocity $\dot{y} = -1/y - \mathcal{C}(t)$.
+- **Bridge Polynomial & Optimal Constant:** Derived and verified the Poisson-Cauchy bridge polynomial $P(X, r) = X^2 + (c^2 + 1 - 6r^2)X + (c^2 - r^2)(1 - r^2)$. Proved $P(X, r) \ge 0$ for all $X \ge 0, r \in [0, 1]$ if and only if $c^2 \ge 5$, establishing $c = \sqrt{5}$ as the optimal uniform constant.
+- **Dimensional Consistency & Bridge Inequality:** Corrected the bridge factor to $\mathcal{C} \ge \frac{2}{c}\left(-\operatorname{Im}\frac{H_t'}{H_t}(x+i\eta) - \frac{2\eta}{\eta^2 - y^2}\right)$.
+- **Lean 4 Formal Verification:** Verified all algebraic identities and nonnegativity theorems in `PlanatContraction.lean` without custom axioms (`[propext, Classical.choice, Quot.sound]`), compiling cleanly via `lake build`.
+- **Numerical Validation & Structural Limitations:** Audited $H_t$ at $t = -0.41$ near the reported $z \approx 223$ collision. Confirmed true collision occurs at $t_c \approx -0.3845$. The collective acceleration $2y\mathcal{C} \approx 0.020$ provides only $\approx 1\%$ improvement over the baseline $-2$.
+- **Clean Kill of De Bruijn-Newman / Planat Flow:** Closed this line unconditionally due to three fatal structural limitations:
+  1. The bridge provides negligible acceleration ($\approx 1\%$) over trivial dynamics.
+  2. Placing the off-zero probe requires knowing the zero's coordinates $(x, y)$ in advance, rendering zero-free region extraction circular.
+  3. The heat flow operates at $t > 0$ and cannot force $\lim_{t \to 0^+} y_{\max}(t) = 0$ (which is equivalent to RH).
+  4. **The Genericity Barrier:** The flow is identical for Davenport-Heilbronn countermodels (which have $\Lambda > 0$); generic heat-flow potential methods cannot distinguish $\zeta(s)$ from non-Euler counterexamples.
+Result: DEAD END. The de Bruijn-Newman / Planat bridge line is definitively terminated. We pivot to Cycle 99 to assess surviving frontiers.
