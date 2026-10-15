@@ -44,6 +44,20 @@ theorem planat_bridge_identity_r (X c2 r : F) :
     X^2 + (c2 - 5) * X + 6 * (1 - r^2) * X + (c2 - r^2) * (1 - r^2) := by
   ring
 
+/-- Rational kernel difference identity:
+    c * K_C - K_P = 2 * c * (c^2 - 1) * P(D^2, r) / denom. -/
+theorem kernel_difference_identity (D r c : F)
+    (hd1 : D^2 + (1 - r)^2 ≠ 0)
+    (hd2 : D^2 + (1 + r)^2 ≠ 0)
+    (hd3 : D^2 + (c - r)^2 ≠ 0)
+    (hd4 : D^2 + (c + r)^2 ≠ 0) :
+    c * ((1 - r) / (D^2 + (1 - r)^2) + (1 + r) / (D^2 + (1 + r)^2)) -
+    ((c - r) / (D^2 + (c - r)^2) + (c + r) / (D^2 + (c + r)^2)) =
+    2 * c * (c^2 - 1) * ((D^2)^2 + (c^2 + 1 - 6 * r^2) * (D^2) + (c^2 - r^2) * (1 - r^2)) /
+    ((D^2 + (1 - r)^2) * (D^2 + (1 + r)^2) * (D^2 + (c - r)^2) * (D^2 + (c + r)^2)) := by
+  field_simp
+  ring
+
 /-- The Planat bridge numerator is non-negative when X ≥ 0, r^2 ≤ 1, and c2 ≥ 5. -/
 theorem planat_bridge_nonneg_r (X c2 r : ℝ)
     (hX : 0 ≤ X)
