@@ -35,7 +35,7 @@ Following the rigorous audit, mathematical repair, and formalization in Lean 4 o
   $$\sigma(n) < e^\gamma n \log \log n \quad \text{for all } n > 5040.$$
 * **Why it breaks the Genericity Barrier:** The divisor sum $\sigma(n) = \sum_{d|n} d$ exists exclusively on the ring of integers $\mathbb{Z}$. Davenport–Heilbronn functions have no integer ring and cannot form divisor sums.
 * **The Extremizers:** Robin proved that any violation must occur at a **Colossally Abundant (CA)** number (or superabundant number) $n_\epsilon = \prod_p p^{k_p(\epsilon)}$, where:
-  $$k_p(\epsilon) = \left\lfloor \frac{\log(1 + 1/(p^{1+\epsilon} - 1))}{\log p} \right\rfloor.$$
+  $$k_p(\epsilon) = \left\lfloor \frac{\log\left(\frac{p^{1+\epsilon} - 1}{p(p^\epsilon - 1)}\right)}{\log p} \right\rfloor.$$
 * **The Proof Mechanism:** For CA numbers, the ratio $G(n_\epsilon) = \frac{\sigma(n_\epsilon)}{e^\gamma n_\epsilon \log \log n_\epsilon}$ has the logarithmic expansion:
   $$\log G(n_\epsilon) = \sum_{p} \log\left(1 + \frac{1}{p(p^{k_p(\epsilon)} - 1)}\right) - \gamma - \log\log\log n_\epsilon.$$
   Ramanujan's 1915 formula shows the second-order asymptotic is $-\frac{2\sqrt{2}-2}{\sqrt{\log n_\epsilon}} < 0$.
