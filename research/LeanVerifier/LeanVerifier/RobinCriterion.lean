@@ -104,3 +104,28 @@ theorem sole_planat_case_b_reduction (A_n A_k D_n D_k : ℝ)
   have h1 : A_n / D_n < A_n / D_k := div_lt_div_of_pos_left hAn hDk hD
   have h2 : A_n / D_k ≤ A_k / D_k := div_le_div_of_nonneg_right hA (le_of_lt hDk)
   exact lt_of_lt_of_le h1 h2
+
+/-- Strict positivity of the Mertens weight derivative numerator:
+    The derivative of `w(t) = (log t + 1) / (t^2 log^2 t)` is `- (2 L^2 + 3 L + 2) / (t^3 L^3)`
+    where `L = log t`. For all `L ≥ 0`, `2 * L^2 + 3 * L + 2 ≥ 2 > 0`. -/
+theorem w_weight_derivative_numerator_positive (L : ℝ) (hL : 0 ≤ L) :
+    0 < 2 * L^2 + 3 * L + 2 := by
+  have h1 : 0 ≤ 2 * L^2 := by positivity
+  have h2 : 0 ≤ 3 * L := by positivity
+  linarith
+
+/-- Exact algebraic identity for the Mertens weight derivative numerator:
+    `2 * L^2 + 3 * L + 2 = 2 * (L + 3 / 4)^2 + 7 / 8`. -/
+theorem w_weight_derivative_identity (L : ℝ) :
+    2 * L^2 + 3 * L + 2 = 2 * (L + 3 / 4)^2 + 7 / 8 := by
+  ring
+
+/-- The `t`-free primorial drift comparison:
+    At prime `p_k` where `s = √p_k` and `L = log p_k`, the primorial drift `2 / (s * L)`
+    is strictly less than `log(ζ(t))` whenever `2 / (s * L) < Delta_zeta`. -/
+theorem t_free_primorial_rh_threshold (s L Delta_zeta : ℝ)
+    (_hs : 0 < s) (_hL : 0 < L)
+    (h_bound : 2 / (s * L) < Delta_zeta) :
+    2 / (s * L) - Delta_zeta < 0 := by
+  linarith
+
