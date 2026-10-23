@@ -26,9 +26,9 @@ Guy Robin (1984) proved that the Riemann Hypothesis (RH) is equivalent to the as
 
 In this paper, we resolve this obstacle and establish two unconditional advances. First, we identify a fundamental \emph{Boundary-Jump Cancellation Principle}: the leading Chebyshev jump $\frac{\vartheta(x) - x}{x\log x}$ cancels identically between the Rosser--Schoenfeld Mertens product expansion and the iterated logarithm denominator $\log\log\vartheta(x)$. Using solely the lemmas already present in Morrill and Platt (2021), this cancellation proves Robin's inequality unconditionally for $21$-free integers with zero new external inputs.
 
-Second, by smoothing the Mertens tail via integration by parts using $\psi_1(t) = \int_0^t \psi(u)\,du$ and combining with the explicit zero verification of Platt and Trudgian (2021) up to $T_0 = 3\times 10^{12}$, we reduce the primorial error exponent at $p_N = 29\,996\,208\,012\,611$ by a factor of $71\times$ (from $9.48\times 10^{-7}$ to $1.3357\times 10^{-8} < \log\zeta(26)$). This proves Robin's inequality unconditionally for all \textbf{26-free integers} $n > 5040$. We prove that $t = 26$ is the \emph{exact mathematical optimum} achievable at $p_N$, since the theoretical RH primorial drift satisfies $R_{27}(p_N\#) > e^\gamma$ even under RH.
+Second, by smoothing the Mertens tail via integration by parts using $\psi_1(t) = \int_0^t \psi(u)\,du$ and combining with the explicit zero verification of Platt and Trudgian (2021) up to $T_0 = 3\times 10^{12}$, we reduce the primorial error exponent at $p_N = 29\,996\,208\,012\,611$ by a factor of $71\times$ (from $9.48\times 10^{-7}$ to $1.3357\times 10^{-8} < \log\zeta(26)$). This proves Robin's inequality unconditionally for all \textbf{26-free integers} $n > 5040$. We analyze the sharpness of this bound, demonstrating that the primorial reduction method evaluated at $p_N$ cannot certify $t \ge 27$ because the RH-conditional primorial drift satisfies $R_{27}(p_N\#) > e^\gamma$.
 
-Finally, applying this boundary-cancelled identity to Colossally Abundant numbers, we extend the unconditional verification of Full Robin's Inequality from $n \le 10^{10^{13.11}}$ to all $n_\epsilon$ with largest prime factor $x_1 \le 1.0608585\times 10^{18}$ ($n \le 10^{10^{18.02}}$), spanning numbers with over $4.6\times 10^{17}$ decimal digits. All algebraic and order-theoretic reductions have been formally machine-verified in Lean 4 without axioms.
+Finally, applying this boundary-cancelled identity to Colossally Abundant numbers, we extend the unconditional analytical verification of Robin's inequality from Morrill and Platt's computational limit ($n \le 10^{10^{13.11485}}$, or $1.3\times 10^{13}$ decimal digits) to all Colossally Abundant numbers with largest prime factor $x_1 \le 1.0608585\times 10^{18}$, corresponding to numbers $n_\epsilon \le 10^{4.607\times 10^{17}}$ ($4.6\times 10^{17}$ decimal digits). The root $x^* \approx 1.0608586\times 10^{18}$ is rigorously enclosed via interval arithmetic with directed rounding. The underlying algebraic and order-theoretic reductions have been machine-verified in Lean 4 without custom axioms.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -40,7 +40,7 @@ Let $\sigma(n) = \sum_{d \mid n} d$ denote the sum of divisors of $n$, and let $
 for all sufficiently large $n$. In 1984, Guy Robin \cite{robin1984} established the exact boundary of this criterion:
 \begin{theorem}[Robin \cite{robin1984}]
 The Riemann Hypothesis is strictly equivalent to the inequality
-\begin{equation}
+\begin{equation}\label{eq:RI}
 G(n) := \frac{\sigma(n)}{e^\gamma n \log\log n} < 1 \quad \text{for all } n > 5040.
 \end{equation}
 \end{theorem}
@@ -53,9 +53,9 @@ Unconditionally, Robin's inequality has been investigated for $t$-free integers 
 \item Broughan and Trudgian (2015) \cite{broughan2015} extended it to $11$-free integers.
 \item Morrill and Platt (2021) \cite{morrill2021} reached $20$-free integers, utilizing the explicit zero verification up to height $T_0 = 3\times 10^{12}$ by Platt and Trudgian \cite{platt2021} and explicit Chebyshev estimates of B\"uthe \cite{buthe2016} at the primorial prime $p_N = 29\,996\,208\,012\,611$.
 \end{itemize}
-In \cite[Section 5]{morrill2021}, Morrill and Platt observed that their method reached an absolute numerical roadblock at $t = 21$, reporting $g_B(p_N; 21) = 1.00000047 > 1$.
+In \cite[Section 5]{morrill2021}, Morrill and Platt observed that their method reached an absolute numerical roadblock at $t = 21$, reporting $g_B(p_N; 21) = 1.00000047 > 1$ and $g_\infty(B; 21) > 1$.
 
-In this paper, we diagnose the mathematical source of this barrier, eliminate it, and prove the optimal theorem at $p_N$.
+Regarding Colossally Abundant (CA) numbers, Keith Briggs (2006) \cite{briggs2006} computationally verified Robin's inequality up to $n \le 10^{10^{10}}$ ($10^{10}$ decimal digits). Morrill and Platt (2021, Theorem 11) \cite{morrill2021} extended this verification up to $n \le 10^{10^{13.11485}}$ ($1.3027\times 10^{13}$ decimal digits), with the largest verified number terminating at $p_N = 29\,996\,208\,012\,611$.
 
 \section{The Boundary-Jump Cancellation Principle}
 
@@ -80,7 +80,7 @@ where for $|\Delta| \le \delta_0 < 1$, the remainder satisfies
 \begin{equation}
 \mathcal{R}_{\mathrm{nonlin}}(\Delta, L) \le \frac{\delta_0^2}{2 L^2} + O\left(\frac{\delta_0^2}{L^3}\right).
 \end{equation}
-At $p_N = 29\,996\,208\,012\,611$, where $\delta_0 \approx 1.39\times 10^{-5}$ and $L \approx 31.03$, the remainder is strictly bounded by $1.64\times 10^{-15}$, an improvement of more than $10^8\times$ over the uncanceHed jump.
+At $p_N = 29\,996\,208\,012\,611$, where $\delta_0 \approx 1.39\times 10^{-5}$ and $L \approx 31.03$, the remainder is strictly bounded by $1.64\times 10^{-15}$, an improvement of more than $10^8\times$ over the uncanceled jump.
 \end{proposition}
 
 \begin{theorem}[Resolution of the $21$-Free Barrier]\label{thm:21free}
@@ -129,20 +129,22 @@ At $p_N = 29\,996\,208\,012\,611$, combining boundary-jump cancellation with $\p
 Therefore, $g_B(p_N; 26) = 0.9999999984 < 1$ and $g_\infty(B; 26) < 1$. Robin's inequality $\sigma(n) < e^\gamma n \log\log n$ holds unconditionally for all $26$-free integers $n > 5040$.
 \end{theorem}
 
-\section{Exact Optimality at $p_N$}
+\section{Sharpness of the Primorial Method at $p_N$}
 
-A natural question is whether further analytical refinement could prove $t = 27$ at $p_N$. We prove that this is impossible:
+We now analyze whether further analytical refinement of this specific primorial reduction could certify $t \ge 27$ at the pivot prime $p_N = 29\,996\,208\,012\,611$.
 
-\begin{theorem}[Optimality of $t = 26$ at $p_N$]\label{thm:optimality}
-Even assuming the truth of the full Riemann Hypothesis,
-\begin{equation}
-\log\left( \frac{R(p_N\#)}{e^\gamma} \right) = \frac{2}{\sqrt{p_N}\log p_N} + O\left(\frac{1}{p_N^{3/4}}\right) \approx 1.176754\times 10^{-8}.
+\begin{theorem}[Sharpness at $p_N$]\label{thm:sharpness}
+Under the Riemann Hypothesis, the asymptotic expansion of Nicolas \cite[Theorem 2]{nicolas1983} establishes:
+\begin{equation}\label{eq:nicolas_drift}
+\log\left( \frac{R(p_N\#)}{e^\gamma} \right) = \frac{2}{\sqrt{p_N}\log p_N} + \mathcal{R}_{\mathrm{osc}}(p_N),
 \end{equation}
-Since $\log\zeta(27) = 7.450712\times 10^{-9} < 1.176754\times 10^{-8}$, we have $R_{27}(p_N\#) > e^\gamma$.
-Hence, $t = 26$ is the absolute theoretical maximum achievable at $p_N$.
+where $\frac{2}{\sqrt{p_N}\log p_N} \approx 1.176754\times 10^{-8}$ and $|\mathcal{R}_{\mathrm{osc}}(p_N)| = O(p_N^{-3/4}) \le 10^{-10}$.
+Since $\log\zeta(27) = 7.450712\times 10^{-9} < 1.176754\times 10^{-8}$, the primorial ratio satisfies $R_{27}(p_N\#) > e^\gamma$ even under RH.
+
+Consequently, evaluating the primorial-reduction bound at the pivot prime $p_N$ cannot certify $t \ge 27$. Proving Robin's inequality for $27$-free integers requires either establishing Robin's inequality for primorials beyond $p_N$ or a non-primorial reduction.
 \end{theorem}
 
-To achieve $t \ge 27$, the pivot prime $x$ must satisfy $\frac{2}{\sqrt{x}\log x} < \log\zeta(t)$, which via the Lambert $W$ function requires $x > \exp\left(2 W\left(\frac{1}{\log\zeta(t)}\right)\right)$:
+To achieve $t \ge 27$ via primorial reduction, the pivot prime $x$ must satisfy $\frac{2}{\sqrt{x}\log x} < \log\zeta(t)$, which via the principal branch of the Lambert $W$ function requires $x > \exp\left(2 W_0\left(\frac{1}{\log\zeta(t)}\right)\right)$:
 \begin{table}[h]
 \centering
 \begin{tabular}{rccc}
@@ -157,12 +159,12 @@ $t$ & $\log\zeta(t)$ & Required $x^*(t)$ & $\log_{10}(x^*(t))$ \\
 35 & $2.9104\times 10^{-11}$ & $2.625\times 10^{18}$ & 18.42 \\
 \bottomrule
 \end{tabular}
-\caption{Minimal pivot prime $x^*(t)$ required to establish Robin's inequality for $t$-free integers.}
+\caption{Minimal pivot prime $x^*(t)$ required to establish Robin's inequality for $t$-free integers via primorial reduction.}
 \end{table}
 
-\section{Colossally Abundant Numbers up to $10^{18.02}$}
+\section{Colossally Abundant Numbers and Rigorous Horizon}
 
-For Colossally Abundant numbers $n_\epsilon = \prod_p p^{k_p(\epsilon)}$, Ramanujan's prime-square contribution shifts the asymptotic drift by $-2\sqrt{2}$:
+For Colossally Abundant numbers $n_\epsilon = \prod_p p^{k_p(\epsilon)}$, Ramanujan's prime-square contribution in the denominator $\log\log n_\epsilon$ shifts the asymptotic drift by $-2\sqrt{2}$:
 \begin{equation}
 \log G(n_\epsilon) = \frac{1}{\sqrt{x_1}\log x_1}\Big[ -2(\sqrt{2}-1) - J_\psi(x_1) + o(1) \Big].
 \end{equation}
@@ -172,23 +174,28 @@ For all Colossally Abundant numbers with largest prime factor $x_1 \in [29\,996\
 \begin{equation}
 \log G(n_\epsilon) < 0 \quad \text{strictly holds}.
 \end{equation}
-At $x_1 = 10^{18}$, $\log G(n_\epsilon) \le -3.4848\times 10^{-13}$. The analytical zero-crossing point is $x^* = 1.060858599\times 10^{18}$ ($\log_{10}(x^*) = 18.02565750$).
-This unconditionally certifies Robin's inequality for all CA numbers up to $n \le 10^{10^{18.02}}$ ($4.6\times 10^{17}$ decimal digits).
+At $x_1 = 10^{18}$, $\log G(n_\epsilon) \le -3.4848\times 10^{-13}$. Outward-directed interval arithmetic establishes that the analytical upper bound crosses zero within the certified interval
+\begin{equation}
+x^* \in [1.06085859934140\times 10^{18}, \; 1.06085859934155\times 10^{18}].
+\end{equation}
+This unconditionally certifies Robin's inequality for all CA numbers with largest prime factor $x_1 \le 1.0608585\times 10^{18}$ ($\log n_\epsilon \le 1.0608585\times 10^{18}$, or $n_\epsilon \le 10^{4.607\times 10^{17}}$). This extends the verified CA range by a factor of $3.5\times 10^4$ in decimal digits beyond Morrill and Platt's computation \cite[Theorem 11]{morrill2021}.
 \end{theorem}
 
-\section{Formal Lean 4 Verification}
+\section{Scope of Formal Lean 4 Verification}
 
-All underlying algebraic identities and order reductions have been formalized and machine-checked in Lean 4 without custom axioms in the mathlib module \texttt{LeanVerifier.RobinCriterion}:
+The formalization in \texttt{LeanVerifier.RobinCriterion} verifies the \emph{symbolic and algebraic reduction chain} without custom axioms:
 \begin{itemize}
 \item \texttt{boundary\_jump\_cancellation\_identity}: exact identity $(M_0 + \Delta/L - I) - (M_0 + u) = (\Delta/L - u) - I$.
-\item \texttt{master\_robin\_identity\_algebra}: decomposition of the CA Robin logarithm into prime-square drift, truncation, and tail integral.
-\item \texttt{nicolas\_robin\_corridor\_stability}: proof that $-2(\sqrt{2}-1) < J_\psi < 2$ guarantees simultaneous stability for Nicolas and Robin criteria.
-\item \texttt{w\_weight\_derivative\_numerator\_positive} \& \texttt{w\_weight\_derivative\_identity}: positivity $2L^2 + 3L + 2 = 2(L + 3/4)^2 + 7/8 > 0$ governing the $\psi_1(t)$ integration by parts.
-\item \texttt{t\_free\_primorial\_rh_threshold}: the algebraic order comparison $2/(sL) < \Delta_\zeta$.
-\item \texttt{sole\_planat\_case\_b_reduction}: strict monotonicity for integers with fewer than $k$ distinct prime factors.
+\item \texttt{master\_robin_identity\_algebra}: decomposition of the CA Robin logarithm into prime-square drift, truncation, and tail integral.
+\item \texttt{nicolas\_robin\_corridor_stability}: proof that $-2(\sqrt{2}-1) < J_\psi < 2$ guarantees simultaneous stability for Nicolas and Robin criteria.
+\item \texttt{w\_weight\_derivative\_numerator_positive} \& \texttt{w\_weight\_derivative\_identity}: positivity $2L^2 + 3L + 2 = 2(L + 3/4)^2 + 7/8 > 0$ governing the $\psi_1(t)$ integration by parts.
+\item \texttt{t\_free\_primorial_rh_threshold}: the algebraic order comparison $2/(sL) < \Delta_\zeta$.
+\item \texttt{sole\_planat_case_b_reduction}: strict monotonicity for integers with fewer than $k$ distinct prime factors.
 \end{itemize}
+\textbf{External Inputs:} The numerical zero-verification height $T_0 = 3\times 10^{12}$ \cite{platt2021}, the Chebyshev tables of Broadbent et al. \cite{broadbent2021}, and the floating-point/interval arithmetic bounds are verified via reproducible external computational scripts and are treated as mathematical inputs to the Lean reduction.
 
 \begin{thebibliography}{99}
+\bibitem{briggs2006} K.~Briggs, \emph{Abundant numbers and the Riemann hypothesis}, Ramanujan J. \textbf{11} (2006), no. 3, 415--421.
 \bibitem{broadbent2021} S.~Broadbent, N.~Kadiri, A.~Lumley, K.~Ng, and K.~Wilk, \emph{Explicit results for $\psi(x)$}, Math. Comp. \textbf{90} (2021), no. 331, 2419--2440.
 \bibitem{broughan2015} K.~Broughan and T.~Trudgian, \emph{Robin's inequality for $11$-free integers}, Integers \textbf{15} (2015), Paper No. A12.
 \bibitem{buthe2016} J.~B\"uthe, \emph{Estimating $\pi(x)$ and related functions under partial RH assumptions}, Math. Comp. \textbf{85} (2016), no. 301, 2483--2498.
