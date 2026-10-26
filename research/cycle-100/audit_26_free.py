@@ -2,27 +2,30 @@
 Self-Contained Audit of the 26-Free and 21-Free Theorems
 ========================================================
 Computes every term of the primorial error exponent in rigorous interval arithmetic
-and evaluates g_B(p_N; t) and g_inf(B; t) for t = 20, 21, 25, 26, 27.
+and evaluates g_B(p_N; t) and g_inf(B; t) for t = 20, 21, 22, 25, 26, 27.
 """
 
 import mpmath as mp
 
+# Set both mp.dps and iv.dps to 60 to prevent 15-dps double precision fallback
 mp.mp.dps = 60
+mp.iv.dps = 60
 iv = mp.iv
 
-def iv_zeta_int(t):
-    # zeta(t) = sum_{n=1}^N n^-t + R_N, where int_{N+1}^inf u^-t du <= R_N <= int_N^inf u^-t du
-    N = 1000
-    s_lo = iv.mpf(1)
-    s_hi = iv.mpf(1)
+def iv_log_zeta(t, N=1000):
+    """
+    Rigorously computes log(zeta(t)) in interval arithmetic.
+    zeta(t) - 1 = sum_{n=2}^N n^-t + R_N, where
+    int_{N+1}^inf u^-t du <= R_N <= int_N^inf u^-t du.
+    log(zeta(t)) is evaluated via iv.log1p(zeta(t) - 1).
+    """
+    s = iv.mpf(0)
     for n in range(2, N + 1):
-        term = iv.mpf(n)**(-iv.mpf(t))
-        s_lo += term
-        s_hi += term
-    # Integral remainder:
+        s += iv.mpf(n)**(-iv.mpf(t))
     r_lo = (iv.mpf(N + 1)**(iv.mpf(1 - t))) / iv.mpf(t - 1)
     r_hi = (iv.mpf(N)**(iv.mpf(1 - t))) / iv.mpf(t - 1)
-    return iv.mpf([s_lo.a + r_lo.a, s_hi.b + r_hi.b])
+    rem = iv.mpf([r_lo.a, r_hi.b])
+    return iv.log1p(s + rem)
 
 p_N = iv.mpf('29996208012611')
 B   = iv.mpf('2.169e25')
@@ -88,17 +91,17 @@ exp_21_free = term_tail_t + term_prime_power + term_R_nonlin + C1_MP + int_buthe
 exp_26_free = term_tail_t + term_prime_power + term_R_nonlin + C1_refined + I_diff_pn + I_psi_pn
 
 print("=== DETAILED INTERVAL AUDIT OF THE TERMS AT p_N ===")
-print(f"1. term_tail_t:       {float(term_tail_t.b):.6e}")
-print(f"2. term_prime_power:  {float(term_prime_power.b):.6e}")
-print(f"3. term_R_nonlin:     {float(term_R_nonlin.b):.6e} (vs MP2021 uncanceled jump ~ 4.51e-7)")
-print(f"4. C1_MP:             {float(C1_MP.b):.6e}")
-print(f"   C1_refined:        {float(C1_refined.b):.6e}")
-print(f"5. int_buthe_21:      {float(int_buthe_21.b):.6e}")
-print(f"6. I_diff_pn:         {float(I_diff_pn.b):.6e}")
-print(f"7. I_psi_pn:          {float(I_psi_pn.b):.6e}")
+print(f"1. term_tail_t:       {float(mp.mpf(term_tail_t.b)):.6e}")
+print(f"2. term_prime_power:  {float(mp.mpf(term_prime_power.b)):.6e}")
+print(f"3. term_R_nonlin:     {float(mp.mpf(term_R_nonlin.b)):.6e} (vs MP2021 uncanceled jump ~ 4.51e-7)")
+print(f"4. C1_MP:             {float(mp.mpf(C1_MP.b)):.6e}")
+print(f"   C1_refined:        {float(mp.mpf(C1_refined.b)):.6e}")
+print(f"5. int_buthe_21:      {float(mp.mpf(int_buthe_21.b)):.6e}")
+print(f"6. I_diff_pn:         {float(mp.mpf(I_diff_pn.b)):.6e}")
+print(f"7. I_psi_pn:          {float(mp.mpf(I_psi_pn.b)):.6e}")
 print("-" * 60)
-print(f"TOTAL exp_21_free:    {float(exp_21_free.b):.12e}")
-print(f"TOTAL exp_26_free:    {float(exp_26_free.b):.12e}")
+print(f"TOTAL exp_21_free:    {float(mp.mpf(exp_21_free.b)):.12e}")
+print(f"TOTAL exp_26_free:    {float(mp.mpf(exp_26_free.b)):.12e}")
 
 print("\n=== VERIFICATION OF 21-FREE THEOREM ===")
 delta_inf = iv.mpf('1.405e-10')
@@ -106,24 +109,24 @@ R_nonlin_inf = -delta_inf / iv.log(B) - iv.log(iv.mpf(1) + iv.log(iv.mpf(1) - de
 exp_inf = iv.mpf(2)/B + iv.mpf('1.02')/((B - iv.mpf(1))*iv.log(B)) + R_nonlin_inf + C1_MP
 
 for t in [20, 21, 22]:
-    zt = iv_zeta_int(t)
-    lzt = iv.log(zt)
+    lzt = iv_log_zeta(t)
+    zt = iv.exp(lzt)
     gb = iv.exp(exp_21_free) / zt
     ginf = iv.exp(exp_inf) / zt
-    print(f"t={t:2d}: log(zeta(t)) = {float(lzt.b):.10e}")
-    print(f"      g_B(p_N; {t})  = {float(gb.b):.12f} (<1: {gb.b < 1})")
-    print(f"      g_inf(B; {t})  = {float(ginf.b):.12f} (<1: {ginf.b < 1})")
+    print(f"t={t:2d}: log(zeta(t)) = {float(mp.mpf(lzt.b)):.10e}")
+    print(f"      g_B(p_N; {t})  = {float(mp.mpf(gb.b)):.12f} (<1: {gb.b < 1})")
+    print(f"      g_inf(B; {t})  = {float(mp.mpf(ginf.b)):.12f} (<1: {ginf.b < 1})")
 
 print("\n=== VERIFICATION OF 26-FREE THEOREM ===")
 exp_inf_26 = iv.mpf(2)/B + iv.mpf('1.02')/((B - iv.mpf(1))*iv.log(B)) + R_nonlin_inf + C1_refined
 
 for t in [25, 26, 27]:
-    zt = iv_zeta_int(t)
-    lzt = iv.log(zt)
+    lzt = iv_log_zeta(t)
+    zt = iv.exp(lzt)
     gb = iv.exp(exp_26_free) / zt
     ginf = iv.exp(exp_inf_26) / zt
     slack = lzt - exp_26_free
-    print(f"t={t:2d}: log(zeta(t)) = {float(lzt.b):.12e}")
-    print(f"      Slack (log zeta - exp) = {float(slack.a):.12e}")
-    print(f"      g_B(p_N; {t})  = {float(gb.b):.14f} (<1: {gb.b < 1})")
-    print(f"      g_inf(B; {t})  = {float(ginf.b):.14f} (<1: {ginf.b < 1})")
+    print(f"t={t:2d}: log(zeta(t)) = {float(mp.mpf(lzt.b)):.12e}")
+    print(f"      Slack (log zeta - exp) = {float(mp.mpf(slack.a)):.12e}")
+    print(f"      g_B(p_N; {t})  = {float(mp.mpf(gb.b)):.14f} (<1: {gb.b < 1})")
+    print(f"      g_inf(B; {t})  = {float(mp.mpf(ginf.b)):.14f} (<1: {ginf.b < 1})")

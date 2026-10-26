@@ -69,7 +69,8 @@ theorem master_robin_identity_algebra (Pi1 gamma llx llln Pi2 theta_diff_x1 high
   field_simp
   ring
 
-/-- Unified Nicolas–Robin Corridor Theorem:
+/-- [Algebraic Scaffolding] Unified Nicolas–Robin Corridor Comparison:
+    Verifies the purely linear-algebraic ordering of the drift terms:
     If `s2 > 1` (representing `√2`) and the integrated Chebyshev functional `J_psi` satisfies
     `-B_RH ≤ J_psi` and `J_psi ≤ B_RH` with `B_RH < 2 * (s2 - 1)`, then:
     1. Nicolas's primorial drift `2 - J_psi` is strictly positive (`> 0`), and
@@ -120,9 +121,10 @@ theorem w_weight_derivative_identity (L : ℝ) :
     2 * L^2 + 3 * L + 2 = 2 * (L + 3 / 4)^2 + 7 / 8 := by
   ring
 
-/-- The `t`-free primorial drift comparison:
+/-- [Algebraic Scaffolding] Primorial Drift vs log ζ(t) Order Comparison:
+    Verifies the elementary ordering property:
     At prime `p_k` where `s = √p_k` and `L = log p_k`, the primorial drift `2 / (s * L)`
-    is strictly less than `log(ζ(t))` whenever `2 / (s * L) < Delta_zeta`. -/
+    is strictly less than `Delta_zeta = log(ζ(t))` whenever `2 / (s * L) < Delta_zeta`. -/
 theorem t_free_primorial_rh_threshold (s L Delta_zeta : ℝ)
     (_hs : 0 < s) (_hL : 0 < L)
     (h_bound : 2 / (s * L) < Delta_zeta) :

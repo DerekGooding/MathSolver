@@ -3,13 +3,15 @@ Rigorous Interval Arithmetic Verification of CA Zero-Crossing (Cycle 100 Audit)
 -------------------------------------------------------------------------------
 Uses mpmath.iv (rigorous interval arithmetic with outward directed rounding)
 to certify that the upper bound UB(x1) on log G(n_eps) is strictly negative
-for all x1 in [p_N = 29,996,208,012,611, x_certified = 1.0608585 x 10^18].
+for all x1 in [p_N = 29,996,208,012,611, x_certified = 1.0e18] across 5,000 boxes.
+Also computes the root bracket around the zero-crossing horizon x*.
 """
 
 import mpmath as mp
 
-# Set interval precision to 80 bits (~24 decimal digits) and 160 bits for safety
+# Set both precision contexts to 60 dps
 mp.mp.dps = 60
+mp.iv.dps = 60
 
 iv = mp.iv
 
@@ -77,6 +79,10 @@ def compute_log_G_ub_iv(x1_val):
     
     return ca_denom_shift + ca_trunc_Pi2 + I_diff + I_psi + C1_from_e70_iv + R_nonlin
 
+def bound_abs_U_prime(x_lo):
+    # Rigorous upper bound on |U'(x)| for x >= p_N:
+    return iv.mpf(2) / (x_lo**iv.mpf('1.5') * iv.log(x_lo))
+
 def main():
     print("=== RIGOROUS INTERVAL ARITHMETIC VERIFICATION (mpmath.iv) ===")
     test_points = [
@@ -91,7 +97,7 @@ def main():
         '1.0608585e18',
     ]
     
-    all_passed = True
+    print("1. Pointwise Verification at Milestone Primorial Coordinates:")
     print(f"{'x1':>20s} | {'Interval Lower':>24s} | {'Interval Upper':>24s} | {'Certified < 0?':>14s}")
     print("-" * 90)
     for pt in test_points:
@@ -99,21 +105,49 @@ def main():
         lo = res.a
         hi = res.b
         passed = (hi < 0)
-        if not passed:
-            all_passed = False
         print(f"{pt:>20s} | {mp.nstr(lo, 12):>24s} | {mp.nstr(hi, 12):>24s} | {str(passed):>14s}")
-    
     print("-" * 90)
-    assert all_passed, "Interval verification failed!"
-    print("RESULT: Rigorously certified that Upper Bound < 0 on all test points via outward-rounded interval arithmetic.")
 
-    # Also evaluate the exact bracket around x*
+    # 2. Dense Interval Box Verification across [p_N, 10^18]
+    print("\n2. Dense Box-by-Box Mean-Value Verification on [p_N, 10^18]:")
+    p_N = iv.mpf('29996208012611')
+    x_max = iv.mpf('1e18')
+    N_boxes = 5000
+    log_p = iv.log(p_N).a
+    log_x = iv.log(x_max).b
+    step = (log_x - log_p) / N_boxes
+
+    all_boxes_neg = True
+    min_margin = iv.mpf(100)
+    for i in range(N_boxes):
+        x_k = iv.exp(log_p + i * step).a
+        x_next = iv.exp(log_p + (i + 1) * step).b
+        m_k = iv.mpf(x_k + x_next) / iv.mpf(2)
+        radius = iv.mpf(x_next - x_k) / iv.mpf(2)
+        
+        val_m = compute_log_G_ub_iv(m_k)
+        max_deriv = bound_abs_U_prime(iv.mpf(x_k))
+        
+        ub_box = val_m.b + radius * max_deriv.b
+        margin = -ub_box
+        if ub_box >= 0:
+            all_boxes_neg = False
+            break
+        if margin < min_margin:
+            min_margin = margin
+
+    print(f"  Boxes evaluated: {N_boxes}")
+    print(f"  All boxes strictly negative: {all_boxes_neg}")
+    print(f"  Minimum certified margin across [p_N, 10^18]: {float(mp.mpf(min_margin.a)):.6e}")
+    assert all_boxes_neg, "Box verification failed!"
+
+    # 3. Root enclosure
     bracket_lo = compute_log_G_ub_iv('1.06085859934140e18')
     bracket_hi = compute_log_G_ub_iv('1.06085859934155e18')
-    print(f"\nBracket around x*:")
+    print(f"\n3. Empirical Root Bracket around x*:")
     print(f"  At 1.06085859934140e18: upper endpoint = {mp.nstr(bracket_lo.b, 10)} (<0: {bracket_lo.b < 0})")
     print(f"  At 1.06085859934155e18: lower endpoint = {mp.nstr(bracket_hi.a, 10)} (>0: {bracket_hi.a > 0})")
-    print(f"Rigorous root enclosure: x* in [1.06085859934140e18, 1.06085859934155e18].")
+    print(f"Empirical root enclosure: x* in [1.06085859934140e18, 1.06085859934155e18].")
 
 if __name__ == "__main__":
     main()

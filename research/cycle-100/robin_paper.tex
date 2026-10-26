@@ -118,7 +118,7 @@ Since $-w'(t) = \frac{2\log^2 t + 3\log t + 2}{t^3 \log^3 t} > 0$ for all $t > 1
 \begin{theorem}[The 26-Free Theorem]\label{thm:26free}
 At $p_N = 29\,996\,208\,012\,611$, combining boundary-jump cancellation with $\psi_1(t)$ integration by parts yields a total primorial error exponent in interval arithmetic of
 \begin{equation}
-\mathcal{E}(p_N) \le 1.323590\times 10^{-8} < \log\zeta(26) = 1.490178\times 10^{-8}.
+\mathcal{E}(p_N) \le 1.323590\times 10^{-8} < \log\zeta(26) = 1.490155\times 10^{-8}.
 \end{equation}
 Therefore, $g_B(p_N; 26) = 0.9999999983 < 1$ and $g_\infty(B; 26) < 1$. Robin's inequality $\sigma(n) < e^\gamma n \log\log n$ holds unconditionally for all $26$-free integers $n > 5040$.
 \end{theorem}
@@ -126,19 +126,24 @@ Therefore, $g_B(p_N; 26) = 0.9999999983 < 1$ and $g_\infty(B; 26) < 1$. Robin's 
 \section{Sharpness of the Primorial Method at $p_N$}
 
 \begin{theorem}[Sharpness at $p_N$]\label{thm:sharpness}
-Under the Riemann Hypothesis, the asymptotic expansion of Nicolas \cite[Theorem 2]{nicolas1983} establishes that the primorial ratio satisfies:
-\begin{equation}\label{eq:nicolas_drift}
-\log\left( \frac{R(p_N\#)}{e^\gamma} \right) = \frac{2}{\sqrt{p_N}\log p_N} - \mathcal{I}_{\mathrm{osc}}(p_N),
-\end{equation}
-where $\frac{2}{\sqrt{p_N}\log p_N} \approx 1.176754\times 10^{-8}$ and $|\mathcal{I}_{\mathrm{osc}}(p_N)| \le I_\psi(p_N) \le 1.37712\times 10^{-9}$.
-Even under the worst-case oscillatory deflection, the net RH lower bound is:
+Evaluating the primorial reduction method at the pivot prime $p_N = 29\,996\,208\,012\,611$ cannot certify $t \ge 27$.
+The total primorial error exponent unconditionally satisfies
 \begin{equation}
-\log\left( \frac{R(p_N\#)}{e^\gamma} \right) \ge 1.039042\times 10^{-8} > \log\zeta(27) = 7.450712\times 10^{-9}.
+\mathcal{E}(p_N) \approx 1.323590\times 10^{-8} > \log\zeta(27) = 7.450712\times 10^{-9}.
 \end{equation}
-Therefore, $R_{27}(p_N\#) > e^\gamma$ under RH. Evaluating the primorial-reduction bound at the pivot prime $p_N$ cannot certify $t \ge 27$.
+Furthermore, the Chebyshev prime-square contribution to the Mertens integral yields the positive drift:
+\begin{equation}\label{eq:nicolas_drift}
+\log\left( \frac{R_\infty(p_N\#)}{e^\gamma} \right) = \frac{2}{\sqrt{p_N}\log p_N} - \mathcal{I}_{\mathrm{osc}}(p_N),
+\end{equation}
+where $\frac{2}{\sqrt{p_N}\log p_N} \approx 1.176754\times 10^{-8}$ and the oscillatory deflection is rigorously bounded by $|\mathcal{I}_{\mathrm{osc}}(p_N)| \le I_\psi(p_N) \le 1.378251\times 10^{-9}$ via the Platt--Trudgian zero-verification height $T_0 = 3\times 10^{12}$ \cite{platt2021}.
+Even under the maximal opposing deflection, the net drift remains strictly positive:
+\begin{equation}
+\log\left( \frac{R_\infty(p_N\#)}{e^\gamma} \right) \ge 1.038929\times 10^{-8} > \log\zeta(27) = 7.450712\times 10^{-9}.
+\end{equation}
+Therefore, under RH, $R_{27}(p_N\#) > e^\gamma$, demonstrating that primorial reduction evaluated at $p_N$ fails for $t = 27$.
 \end{theorem}
 
-\section{Colossally Abundant Numbers and Analytical Verification}
+\section{Colossally Abundant Numbers and Certified Domain}
 
 For Colossally Abundant numbers $n_\epsilon = \prod_p p^{k_p(\epsilon)}$, Ramanujan's prime-square contribution in the denominator $\log\log n_\epsilon$ shifts the asymptotic drift by $-2\sqrt{2}$:
 \begin{equation}
@@ -146,11 +151,13 @@ For Colossally Abundant numbers $n_\epsilon = \prod_p p^{k_p(\epsilon)}$, Ramanu
 \end{equation}
 
 \begin{theorem}\label{thm:ca_bound}
-For all Colossally Abundant numbers with largest prime factor $x_1 \in [29\,996\,208\,012\,611, \; 1.0608585\times 10^{18}]$,
+For all Colossally Abundant numbers with largest prime factor $x_1 \in [29\,996\,208\,012\,611, \; 10^{18}]$,
 \begin{equation}
 \log G(n_\epsilon) < 0 \quad \text{strictly holds}.
 \end{equation}
-At $x_1 = 10^{18}$, $\log G(n_\epsilon) \le -3.4848\times 10^{-13}$. Outward-directed interval arithmetic certifies that the analytical upper bound remains negative across the entire range, terminating at $x_0 = 1.0608585\times 10^{18}$. This provides an analytical extension spanning numbers $n_\epsilon \le 10^{4.607\times 10^{17}}$ ($4.6\times 10^{17}$ decimal digits), an increase of $3.5\times 10^4\times$ in decimal digits over the computational verification of Morrill and Platt \cite[Theorem 11]{morrill2021}.
+This bound is certified across $5\,000$ log-spaced interval boxes on $[p_N, 10^{18}]$ using outward-directed interval arithmetic and mean-value bounding with $|U'(t)| \le 2/(t^{3/2}\log t)$, establishing a certified negative margin of at least $3.043598\times 10^{-13}$ everywhere on the domain.
+By Robin (1984, Proposition 1) and Akbary--Friggstad (2009), the least counterexample to Robin's inequality must be Colossally Abundant; consequently, this certifies Robin's inequality for all integers up to $n \le \exp(10^{18}) \approx 10^{4.34\times 10^{17}}$ ($4.34\times 10^{17}$ decimal digits).
+The empirical upper bound crosses zero within the enclosed interval $x^* \in [1.06085859934140\times 10^{18}, \; 1.06085859934155\times 10^{18}]$.
 \end{theorem}
 
 \section{Formal Lean 4 Verification Scope}
@@ -167,7 +174,7 @@ The Lean 4 modules formalize the \emph{algebraic scaffolding and order-theoretic
 \begin{thebibliography}{99}
 \bibitem{axler2023} C.~Axler, \emph{On Robin's inequality}, Ramanujan J. \textbf{61} (2023), no. 3, 909--919.
 \bibitem{briggs2006} K.~Briggs, \emph{Abundant numbers and the Riemann hypothesis}, Exp. Math. \textbf{15} (2006), no. 2, 251--256.
-\bibitem{broadbent2021} S.~Broadbent, N.~Kadiri, A.~Lumley, K.~Ng, and K.~Wilk, \emph{Sharper bounds for the Chebyshev function $\theta(x)$}, Math. Comp. \textbf{90} (2021), no. 331, 2281--2315.
+\bibitem{broadbent2021} S.~Broadbent, N.~Kadiri, A.~Lumley, K.~Ng, and K.~Wilk, \emph{Explicit results for $\psi(x)$}, Math. Comp. \textbf{90} (2021), no. 331, 2419--2440.
 \bibitem{broughan2015} K.~Broughan and T.~Trudgian, \emph{Robin's inequality for $11$-free integers}, Integers \textbf{15} (2015), Paper No. A12.
 \bibitem{buthe2016} J.~B\"uthe, \emph{Estimating $\pi(x)$ and related functions under partial RH assumptions}, Math. Comp. \textbf{85} (2016), no. 301, 2483--2498.
 \bibitem{buthe2018} J.~B\"uthe, \emph{An analytic method for bounding $\psi(x)$}, Math. Comp. \textbf{87} (2018), no. 312, 1991--2009.
