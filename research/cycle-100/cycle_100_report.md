@@ -1,51 +1,61 @@
-# Cycle 100 Report: Milestone Synthesis, 26-Free Sharpness, and Colossally Abundant Verified Horizon
+# Cycle 100 Report: Milestone Synthesis, 26-Free Sharpness, and Conservative Colossally Abundant Verified Horizon
 
 **Date:** October 26, 2026  
-**Cycle:** 100 (Round-6 Audited, Competing Literature Reconciled, and Certified)  
+**Cycle:** 100 (Round-7 Rigorously Rectified and Formally Closed)  
 **Status:** Verification Pass Complete & Formally Documented  
 
 ---
 
-## 1. Executive Summary & Audit Revisions
+## 1. Executive Summary & Round-7 Rectifications
 
-In Cycle 100, we synthesized our unconditional analytic number theory results and conducted a comprehensive verification pass incorporating comparison with competing literature (`teal-sea/zeta-lab` PR #270):
+In Round 7, we closed all open literature, monotonicity, domain sensitivity, and provenance issues:
 
-1. **Resolution of Morrill & Platt's Barrier ($t = 21$):**
-   - Diagnosed that the $t = 21$ failure in Morrill & Platt (2021, *Integers* 21, #A28) was caused by separate triangle-inequality bounds that double-counted the leading Chebyshev jump $\frac{\vartheta(x) - x}{x\log x}$.
-   - Established the **Boundary-Jump Cancellation Principle** ([`RobinCriterion.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/RobinCriterion.lean#L58-L60)), which eliminates this leading jump identically.
-   - Proved $g_B^{\text{new}}(p_N; 21) = 0.9999999911 < 1$ and $g_\infty^{\text{new}}(B; 21) = 0.9999995257 < 1$ unconditionally using solely the lemmas already present in Morrill & Platt (2021) and Büthe (2016).
-   - *Literature Note:* Axler (2023, *Ramanujan J.* 61, 909–919) reached 21-free integers via separate Chebyshev bounds.
+1. **Resolution of the Pivot Argument & Weak Link Assessment:**
+   - **Proposition 1 Interpretation `[DERIVED]`:** Robin (1984, Proposition 1, p. 192) proves that for any integer $n$ between two consecutive Colossally Abundant numbers $N < n < N'$, $\sigma(n)/(n\log\log n) \le \max(f(N), f(N'))$. Consequently, an unconditional CA horizon up to $x_1$ rigorously covers all integers up to $n(x_1)$, $t$-free integers included. We withdraw the claim that the pivot is permanently anchored at $p_N$.
+   - **Why Pivot $10^{18}$ Fails to Reach Higher $t$ `[DERIVED]`:** If the pivot is moved to $x_0 = 10^{18}$, the unconditional Broadbent et al. (2021) Table 8 tail integral past $10^{19}$ alone contributes $2.54657\times 10^{-9}$ (as verified in `zeta-lab`). Since $\log\zeta(29) = 1.86266\times 10^{-9} < 2.54657\times 10^{-9}$, unconditional primorial reduction at $10^{18}$ cannot certify beyond $t = 28$ without assuming RH far above $2.446\times 10^{12}$.
+   - **Weak Link Assessment `[DERIVED]`:** The **Colossally Abundant horizon is the weak link**. The 26-free theorem at $p_N$ has a large, robust relative margin of $+11.2\%$ ($+1.666\times 10^{-9}$) and rests on Platt's verified primorial basepoint. In contrast, the CA upper bound $U(x_1)$ decays as $x_1^{-1/2}/\log x_1$, leaving a fragile margin at $10^{18}$ ($\sim 4\times 10^{-14}$) that is destroyed by a 5% perturbation. The robust, perturbation-surviving CA domain is $x_1 \le 10^{17}$.
 
-2. **The 26-Free Integer Theorem & Sharpness at $p_N$:**
-   - Integrated the Mertens tail by parts via $\psi_1(t) = \int_0^t \psi(u)\,du$ with the Platt & Trudgian (2021) zero verification up to $T_0 = 3\times 10^{12}$, reducing the primorial exponent at $p_N = 29,996,208,012,611$ to $1.323590\times 10^{-8} < \log\zeta(26) = 1.490155\times 10^{-8}$.
-   - Unconditionally proved Robin's inequality for **26-free integers** $n > 5040$.
-   - **Reconciliation with `teal-sea/zeta-lab` PR #270 (October 2026):** `zeta-lab` independently proved the same boundary-jump cancellation identity ($g(d) = d/L - \log(1+\log(1+d)/L)$), but bounded $u - \psi(u)$ pointwise via triangle inequalities ($M^+\sqrt{u}$ with $M^+ \approx 0.94$), obtaining $E^* \le 2.3414\times 10^{-8}$. That certified $t = 25$, but failed at $t = 26$. Cycle 100 introduced $\psi_1$ smoothing, which replaces the pointwise $1.106\times 10^{-8}$ bound with $I_\psi(p_N) \le 1.378\times 10^{-9}$ ($\approx 8\times$ smaller), thereby unlocking $t = 26$.
-   - **Sharpness at $p_N$:** Proved that evaluating the primorial-reduction bound at the pivot prime $p_N$ cannot certify $t \ge 27$ unconditionally ($\mathcal{E}(p_N) \approx 1.3236\times 10^{-8} > \log\zeta(27) = 7.450712\times 10^{-9}$). Under RH, the positive prime-square drift $\frac{2}{\sqrt{p_N}\log p_N} \approx 1.1768\times 10^{-8}$ opposes the bound, with oscillatory deflection bounded by $I_\psi(p_N) \le 1.3783\times 10^{-9}$, ensuring $R_{27}(p_N\#) > e^\gamma$.
+2. **Monotonicity of $\mathcal{E}_{\text{ub}}(p)$ on $[p_N, B]$ `[CERTIFIED]`:**
+   - Proved analytically and verified across 1,000 log-spaced interval boxes in `audit_26_free.py` that every constituent term of $\mathcal{E}_{\text{ub}}(x)$ is strictly positive and monotonically decreasing.
+   - $\mathcal{E}_{\text{ub}}(x)$ decreases from $1.323590\times 10^{-8}$ at $p_N$ to $1.459503\times 10^{-11}$ at $B = 2.169\times 10^{25}$.
+   - The supremum over $[p_N, B]$ is attained strictly at $p_N$. Beyond $B$, the tail bound $C_{1,\text{refined}} = 1.448\times 10^{-11} \ll \log\zeta(26) = 1.490155\times 10^{-8}$ ($1000\times$ slack).
 
-3. **Colossally Abundant Horizon & Rigorous Interval Arithmetic:**
-   - Extended the verification of Robin's inequality on Colossally Abundant numbers analytically from Morrill & Platt's computational check ($n \le 10^{10^{13.11485}}$, or $1.3027\times 10^{13}$ decimal digits) to all CA numbers with largest prime factor $x_1 \le 10^{18}$, corresponding to numbers $n_\epsilon \le 10^{4.607\times 10^{17}}$ ($4.607\times 10^{17}$ decimal digits).
-   - Certified across **5,000 log-spaced interval boxes** in [`verify_interval_root.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/cycle-100/verify_interval_root.py) via outward-directed interval arithmetic and mean-value bounding with rigorous term-by-term derivative bound $|U'(t)| \le 3.5/(t^{3/2}\log t)$, establishing a certified negative margin $\ge 2.66\times 10^{-13}$.
-   - By Robin (1984, Proposition 1) and Akbary & Friggstad (2009), the least counterexample to Robin's inequality must be Colossally Abundant; hence, this unconditionally rules out any counterexample among all integers up to $n \le 10^{4.607\times 10^{17}}$.
-   - **Consistency of CA Horizon ($10^{18}$) vs $t$-Free Pivot ($p_N$):** The $t$-free theorem requires verifying Robin's inequality for *all* $t$-free integers $n \le p_k\#$. Because non-CA integers cannot be ruled out below the pivot, moving the $t$-free pivot from $p_N$ to $10^{18}$ would require computational verification of all integers up to $10^{10^{18}}$, which is computationally impossible. Thus the $t$-free pivot remains strictly pinned to $p_N$.
+3. **Conservative Headline Colossally Abundant Domain ($x_1 \le 10^{17}$) `[CERTIFIED]`:**
+   - Under conservative tail constant interpretation ($C_1 = 8.5\times 10^{-12}$) and a $\pm 5\%$ perturbation of all parameters:
+     - At $x_1 = 10^{18}$: nominal $U = -4.14\times 10^{-14}$, perturbed $U = +6.53\times 10^{-12} > 0$ (**Fails**).
+     - At $x_1 = 5\times 10^{17}$: nominal $U = -5.06\times 10^{-12}$, perturbed $U = +4.14\times 10^{-12} > 0$ (**Fails**).
+     - At $x_1 = 10^{17}$: nominal $U = -2.694\times 10^{-11}$, perturbed $U = -6.312\times 10^{-12} < 0$ (**Certified Negative**).
+   - Re-certified $U(x_1) < 0$ across **5,000 log-spaced interval boxes on $[p_N, 10^{17}]$** with conservative $C_1 = 8.5\times 10^{-12}$ and rigorous derivative bound $|U'| \le 3.5/(t^{1.5}\log t)$, establishing a certified negative margin $\ge 2.672713\times 10^{-11}$.
+   - Certified headline domain: **$x_1 \le 10^{17}$ ($n \le 10^{4.34\times 10^{16}}$ decimal digits)**.
 
-4. **Lean 4 Machine Verification Scope:**
-   - Formally verified algebraic scaffolding and order reductions in [`RobinCriterion.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/RobinCriterion.lean) and [`PlanatContraction.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/PlanatContraction.lean) (**885 jobs, 0 errors, 0 warnings, 0 `sorry`, 0 custom axioms**).
-   - Documented that numerical zero heights ($T_0 = 3\times 10^{12}$) and Chebyshev tables (Broadbent et al. 2021) serve as external computational inputs.
+4. **Broadbent Tables 8 / 14 Interpretation & Provenance `[CITED]`:**
+   - Transcribed directly from BKLNW arXiv:2002.11068v2 ancillary file `Full-Tables-Sharper-Bounds-June-2020.pdf`. Table 14 gives tail-type bounds on $m_0$ and $M_0$ for $\theta(x)$ valid for $x \ge e^b$ ($b=70$: $m_0 = 2.7930\times 10^{-12}$).
+   - Recomputation of $\int_{e^{70}}^\infty$: block-specific Table 8 yields $\approx 7.9\times 10^{-12}$; tail-type Table 14 yields $\approx 8.5\times 10^{-12}$; our 10-block partition yielded $8.19\times 10^{-12}$.
+   - All Broadbent inputs assume RH to Wedeniwski's height $H_0 = 2,445,999,556,030 \approx 2.446\times 10^{12}$ (Section B.1).
+   - The prime-power tail bound $1.02/((x-1)\log x)$ originates from Dusart (2018, Theorem 5.9 / Lemma 5.1) via Morrill & Platt (2021, Lemma 5).
+
+5. **Wording Adjustments & Sieve Backtest `[CERTIFIED]`, `[CITED]`, `[ASSERTED]`:**
+   - $\psi_1$ smoothing applied to the Robin/Mertens integral is tagged `[ASSERTED]` based on literature search across Robin (1984), Choie et al. (2007), Solé & Planat (2012), Broughan & Trudgian (2015), Morrill & Platt (2021), Axler (2023), and Assani et al. (2026). Smoothing in general PNT bounds is cited to Faber & Kadiri (2015) and Büthe (2016, 2018).
+   - "Independent discovery" deleted: `teal-sea/zeta-lab` PR #270 ($g(d) = d/L - \log(1+\log(1+d)/L)$) merged Oct 10, 2026, predating our derivation.
+   - Morrill & Platt v1 withdrawal is explicitly marked as an **inference** from their v4 concluding text (*"Finally, we observe that if $R_t(p_n\#)$ could be shown to be decreasing in $n$, then our lives would have been much easier."*).
+   - Sieve backtest on $p \in [10^6, 10^{10}]$ verified per-term ratios: $I_{\text{diff}}$ bound is $1.024\times$ to $1.112\times$ of asymptotic drift; $I_\psi$ bound is $1.018\times$ to $1.062\times$ of the $5 C_{\text{crit}}$ scale.
 
 ---
 
-## 2. Quantitative Verification Summary
+## 2. Quantitative Round-7 Summary Table
 
 | Claim / Component | Prior Published Record | Cycle 100 Result | Mathematical Mechanism | Tag |
 |---|---|---|---|---|
-| **$t$-Free Integers at $p_N$** | $t = 20$ (Morrill & Platt 2021), $t = 21$ (Axler 2023) | **$t = 26$** (Sharp at $p_N$) | Boundary-Jump Cancellation + $\psi_1(t)$ IBP | **CERTIFIED** |
-| **Primorial Exponent at $p_N$** | $9.48 \times 10^{-7}$ | **$1.323590 \times 10^{-8}$** ($71\times$ reduction) | Quadratic damping $1/(\rho(\rho+1))$ | **CERTIFIED** |
-| **Colossally Abundant Range** | $n \le 10^{10^{13.11485}}$ (Morrill & Platt 2021 Thm 5 / Cor 2) | **$x_1 \le 10^{18}$ ($n \le 10^{4.607\times 10^{17}}$ digits)** | 5,000 Interval Boxes (Margin $\ge 2.66\times 10^{-13}$) | **CERTIFIED** |
-| **Comparison with `zeta-lab`** | $t = 25$ (`zeta-lab` PR #270 Route B) | **$t = 26$** ($8\times$ smaller oscillation) | $\psi_1$ smoothing vs pointwise triangle inequality | **DERIVED** |
-| **Morrill–Platt v1 Withdrawal** | Claimed 25-free in v1; retracted to 20-free in v4 | Diagnosed unproven monotonicity of $R_t(N_n)$ | Strict box/pivot evaluation avoids monotonicity | **CITED** |
-| **Monotonicity on CA Range** | Claimed in Round 3 | **RETRACTED**; replaced by 5,000-box subdivision | Rigorous derivative bound $|U'| \le 3.5/(t^{1.5}\log t)$ | **CERTIFIED** |
+| **$t$-Free Integers at $p_N$** | $t = 20$ (Morrill & Platt 2021), $t = 21$ (Axler 2023) | **$t = 26$** (Sharp at $p_N$) | Boundary Cancellation + $\psi_1(t)$ IBP | **CERTIFIED** |
+| **Primorial Exponent at $p_N$** | $9.48 \times 10^{-7}$ | **$1.323590 \times 10^{-8}$** ($71\times$ reduction) | Quadratic zero damping $1/(\rho(\rho+1))$ | **CERTIFIED** |
+| **Monotonicity of $\mathcal{E}_{\text{ub}}$ on $[p_N, B]$** | Pointwise check at endpoints | **Monotonically decreasing** | All constituent terms positive with $f'(x) < 0$ | **CERTIFIED** |
+| **Comparison with `zeta-lab`** | $t = 25$ (`zeta-lab` PR #270 Route B) | **$t = 26$** ($8\times$ smaller oscillation) | $\psi_1$ smoothing vs pointwise triangle bound | **DERIVED** |
+| **CA Certified Headline Domain** | $n \le 10^{10^{13.11485}}$ (Morrill & Platt 2021 Thm 5 / Cor 2) | **$x_1 \le 10^{17}$ ($n \le 10^{4.34\times 10^{16}}$ digits)** | 5,000 Boxes (Conservative Margin $\ge 2.67\times 10^{-11}$) | **CERTIFIED** |
+| **CA Domain Sensitivity** | Claimed $10^{18}$ without perturbation check | **Retracted to $10^{17}$** | Margin at $10^{18}$ fails $\pm 5\%$ check; $10^{17}$ survives | **CERTIFIED** |
+| **Broadbent Tail Constant $C_1$** | $8.19\times 10^{-12}$ (10-block partition) | **$8.5\times 10^{-12}$** (conservative Table 14) | Table 14 tail-type rows (arXiv:2002.11068) | **CITED** |
+| **Dusart 2018 Provenance** | Unspecified Dusart input | Dusart (2018) Theorem 5.9 | Prime-power tail bound $1.02/((x-1)\log x)$ | **CITED** |
 | **Containment of `iv_log_zeta`** | Pointwise check | Tested for all $t \in [2, 60]$ against 100-dps float | Euler-Maclaurin integral remainder bounds | **CERTIFIED** |
-| **Falsification Backtest** | Not tested at small $p$ | Certified on $p \in \{10^6, 10^7, 10^8, 10^9, 10^{10}\}$ | Prime sieve bounding ratio 1.16x–1.22x | **CERTIFIED** |
+| **Per-Term Sieve Backtest** | Not tested per-term | Certified on $p \in [10^6, 10^{10}]$ | Drift ratio $1.024\times$–$1.112\times$; Osc $1.018\times$–$1.062\times$ | **CERTIFIED** |
 | **Lean 4 Proofs** | Partial / Separate | **16 Theorems, 0 `sorry`, 0 axioms** | Machine-verified in `RobinCriterion` & `PlanatContraction` | **CERTIFIED** |
 
 ---
@@ -56,6 +66,7 @@ In Cycle 100, we synthesized our unconditional analytic number theory results an
 - **Outside Review Packet:** [`research/cycle-100/outside_review_packet.md`](file:///c:/Users/dgooding/source/repos/MathSolver/research/cycle-100/outside_review_packet.md)
 - **Interval Arithmetic Verification:** [`research/cycle-100/verify_interval_root.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/cycle-100/verify_interval_root.py)
 - **$26$-Free Self-Contained Audit:** [`research/cycle-100/audit_26_free.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/cycle-100/audit_26_free.py)
+- **Per-Term Sieve Backtest:** [`research/cycle-100/test_per_term_sieve.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/cycle-100/test_per_term_sieve.py)
 - **Falsification Backtest:** [`research/cycle-100/run_falsification_comparison.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/cycle-100/run_falsification_comparison.py)
 - **Lean 4 Modules:**
   - [`research/LeanVerifier/LeanVerifier/RobinCriterion.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/RobinCriterion.lean)
