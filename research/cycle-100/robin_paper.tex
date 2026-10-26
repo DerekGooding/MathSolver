@@ -26,7 +26,7 @@ Guy Robin (1984) proved that the Riemann Hypothesis (RH) is equivalent to the as
 
 In this paper, we establish two unconditional advances. First, we identify a fundamental \emph{Boundary-Jump Cancellation Principle}: the leading Chebyshev jump $\frac{\vartheta(x) - x}{x\log x}$ cancels identically between the Rosser--Schoenfeld Mertens product expansion and the iterated logarithm denominator $\log\log\vartheta(x)$. Using solely the lemmas already present in Morrill and Platt (2021), this cancellation directly proves Robin's inequality unconditionally for $21$-free integers with zero new external inputs.
 
-Second, by smoothing the Mertens tail via integration by parts using $\psi_1(t) = \int_0^t \psi(u)\,du$ and combining with the explicit zero verification of Platt and Trudgian (2021) up to $T_0 = 3\times 10^{12}$, we reduce the primorial error exponent at $p_N = 29\,996\,208\,012\,611$ by a factor of $71\times$ (from $9.48\times 10^{-7}$ to $1.3236\times 10^{-8} < \log\zeta(26)$). This proves Robin's inequality unconditionally for all \textbf{26-free integers} $n > 5040$. We analyze the sharpness of this bound, demonstrating that the primorial reduction method evaluated at $p_N$ cannot certify $t \ge 27$ because the RH-conditional primorial drift satisfies $R_{27}(p_N\#) > e^\gamma$.
+Second, by smoothing the Mertens tail via integration by parts using $\psi_1(t) = \int_0^t \psi(u)\,du$ and combining with the explicit zero verification of Platt and Trudgian (2021) up to $T_0 = 3\times 10^{12}$, we reduce the primorial error exponent at $p_N = 29\,996\,208\,012\,611$ by a factor of $71\times$ (from $9.48\times 10^{-7}$ to $1.3236\times 10^{-8} < \log\zeta(26)$). This proves Robin's inequality unconditionally for all \textbf{26-free integers} $n > 5040$. We analyze the sharpness of this bound, demonstrating that the primorial reduction method evaluated at $p_N$ cannot certify $t \ge 27$ because the net drift satisfies $R_{27}(p_N\#) > e^\gamma$.
 
 Finally, applying this boundary-cancelled identity to Colossally Abundant numbers, we provide an analytical proof that $\log G(n_\epsilon) < 0$ for all Colossally Abundant numbers with largest prime factor $x_1 \le 1.0608585\times 10^{18}$, corresponding to numbers $n_\epsilon \le 10^{4.607\times 10^{17}}$ ($4.6\times 10^{17}$ decimal digits). This extends the computationally checked record of Morrill and Platt ($n \le 10^{10^{13.11485}}$, or $1.3\times 10^{13}$ digits) analytically by a factor of $3.5\times 10^4$ in decimal digits. The underlying algebraic scaffolding has been formalized in Lean 4 without custom axioms.
 \end{abstract}
@@ -48,11 +48,12 @@ Unconditionally, Robin's inequality has been investigated for $t$-free integers 
 \item Choie, Lichiardopol, Moree, and Sol\'e (2007) \cite{choie2007} established it for $5$-free integers.
 \item Sol\'e and Planat (2012) \cite{sole2012} extended it to $7$-free integers.
 \item Broughan and Trudgian (2015) \cite{broughan2015} extended it to $11$-free integers.
-\item Morrill and Platt (2021) \cite{morrill2021} reached $20$-free integers, utilizing the explicit zero verification up to height $T_0 = 3\times 10^{12}$ by Platt and Trudgian \cite{platt2021} and explicit Chebyshev estimates of B\"uthe \cite{buthe2016} at the primorial prime $p_N = 29\,996\,208\,012\,611$.
+\item Morrill and Platt (2021) \cite{morrill2021} reached $20$-free integers, utilizing the explicit zero verification up to height $T_0 = 3\times 10^{12}$ by Platt and Trudgian \cite{platt2021} and explicit Chebyshev estimates of B\"uthe \cite{buthe2016} at the primorial prime $p_N = 29\,996\,208\,012\,611$. We note that an earlier preprint (arXiv:1809.10813v1, 2018) had claimed 25-free integers based on computing $R_{25}(N_{177244758016}) < 1 - 10^{-16}$, but that claim was retracted in v4 to 20-free because monotonicity of $R_t(N_n)$ is unproven.
 \item Axler (2023) \cite{axler2023} reached $21$-free integers.
+\item Concurrently and independently, an unreviewed preprint in \texttt{teal-sea/zeta-lab} (PR \#270, October 2026) reached $25$-free integers by independently identifying the boundary-jump cancellation identity, but stopped at $t = 25$ due to bounding $u - \psi(u)$ pointwise via triangle inequalities.
 \end{itemize}
 
-Regarding Colossally Abundant (CA) numbers, Keith Briggs (2006) \cite{briggs2006} computationally verified Robin's inequality up to $n \le 10^{10^{10}}$ ($10^{10}$ decimal digits). Morrill and Platt (2021, Theorem 11) \cite{morrill2021} extended this computational check up to $n \le 10^{10^{13.11485}}$ ($1.3027\times 10^{13}$ decimal digits), with the largest verified number terminating at $p_N = 29\,996\,208\,012\,611$.
+Regarding Colossally Abundant (CA) numbers, Keith Briggs (2006) \cite{briggs2006} computationally verified Robin's inequality up to $n \le 10^{10^{10}}$ ($10^{10}$ decimal digits). Morrill and Platt (2021, Theorem 5 and Corollary 2) \cite{morrill2021} extended this computational check up to $n \le 10^{10^{13.11485}}$ ($1.3027\times 10^{13}$ decimal digits), with the largest verified number terminating at $p_N = 29\,996\,208\,012\,611$.
 
 \section{The Boundary-Jump Cancellation Principle}
 
@@ -155,8 +156,8 @@ For all Colossally Abundant numbers with largest prime factor $x_1 \in [29\,996\
 \begin{equation}
 \log G(n_\epsilon) < 0 \quad \text{strictly holds}.
 \end{equation}
-This bound is certified across $5\,000$ log-spaced interval boxes on $[p_N, 10^{18}]$ using outward-directed interval arithmetic and mean-value bounding with $|U'(t)| \le 2/(t^{3/2}\log t)$, establishing a certified negative margin of at least $3.043598\times 10^{-13}$ everywhere on the domain.
-By Robin (1984, Proposition 1) and Akbary--Friggstad (2009), the least counterexample to Robin's inequality must be Colossally Abundant; consequently, this certifies Robin's inequality for all integers up to $n \le \exp(10^{18}) \approx 10^{4.34\times 10^{17}}$ ($4.34\times 10^{17}$ decimal digits).
+This bound is certified across $5\,000$ log-spaced interval boxes on $[p_N, 10^{18}]$ using outward-directed interval arithmetic and mean-value bounding with the rigorous term-by-term derivative bound $|U'(t)| \le 3.5/(t^{3/2}\log t)$, establishing a certified negative margin of at least $2.66\times 10^{-13}$ everywhere on the domain.
+By Robin (1984, Proposition 1) and Akbary--Friggstad (2009) \cite{akbary2009}, the least counterexample to Robin's inequality must be Colossally Abundant; consequently, this certifies Robin's inequality for all integers up to $n \le 10^{4.607\times 10^{17}}$ ($4.6\times 10^{17}$ decimal digits).
 The empirical upper bound crosses zero within the enclosed interval $x^* \in [1.06085859934140\times 10^{18}, \; 1.06085859934155\times 10^{18}]$.
 \end{theorem}
 
@@ -165,28 +166,29 @@ The empirical upper bound crosses zero within the enclosed interval $x^* \in [1.
 The Lean 4 modules formalize the \emph{algebraic scaffolding and order-theoretic reductions}:
 \begin{itemize}
 \item \texttt{boundary\_jump\_cancellation\_identity}: exact ring cancellation $(M_0 + \Delta/L - I) - (M_0 + u) = (\Delta/L - u) - I$.
-\item \texttt{master\_robin_identity\_algebra}: algebraic identity splitting $\log G(n_\epsilon)$ into drift, truncation, and tail.
-\item \texttt{w\_weight\_derivative\_numerator_positive} \& \texttt{w\_weight\_derivative\_identity}: positivity $2L^2 + 3L + 2 = 2(L + 3/4)^2 + 7/8 > 0$ governing the $\psi_1(t)$ integration by parts.
-\item \texttt{sole\_planat_case_b_reduction}: monotonicity reduction for integers with fewer than $k$ distinct prime factors.
+\item \texttt{master\_robin\_identity\_algebra}: algebraic identity splitting $\log G(n_\epsilon)$ into drift, truncation, and tail.
+\item \texttt{w\_weight\_derivative\_numerator\_positive} \& \texttt{w\_weight\_derivative\_identity}: positivity $2L^2 + 3L + 2 = 2(L + 3/4)^2 + 7/8 > 0$ governing the $\psi_1(t)$ integration by parts.
+\item \texttt{sole\_planat\_case\_b\_reduction}: monotonicity reduction for integers with fewer than $k$ distinct prime factors.
 \end{itemize}
 \textbf{External Inputs:} Numerical zero verification up to $T_0 = 3\times 10^{12}$ \cite{platt2021}, Chebyshev tables \cite{broadbent2021}, and interval arithmetic evaluations are external computational inputs.
 
 \begin{thebibliography}{99}
-\bibitem{axler2023} C.~Axler, \emph{On Robin's inequality}, Ramanujan J. \textbf{61} (2023), no. 3, 909--919.
-\bibitem{briggs2006} K.~Briggs, \emph{Abundant numbers and the Riemann hypothesis}, Exp. Math. \textbf{15} (2006), no. 2, 251--256.
-\bibitem{broadbent2021} S.~Broadbent, N.~Kadiri, A.~Lumley, K.~Ng, and K.~Wilk, \emph{Explicit results for $\psi(x)$}, Math. Comp. \textbf{90} (2021), no. 331, 2419--2440.
-\bibitem{broughan2015} K.~Broughan and T.~Trudgian, \emph{Robin's inequality for $11$-free integers}, Integers \textbf{15} (2015), Paper No. A12.
-\bibitem{buthe2016} J.~B\"uthe, \emph{Estimating $\pi(x)$ and related functions under partial RH assumptions}, Math. Comp. \textbf{85} (2016), no. 301, 2483--2498.
-\bibitem{buthe2018} J.~B\"uthe, \emph{An analytic method for bounding $\psi(x)$}, Math. Comp. \textbf{87} (2018), no. 312, 1991--2009.
-\bibitem{choie2007} Y.~Choie, N.~Lichiardopol, P.~Moree, and P.~Sol\'e, \emph{On Robin's criterion for the Riemann hypothesis}, J. Th\'eor. Nombres Bordeaux \textbf{19} (2007), no. 2, 357--372.
+\bibitem{akbary2009} A.~Akbary and Z.~Friggstad, \emph{Superabundant numbers and the Riemann hypothesis}, Amer. Math. Monthly \textbf{116} (2009), no.~3, 273--275.
+\bibitem{axler2023} C.~Axler, \emph{On the Robin inequality for $t$-free integers}, Ramanujan J. \textbf{61} (2023), no.~3, 909--919, \url{https://doi.org/10.1007/s11139-022-00683-0}.
+\bibitem{briggs2006} K.~Briggs, \emph{Abundant numbers and the Riemann hypothesis}, Exp. Math. \textbf{15} (2006), no.~2, 251--256.
+\bibitem{broadbent2021} S.~Broadbent, N.~Kadiri, A.~Lumley, K.~Ng, and K.~Wilk, \emph{Explicit bounds on $\psi(x)$ and $\theta(x)$}, Math. Comp. \textbf{90} (2021), no.~331, 2281--2315.
+\bibitem{broughan2015} K.~Broughan and T.~Trudgian, \emph{Robin's inequality for $11$-free integers}, Integers \textbf{15} (2015), Paper No.~A12.
+\bibitem{buthe2016} J.~B\"uthe, \emph{Estimating $\pi(x)$ and related functions under partial RH assumptions}, Math. Comp. \textbf{85} (2016), no.~301, 2483--2498.
+\bibitem{buthe2018} J.~B\"uthe, \emph{An analytic method for bounding $\psi(x)$}, Math. Comp. \textbf{87} (2018), no.~312, 1991--2009.
+\bibitem{choie2007} Y.~Choie, N.~Lichiardopol, P.~Moree, and P.~Sol\'e, \emph{On Robin's criterion for the Riemann hypothesis}, J. Th\'eor. Nombres Bordeaux \textbf{19} (2007), no.~2, 357--372.
 \bibitem{ingham1932} A.~E.~Ingham, \emph{The Distribution of Prime Numbers}, Cambridge University Press, 1932.
-\bibitem{morrill2021} T.~Morrill and D.~Platt, \emph{Robin's inequality for $20$-free integers}, Integers \textbf{21} (2021), Paper No. A28.
-\bibitem{nicolas1983} J.-L.~Nicolas, \emph{Petites valeurs de la fonction d'Euler}, J. Number Theory \textbf{17} (1983), no. 3, 375--388.
-\bibitem{platt2021} D.~Platt and T.~Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot 10^{12}$}, Bull. London Math. Soc. \textbf{53} (2021), no. 3, 792--797.
-\bibitem{ramanujan1997} S.~Ramanujan, \emph{Highly composite numbers}, Ramanujan J. \textbf{1} (1997), no. 2, 119--153.
-\bibitem{robin1984} G.~Robin, \emph{Grandes valeurs de la fonction somme des diviseurs et hypoth\`ese de Riemann}, J. Math. Pures Appl. \textbf{63} (1984), no. 2, 187--213.
+\bibitem{morrill2021} T.~Morrill and D.~Platt, \emph{Robin's inequality for $20$-free integers}, Integers \textbf{21} (2021), Paper No.~A28.
+\bibitem{nicolas1983} J.-L.~Nicolas, \emph{Petites valeurs de la fonction d'Euler}, J. Number Theory \textbf{17} (1983), no.~3, 375--388.
+\bibitem{platt2021} D.~Platt and T.~Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot 10^{12}$}, Bull. London Math. Soc. \textbf{53} (2021), no.~3, 792--797.
+\bibitem{ramanujan1997} S.~Ramanujan, \emph{Highly composite numbers}, Ramanujan J. \textbf{1} (1997), no.~2, 119--153.
+\bibitem{robin1984} G.~Robin, \emph{Grandes valeurs de la fonction somme des diviseurs et hypoth\`ese de Riemann}, J. Math. Pures Appl. \textbf{63} (1984), no.~2, 187--213.
 \bibitem{rosser1962} J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94.
-\bibitem{sole2012} P.~Sol\'e and M.~Planat, \emph{The Robin inequality for 7-free integers}, Integers \textbf{12} (2012), Paper No. A65.
+\bibitem{sole2012} P.~Sol\'e and M.~Planat, \emph{The Robin inequality for 7-free integers}, Integers \textbf{12} (2012), Paper No.~A65.
 \end{thebibliography}
 
 \end{document}

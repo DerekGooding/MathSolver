@@ -1,0 +1,368 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{fullpage}
+\usepackage{ amssymb }
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{siunitx}
+
+\title{Robin's inequality for $\theight$-free integers and obstacles to analytic improvement}
+\author{Thomas Morrill\footnote{Supported by Australian Research Council Discovery Project DP160100932 }\\ School of Physical, Environmental and Mathematical Sciences\\ The University of New South Wales Canberra, Australia\\ \href{mailto:t.morrill@adfa.edu.au}{\nolinkurl{t.morrill@adfa.edu.au}}\\
+\\
+David Platt\footnote{Supported by Australian RC Discovery Project DP160100932 and  EPSRC Grant EP/K034383/1.}\\School of Mathematics\\ University of Bristol, Bristol, UK\\ \href{dave.platt@bris.ac.uk}{\nolinkurl{dave.platt@bris.ac.uk}}}
+\date{\today}
+
+% Newest results
+\newcommand{\RIheight}{13.099}
+\newcommand{\theight}{25}
+\newcommand{\nextheight}{26}
+
+% Theorem labels
+\newtheorem{theorem}{Theorem}
+\newtheorem{cor}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+
+% Override Theorem Labelling
+% From Stack Exchange
+\newtheorem{innercustomthm}{Theorem}
+\newenvironment{customthm}[1]
+  {\renewcommand\theinnercustomthm{#1}\innercustomthm}
+  {\endinnercustomthm}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+	\noindent
+	In 1984, Robin showed that the Riemann Hypothesis is equivalent to demonstrating $\sigma(n) < e^\gamma n \log \log n$ for all $n > 5040$.
+	Robin's inequality has since been proven for various infinite families of power-free integers: $5$-free integers, $7$-free integers, and $11$-free integers.
+	Using the most recent bounds available, we demonstrate that the inequality in fact holds for $16$-free integers greater than $\num{5040}$.
+	However, this method pales in comparison to direct computation, which shows that Robin's inequality holds for $\theight$-free integers greater than $\num{5040}$.
+\end{abstract}
+
+In 1984, Robin gave an equivalent statement of the Riemann Hypothesis involving the divisors of integers.
+\begin{theorem}[Robin \cite{RobinIneq}]
+	The Riemann Hypothesis is true if and only if for all $n > \num{5040}$,
+	\begin{align} \label{RI}
+		\sigma(n) < e^\gamma n \log \log n, \tag{RI}
+	\end{align}
+	where $\sigma(n)$ is the sum of divisors function and $\gamma$ is the Euler--Mascheroni constant.
+\end{theorem}
+\noindent
+Since then, \eqref{RI} has become known as Robin's inequality.
+There are twenty-six known counterexamples to \eqref{RI}, of which $\num{5040}$ is the largest \cite{RobinThm}.
+
+Robin's inequality has been proven for various infinite families of integers, in particular the $t$-free integers.
+Recall that $n$ is called \emph{$t$-free} if $n$ is not divisible by the $t$th power of any prime number.
+In 2007, Choie, Lichiardopol, Moree, and Sol\'e \cite{5-free } showed that \eqref{RI} holds for all $5$-free integers greater than $\num{5040}$.
+Then, in 2012, Planat and Sol\'e \cite{7-free} improved this result to \eqref{RI} for $7$-free integers greater than $\num{5040}$, which was followed by Broughan and Trudgian \cite{11-free} with \eqref{RI} for $11$-free integers greater than $\num{5040}$ in 2015.
+By updating Broughan and Trudgian's work, we prove our first main theorem.
+
+\begin{customthm}{\ref{analytics}}
+	Robin's inequality holds for $16$-free integers greater than $\num{5040}$.
+\end{customthm}
+\noindent
+The proof rests on Briggs' work \cite{10^10^10} on the colossally abundant numbers, which implies \eqref{RI} for $\num{5040} < n \leq 10^{(10^{10})}$.
+We present an extension of Briggs' computation using an interval arithmetic implementation of his algorithm:
+\begin{customthm}{\ref{Platt}}
+	Robin's inequality holds for all $\num{5040} < n \leq 10^{(10^{\RIheight})}$.
+\end{customthm}
+\noindent
+In doing so, we also have the opportunity for explicit calculation of \eqref{RI} on the primorial numbers.
+This greatly improves our analytic result.
+\begin{customthm}{\ref{computation}}
+	Robin's inequality holds for $25$-free integers greater than $\num{5040}$.
+\end{customthm}
+\noindent
+Since there are no $26$-full integers less than $\num{5041}$, we may give a cleaner statement Robin's theorem.
+\begin{cor}
+	The Riemann Hypothesis is true if and only if \eqref{RI} holds for all integers which are divisible by the $26$th power of some prime number.
+\end{cor}
+
+\section{A bound for $t$-free integers}
+
+Planat and Sol\'e \cite{7-free} introduced the generalized Dedekind $\Psi$ function
+\begin{align}
+	\Psi_t(n) := n \prod_{p | n}( 1 + p^{-1} + \dots + p^{-(t-1)}) = n \prod_{p | n}\frac{1-p^{-t}}{1 - p^{-1}}.
+\end{align}
+Since
+\begin{align*}
+	\sigma(n) = n \prod_{p^a || n} (1 + p^{-1} + \dots + p^{-a}),
+\end{align*}
+we see that $\sigma(n) \leq \Psi_t(n)$, provided that $n$ is $t$-free.
+Thus, we study the function
+\begin{align}
+	R_t(n) := \frac{\Psi_t(n)}{n \log \log n}.
+\end{align}
+It is sufficient to consider $R_t$ only at the primorial numbers $N_n = \prod_{k=1}^n p_k$ where $p_k$ is the $k$th prime.
+\begin{lemma}[Sol\'e, Planat \cite{7-free}] \label{champion}
+	Let $n \geq 2$.
+	For $m$ in the interval $[N_n, N_{n+1}]$, we  have
+	\begin{align*}
+		R_t(m) \leq R_t(N_{n+1}).
+	\end{align*}
+\end{lemma}
+\noindent
+Compare this to the role of colossally abundant numbers in \eqref{RI} by Robin \cite{RobinIneq}.
+Using equation $(2)$ of Broughan and Trudgian \cite{11-free}, we have for $g\geq 2$
+\begin{align} \label{Rt-expand}
+	R_t(N_n)
+	= \frac{N_n \prod_{p \leq p_n} \frac{1-p^{-t}}{1 - p^{-1}}}{N_n \log \log N_n}
+	= \frac{ \prod_{p > p_n} (1-p^{-t})^{-1}}{\zeta(t) \log \log N_n} \prod_{p \leq p_n} (1 - p^{-1})^{-1}.
+\end{align}
+In Section \ref{bound}, we construct a bound $R_t(N_n) \leq e^\gamma g_t(n)$ which is decreasing in $n$.
+If we take $n_1(t)$ to be the least integer so that $g_t(n_1) < 1$, we have
+\begin{align*}
+	\frac{\sigma(n)}{n \log \log n} \leq R_t(N_{n_1(t)}) \leq e^\gamma g_1(n_1) < e^\gamma,
+\end{align*}
+for $t$-free $n \geq N_{n_1(t)}$.
+
+Alternatively, we see that \eqref{Rt-expand} is decreasing in $n$ by examination of the product
+\begin{align*}
+	 \prod_{p > p_n} \bigg( 1 - \frac{1}{p^t - 1} \bigg) \prod_{p \leq p_n} \bigg( 1 - \frac{1}{p-1} \bigg).
+\end{align*}
+For fixed $t$, it then suffices to calculate the primorial numbers in increasing order until we have $R_t(N_{n_1(t)}) \leq e^\gamma$.
+In either case, we use Theorem \ref{Platt} to verify \eqref{RI} for $t$-free $n < N_{n_1(t)}$.
+
+\section{Bounding $R_t(N_n)$} \label{bound}
+
+Broughan and Trudgian \cite{11-free} use the following bound for the denominator of $R_t(N_n)$.
+\begin{lemma}[Broughan, Trudgian \cite{11-free}] \label{logNn-bound}
+\begin{multline*}
+	 n \bigg( \log n + \log \log n - 1 + \frac{\log \log n - 2.1454}{\log n} \bigg)
+	\leq \log N_n \\
+	 \leq  n \bigg( \log n + \log \log n - 1 + \frac{\log \log n - 2}{\log n} \bigg).
+\end{multline*}
+\end{lemma}
+\noindent
+Since  $\log N_n$ can be written in terms of the Chebyshev $\vartheta$ function,
+\begin{align}
+	\vartheta(x) : =\sum_{p \leq x} \log p,
+\end{align}
+we could instead apply B\"uthe's partial Riemann Hypothesis bound.
+\begin{theorem}[B\"uthe \cite{Buethe-RH}] \label{Buethe-Nn}
+Let $H$ be the height to which the Riemann Hypothesis has been verified.
+If $4.92\sqrt{x/\log x} \leq H$, then
+\begin{align*}
+	|\vartheta(x) - x| \leq \frac{\sqrt{x} \log^2 x}{8\pi}.
+\end{align*}
+\end{theorem}
+\noindent
+For our purposes, Platt's verification \cite{Platt-RH} of the Riemann Hypothesis for $\Im s \leq 3.06\times10^{10}$ is sufficient.
+We bound the $n$th prime number using Propositions $5.15$ and $5.16$ of Dusart \cite{Dusart-estimates}.
+\begin{lemma}[Dusart \cite{Dusart-estimates}] \label{prime-bound}
+For $n \geq \num{688 383}$,
+\begin{align*}
+	n \bigg( \log n + \log \log n - 1 + \frac{\log \log n - 2.1}{\log n} \bigg) \leq p_n\\
+	\leq n \bigg( \log n + \log \log n - 1 + \frac{\log \log n - 2}{\log n} \bigg).
+\end{align*}
+\end{lemma}
+
+For the numerator of $R_t(N_n)$, we quote Lemma $2$ of  Sol\'e and Planat \cite{7-free}.
+\begin{lemma}[Sol\'e and Planat \cite{7-free}]\label{exp2pn}
+	For $n \geq 2$,
+	\begin{align*}
+		\prod_{p > p_n} \frac{1}{1-p^{-t}} \leq \exp(2/p_n).
+	\end{align*}
+\end{lemma}
+\noindent
+We also require a modification of Theorem $5.9$ from Dusart \cite{Dusart-estimates}.
+\begin{lemma} \label{new-eta}
+	For $x \geq \num{7 713 133853}$,
+	\begin{align*}
+		\prod_{p \leq x} \frac{p}{p-1}
+		\leq e^\gamma \log x \bigg(1 + \frac{0.006}{\log^2 x}\bigg).
+	\end{align*}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{new-eta}]
+By Theorem $4.2$ \cite{Dusart-estimates}, we have 
+\begin{align*}
+	|\vartheta(x) - x| \leq 0.01 \frac{x}{\log^2 x}
+\end{align*}
+for $x \geq \num{7 713 133853}$.
+By taking $k = 2$ and $\eta_2 = 0.01$  in the proof of Theorem $5.9$ \cite{Dusart-estimates}, we have
+\begin{align}
+\begin{split}
+	\prod_{p \leq x} \frac{p}{p-1}
+	&\leq e^\gamma \log x \exp \bigg( \frac{0.01}{2 \log^2 x} + \frac{4}{3}\cdot\frac{0.01}{\log^3 x} \bigg)\\
+	&\leq e^\gamma \log x \exp \bigg( \frac{0.01}{\log^2 x} \bigg(\frac{1}{2} + \frac{4}{3}\cdot \frac{1}{ \log  7 713 133853} \bigg) \bigg)\\
+	&\leq  e^\gamma \log x \bigg(1 + \frac{\exp \big(0.01 \big(\frac{1}{2} + \frac{4}{3}\cdot \frac{1}{\log  7 713 133853} \big)\big) - 1}{\log^2 x}\bigg)\\
+	&\leq  e^\gamma \log x \bigg(1 + \frac{0.006}{\log^2 x}\bigg).
+\end{split}
+\end{align}
+\end{proof}
+
+Since $p_{\num{355 231 136}}  = \num{7714030921}$, we now have
+\begin{theorem}\label{gt-formula}
+For $t \geq 2$ and $n \geq \num{355231136}$ such that $4.92\sqrt{p_n/\log p_n} \leq 3.06\times10^{10}$,
+\begin{align*}
+	R_t(N_n) \leq e^\gamma g_t(n),
+\end{align*}
+where
+\begin{align} \label{formular}
+	g_t(n) = \frac{\exp(2/p_n) \log p_n \big( 1 + \frac{0.006}{\log^2 p_n} \big)}{\zeta(t) \log \max \bigg\{ p_n - \frac{\sqrt{p_n} \log^2 p_n}{8 \pi},  n \bigg( \log n + \log \log n - 1 + \frac{\log \log n - 2.1454}{\log n} \bigg) \bigg\}}
+\end{align}
+\end{theorem}
+\noindent
+In practice, our desire for $N_{n_1(t)} \leq 10^{(10^{\RIheight})}$ becomes the limiting factor long before we reach  $4.92\sqrt{p_n/\log p_n} > 3.06\times10^{10}$.
+
+\section{Analytic Bounds}
+\label{computation-section}
+
+We now compute $n_1(t)$ using \eqref{formular} as an upper bound on $R_t(N_n) / e^\gamma$.
+This computation was run in Sage on a single core 3.40 GHz processor, taking approximately 2 seconds.
+The relevant code is available at \url{https://github.com/tsmorrill/t-free-Robin-s-inequality}.
+\begin{theorem}\label{table-thm}
+	Robin's inequality holds for $t$-free integers greater than $N_{n_1(t)}$, where $n_1(t)$ is given in Table \ref{n1-table}.
+\end{theorem}
+
+\begin{table}
+\begin{center}
+\begin{tabular}{lrc}
+\hline
+\hline
+$t$ & $n_1(t)$ & $\log_{10} \log_{10} N_{n_1(t)}$ \\
+\hline
+$16$ & $\num{4118427007}$ & $\leq {10.638}$ \\
+$17$ & $\num{1296930010340}$ & $\leq {13.232}$ \\
+$18$ & $\num{35725548339260624}$ & $\leq {17.801}$ \\
+$19$ & $\num{208094200660024776169459}$ & $\leq {24.710}$ \\
+$20$ & $\num{852646005202732106210770878667571}$ & $\leq {34.467}$ \\
+\hline
+\hline
+\end{tabular}
+\end{center}
+\caption{Computed values of $n_1(t)$ and upper bounds on $N_{n_1(t)}$ using Theorem \ref{gt-formula} and Theorem \ref{Buethe-Nn}, respectively. \label{n1-table}
+}
+\end{table}
+
+It remains to check Robin's inequality for $n$ on the interval $[5041, N_{n_1(t)}]$.
+Robin \cite{RobinIneq} showed that if \eqref{RI} holds for consecutive \emph{colossally abundant numbers} $N < M$, then \eqref{RI} holds on the interval $[N, M]$.
+Recall, an integer $N$ is called colossally abundant if for some $\epsilon > 0$ we have
+\begin{align*}
+	 \frac{\sigma(k)}{k^{1+\epsilon}}  \leq \frac{\sigma(N)}{N^{1+\epsilon}} \quad \text{ for all } k > 1.
+\end{align*}
+Following the method of Briggs \cite{10^10^10}, we generate the colossally abundant numbers in increasing order up to $10^{(10^{\RIheight})}$ and verify \eqref{RI} on these numbers by direct computation.
+It follows that \eqref{RI} holds for all integers $\num{5040} < n \leq 10^{(10^{\RIheight})}$.
+This computation took three weeks to execute on a single core processor.
+We state this result as Theorem \ref{Platt}.
+\begin{theorem}\label{Platt}
+	Robin's inequality holds for all $\num{5040} < n \leq 10^{(10^{\RIheight})}$.
+\end{theorem}
+
+Theorem \ref{analytics} then follows directly from Theorem \ref{table-thm} and Theorem \ref{Platt}.
+
+\begin{theorem}\label{analytics}
+	Robin's inequality holds for $16$-free integers greater than $\num{5040}$.
+\end{theorem}
+
+One could instead compute $R_t(N_n)$ explicitly, as data of the primes and their logarithms is already required by Brigg's algorithm.
+We calculate that $R_{25}(N_{\num{177244758016}}) < 1-10^{-16}$ with $N_{\num{177244758016}} < 10^{10^{\RIheight}}$, from which we obtain Theorem \ref{computation}.
+\begin{theorem}\label{computation}
+	Robin's inequality holds for $25$-free integers greater than $\num{5040}$.
+\end{theorem}
+
+\section{Conclusion}
+
+\begin{table}
+\begin{center}
+\begin{tabular}{lrc}
+\hline
+\hline
+$\epsilon$ & $n_1(12,\epsilon)$ & $\log_{10} \log_{10} N_{n_1(12)}$ \\
+\hline
+$0$ & $\num{35392}$ & ${5.26}$ \\
+$0.001$ & $\num{37736} $ & ${5.29}$ \\
+$0.01$ & $\num{80668} $ & ${5.65}$ \\
+$0.02$ & $\num{513605} $ & ${6.52}$ \\
+$0.024$ & $\num{15169078} $ & ${8.08}$ \\
+$0.025$ & $>\num{130000001} $ & $> {9.07}$ \\
+\hline
+\hline
+\end{tabular}
+\end{center}
+\caption{Values of $n_1(12,\epsilon)$ so that $R_{12}(N_{n_1(12,\epsilon)}) < (1 + \epsilon) e^\gamma$.
+Computation was manually terminated before completion for $\epsilon = 0.025$. \label{error-table}
+}
+\end{table}
+
+The gap between Theorem \ref{analytics} and Theorem \ref{computation} is somewhat surprising.
+This suggests that the approximation of  $R_t(N_n)$ by $e^\gamma g_t(n)$ is extremely sensitive to error.
+To model this behavior, we take $n_1(t, \epsilon)$ to be the smallest $n$ so that $R_t(N_n) < (1 + \epsilon)e^\gamma$.
+Computed values of $n_1(12,\epsilon)$ are shown in Table \ref{error-table}.
+
+As noted by Broughan and Trudgian \cite{11-free}, there is little progress to be made optimising Lemma \ref{exp2pn}.
+There is a trade off Lemma \ref{new-eta} which ultimately comes down to the parameters $\eta_k$ and $k$ in \eqref{eta}.
+One could apply B\"uthe's bound for $\vartheta(x)$ to obtain $\eta_k$ and $k$ such that
+\begin{align}\label{eta}
+	|\vartheta(x) - x| \leq \eta_k\frac{x}{\log^k x},
+\end{align}
+but Theorem $4.2$ of Dusart \cite{Dusart-estimates} gives better results for $n \approx 7 \times 10^{10}$, where the improvement is needed.
+As we improve Theorem \ref{Platt}, we may appeal to larger values of $k$ at the expense of $\eta_k$.
+However, successes on this front will go hand in hand with better computation of $R_t(N_n)$.
+With the magnitude of the quantities involved, we find that significant improvement in the theory of prime numbers is needed for analytic bounds on $R_t(N_n)$ to approach the efficacy of direct computation.
+
+\section{Acknowledgments}
+
+The authors would like to thank Pierre Dusart for helpful comments regarding Theorem \ref{new-eta} and Robin Briggs for sharing his code and for many useful conversations.
+
+\begin{thebibliography}{CLMS07}
+
+\bibitem[B\"16]{Buethe-RH}
+Jan B\"uthe.
+\newblock Estimating {$\pi(x)$} and related functions under partial {RH}
+  assumptions.
+\newblock {\em Math. Comp.}, 85(301):2483--2498, 2016.
+
+\bibitem[Bri06]{10^10^10}
+Keith Briggs.
+\newblock Abundant numbers and the {R}iemann hypothesis.
+\newblock {\em Experiment. Math.}, 15(2):251--256, 2006.
+
+\bibitem[BT15]{11-free}
+Kevin~A. Broughan and Tim Trudgian.
+\newblock Robin's inequality for 11-free integers.
+\newblock {\em Integers}, 15:Paper No. A12, 5, 2015.
+
+\bibitem[CLMS07]{5-free}
+YoungJu Choie, Nicolas Lichiardopol, Pieter Moree, and Patrick Sol\'e.
+\newblock On {R}obin's criterion for the {R}iemann hypothesis.
+\newblock {\em J. Th\'eor. Nombres Bordeaux}, 19(2):357--372, 2007.
+
+\bibitem[CNS11]{RobinThm}
+Geoffrey Caveney, Jean-Louis Nicolas, and Jonathan Sondow.
+\newblock Robin's theorem, primes, and a new elementary reformulation and the
+  {R}iemann hypothesis.
+\newblock {\em Integers}, 11:A33, 10, 2011.
+
+\bibitem[Dus18]{Dusart-estimates}
+Pierre Dusart.
+\newblock Explicit estimates of some functions over primes.
+\newblock {\em Ramanujan J.}, 45(1):227--251, 2018.
+
+\bibitem[Pla17]{Platt-RH}
+David~J. Platt.
+\newblock Isolating some non-trivial zeros of zeta.
+\newblock {\em Math. Comp.}, 86(307):2449--2467, 2017.
+
+\bibitem[Rob84]{RobinIneq}
+G.~Robin.
+\newblock Grandes valeurs de la fonction somme des diviseurs et hypoth\`ese de
+  {R}iemann.
+\newblock {\em J. Math. Pures Appl. (9)}, 63(2):187--213, 1984.
+
+\bibitem[SP12]{7-free}
+Patrick Sol\'e and Michel Planat.
+\newblock The {R}obin inequality for 7-free integers.
+\newblock {\em Integers}, 12(2):301--309, 2012.
+
+\end{thebibliography}
+
+
+\end{document}
