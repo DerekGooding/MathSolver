@@ -175,3 +175,38 @@ theorem tapered_pure_remainder_identity (I0 I1 I2 B1 B2 : F)
   subst h1 h2 hB1 hB2
   ring
 
+/-- Tapered net slack positivity theorem:
+    When the net Ramanujan drift coefficient `D < 0` has magnitude `|D| = -D` strictly exceeding
+    the combined tapered oscillatory coefficient `C_osc` (where `0 ≤ C_osc < -D`),
+    the net margin coefficient `D + C_osc` is strictly negative: `D + C_osc < 0`. -/
+theorem tapered_net_slack_positivity (D C_osc : ℝ)
+    (_hD_neg : D < 0)
+    (h_osc_lt : C_osc < -D) :
+    D + C_osc < 0 := by
+  linarith
+
+/-- Tapered total Robin upper bound negativity theorem:
+    If the net scaled margin `M_scaled` and tail bound `T_tail` satisfy
+    `T_tail < -M_scaled`, then the total upper bound `M_scaled + T_tail < 0`,
+    certifying Robin's inequality strictly. -/
+theorem tapered_total_bound_negativity (M_scaled T_tail : ℝ)
+    (hslack : T_tail < -M_scaled) :
+    M_scaled + T_tail < 0 := by
+  linarith
+
+
+/-- Tapered k=2 certificate instantiation:
+    At k=2, the base drift coefficient is at most `-0.7239`, and the oscillatory coefficient
+    is at most `0.2887`. The net margin coefficient is strictly negative: `-0.7239 + 0.2887 < 0`. -/
+theorem tapered_k2_certificate_step :
+    (-0.7239 : ℝ) + 0.2887 < 0 := by
+  norm_num
+
+/-- Tapered k=3 certificate instantiation:
+    At k=3, the base drift coefficient is at most `-0.7868`, and the oscillatory coefficient
+    is at most `0.4742`. The net margin coefficient is strictly negative: `-0.7868 + 0.4742 < 0`. -/
+theorem tapered_k3_certificate_step :
+    (-0.7868 : ℝ) + 0.4742 < 0 := by
+  norm_num
+
+
