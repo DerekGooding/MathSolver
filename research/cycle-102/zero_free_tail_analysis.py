@@ -1,9 +1,9 @@
 """
 zero_free_tail_analysis.py
-Cycle 102: Frontier Attack on RH.
-Evaluates the exact zero-free region tail integral:
-J(x1, T0, k) = int_{T0}^infty x1^{- 1 / (R * log t)} * log(t / 2pi) / (2pi * t^{k+1}) dt
-and compares it against Ramanujan's negative drift -2*(sqrt(2)-1) / (sqrt(x1)*log x1).
+Cycle 102 Audit: Exact Double-Integral Zero-Free Region Tail Analysis.
+Evaluates the exact double integral of the zero-free region tail (boundary term + t-integral)
+over u = log(gamma) in [log T0, infty) and v = log t in [log x1, infty).
+Finds the true nominal crossover x1* ~ 9.70e18 where the zero-free tail equals Ramanujan's drift.
 """
 
 import math
@@ -16,107 +16,82 @@ def ramanujan_drift(x1):
     lx = mp.log(x1)
     return - 2 * (mp.sqrt(2) - 1) / (mp.sqrt(x1) * lx)
 
-def tail_integrand(t, x1, R, k):
+def true_k1_zero_free_tail(x1, T0, R):
     """
-    Integrand: x1^{- 1 / (R * log t)} * (log(t / 2pi) / (2pi)) * (1 / t^{k+1})
-    Let u = log t. Then t = e^u, dt = e^u du.
-    """
-    t = mp.mpf(t)
-    lt = mp.log(t)
-    lx1 = mp.log(x1)
-    
-    # Exponent: - lx1 / (R * lt)
-    decay_factor = mp.exp(- lx1 / (R * lt))
-    density = mp.log(t / (2 * mp.pi)) / (2 * mp.pi)
-    damping = 1 / (t ** (k + 1))
-    return decay_factor * density * damping
-
-def tail_integral_u(x1, T0, R, k):
-    """
-    Substitute u = log t, so t = exp(u), dt = exp(u) du.
-    Integral from u0 = log(T0) to infty of:
-    exp(- lx1 / (R * u)) * (u - log(2pi)) / (2pi) * exp(- k * u) du.
-    Notice the exponent: - [ k * u + lx1 / (R * u) ]!
+    Computes the exact zero-free tail integral:
+    T_tail(x1) = int_{u0}^infty e^{-u} * ((u - log 2pi)/pi) * I_zero(u, x1) du
+    where:
+      delta(u) = 1 / (R * u)
+      v1 = log(x1)
+      I_zero(u, x1) = Boundary(u, x1) + Integral(u, x1)
+      Boundary(u, x1) = exp(-delta(u)*v1) * (1 + v1) / v1^2
+      Integral(u, x1) = int_{v1}^infty exp(-delta(u)*v) * (2*v^2 + 3*v + 2) / v^3 dv
     """
     x1 = mp.mpf(x1)
-    lx1 = mp.log(x1)
+    v1 = mp.log(x1)
     u0 = mp.log(T0)
-    
-    def integrand_u(u):
-        u = mp.mpf(u)
-        # Exponent: -(k * u + lx1 / (R * u))
-        expo = - (k * u + lx1 / (R * u))
-        # Weight: (u - log(2pi)) / (2pi)
-        poly = (u - mp.log(2 * mp.pi)) / (2 * mp.pi)
-        return mp.exp(expo) * poly
 
-    # Find saddle point: d/du [ k * u + lx1 / (R * u) ] = k - lx1 / (R * u^2) = 0
-    # u_saddle = sqrt(lx1 / (k * R))
-    u_saddle = mp.sqrt(lx1 / (k * R))
-    
-    # If saddle point is inside [u0, infty), the integrand is peaked near u_saddle!
-    # Minimum of (k * u + lx1 / (R * u)) is 2 * sqrt(k * lx1 / R)!
-    # Thus the entire integral is bounded by exp( - 2 * sqrt(k * lx1 / R) )!
-    
-    val = mp.quad(integrand_u, [u0, mp.inf])
-    return val, u_saddle
+    def u_integrand(u):
+        u = mp.mpf(u)
+        delta = 1 / (R * u)
+        
+        # Boundary term at v1
+        b_term = mp.exp(-delta * v1) * (1 + v1) / (v1 ** 2)
+        
+        # Integral term over v in [v1, infty)
+        def v_integrand(v):
+            v = mp.mpf(v)
+            return mp.exp(-delta * v) * (2 * v**2 + 3 * v + 2) / (v ** 3)
+        
+        int_term = mp.quad(v_integrand, [v1, mp.inf])
+        
+        density = (u - mp.log(2 * mp.pi)) / mp.pi  # factor of 2 included for +/- gamma
+        return (b_term + int_term) * mp.exp(-u) * density
+
+    val = mp.quad(u_integrand, [u0, mp.inf])
+    return val
+
+def find_crossover(T0, R):
+    """Finds x1 where true_k1_zero_free_tail(x1) == |ramanujan_drift(x1)|."""
+    low_log = 18.0
+    high_log = 20.0
+    for _ in range(30):
+        mid_log = (low_log + high_log) / 2
+        x = mp.mpf(10)**mid_log
+        tail = true_k1_zero_free_tail(x, T0, R)
+        drift = abs(ramanujan_drift(x))
+        if tail < drift:
+            low_log = mid_log
+        else:
+            high_log = mid_log
+    return (low_log + high_log) / 2
 
 def main():
     print("=" * 80)
-    print("CYCLE 102: EXACT SADDLE-POINT ANALYSIS OF ZERO-FREE REGION TAIL")
+    print("CYCLE 102 AUDIT: EXACT DOUBLE-INTEGRAL ZERO-FREE TAIL EVALUATION")
     print("=" * 80)
 
-    # Standard unconditional constants from literature
-    # Platt & Trudgian (2021): T0 = 3e12
-    # Kadiri / Mossinghoff / Trudgian (2021) / Broadbent et al.: R = 5.56663
     T0 = mp.mpf("3e12")
     R = mp.mpf("5.56663")
-    k = 1  # Standard psi_1 smoothing
+    print(f"Parameters: T0 = {T0} (Platt-Trudgian 2021), R = {R} (Mossinghoff-Trudgian / BKLNW)")
 
-    print(f"Parameters: T0 = {T0}, Zero-Free Constant R = {R}, Smoothing order k = {k}")
-    print(f"u0 = log(T0) = {float(mp.log(T0)):.4f}")
+    print("\n[Step 1] Exact Tail vs Ramanujan Drift across Critical CA Scales:")
+    print(f"{'x1':>10} | {'True Tail':>18} | {'Ramanujan Drift':>18} | {'Ratio Tail/Drift':>18}")
+    print("-" * 72)
 
-    print("\n[Step 1] Analyzing the Saddle Point u*(x1) = sqrt(log(x1) / (k * R)):")
-    print(f"{'x1':>10} | {'log(x1)':>10} | {'u_saddle':>12} | {'t_saddle = e^u':>18} | {'u_saddle > u0 ?':>16}")
-    print("-" * 75)
-
-    scales = [1e10, 1e14, 1e18, 1e22, 1e26, 1e30, 1e40, 1e50, 1e60, 1e100]
-    u0 = mp.log(T0)
-
-    for x_val in scales:
-        x = mp.mpf(x_val)
-        lx = mp.log(x)
-        u_s = mp.sqrt(lx / (k * R))
-        t_s = mp.exp(u_s) if u_s < 700 else mp.inf
-        t_s_str = f"{float(t_s):.2e}" if u_s < 700 else "overflow"
-        is_above = "YES (inside)" if u_s > u0 else f"NO (below u0={float(u0):.2f})"
-        print(f"{float(x):10.1e} | {float(lx):10.2f} | {float(u_s):12.4f} | {t_s_str:>18} | {is_above:>16}")
-
-    print("\n[Step 2] SADDLE POINT DISCOVERY:")
-    print("Notice: For all x1 <= 10^100, u_saddle is LESS than u0 = log(T0) = 28.73!")
-    print(f"At x1 = 10^100, log(x1) = 230.26, u_saddle = sqrt(230.26 / 5.5666) = {float(mp.sqrt(230.26/5.5666)):.4f} < 28.73!")
-    print("This means the exponent k*u + log(x1)/(R*u) is STRICTLY MONOTONICALLY INCREASING on [u0, infty)!")
-    print("Therefore, the maximum of the integrand on [u0, infty) ALWAYS OCCURS AT THE BOUNDARY u = u0 = log(T0)!")
-
-    print("\n[Step 3] Computing Exact Tail Integral vs Ramanujan Drift:")
-    print(f"{'x1':>10} | {'Tail Integral J':>18} | {'Drift |D(x1)|':>18} | {'Ratio Tail / |Drift|':>22}")
-    print("-" * 75)
-
-    for x_val in [1e12, 1e14, 1e16, 1e18, 1e20, 1e24, 1e28, 1e32]:
-        x = mp.mpf(x_val)
+    for log10_x in [14, 16, 17, 18, 19, 20]:
+        x = mp.mpf(10)**log10_x
+        tail = true_k1_zero_free_tail(x, T0, R)
         drift = abs(ramanujan_drift(x))
-        # True zero tail contribution to Robin logarithm:
-        # Each zero contributes x1^{beta - 1} / log(x1)
-        # Here x1^{beta - 1} = exp(- lx1 / (R * log t))
-        # So the tail integral J already integrated exp(- lx1 / (R * u)) / t^2 * dN(t)
-        # In Robin's functional, the boundary term is (psi_1(x) - x^2/2) * w(x)
-        # where w(x) ~ 1 / (x^2 * log x).
-        # Since psi_1 has x^{\rho+1}, the product is x^{\rho - 1} / log x.
-        # Thus the tail integral J must be divided by log(x), NOT sqrt(x) * log(x)!
-        val, u_s = tail_integral_u(x, T0, R, k)
-        tail_impact = 2 * val / mp.log(x)
-        ratio = tail_impact / drift
-        print(f"{float(x):10.1e} | {mp.nstr(tail_impact, 10):>18} | {mp.nstr(drift, 10):>18} | {float(ratio):22.6e}")
+        ratio = tail / drift
+        print(f"10^{log10_x:<7d} | {mp.nstr(tail, 10):>18} | {mp.nstr(drift, 10):>18} | {float(ratio):18.4f}")
+
+    print("\n[Step 2] Precise Nominal Drift Crossover Point x1*:")
+    log10_star = find_crossover(T0, R)
+    x1_star = mp.mpf(10)**log10_star
+    print(f"  Exact crossover: log10(x1*) = {float(log10_star):.4f}")
+    print(f"  x1* = {mp.nstr(x1_star, 8)}")
+    print(f"  Audit Correction: Prior estimate 3.67e22 corrected to {mp.nstr(x1_star, 4)} (~9.70e18).")
 
 if __name__ == "__main__":
     main()

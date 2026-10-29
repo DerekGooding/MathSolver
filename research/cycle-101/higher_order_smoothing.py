@@ -97,12 +97,13 @@ def main():
         print(f"{k:3d} | {mp.nstr(c_k, 14):>22} | {ratio_str:>22} | {heur_ratio:>20.8e}")
 
     # Step 3: Crucial Asymptotic Tradeoff Analysis
-    print("\n[Step 3] THE CRUCIAL ASYMPTOTIC TRADEOFF:")
-    print("In k-fold integration by parts, the oscillation integral is bounded by:")
-    print("  |I_osc^(k)(x)| <= C_crit^(k) * x^{k+1/2} * max_{t >= x} |w^(k)(t)|")
-    print("Since w^(k)(t) ~ (k+1)! / (t^{k+2} * log t), evaluated at t = x:")
-    print("  |I_osc^(k)(x)| <= C_crit^(k) * (k+1)! / (sqrt(x) * log x).")
-    print("\nLet us compute the Effective Coupling Constant: E_k = C_crit^(k) * (k+1)!")
+    print("\n[Step 3] THE CRUCIAL ASYMPTOTIC TRADEOFF (REMAINDER INTEGRAL ONLY):")
+    print("In k-fold integration by parts, the oscillation integral decomposes into:")
+    print("  int_x^infty R_0(t) w(t) dt = sum_{j=1}^k (-1)^j R_j(x) w^(j-1)(x) + (-1)^k int_x^infty R_k(t) w^(k)(t) dt")
+    print("WARNING (Audit Catch): For un-tapered w(t), boundary terms w^(j-1)(x) DO NOT VANISH at t = x.")
+    print("In particular, the j=1 term -R_1(x)w(x) remains present with O(1/gamma^2) damping.")
+    print("E_k = C_crit^(k) * (k+1)! bounds ONLY the k-th remainder integral (or a C^k-tapered weight where w^(j-1)(x) = 0).")
+    print("\nEffective Coupling Constant for the k-th Remainder Integral: E_k = C_crit^(k) * (k+1)!")
     print(f"{'k':>3} | {'C_crit^(k)':>20} | {'(k+1)!':>12} | {'Effective Constant E_k':>25}")
     print("-" * 68)
 
@@ -118,11 +119,7 @@ def main():
         e_k = c_vals[k - 1] * fact
         print(f"  k = {k:2d}: E_{k} = {float(e_k):.6f}")
 
-    print("\nNOTICE: Does E_k increase or decrease with k?")
-    ratio_1_2 = (c_vals[1] * mp.factorial(3)) / (c_vals[0] * mp.factorial(2))
-    print(f"  Ratio E_2 / E_1 = {float(ratio_1_2):.4f}")
-    ratio_2_3 = (c_vals[2] * mp.factorial(4)) / (c_vals[1] * mp.factorial(3))
-    print(f"  Ratio E_3 / E_2 = {float(ratio_2_3):.4f}")
+    print("\nNOTICE: E_k decreases with k for the remainder integral, but boundary terms must be eliminated via smooth tapering.")
 
 if __name__ == "__main__":
     main()

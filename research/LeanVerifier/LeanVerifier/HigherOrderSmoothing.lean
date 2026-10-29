@@ -109,3 +109,69 @@ theorem asymptotic_drift_domination (s L C_tail c_drift : ℝ)
     exact (div_lt_iff₀ hL).mpr (by linarith)
   calc C_tail / (s * L * L) = (C_tail / L) / (s * L) := by ring
        _ < c_drift / (s * L) := div_lt_div_of_pos_right h1 hsL
+
+/-- Two-step integration by parts algebraic identity:
+    If `I₀ = B₁ - I₁` and `I₁ = B₂ - I₂`, then `I₀ = B₁ - B₂ + I₂`. -/
+theorem ibp_two_step_identity (I0 I1 I2 B1 B2 : F)
+    (h1 : I0 = B1 - I1)
+    (h2 : I1 = B2 - I2) :
+    I0 = B1 - B2 + I2 := by
+  subst h1 h2
+  ring
+
+/-- Three-step integration by parts algebraic identity:
+    If `I₀ = B₁ - I₁`, `I₁ = B₂ - I₂`, and `I₂ = B₃ - I₃`,
+    then `I₀ = B₁ - B₂ + B₃ - I₃`. -/
+theorem ibp_three_step_identity (I0 I1 I2 I3 B1 B2 B3 : F)
+    (h1 : I0 = B1 - I1)
+    (h2 : I1 = B2 - I2)
+    (h3 : I2 = B3 - I3) :
+    I0 = B1 - B2 + B3 - I3 := by
+  subst h1 h2 h3
+  ring
+
+/-- Two-step boundary evaluation expansion:
+    Given boundary evaluation brackets `B₁ = R₁_b * w_b - R₁_a * w_a`
+    and `B₂ = R₂_b * w'_b - R₂_a * w'_a`, the total boundary term `B₁ - B₂`
+    equals the upper endpoint contribution minus the lower endpoint contribution:
+    `(R₁_b * w_b - R₂_b * w'_b) - (R₁_a * w_a - R₂_a * w'_a)`. -/
+theorem boundary_eval_two_step_expansion (R1_a R1_b R2_a R2_b w_a w_b w'_a w'_b : F) :
+    (R1_b * w_b - R1_a * w_a) - (R2_b * w'_b - R2_a * w'_a) =
+    (R1_b * w_b - R2_b * w'_b) - (R1_a * w_a - R2_a * w'_a) := by
+  ring
+
+/-- Lower endpoint boundary term vanishing theorem:
+    Under C^2 smooth tapering, the weight function and its first derivative vanish
+    at the lower boundary: `w_a = 0` and `w'_a = 0`.
+    Consequently, the lower endpoint boundary contribution `- (R₁_a * w_a - R₂_a * w'_a)`
+    is identically zero regardless of the zero sum values `R₁_a` and `R₂_a`. -/
+theorem tapered_lower_boundary_vanishes (R1_a R2_a w_a w'_a : F)
+    (hw : w_a = 0)
+    (hw' : w'_a = 0) :
+    - (R1_a * w_a - R2_a * w'_a) = 0 := by
+  rw [hw, hw']
+  ring
+
+/-- The un-tapered boundary obstruction theorem:
+    If an un-tapered step weight has `w_a ≠ 0` and `R₁_a ≠ 0`, the first boundary term
+    `- R₁_a * w_a` is strictly non-zero and cannot be eliminated by higher derivatives. -/
+theorem untapered_boundary_obstruction (R1_a w_a : ℝ)
+    (hR : R1_a ≠ 0)
+    (hw : w_a ≠ 0) :
+    - (R1_a * w_a) ≠ 0 := by
+  have h_prod : R1_a * w_a ≠ 0 := mul_ne_zero hR hw
+  exact neg_ne_zero.mpr h_prod
+
+/-- Tapered kernel pure remainder identity:
+    If upper boundary terms vanish (e.g. as b → ∞) and lower boundary terms vanish
+    via smooth tapering (`B₁ = 0`, `B₂ = 0`), then the original integral `I₀`
+    equals the pure remainder integral `I₂` without any lower endpoint boundary corruption. -/
+theorem tapered_pure_remainder_identity (I0 I1 I2 B1 B2 : F)
+    (h1 : I0 = B1 - I1)
+    (h2 : I1 = B2 - I2)
+    (hB1 : B1 = 0)
+    (hB2 : B2 = 0) :
+    I0 = I2 := by
+  subst h1 h2 hB1 hB2
+  ring
+
