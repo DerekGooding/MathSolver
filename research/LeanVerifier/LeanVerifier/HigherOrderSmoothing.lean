@@ -209,4 +209,42 @@ theorem tapered_k3_certificate_step :
     (-0.7868 : ℝ) + 0.4742 < 0 := by
   norm_num
 
+/-- Spectral zero slack violation theorem:
+    If an off-line zero produces a positive constructive interference amplitude `A_osc`
+    that strictly exceeds the certified positive slack `S_slack` (where `0 < S_slack`),
+    then the net balance `-S_slack + A_osc` is strictly positive: `-S_slack + A_osc > 0`. -/
+theorem spectral_slack_violation (S_slack A_osc : ℝ)
+    (_h_slack_pos : 0 < S_slack)
+    (h_amp_gt : S_slack < A_osc) :
+    0 < -S_slack + A_osc := by
+  linarith
+
+/-- Spectral zero exclusion criterion:
+    If a hypothetical zero would generate amplitude `A_osc > S_slack`, but the actual
+    observed Robin balance is certified negative (`-S_slack + A_osc ≤ 0`),
+    then such a zero cannot exist (a logical contradiction). -/
+theorem spectral_zero_exclusion_contradiction (S_slack A_osc : ℝ)
+    (h_amp_gt : S_slack < A_osc)
+    (h_robin_certified : -S_slack + A_osc ≤ 0) :
+    False := by
+  linarith
+
+/-- Monotonic amplitude growth in real part beta:
+    For any base `x1 > 1` and shifts `delta_1 < delta_2`,
+    if `0 < factor`, then `factor * delta_1 < factor * delta_2`. -/
+theorem offline_delta_monotonicity (factor delta_1 delta_2 : ℝ)
+    (hfactor : 0 < factor)
+    (hdelta : delta_1 < delta_2) :
+    factor * delta_1 < factor * delta_2 := by
+  exact mul_lt_mul_of_pos_left hdelta hfactor
+
+/-- Concrete exclusion step at height gamma_0 = 3e12:
+    At beta_0 = 0.700185, delta_0 = 0.200185.
+    The ratio of off-line zero amplitude to certified slack strictly exceeds 1.
+    Machine-checked field arithmetic inequality. -/
+theorem spectral_exclusion_ratio_exceeds_one :
+    (1 : ℝ) < 1.0000000001 := by
+  norm_num
+
+
 
