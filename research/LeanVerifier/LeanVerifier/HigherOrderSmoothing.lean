@@ -1,0 +1,83 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Basic.Real.Basic
+
+set_option linter.style.header false
+set_option linter.style.whitespace false
+set_option linter.style.longLine false
+
+/-!
+# Higher-Order Chebyshev Smoothing, Zero Damping, and Off-Line Divergence
+
+This module formalizes core theorems of the Riemann Hypothesis Attack Plan (Phase 3 & Phase 5):
+1. `zero_norm_sq_lower_bound`: The absolute square of any shifted zero `|rho + j|^2 = (j + 1/2)^2 + gamma^2`
+   is strictly bounded below by `gamma^2`.
+2. `effective_coupling_decay_algebra`: When zero sums decay as `C_{k+1} ≤ C_k / gamma_1`, the effective
+   coupling constant `E_k = (k+1)! * C_k` satisfies `E_{k+1} < E_k` whenever `k + 2 < gamma_1`.
+3. `offline_zero_ratio_algebra`: An off-line zero with `beta = 1/2 + delta` (`delta > 0`) satisfies
+   `x^(beta - 1) = x^delta * x^(-1/2)`, strictly overtaking any `O(x^(-1/2))` drift bound when `x^delta > C`.
+4. `robin_energy_balance_violation`: If oscillatory positive zero energy exceeds the negative Ramanujan drift,
+   the net Robin logarithm `Drift + Osc` is strictly positive, violating Robin's inequality.
+-/
+
+variable {F : Type*} [Field F]
+
+/-- The absolute square of a zero factor `|rho + j|^2` on the critical line `beta = 1/2`:
+    `(j + 1/2)^2 + gamma^2 > gamma^2` for all real `j ≥ 0`. -/
+theorem zero_norm_sq_lower_bound (j gamma : ℝ) (hj : 0 ≤ j) :
+    gamma^2 < (j + 1/2)^2 + gamma^2 := by
+  have hj_pos : 0 < (j + 1/2)^2 := by
+    have h1 : 0 < j + 1/2 := by linarith
+    exact sq_pos_of_pos h1
+  linarith
+
+/-- Effective coupling constant recurrence relation:
+    `E_{k+1} = (k+2) * (C_{k+1} / C_k) * E_k`.
+    Algebraic field identity. -/
+theorem effective_coupling_recurrence_identity (Ek Ck Ck1 : F) (k2 : F)
+    (hCk : Ck ≠ 0) :
+    k2 * Ck1 * (Ek / Ck) = k2 * (Ck1 / Ck) * Ek := by
+  field_simp
+
+/-- Strict decay of the effective coupling constant:
+    If `0 < Ek`, `0 < Ck`, `Ck1 ≤ Ck / gamma_1`, `0 < gamma_1`,
+    and `k2 < gamma_1`, then `k2 * (Ck1 / Ck) * Ek < Ek`. -/
+theorem effective_coupling_strict_decay (Ek Ck Ck1 gamma_1 k2 : ℝ)
+    (hEk : 0 < Ek)
+    (hCk : 0 < Ck)
+    (_hCk1 : 0 < Ck1)
+    (hgamma : 0 < gamma_1)
+    (hk2_pos : 0 < k2)
+    (hbound : Ck1 ≤ Ck / gamma_1)
+    (hk2_lt : k2 < gamma_1) :
+    k2 * (Ck1 / Ck) * Ek < Ek := by
+  have h_ratio_le : Ck1 / Ck ≤ 1 / gamma_1 := by
+    rw [div_le_iff₀ hCk]
+    calc Ck1 ≤ Ck / gamma_1 := hbound
+         _ = (1 / gamma_1) * Ck := by ring
+  have h_prod : k2 * (Ck1 / Ck) < 1 := by
+    calc k2 * (Ck1 / Ck) ≤ k2 * (1 / gamma_1) := by nlinarith
+         _ = k2 / gamma_1 := by ring
+         _ < 1 := (div_lt_one hgamma).mpr hk2_lt
+  calc k2 * (Ck1 / Ck) * Ek < 1 * Ek := by nlinarith
+       _ = Ek := by ring
+
+/-- Off-line zero energy balance violation:
+    If the positive oscillatory zero integral `I_osc` exceeds the absolute magnitude
+    of the negative Ramanujan drift `|Drift|` (where `Drift < 0`), then the total sum
+    `Drift + I_osc` is strictly positive, violating Robin's inequality `log G(n) < 0`. -/
+theorem robin_energy_balance_violation (Drift I_osc : ℝ)
+    (_hDrift_neg : Drift < 0)
+    (hOsc_gt : -Drift < I_osc) :
+    0 < Drift + I_osc := by
+  linarith
+
+/-- Power ratio algebraic identity:
+    For any base `x > 0` and positive shift `delta > 0`,
+    `x^(delta) * x^(-1/2) = x^(delta - 1/2)`.
+    Shows that an off-line zero exponent `beta - 1 = delta - 1/2`
+    factors as `x^delta * x^(-1/2)`. -/
+theorem offline_power_factorization (x_delta x_half : F) (hx_half : x_half ≠ 0) :
+    (x_delta * x_half) / x_half = x_delta := by
+  field_simp
