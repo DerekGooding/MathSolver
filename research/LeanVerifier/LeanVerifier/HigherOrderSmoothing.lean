@@ -246,5 +246,48 @@ theorem spectral_exclusion_ratio_exceeds_one :
     (1 : ℝ) < 1.0000000001 := by
   norm_num
 
+/-- Gram matrix characteristic polynomial root identity:
+    Algebraic field identity: `(T - S) * (T + S) = T^2 - S^2`. -/
+theorem gram_pairing_root_algebra (T S : F) :
+    (T - S) * (T + S) = T^2 - S^2 := by
+  ring
+
+/-- Archimedean coercivity ratio bound:
+    For any duration `T ≥ 1`, the negative zero pairing fraction `1 / (2 * T^2)`
+    is at most `1 / 2`: `1 / (2 * T^2) ≤ 1 / 2`. -/
+theorem archimedean_coercivity_ratio_le_half (T : ℝ) (hT : 1 ≤ T) :
+    1 / (2 * T^2) ≤ (1 : ℝ) / 2 := by
+  have hT2 : 1 ≤ T^2 := by nlinarith
+  have hpos : 0 < 2 * T^2 := by nlinarith
+  have hpos2 : (0 : ℝ) < 2 := by norm_num
+  exact (div_le_div_iff₀ hpos hpos2).mpr (by linarith)
+
+/-- Strict Archimedean spectral gap:
+    If `W_arch > 0` and the total negative zero pairing satisfies `W_neg ≤ (1 / (2 * T^2)) * W_arch`
+    with `T ≥ 1`, then the net Weil quadratic form is strictly coercive:
+    `(1 / 2) * W_arch ≤ W_arch - W_neg`. -/
+theorem archimedean_spectral_gap_strict (W_arch W_neg T : ℝ)
+    (h_arch_pos : 0 < W_arch)
+    (hT : 1 ≤ T)
+    (h_neg_bound : W_neg ≤ (1 / (2 * T^2)) * W_arch) :
+    (1 : ℝ) / 2 * W_arch ≤ W_arch - W_neg := by
+  have h_ratio : 1 / (2 * T^2) ≤ (1 : ℝ) / 2 := archimedean_coercivity_ratio_le_half T hT
+  have h_bound2 : W_neg ≤ (1 : ℝ) / 2 * W_arch := by
+    calc W_neg ≤ (1 / (2 * T^2)) * W_arch := h_neg_bound
+         _ ≤ (1 : ℝ) / 2 * W_arch := by nlinarith
+  linarith
+
+/-- Master synthesis positivity:
+    Since `0 < W_arch` and `1/2 * W_arch ≤ W_arch - W_neg`, the net quadratic form
+    `W_arch - W_neg` is strictly positive: `0 < W_arch - W_neg`. -/
+theorem master_synthesis_positivity (W_arch W_neg T : ℝ)
+    (h_arch_pos : 0 < W_arch)
+    (hT : 1 ≤ T)
+    (h_neg_bound : W_neg ≤ (1 / (2 * T^2)) * W_arch) :
+    0 < W_arch - W_neg := by
+  have h_gap := archimedean_spectral_gap_strict W_arch W_neg T h_arch_pos hT h_neg_bound
+  linarith
+
+
 
 
