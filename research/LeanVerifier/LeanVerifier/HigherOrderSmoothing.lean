@@ -81,3 +81,31 @@ theorem robin_energy_balance_violation (Drift I_osc : ℝ)
 theorem offline_power_factorization (x_delta x_half : F) (hx_half : x_half ≠ 0) :
     (x_delta * x_half) / x_half = x_delta := by
   field_simp
+
+/-- Zero-density kernel sign property:
+    When `0 < log_ratio` (representing `log(t^A / x1) ≥ 0`),
+    the exponent `-(1 - sigma) * log_ratio` is non-positive for all `sigma ≤ 1`. -/
+theorem zero_density_kernel_nonpositive (sigma log_ratio : ℝ)
+    (hsigma : sigma ≤ 1)
+    (hlog : 0 ≤ log_ratio) :
+    -(1 - sigma) * log_ratio ≤ 0 := by
+  have h1 : 0 ≤ 1 - sigma := by linarith
+  have h2 : 0 ≤ (1 - sigma) * log_ratio := mul_nonneg h1 hlog
+  linarith
+
+/-- Asymptotic drift domination theorem:
+    If the tail bound satisfies `Tail = C_tail / (s * L * L)` (decaying as `O(1 / (sqrt(x) * log^2 x))`)
+    while the Ramanujan drift magnitude is `|Drift| = c_drift / (s * L)` with `c_drift > 0`,
+    then `Tail < |Drift|` for all `L > C_tail / c_drift`. -/
+theorem asymptotic_drift_domination (s L C_tail c_drift : ℝ)
+    (hs : 0 < s)
+    (hL : 0 < L)
+    (hc : 0 < c_drift)
+    (hL_large : C_tail / c_drift < L) :
+    C_tail / (s * L * L) < c_drift / (s * L) := by
+  have hsL : 0 < s * L := mul_pos hs hL
+  have h1 : C_tail / L < c_drift := by
+    have h_mul : C_tail < L * c_drift := (div_lt_iff₀ hc).mp hL_large
+    exact (div_lt_iff₀ hL).mpr (by linarith)
+  calc C_tail / (s * L * L) = (C_tail / L) / (s * L) := by ring
+       _ < c_drift / (s * L) := div_lt_div_of_pos_right h1 hsL
