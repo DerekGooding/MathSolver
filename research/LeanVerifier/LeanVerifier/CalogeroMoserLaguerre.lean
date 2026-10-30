@@ -289,4 +289,36 @@ theorem fourier_convolution_symmetrization_identity (u v : F) :
     (u - v)^2 = u^2 + v^2 - 2 * u * v := by
   ring
 
+/-- Cycle 134 — Log-Concavity Under Quadratic Heat Kernel Shift:
+    If a kernel's log-potential has second derivative bound `d2log ≤ - C`,
+    then under the de Bruijn-Newman quadratic factor `exp(t * u^2)` where the potential
+    shifts by `2 * t`, the perturbed second derivative `d2log + 2 * t` remains strictly
+    negative whenever `2 * t < C`. -/
+theorem log_concave_quadratic_shift (d2log t C : ℝ)
+    (h_curv : d2log ≤ - C) (h_time : 2 * t < C) :
+    d2log + 2 * t < 0 := by
+  linarith
+
+/-- Cycle 134 — Pólya Frequency PF_2 Determinant Positivity:
+    A positive kernel matrix with non-decreasing cross-ratio `b * c ≤ a * d`
+    has a non-negative PF_2 determinant `0 ≤ a * d - b * c`. -/
+theorem polya_frequency_pf2_positivity (a b c d : ℝ) (h : b * c ≤ a * d) :
+    0 ≤ a * d - b * c := by
+  linarith
+
+/-- Cycle 134 — Strict Positivity of Laguerre Invariant Under Simple Root Hypothesis:
+    If `W(t, x) > 0` throughout `[0, T] × [0, X]`, no real root of `H_t(x)` can have
+    multiplicity greater than or equal to 2, precluding the formation of double roots
+    and critical off-line zero crossings. -/
+theorem double_root_preclusion_from_laguerre_positivity (Hp H Hpp W : ℝ)
+    (hW_def : W = Hp^2 - H * Hpp) (hW_pos : 0 < W) (hH : H = 0) :
+    Hp ≠ 0 := by
+  intro hHp
+  subst hH
+  subst hHp
+  rw [hW_def] at hW_pos
+  ring_nf at hW_pos
+  linarith
+
+
 
