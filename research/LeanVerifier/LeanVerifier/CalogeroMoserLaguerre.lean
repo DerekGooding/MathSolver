@@ -112,3 +112,44 @@ theorem curvature_polynomial_nonneg (u : ℝ) (hu : u^2 ≤ 1/4) :
   have h_term : 0 ≤ 3 - 4 * u^2 := by linarith
   have h_prod : 0 ≤ u^2 * (3 - 4 * u^2) := mul_nonneg h_sq h_term
   linarith
+
+/-- Cycle 117 — Coulomb Two-Body Action Dissipation Identity:
+    Gradient flow dissipation `grad1 * v1 + grad2 * v2 = - (v1^2 + v2^2)`
+    when `v = -grad V`. -/
+theorem coulomb_two_body_action_identity (v1 v2 g1 g2 : ℝ)
+    (h1 : v1 = -g1) (h2 : v2 = -g2) :
+    g1 * v1 + g2 * v2 = - (v1^2 + v2^2) := by
+  subst h1 h2
+  ring
+
+/-- Cycle 117 — Coulomb Three-Body Action Dissipation Identity:
+    Dissipation rate `g1 * v1 + g2 * v2 + g3 * v3 = - (v1^2 + v2^2 + v3^2)`
+    under gradient dynamics `v = -grad V`. -/
+theorem coulomb_three_body_action_identity (v1 v2 v3 g1 g2 g3 : ℝ)
+    (h1 : v1 = -g1) (h2 : v2 = -g2) (h3 : v3 = -g3) :
+    g1 * v1 + g2 * v2 + g3 * v3 = - (v1^2 + v2^2 + v3^2) := by
+  subst h1 h2 h3
+  ring
+
+/-- Cycle 118 — Gap Curvature Lower Bound Positivity:
+    For any zero gap `g > 0`, the universal two-body curvature floor `8 / g^2` is strictly positive. -/
+theorem log_concave_two_body_curvature_positivity (g : ℝ) (hg : 0 < g) :
+    0 < 8 / g^2 := by
+  positivity
+
+/-- Cycle 118 — Laguerre Invariant Strict Positivity Between Roots:
+    If `H(x) ≠ 0` and the curvature `Q(x) > 0`, then `W = (H')^2 + H^2 * Q > 0`. -/
+theorem laguerre_invariant_w_positivity (H' H Q : ℝ) (hH : H ≠ 0) (hQ : 0 < Q) :
+    0 < (H')^2 + H^2 * Q := by
+  have hH2 : 0 < H^2 := sq_pos_of_ne_zero hH
+  have hProd : 0 < H^2 * Q := mul_pos hH2 hQ
+  have hSq : 0 ≤ (H')^2 := sq_nonneg H'
+  linarith
+
+/-- Cycle 118 — Laguerre Invariant Strict Positivity At Simple Roots:
+    If `H(x) = 0` and `H'(x) ≠ 0` (simple zero), then `W = (H')^2 + H^2 * Q = (H')^2 > 0`. -/
+theorem laguerre_invariant_at_simple_root (H' H Q : ℝ) (hH : H = 0) (hH' : H' ≠ 0) :
+    0 < (H')^2 + H^2 * Q := by
+  subst hH
+  have hSq : 0 < (H')^2 := sq_pos_of_ne_zero hH'
+  linarith
