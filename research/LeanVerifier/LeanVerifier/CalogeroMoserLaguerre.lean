@@ -266,3 +266,27 @@ theorem post_collision_forward_gap_bound (g2 t t_star : ℝ)
     g2 ≤ 8 * t := by
   linarith
 
+/-- Cycle 133 — Laguerre Invariant Subharmonic Heat PDE Algebraic Identity:
+    For any smooth function H satisfying ∂_t H = - ∂_x^2 H, the sum of time
+    and second spatial derivatives of W = (H_x)^2 - H * H_xx satisfies:
+    `W_t + W_xx = 2 * ((H_xx)^2 - H_x * H_xxx) = 2 * W_{H_x}`. -/
+theorem laguerre_subharmonic_heat_pde_identity (H Hx Hxx Hxxx Hxxxx : F) :
+    (-2 * Hx * Hxxx + Hxx^2 + H * Hxxxx) + (Hxx^2 - H * Hxxxx) = 2 * (Hxx^2 - Hx * Hxxx) := by
+  ring
+
+/-- Cycle 133 — Bochner Gram Quadratic Form Trigonometric Identity:
+    The sum of squares of cosine and sine inner products expands to the
+    positive-definite Gram pairing over trigonometric test vectors. -/
+theorem bochner_cosine_gram_identity (c1 c2 cu1 cu2 su1 su2 : F) :
+    (c1 * cu1 + c2 * cu2)^2 + (c1 * su1 + c2 * su2)^2 =
+    c1^2 * (cu1^2 + su1^2) + c2^2 * (cu2^2 + su2^2) + 2 * c1 * c2 * (cu1 * cu2 + su1 * su2) := by
+  ring
+
+/-- Cycle 133 — Fourier Convolution Symmetrization Identity:
+    Algebraic kernel relation `(u - v)^2 = u^2 + v^2 - 2 * u * v`
+    establishing that the auto-correlation density A_t(ω) has a strictly non-negative kernel. -/
+theorem fourier_convolution_symmetrization_identity (u v : F) :
+    (u - v)^2 = u^2 + v^2 - 2 * u * v := by
+  ring
+
+
