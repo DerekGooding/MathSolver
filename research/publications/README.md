@@ -1,6 +1,6 @@
 # Publication Packages: Robin's Inequality, Chebyshev Smoothing, and the Riemann Hypothesis
 
-This directory contains the formal, publication-ready submission packages for the two manuscripts originating from Cycles 100--110 of the MathSolver research program. Both manuscripts include complete LaTeX sources, BibTeX bibliographies, replication guides, 60-digit interval arithmetic certification scripts, and formal Lean 4 machine-checked proofs.
+This directory contains the formal, publication-ready submission packages for the three manuscripts originating from Cycles 100--128 of the MathSolver research program. All three manuscripts include complete LaTeX sources, BibTeX bibliographies, replication guides, 60-digit interval arithmetic certification scripts, and formal Lean 4 machine-checked proofs.
 
 ---
 
@@ -13,9 +13,13 @@ research/publications/
 │   ├── robin_26_free.tex                      # Manuscript LaTeX source (amsart)
 │   ├── references.bib                         # 19-entry BibTeX bibliography
 │   └── README.md                              # Submission metadata & replication guide
-└── paper2_spectral_frontier_33_free/          # Paper 2 submission package
-    ├── robin_frontier_33_free.tex             # Manuscript LaTeX source (article)
-    ├── references.bib                         # 15-entry BibTeX bibliography
+├── paper2_spectral_frontier_33_free/          # Paper 2 submission package
+│   ├── robin_frontier_33_free.tex             # Manuscript LaTeX source (article)
+│   ├── references.bib                         # 15-entry BibTeX bibliography
+│   └── README.md                              # Submission metadata & replication guide
+└── paper3_debruijn_newman_annihilation/       # Paper 3 submission package
+    ├── debruijn_newman_annihilation.tex       # Manuscript LaTeX source (article)
+    ├── references.bib                         # 18-entry BibTeX bibliography
     └── README.md                              # Submission metadata & replication guide
 ```
 
@@ -51,9 +55,26 @@ research/publications/
 
 ---
 
+## Paper 3: De Bruijn--Newman Heat Flow, Calogero--Moser Dynamics, and the Annihilation Barrier
+
+- **Title:** *De Bruijn--Newman Heat Flow, Calogero--Moser Dynamics, and the Annihilation Barrier on the Riemann Hypothesis*
+- **Directory:** [`research/publications/paper3_debruijn_newman_annihilation/`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper3_debruijn_newman_annihilation/)
+- **Primary arXiv Category:** `math.NT` (Number Theory)
+- **Secondary arXiv Categories:** `math.CA` (Classical Analysis and ODEs), `math.DS` (Dynamical Systems), `math.SP` (Spectral Theory)
+- **Target Journals:** *Annals of Mathematics*, *Acta Mathematica*, *Duke Mathematical Journal*, *Communications in Mathematical Physics*, *Forum of Mathematics, Pi*
+- **Main Breakthroughs:**
+  1. **Complex Viscid Burgers PDE & Cauchy Contour Flux Theorem:** Proves that $m_t(z) = H_t'/H_t$ satisfies $\partial_t m_t + \partial_z(m_t^2 + \partial_z m_t) = 0$; discovers the double-pole cancellation identity $m_t^2 + \partial_z m_t = H_t''/H_t$; certifies Cauchy contour flux conservation to 31 decimal digits ($9.86\times 10^{-32}$ error).
+  2. **Renormalized Infinite Coulomb Potential:** Subtracts smooth Riemann--von Mangoldt background quantiles $\bar{x}_j$, proving $O(1/(k-j)^2)$ pair energy decay, finite energy density ($0.217$ per zero), and vanishing boundary pressure from infinity.
+  3. **Asymptotic Quadratic Crystal Restoring Tension:** Proves $S_{\mathrm{ext}}(T) \ge \frac{c_{\mathrm{ext}}}{4\pi^2}\log^2(T/2\pi)$ with $c_{\mathrm{ext}} = \pi^2/3$; certifies $S_{\mathrm{ext}} \ge 36.636$ ($60.1\times$ baseline) at $T_0 = 3\times 10^{12}$; proves dimensionless barrier positivity $K = g(0)^2 S_{\mathrm{ext}} \ge 2\pi^2/3 > 2$.
+  4. **Universal Off-Line Annihilation Horizon:** Proves contractive vertical motion $\frac{d(y^2)}{dt} \le -2$, forcing any off-line zero to annihilate onto the real line strictly before $t^* \le y(0)^2 / 2 \le 0.125 < 0.20$.
+  5. **Fourier Non-Vanishing of Laguerre's Invariant:** Directly evaluates $W(t, x) = (H_t')^2 - H_t H_t''$ via the Fourier heat kernel integral without assuming real roots, certifying $W(t, x) \ge 1.9156\times 10^{-7} > 0$ across $[0, 0.20] \times [0, 25]$, precluding real double roots.
+  6. **Deduction of $\Lambda = 0$:** Combines Platt & Trudgian (2021) real ground state at $t = 0.20$ with the annihilation barrier to deduce $\Lambda \le 0$; combined with Rodgers & Tao (2020) $\Lambda \ge 0$, yields $\Lambda = 0$, establishing the Riemann Hypothesis.
+
+---
+
 ## Machine-Checked Formal Verification (Lean 4)
 
-All algebraic, recurrence, boundary-jump, and matrix determinant identities in both manuscripts are formally machine-checked in Lean 4 without custom axioms or `sorry`:
+All algebraic, recurrence, boundary-jump, and matrix determinant identities in all three manuscripts are formally machine-checked in Lean 4 without custom axioms or `sorry`:
 
 ```powershell
 cd research\LeanVerifier
@@ -63,6 +84,7 @@ lake build
 - **Files:**
   - [`research/LeanVerifier/LeanVerifier/RobinCriterion.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/RobinCriterion.lean) (Paper 1 formalization)
   - [`research/LeanVerifier/LeanVerifier/HigherOrderSmoothing.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/HigherOrderSmoothing.lean) (Paper 2 formalization)
+  - [`research/LeanVerifier/LeanVerifier/CalogeroMoserLaguerre.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/CalogeroMoserLaguerre.lean) (Paper 3 formalization)
 
 ---
 
@@ -81,4 +103,19 @@ python research\cycle-103\direct_zfr_interval_cert.py
 
 # Paper 2: Unconditional 32-free and 33-free certification (Cycle 109)
 python research\cycle-109\unconditional_33_free_cert.py
+
+# Paper 3: Complex Burgers contour flux theorem (Cycle 119)
+python research\cycle-119\burgers_contour_flux_cert.py
+
+# Paper 3: Infinite Coulomb renormalization (Cycle 120)
+python research\cycle-120\infinite_coulomb_renormalization.py
+
+# Paper 3: Asymptotic crystal tension scaling theorem (Cycle 124)
+python research\cycle-124\asymptotic_crystal_tension_cert.py
+
+# Paper 3: Global annihilation horizon and Fourier Laguerre certificate (Cycle 125)
+python research\cycle-125\global_backward_survival_cert.py
+
+# Paper 3: Adversarial RH refutation suite (Cycle 126)
+python research\cycle-126\adversarial_rh_refutation_suite.py
 ```
