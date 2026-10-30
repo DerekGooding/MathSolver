@@ -210,8 +210,8 @@ theorem dimensionless_tension_floor_positivity (c k : ℝ) (h : 1 < c * k^2 / 2)
     1 - c * k^2 / 2 < 0 := by
   linarith
 
-/-- Cycle 125 — Universal Off-Line Zero Annihilation Horizon:
-    For any zero in the critical strip `y ≤ 1/2`, its annihilation time
+/-- Cycle 125 — Universal Off-Line Zero Annihilation Horizon (Riemann Coordinates):
+    For any zero in the critical strip `y ≤ 1/2`, its Riemann annihilation time
     `t* ≤ y^2 / 2` is strictly bounded by `1/8 = 0.125`. -/
 theorem offline_zero_annihilation_horizon_bound (y : ℝ) (hy : 0 ≤ y) (hy_bound : y ≤ 1/2) :
     y^2 / 2 ≤ 1/8 := by
@@ -223,3 +223,46 @@ theorem offline_zero_annihilation_horizon_bound (y : ℝ) (hy : 0 ≤ y) (hy_bou
 theorem annihilation_time_strictly_less_than_pt_height :
     (1/8 : ℝ) < 1/5 := by
   norm_num
+
+/-- Cycle 131 — De Bruijn-Newman to Riemann Time Scaling Identity:
+    Under coordinate doubling `z_dBN = 2 * z_Riemann`, the quadratic time scales by 4:
+    `(2 * y)^2 / 2 = 4 * (y^2 / 2)`. -/
+theorem dbn_riemann_time_scaling_identity (y : ℝ) :
+    (2 * y)^2 / 2 = 4 * (y^2 / 2) := by
+  ring
+
+/-- Cycle 131 — Crystal-Accelerated Vertical Contraction Positivity:
+    The presence of a non-empty real-zero crystal `S_real > 0` strictly accelerates
+    the downward contraction beyond de Bruijn's isolated rate of -2:
+    `-2 - 4 * y^2 * S_real < -2` for all `y ≠ 0`. -/
+theorem crystal_accelerated_vertical_contraction (y S_real : ℝ) (hy : y ≠ 0) (hS : 0 < S_real) :
+    -2 - 4 * y^2 * S_real < -2 := by
+  have hy2 : 0 < y^2 := sq_pos_of_ne_zero hy
+  have hprod : 0 < 4 * y^2 * S_real := by positivity
+  linarith
+
+/-- Cycle 131 — Partial Fraction Step Identity for Digamma Crystal Tension:
+    For any non-zero lattice index `m ≠ 0`, gap ratio `α ≠ 0`, and sum `m + α ≠ 0`:
+    `1 / (m * (m + α)) = (1 / α) * (1 / m - 1 / (m + α))`. -/
+theorem partial_fraction_lattice_step_identity (m α : ℝ)
+    (hm : m ≠ 0) (hα : α ≠ 0) (hmα : m + α ≠ 0) :
+    1 / (m * (m + α)) = (1 / α) * (1 / m - 1 / (m + α)) := by
+  field_simp
+  ring
+
+/-- Cycle 131 — Exact Stationary Equilibrium Drift for Uniform Lattice:
+    When the dimensionless tension `K = 2` (corresponding to uniform spacing α = 1),
+    the backward gap drift `-8 + 4 * K` vanishes identically. -/
+theorem stationary_wigner_equilibrium_drift (K : ℝ) (hK : K = 2) :
+    -8 + 4 * K = 0 := by
+  subst hK
+  norm_num
+
+/-- Cycle 131 — Post-Collision Forward Gap Growth Upper Bound:
+    If a double root is formed at `t* ≥ 0` and expands with rate `d(g^2)/dt ≤ 8`,
+    then at any time `t ≥ t*`, `g^2 ≤ 8 * (t - t*) ≤ 8 * t`. -/
+theorem post_collision_forward_gap_bound (g2 t t_star : ℝ)
+    (ht : 0 ≤ t_star) (h_bound : g2 ≤ 8 * (t - t_star)) :
+    g2 ≤ 8 * t := by
+  linarith
+
