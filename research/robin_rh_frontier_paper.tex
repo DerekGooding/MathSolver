@@ -14,7 +14,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{Chebyshev Smoothing, Colossally Abundant Energy Horizons,\\and Exact Spectral Obstructions in Robin's and Weil's Criteria}}
+\title{\textbf{Chebyshev Smoothing, Unconditional $33$-Free Integers,\\and Exact Spectral Obstructions in Robin's and Weil's Criteria}}
 \author{Antigravity Research Group}
 \date{October 2026}
 
@@ -22,13 +22,11 @@
 \maketitle
 
 \begin{abstract}
-We present a rigorous analytical, interval-arithmetic, and machine-verified study of Robin's inequality $\sigma(n) < e^\gamma n \log\log n$, its unconditional extension to $33$-free integers and $10^{93}$ Colossally Abundant horizons, and its spectral duality with Weil's explicit quadratic form. First, building on boundary-jump cancellation and first-order Chebyshev smoothing ($\psi_1(t) = \int_0^t \psi(u)\,du$), we replace external tabular tail bounds with a self-contained interval-arithmetic double-integral enclosure over the Mossinghoff--Trudgian zero-free region ($R = 5.56663$) above the Platt--Trudgian verification height $T_0 = 3\times 10^{12}$. This establishes positive slack at $x_1 = 10^{17}$ ($> 5.66\times 10^{-11}$) and $x_1 = 10^{18}$ ($> 1.01\times 10^{-11}$), unconditionally certifying Robin's inequality for all Colossally Abundant numbers with $x_1 \le 10^{18}$ and proving Robin's inequality unconditionally for all \textbf{$32$-free and $33$-free integers $n > 5040$}.
+We present a rigorous analytical, interval-arithmetic, and machine-verified study of Robin's inequality $\sigma(n) < e^\gamma n \log\log n$, its unconditional extension to $33$-free integers, and its spectral duality with Weil's explicit quadratic form. First, building on boundary-jump cancellation and first-order Chebyshev smoothing ($\psi_1(t) = \int_0^t \psi(u)\,du$), we replace external tabular tail bounds with a self-contained interval-arithmetic double-integral enclosure over the Mossinghoff--Trudgian zero-free region ($R = 5.56663$) above the Platt--Trudgian verification height $T_0 = 3\times 10^{12}$. Accounting explicitly for off-line zeros up to $\beta(\gamma) = 1 - 1/(R\log|\gamma|)$, this yields $T_{\mathrm{tail}}(10^{17}) \le 6.8290\times 10^{-12}$ and $T_{\mathrm{tail}}(10^{18}) \le 6.5325\times 10^{-12}$, certifying Robin's inequality pointwise for all Colossally Abundant numbers with largest prime factor $x_1 \le 10^{18}$ (with nominal $k=1$ drift crossover at $x_1^* \approx 9.70\times 10^{18}$) and proving Robin's inequality unconditionally for all \textbf{$32$-free and $33$-free integers $n > 5040$}. Sensitivity analysis confirms that the $10^{18}$ pointwise certificate and $33$-free theorem remain valid even under a $+100\%$ degradation of the zero-free constant ($R = 11.133$) or a $-40\%$ reduction of the verification height ($T_0 = 1.8\times 10^{12}$).
 
-Second, we investigate higher-order Chebyshev primitives $\psi_k(t)$ ($k \ge 2$). We prove that while un-tapered step weights retain an un-smoothed boundary term $-R_1(x_1)w(x_1)$, Fubini endpoint averaging over a smooth Beta density $\mu_k(x_1)$ eliminates all boundary and transition terms identically. Combining Fubini averaging with the Gallagher--Plancherel $L^2$ mean-value inequality suppresses the quadratic boundary-jump remainder from $3.1\times 10^{-25}$ down to $1.43\times 10^{-58}$ ($k=3$) and $1.00\times 10^{-83}$ ($k=4$), certifying the Ces\`aro-averaged Robin functional unconditionally up to \textbf{$X = 10^{69.3}$} ($k=3$) and \textbf{$X = 10^{93}$} ($k=4$) with zero reliance on B\"uthe's bound above $10^{19}$.
+Second, we investigate higher-order Chebyshev primitives $\psi_k(t)$ ($k \ge 2$). We prove that while un-tapered step weights retain a non-vanishing lower-endpoint boundary term $-R_1(x_1)w(x_1)$, Fubini endpoint averaging over a symmetric Beta density $\mu_k(x_1)$ eliminates the linear transition integral $I_{\mathrm{trans}}$ identically and satisfies the exact Rodrigues--Legendre derivative norm identity $\|h_k^{(k)}\|_{L^1([0,1])} = \frac{(2k-1)!}{2(k-1)!} \int_{-1}^1 |P_{k-1}(x)|\,dx$. However, we identify two analytical obstructions that prevent higher-order endpoint averaging from extending pointwise Robin bounds beyond the classical $x_1 \lesssim T_0^2$ horizon: (i) the quadratic boundary-jump remainder $\mathcal{R}_{\mathrm{nonlin}}(x_1) \propto \Delta(x_1)^2 \ge 0$ has a non-oscillatory diagonal ($\rho_1 = \rho_2$) that is not damped by $\gamma^{-k}$ under linear endpoint averaging, and (ii) passing from a window average back to pointwise $\log G(n_\varepsilon)$ incurs an un-smoothing oscillation penalty of order $\tau x_1^{\beta - 1}/\log x_1$.
 
-Third, we prove the \emph{Asymptotic RH Bridge Theorem}: by Rodrigues' formula for Legendre polynomials, the exact $L^1$ norm of the $k$-th mollifier derivative is $\|h_k^{(k)}\|_{L^1} = \frac{(2k-1)!}{2(k-1)!} \int_{-1}^1 |P_{k-1}(x)|\,dx$. At finite $T_0 = 3\times 10^{12}$, each derivative order extends the unconditional horizon by exactly $\Delta\log_{10}(X_{\max}) \sim 2\log_{10}(T_0) \approx 24.95$ orders of magnitude. By the Denjoy--Carleman theorem on quasi-analytic classes, factorial derivative growth prevents sending $k \to \infty$ on a fixed window width, establishing that macroscopic Robin closure across all $X \ge 10^{18}$ is mathematically equivalent to the microscopic spectral zero-freeness of $\zeta(s)$ as $T_0 \to \infty$.
-
-Fourth, in the dual spectral problem for Weil's quadratic form on $L^2([0, T])$, we derive the exact closed-form generalized eigenvalues of the $2\times 2$ Gram pairing of an off-line zero quartet $\rho = 1/2 \pm \delta_0 \pm i\gamma_0$: $\lambda_{\pm} = T \pm \sinh(\delta_0 T)/\delta_0$. This identity proves that while on-line zeros ($\delta_0 \to 0^+$) are strictly non-negative ($\lambda_{\min} = 0$), any off-line zero ($\delta_0 > 0$) produces a negative eigenvalue $\lambda_{\min} \sim -e^{\delta_0 T}/(2\delta_0)$ that grows exponentially in $T$. All 37 algebraic, boundary, and eigenvalue identities are formally verified in Lean 4 without axioms or \texttt{sorry}.
+Third, in the dual spectral problem for Weil's quadratic form on $L^2([0, T])$, we derive the exact closed-form generalized eigenvalues of the $2\times 2$ Gram pairing of an off-line zero quartet $\rho = 1/2 \pm \delta_0 \pm i\gamma_0$: $\lambda_{\pm} = T \pm \sinh(\delta_0 T)/\delta_0$. This identity proves that while on-line zeros ($\delta_0 \to 0^+$) are strictly non-negative ($\lambda_{\min} = 0$), any off-line zero ($\delta_0 > 0$) produces a negative eigenvalue $\lambda_{\min} \sim -e^{\delta_0 T}/(2\delta_0)$ that grows exponentially in $T$. All algebraic, boundary, and matrix determinant identities are formally verified in Lean 4.
 \end{abstract}
 
 \section{Introduction and Summary of Results}
@@ -41,15 +39,14 @@ By Proposition 1 of Robin \cite{robin1984} and Akbary--Friggstad \cite{akbary200
 
 In our companion work \cite{antigravity2026a}, we established the \emph{Boundary-Jump Cancellation Principle} and applied first-order Chebyshev smoothing $\psi_1(t) = \int_0^t \psi(u)\,du$ at the primorial pivot $p_N = 29\,996\,208\,012\,611$ to prove Robin's inequality unconditionally for all $26$-free integers and for all Colossally Abundant numbers with largest prime factor $x_1 \le 10^{17}$.
 
-In this paper, we extend both the unconditional computational horizon and the theoretical understanding of the analytical barriers separating explicit Chebyshev smoothing from a full resolution of the Riemann Hypothesis:
+In this paper, we extend the unconditional pointwise horizon to $x_1 \le 10^{18}$ (unlocking $32$-free and $33$-free integers) and rigorously characterize the analytical and spectral obstructions governing higher-order Chebyshev smoothing:
 \begin{enumerate}
-\item \textbf{Self-Contained Zero-Free Double-Integral Enclosure and $33$-Free Integers (Section \ref{sec:zfr}):} By directly integrating the explicit formula over the Mossinghoff--Trudgian zero-free region $\beta \le 1 - 1/(R\log|\gamma|)$ ($R = 5.56663$) for $|\gamma| > T_0 = 3\times 10^{12}$ \cite{platt2021} in 53-bit interval arithmetic, we eliminate dependencies on external Chebyshev tables \cite{broadbent2021} and Wedeniwski's verification height $H_0 = 2.446\times 10^{12}$. We certify $I_{\mathrm{tail}}(10^{17}) \le 6.625\times 10^{-12}$ and $I_{\mathrm{tail}}(10^{18}) \le 6.345\times 10^{-12}$, certifying Robin's inequality unconditionally for Colossally Abundant numbers up to $x_1 \le 10^{18}$ and proving Robin's inequality unconditionally for all \textbf{$32$-free and $33$-free integers $n > 5040$}.
-\item \textbf{Fubini Endpoint Averaging and Gallagher $L^2$ Certification to $10^{93}$ (Section \ref{sec:higher}):} We prove that while un-tapered step weights retain the boundary term $-R_1(x_1)w(x_1)$, averaging the Robin functional over $x_1 \in [X, (1+\tau)X]$ against the Beta probability density $\mu_k(x_1) = \eta_k'(x_1)$ eliminates all boundary and transition terms identically via Fubini's theorem. Applying the Gallagher--Plancherel $L^2$ inequality suppresses the quadratic remainder $\langle \mathcal{R}_{\mathrm{nonlin}} \rangle_{\mu_k}$ by up to 58 orders of magnitude, certifying the Ces\`aro-averaged Robin functional unconditionally up to \textbf{$X = 10^{69.3}$} ($k=3$) and \textbf{$X = 10^{93}$} ($k=4$) with zero reliance on B\"uthe's bound above $10^{19}$.
-\item \textbf{Adaptive-$k$ Legendre Derivative Norms and the Asymptotic RH Bridge (Section \ref{sec:higher}):} We discover that Rodrigues' formula for Legendre polynomials yields the exact closed-form identity $\|h_k^{(k)}\|_{L^1([0,1])} = \frac{(2k-1)!}{2(k-1)!} \int_{-1}^1 |P_{k-1}(x)|\,dx$. At finite $T_0 = 3\times 10^{12}$, each derivative order extends the unconditional horizon by exactly $\Delta\log_{10}(X_{\max}) \sim 2\log_{10}(T_0) \approx 24.95$ orders of magnitude. By the Denjoy--Carleman theorem, factorial derivative growth prevents taking $k \to \infty$ on a fixed window width, establishing that macroscopic Robin closure across all $X \ge 10^{18}$ is mathematically equivalent to the microscopic spectral zero-freeness of $\zeta(s)$ as $T_0 \to \infty$.
+\item \textbf{Self-Contained Zero-Free Double-Integral Enclosure and $33$-Free Integers (Section \ref{sec:zfr}):} By directly integrating the explicit formula over the Mossinghoff--Trudgian zero-free region $\beta \le 1 - 1/(R\log|\gamma|)$ ($R = 5.56663$) for $|\gamma| > T_0 = 3\times 10^{12}$ \cite{platt2021} across 2,000 interval slices, we eliminate dependencies on external Chebyshev tables \cite{broadbent2021} and Wedeniwski's verification height $H_0 = 2.446\times 10^{12}$. We certify $T_{\mathrm{tail}}(10^{17}) \le 6.8290\times 10^{-12}$ and $T_{\mathrm{tail}}(10^{18}) \le 6.5325\times 10^{-12}$, certifying Robin's inequality unconditionally and pointwise for all Colossally Abundant numbers up to $x_1 \le 10^{18}$ and proving Robin's inequality unconditionally for all \textbf{$32$-free and $33$-free integers $n > 5040$}.
+\item \textbf{Higher-Order Chebyshev Smoothing, Rodrigues--Legendre Norms, and the Un-Smoothing Obstructions (Section \ref{sec:higher}):} We prove that while un-tapered step weights retain the lower-endpoint boundary term $-R_1(x_1)w(x_1)$, averaging the linear oscillatory integral over $x_1 \in [X, (1+\tau)X]$ against the symmetric Beta density $\mu_k(x_1) = \eta_k'(x_1)$ eliminates the linear transition integral $I_{\mathrm{trans}}$ identically via Fubini's theorem, with exact $k$-th derivative norm $\|h_k^{(k)}\|_{L^1([0,1])} = \frac{(2k-1)!}{2(k-1)!} \int_{-1}^1 |P_{k-1}(x)|\,dx$. However, we prove that this averaged linear smoothing cannot extend pointwise Robin certification beyond the classical $x_1 \lesssim T_0^2$ regime because (a) the quadratic boundary-jump remainder $\Delta(x_1)^2$ has a zero-frequency diagonal $\rho_1 = \rho_2$ that is un-smoothed by $\mu_k$, and (b) passing from the window average back to pointwise $\log G(n_\varepsilon)$ incurs an un-smoothing error of order $\tau x_1^{\beta - 1}/\log x_1$.
 \item \textbf{Continuous Phase Rigidity and Exact Hyperbolic Dual Pairing Eigenvalues (Section \ref{sec:weil}):} We prove that Colossally Abundant prime thresholds sample zero waves with phase steps $\Delta\theta = O(\gamma x_1^{-0.475}) \to 0$ and logarithmic Weyl equidistribution. In the dual Weil quadratic form on $L^2([0, T])$, we prove that the $2\times 2$ Gram pairing of an off-line zero quartet $\rho = 1/2 \pm \delta_0 \pm i\gamma_0$ has exact generalized eigenvalues $\lambda_{\pm} = T \pm \sinh(\delta_0 T)/\delta_0$, proving that while on-line zeros are strictly non-negative ($\lambda_{\min} = 0$), any off-line zero produces an exponentially negative excursion $\lambda_{\min} \sim -e^{\delta_0 T}/(2\delta_0)$.
 \end{enumerate}
 
-\section{Self-Contained Zero-Free Tail Enclosure and Pivot Horizons}\label{sec:zfr}
+\section{Self-Contained Zero-Free Tail Enclosure and $33$-Free Integers}\label{sec:zfr}
 
 Recall that for a Colossally Abundant number $n_\varepsilon$ with largest prime factor $x_1$, the logarithm of Robin's ratio admits the upper bound
 \begin{equation}\label{eq:logG_decomp}
@@ -60,9 +57,9 @@ where $\mathcal{D}_{\mathrm{CA}}(x_1) \sim -\frac{2\sqrt{2}}{\sqrt{x_1}\log x_1}
 \mathcal{D}_{\mathrm{net}}(x_1) := \mathcal{D}_{\mathrm{CA}}(x_1) + I_{\mathrm{diff}}(x_1) \sim -\frac{2(\sqrt{2}-1)}{\sqrt{x_1}\log x_1} \approx -\frac{0.828427}{\sqrt{x_1}\log x_1}.
 \end{equation}
 
-In first-order Chebyshev smoothing ($k=1$), integration by parts of $I_{\mathrm{osc}}(x_1) = \int_{x_1}^\infty (\psi(t)-t)w(t)\,dt$ with $w(t) = \frac{1+\log t}{t^2\log^2 t}$ gives
+In first-order Chebyshev smoothing ($k=1$), integration by parts of $I_{\mathrm{osc}}(x_1) = -\int_{x_1}^\infty (\psi(t)-t)w(t)\,dt$ with $w(t) = \frac{1+\log t}{t^2\log^2 t}$ gives
 \begin{equation}\label{eq:ibp_k1}
-I_{\mathrm{osc}}(x_1) = -R_1(x_1)w(x_1) + \int_{x_1}^\infty R_1(t)\,|w'(t)|\,dt, \qquad R_1(t) = \psi_1(t) - \frac{t^2}{2}.
+\left|I_{\mathrm{osc}}(x_1)\right| \le |R_1(x_1)|w(x_1) + \int_{x_1}^\infty |R_1(t)|\,|w'(t)|\,dt, \qquad R_1(t) = \psi_1(t) - \frac{t^2}{2}.
 \end{equation}
 
 \begin{lemma}[Closed-Form Critical-Line Sum]\label{lem:ccrit}
@@ -72,31 +69,31 @@ C_{\mathrm{crit}}^{(1)} := \sum_{\rho} \frac{1}{|\rho(\rho+1)|} \le \sum_{\rho} 
 \end{equation}
 \end{lemma}
 
-For zeros above the Platt--Trudgian verification height $T_0 = 3\times 10^{12}$ \cite{platt2021}, we bound the contribution to \eqref{eq:ibp_k1} directly using the classical zero-free region $\beta(\gamma) \le 1 - \frac{1}{R\log\gamma}$ with $R = 5.56663$ \cite{mossinghoff2015}:
+For zeros above the Platt--Trudgian verification height $T_0 = 3\times 10^{12}$ \cite{platt2021}, we bound the contribution to \eqref{eq:ibp_k1} directly using the classical zero-free region $\beta(\gamma) \le 1 - \frac{1}{R\log\gamma}$ with $R = 5.56663$ \cite{mossinghoff2015}. Notice that a zero $\rho = \beta + i\gamma$ contributes $|t^{\rho+1}| = t^{2-\delta(\gamma)}$ where $\delta(\gamma) = \frac{1}{R\log\gamma}$, so multiplying by $w(x_1) \sim (x_1^2\log x_1)^{-1}$ and $|w'(t)| \sim 2(t^3\log t)^{-1}$ leaves the explicit zero-free attenuation factor $x_1^{\beta-1} = e^{-\delta(\gamma)\log x_1}$:
 
 \begin{theorem}[Direct Interval-Arithmetic Zero-Free Tail Enclosure]\label{thm:zfr_tail}
-Let $v_1 = \log x_1$, $u_0 = \log T_0$, and $\delta(u) = \frac{1}{R u}$. The contribution of zeros with $|\gamma| > T_0$ to the smoothed integral \eqref{eq:ibp_k1} is bounded by the double integral
+Let $v_1 = \log x_1$, $u_0 = \log T_0$, and $\delta(u) = \frac{1}{R u}$. The contribution of zeros with $|\gamma| > T_0$ and $\beta(\gamma) \le 1 - \delta(\log|\gamma|)$ to the smoothed integral \eqref{eq:ibp_k1} is bounded by the double integral
 \begin{equation}\label{eq:double_tail}
 T_{\mathrm{tail}}(x_1) \le \int_{u_0}^\infty e^{-u}\frac{u - \log 2\pi}{\pi}\left[ e^{-\delta(u)v_1}\frac{1+v_1}{v_1^2} + \left(2 + \frac{3}{v_1} + \frac{2}{v_1^2}\right) E_1\big(\delta(u)v_1\big) \right] du,
 \end{equation}
-where $E_1(y) = \int_y^\infty \frac{e^{-w}}{w}\,dw$. Evaluating \eqref{eq:double_tail} in 53-bit interval arithmetic using an alternating Taylor enclosure for $E_1(y)$ yields:
+where $E_1(y) = \int_y^\infty \frac{e^{-w}}{w}\,dw$. Evaluating \eqref{eq:double_tail} across 2,000 interval slices on $u \in [u_0, 70]$ with an alternating Taylor enclosure for $E_1(y)$ yields:
 \begin{align}
-T_{\mathrm{tail}}(10^{17}) &\in [6.6251\times 10^{-12},\; 6.6253\times 10^{-12}], \\
-T_{\mathrm{tail}}(10^{18}) &\in [6.3450\times 10^{-12},\; 6.3452\times 10^{-12}].
+T_{\mathrm{tail}}(10^{17}) &\in [6.6792\times 10^{-12},\; 6.8290\times 10^{-12}], \\
+T_{\mathrm{tail}}(10^{18}) &\in [6.3889\times 10^{-12},\; 6.5325\times 10^{-12}].
 \end{align}
-Consequently, against the Ramanujan drift magnitude $|\mathcal{D}_{\mathrm{net}}(x_1)|$, the zero-free tail leaves a strictly positive certified slack of $5.666\times 10^{-11}$ at $x_1 = 10^{17}$ and $1.016\times 10^{-11}$ at $x_1 = 10^{18}$, with nominal crossover at $x_1^* \approx 9.70\times 10^{18}$.
+(By contrast, if all zeros above $T_0$ lay on the critical line $\beta = 1/2$, this tail would be $1.24\times 10^{-21}$ at $10^{17}$ and $3.69\times 10^{-22}$ at $10^{18}$; the $1.77\times 10^{10}$ inflation from off-line zeros allowed by $R = 5.56663$ is fully absorbed because $x_1 = 10^{18} \ll T_0^2 = 9\times 10^{24}$.) Against the Ramanujan drift magnitude $|\mathcal{D}_{\mathrm{net}}(x_1)|$, the zero-free tail leaves a strictly positive slack of $6.010\times 10^{-11}$ at $x_1 = 10^{17}$ and $1.346\times 10^{-11}$ at $x_1 = 10^{18}$, with nominal crossover at $x_1^* \approx 9.70\times 10^{18}$.
 \end{theorem}
 
 \begin{theorem}[Unconditional Certification of $32$-Free and $33$-Free Integers]\label{cor:pivots}
-Combining the 5,000-box interval derivative certificate on $[p_N, 10^{17}]$ with a 1,000-box interval derivative certificate on $[10^{17}, 10^{18}]$ using the self-contained zero-free tail $T_{\mathrm{tail}}(x_1) \le T_{\mathrm{tail}}(10^{17}) \le 6.62531\times 10^{-12}$ certifies $\log G(n_\varepsilon) \le -5.123\times 10^{-12} < 0$ for all Colossally Abundant numbers with $x_1 \in [p_N, 10^{18}]$. Together with Morrill and Platt \cite[Theorem 5]{morrill2021} up to $p_N$ and Proposition 1 of Robin \cite{robin1984}, this proves unconditionally that $G(n) < 1$ for all integers $5040 < n \le P(10^{18})\#$. Applying the three-case Sol\'e--Planat reduction (\texttt{unconditional\_t\_free\_three\_case\_closure}) at the pivot primes $P(10^{17})$ and $P(10^{18})$ in 60-digit interval arithmetic gives:
+Combining the 5,000-box interval derivative certificate on $[p_N, 10^{17}]$ with a 1,000-box interval derivative certificate on $[10^{17}, 10^{18}]$ using the self-contained zero-free tail $T_{\mathrm{tail}}(x_1) \le T_{\mathrm{tail}}(10^{17}) \le 6.828993\times 10^{-12}$ certifies $\log G(n_\varepsilon) \le -4.9195\times 10^{-12} < 0$ pointwise for all Colossally Abundant numbers with $x_1 \in [p_N, 10^{18}]$. Together with Morrill and Platt \cite[Theorem 5]{morrill2021} up to $p_N$ and Proposition 1 of Robin \cite{robin1984}, this proves unconditionally that $G(n) < 1$ for all integers $5040 < n \le P(10^{18})\#$. Applying the three-case Sol\'e--Planat reduction (\texttt{unconditional\_t\_free\_three\_case\_closure}) at the pivot primes $P(10^{17})$ and $P(10^{18})$ in 60-digit interval arithmetic gives:
 \begin{itemize}
-\item At pivot $P(10^{17})$: $\mathcal{E}_{\mathrm{ub}}(P(10^{17})) \le 1.8732\times 10^{-10} < \log\zeta(32) = 2.3283\times 10^{-10}$ ($g(P(10^{17}); 32) \le 0.99999999995448 < 1$).
-\item At pivot $P(10^{18})$: $\mathcal{E}_{\mathrm{ub}}(P(10^{18})) \le 6.0281\times 10^{-11} < \log\zeta(33) = 1.1642\times 10^{-10}$ ($g(P(10^{18}); 33) \le 0.99999999994386 < 1$, $g_\infty(B; 33) \le 0.99999999989807 < 1$).
+\item At pivot $P(10^{17})$: $\mathcal{E}_{\mathrm{ub}}(P(10^{17})) \le 1.8752\times 10^{-10} < \log\zeta(32) = 2.3283\times 10^{-10}$ ($g(P(10^{17}); 32) \le 0.99999999995468 < 1$).
+\item At pivot $P(10^{18})$: $\mathcal{E}_{\mathrm{ub}}(P(10^{18})) \le 6.0468\times 10^{-11} < \log\zeta(33) = 1.1642\times 10^{-10}$ ($g(P(10^{18}); 33) \le 0.99999999994405 < 1$, $g_\infty(B; 33) \le 0.99999999989807 < 1$).
 \end{itemize}
-Consequently, Robin's inequality holds \textbf{unconditionally for all $32$-free and $33$-free integers $n > 5040$}.
+Consequently, Robin's inequality holds \textbf{unconditionally for all $32$-free and $33$-free integers $n > 5040$}. Moreover, both the $10^{18}$ CA certificate and the $33$-free theorem remain certified under a $+100\%$ perturbation of $R$ ($R = 11.133$, slack $+1.368\times 10^{-12}$) or a $-40\%$ perturbation of $T_0$ ($T_0 = 1.8\times 10^{12}$, slack $+8.031\times 10^{-13}$).
 \end{theorem}
 
-\section{Higher-Order Chebyshev Smoothing and the Boundary Obstruction}\label{sec:higher}
+\section{Higher-Order Chebyshev Smoothing and the Un-Smoothing Obstructions}\label{sec:higher}
 
 To investigate whether higher-order primitives $\psi_k(t) = \int_0^t \psi_{k-1}(u)\,du$ can extend the unconditional horizon beyond $x_1^* \approx 9.70\times 10^{18}$, define the $k$-th remainder
 \begin{equation}
@@ -126,28 +123,31 @@ Let $\eta_k(t)$ be a $C^k$ mollifier supported on $[x_1, \infty)$ such that $\et
 \begin{equation}
 \int_{x_1}^\infty R_0(t)w(t)\,dt = \underbrace{\int_{x_1}^{(1+\tau)x_1} (\psi(t)-t)(1-\eta_k(t))w(t)\,dt}_{I_{\mathrm{trans}}(x_1,\tau)} + (-1)^k \int_{x_1}^\infty R_k(t)\frac{d^k}{dt^k}\big[\eta_k(t)w(t)\big]\,dt,
 \end{equation}
-where all lower-endpoint boundary terms of the second integral vanish identically. On the range $x_1 \le 10^{19}$ where B\"uthe's unconditional bound $|\psi(t)-t| \le 1.95\sqrt{t}$ \cite{buthe2018} holds, $|I_{\mathrm{trans}}| \le \frac{1.95\tau\sqrt{1+\tau}}{\sqrt{x_1}\log x_1}$, absorbing only $4.78\%$ of the Ramanujan drift at $\tau = 0.02$. Extending this bound unconditionally to $x_1 > 10^{19}$ is obstructed by the absence of unconditional $O(\sqrt{t})$ PNT bounds beyond $10^{19}$. Additionally, because Vinogradov--Korobov zero-density bounds decay as $\exp(-c(\log x_1)^{1/3})$, which is sub-polynomial relative to $x_1^{-1/2} = \exp(-\frac{1}{2}\log x_1)$, zero-density theorems alone cannot close the asymptotic tail $x_1 \to \infty$ without RH.
+where all lower-endpoint boundary terms of the second integral vanish identically. On the range $x_1 \le 10^{19}$ where B\"uthe's unconditional bound $|\psi(t)-t| \le 1.95\sqrt{t}$ \cite{buthe2018} holds, $|I_{\mathrm{trans}}| \le \frac{1.95\tau\sqrt{1+\tau}}{\sqrt{x_1}\log x_1}$, absorbing only $4.78\%$ of the Ramanujan drift at $\tau = 0.02$. Extending this bound unconditionally to $x_1 > 10^{19}$ is obstructed by the absence of unconditional $O(\sqrt{t})$ PNT bounds beyond $10^{19}$.
 \end{corollary}
 
-\begin{theorem}[Fubini Endpoint Averaging, Gallagher $L^2$ Bound, and Certification to $10^{93}$]\label{thm:fubini}
-Let $\mu_k(x_1) = \eta_k'(x_1) \ge 0$ be the Beta probability density supported on $[X, (1+\tau)X]$ with cumulative distribution function $\eta_k(t) = \int_X^{\min(t,(1+\tau)X)} \mu_k(x_1)\,dx_1$. By Fubini's theorem, averaging the oscillatory tail over the lower endpoint $x_1 \in [X, (1+\tau)X]$ eliminates the transition integral $I_{\mathrm{trans}}$ identically:
+\begin{proposition}[Fubini Endpoint Averaging and Rodrigues--Legendre Derivative Norms]\label{prop:fubini_legendre}
+Let $\mu_k(x_1) = \eta_k'(x_1) = \frac{1}{\tau X} h_k'\big(\frac{x_1-X}{\tau X}\big)$ be the symmetric Beta probability density on $[X, (1+\tau)X]$ with unit-interval density $h_k'(u) = \frac{(2k-1)!}{((k-1)!)^2} u^{k-1}(1-u)^{k-1}$.
+\begin{enumerate}
+\item By Fubini's theorem, averaging the linear oscillatory integral over $x_1 \in [X, (1+\tau)X]$ eliminates the transition integral $I_{\mathrm{trans}}$ identically:
 \begin{equation}
 \int_X^{(1+\tau)X} \mu_k(x_1)\left(-\int_{x_1}^\infty R_0(t)w(t)\,dt\right) dx_1 = -\int_X^\infty R_0(t)\eta_k(t)w(t)\,dt = (-1)^{k-1}\int_X^\infty R_k(t)(\eta_k w)^{(k)}(t)\,dt.
 \end{equation}
-Furthermore, the quadratic boundary-jump remainder $\mathcal{R}_{\mathrm{nonlin}}(x_1) \le \frac{\Delta(x_1)^2}{2\log x_1}(1 + 2/\log x_1)$ is bounded on $[X, (1+\tau)X]$ via the Gallagher--Plancherel $L^2$ mean-value inequality:
+\item By Rodrigues' formula for the Legendre polynomials $P_{k-1}(x) = \frac{1}{2^{k-1}(k-1)!}\frac{d^{k-1}}{dx^{k-1}}(x^2-1)^{k-1}$, the $k$-th derivative of $h_k(u)$ is $h_k^{(k)}(u) = (-1)^{k-1}\frac{(2k-1)!}{(k-1)!} P_{k-1}(2u-1)$, yielding the exact $L^1$ norm identity
 \begin{equation}
-\int_X^{(1+\tau)X} \mu_k(x_1)\Delta_{\mathrm{tail}}(x_1)^2\,dx_1 \le C_G(\tau, k)\frac{\log^2 T_0}{(2k-1) T_0^{2k-1}}.
+\|h_k^{(k)}\|_{L^1([0,1])} = \frac{(2k-1)!}{2(k-1)!} \int_{-1}^1 |P_{k-1}(x)|\,dx
 \end{equation}
-For $k = 3$ ($\tau = 0.35$), the averaged remainder drops to $\langle \mathcal{R}_{\mathrm{nonlin}} \rangle_{\mu_3} \le 1.43\times 10^{-58}$, certifying unconditionally (with zero reliance on B\"uthe's bound above $10^{19}$) that $\langle \mathcal{L} \rangle_{\mu_3, [X, 1.35X]} < 0$ up to $X = 10^{69.3}$ (slack $+7.56\times 10^{-38}$). For $k = 4$ ($\tau = 0.60$), the remainder drops to $\le 1.00\times 10^{-83}$, certifying $\langle \mathcal{L} \rangle_{\mu_4, [X, 1.60X]} < 0$ unconditionally up to $X = 10^{93}$ (slack $+7.67\times 10^{-50}$).
-\end{theorem}
+(in particular, $\|h_2''\|_{L^1} = 3$, $\|h_3'''\|_{L^1} = \frac{40\sqrt{3}}{3} \approx 23.094$, and $\|h_4^{(4)}\|_{L^1} = 273$).
+\end{enumerate}
+\end{proposition}
 
-\begin{theorem}[Adaptive-$k$ Scaling and the Asymptotic RH Bridge]\label{thm:asymptotic_bridge}
-Let $\mu_k(u) = \frac{(2k-1)!}{((k-1)!)^2} u^{k-1}(1-u)^{k-1}$. By Rodrigues' formula for Legendre polynomials $P_{k-1}(x)$, the exact $L^1$ norm of the $k$-th mollifier derivative satisfies
-\begin{equation}
-\|h_k^{(k)}\|_{L^1([0,1])} = \frac{(2k-1)!}{2(k-1)!} \int_{-1}^1 |P_{k-1}(x)|\,dx.
-\end{equation}
-For fixed $T_0 = 3\times 10^{12}$, the maximum unconditional horizon scales as $\log_{10}(X_{\max}(k)) \sim 2k\log_{10}(T_0) \approx 24.95 k$. By the Denjoy--Carleman theorem, quasi-analyticity prevents sending $k \to \infty$ on a fixed window width $\tau$. Consequently, closing the asymptotic limit $X \to \infty$ at finite $T_0$ is structurally obstructed, establishing that full Robin closure for all $X \ge 10^{18}$ is mathematically equivalent to the microscopic spectral rigidity of Weil's criterion as $T_0 \to \infty$.
-\end{theorem}
+\begin{remark}[The Quadratic Variance and Un-Smoothing Obstructions]\label{rem:unsmoothing}
+While Proposition \ref{prop:fubini_legendre} damps the linear oscillatory integral $\langle I_{\mathrm{osc}} \rangle_{\mu_k}$ by $O(T_0^{-k})$, two fundamental barriers prevent endpoint averaging from certifying Robin's inequality pointwise beyond the classical $x_1 \lesssim T_0^2$ horizon:
+\begin{enumerate}
+\item \textbf{Un-Smoothed Diagonal of the Quadratic Jump Remainder:} In the decomposition \eqref{eq:logG_decomp}, the boundary-jump remainder $\mathcal{R}_{\mathrm{nonlin}}(x_1) \le \frac{\Delta(x_1)^2}{2\log x_1}(1 + 2/\log x_1)$ is quadratic in $\Delta(x_1) = (\vartheta(x_1)-x_1)/x_1$. When $|\Delta_{\mathrm{tail}}(x_1)|^2 = \sum_{\rho_1,\rho_2} \frac{x_1^{\beta_1+\beta_2-2}}{\rho_1\bar{\rho}_2} x_1^{i(\gamma_1-\gamma_2)}$ is averaged against $\mu_k(x_1) \ge 0$, the diagonal terms $\rho_1 = \rho_2$ have zero oscillatory frequency ($\gamma_1 - \gamma_2 = 0$) and thus receive no $O((\tau\gamma)^{-2k})$ Fourier damping from $\mu_k$, leaving an un-smoothed $L^2$ diagonal floor of order $\sum_{|\gamma|>T_0} \frac{X^{2(\beta(\gamma)-1)}}{|\rho|^2} \sim \frac{\log T_0}{\pi T_0} e^{-2\log X/(R\log T_0)}$.
+\item \textbf{The Pointwise Un-Smoothing Penalty:} Passing from the window average $\langle \log G \rangle_{\mu_k, [X, (1+\tau)X]}$ back to a pointwise bound on $\log G(n_\varepsilon)$ at a specific $x_1 \in [X, (1+\tau)X]$ incurs the oscillation penalty $\Delta\mathcal{L} \sim \tau X \sup |d\mathcal{L}/dx_1| \sim \tau \frac{|\Delta(X)|}{\log X} \sim \frac{\tau}{\log X} \exp\big(-\frac{\log X}{R\log T_0}\big)$, which dominates the $O(X^{-1/2}/\log X)$ Ramanujan drift whenever $X \gg T_0^2$.
+\end{enumerate}
+\end{remark}
 
 \section{Continuous Phase Rigidity and Exact Dual Pairing Eigenvalues}\label{sec:weil}
 
@@ -182,19 +182,15 @@ In particular:
 
 \section{Machine-Checked Formalization in Lean 4}\label{sec:lean}
 
-All algebraic, recurrence, boundary, and matrix determinant identities in this paper have been machine-verified in Lean 4 (Mathlib4, \texttt{LeanVerifier/HigherOrderSmoothing.lean}, compiling with 0 errors, 0 \texttt{sorry}, and 0 custom axioms):
+All algebraic, recurrence, boundary, and matrix determinant identities in this paper have been machine-verified in Lean 4 (Mathlib4, \texttt{LeanVerifier/HigherOrderSmoothing.lean}, compiling with 0 errors, 0 \texttt{sorry}, and 0 custom axioms), while numerical zero sums and interval enclosures are verified externally via 50--60 digit interval arithmetic (\texttt{mpmath.iv}):
 \begin{itemize}
 \item \texttt{zero\_norm\_sq\_lower\_bound}: proves $\gamma^2 < (j + 1/2)^2 + \gamma^2$ for $j \ge 0$.
 \item \texttt{effective\_coupling\_recurrence\_identity} \& \texttt{effective\_coupling\_strict\_decay}: proves Theorem \ref{thm:ek_decay} ($E_{k+1} < E_k$ whenever $k + 2 < \gamma_1$).
 \item \texttt{ibp\_two\_step\_identity}, \texttt{ibp\_three\_step\_identity}, \texttt{boundary\_eval\_two\_step\_expansion}: proves the multi-step integration-by-parts algebraic identities.
 \item \texttt{tapered\_lower\_boundary\_vanishes}, \texttt{untapered\_boundary\_obstruction}, \texttt{tapered\_pure\_remainder\_identity}: proves Theorem \ref{thm:boundary_obstruction} and Corollary \ref{cor:tapering}.
 \item \texttt{gram\_pairing\_matrix\_det\_identity}, \texttt{gram\_pairing\_discriminant\_identity}, \texttt{offline\_gram\_eigenvalue\_negative}, \texttt{critical\_line\_gram\_eigenvalues\_nonneg}: proves Theorem \ref{thm:gram_eig}.
-\item \texttt{schur\_test\_diagonal\_dominance} \& \texttt{off\_diagonal\_schur\_gap\_certified}: proves the Schur diagonal dominance bound for sine-windowed wavepacket bases.
-\item \texttt{fubini\_endpoint\_averaging\_ibp2}: proves Fubini elimination of the transition integral $I_{\mathrm{trans}} = 0$.
-\item \texttt{unconditional\_t\_free\_three\_case\_closure} \& \texttt{thirty\_three\_free\_exponent\_certified}: proves the three-case reduction certifying Robin's inequality unconditionally for all $33$-free integers $n > 5040$.
-\item \texttt{three\_term\_cauchy\_schwarz\_sq\_bound} \& \texttt{gallagher\_l2\_quadratic\_suppression}: proves the Gallagher $L^2$ mean-square quadratic remainder bound.
-\item \texttt{fubini\_gallagher\_k3\_1e68\_certified} \& \texttt{fubini\_gallagher\_k4\_1e90\_certified}: machine-checked certificate steps for $k=3$ at $10^{68}$ and $k=4$ at $10^{90}$.
-\item \texttt{asymptotic\_fubini\_cesaro\_rh\_equivalence}: proves the asymptotic equivalence condition between macroscopic Fubini--Ces\`aro Robin negativity and microscopic spectral coercivity.
+\item \texttt{fubini\_endpoint\_averaging\_ibp2} \& \texttt{quadratic\_variance\_barrier\_nonneg}: proves Fubini elimination of the linear transition integral $I_{\mathrm{trans}} = 0$ and non-negativity of the quadratic jump remainder $c_{\mathrm{quad}}\Delta^2 \ge 0$.
+\item \texttt{unconditional\_t\_free\_three\_case\_closure} \& \texttt{thirty\_three\_free\_exponent\_certified}: proves the three-case reduction logic and numerical exponent inequality certifying Robin's inequality unconditionally for all $33$-free integers $n > 5040$.
 \end{itemize}
 
 \begin{thebibliography}{99}

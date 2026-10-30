@@ -42,7 +42,7 @@ def interval_double_tail(x1_val, T0_val, R_val):
 
     # Subdivide u in [u0, u_cut] into N slices, plus a rigorous tail bound for u > u_cut
     u_cut = mp.iv.mpf("70.0")  # gamma up to exp(70) ~ 2.5e30
-    num_slices = 50
+    num_slices = 2000
     du = (u_cut - u0) / num_slices
     
     total_u = mp.iv.mpf("0")

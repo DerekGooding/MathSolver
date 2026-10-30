@@ -38,12 +38,12 @@ B_buthe = iv.mpf("2.169e25")
 a1 = iv.mpf(1) + iv.mpf("1.93378e-8")
 a2 = iv.mpf("1.1211")
 
-# Self-contained ZFR tail bounds certified in Cycle 103 (direct_zfr_interval_cert.py):
+# Self-contained ZFR tail bounds certified in Cycle 103 (direct_zfr_interval_cert.py, 2000 slices):
 # T_tail(x) is strictly decreasing in x; hence:
-# - For x in [10^17, 10^18], T_tail(x) <= T_tail(10^17) <= 6.62531e-12
-# - For x >= P(10^18) = 10^18 - 11, T_tail(x) <= 6.34520e-12
-T_tail_1e17 = iv.mpf("6.62531e-12")
-T_tail_1e18 = iv.mpf("6.34520e-12")
+# - For x in [10^17, 10^18], T_tail(x) <= T_tail(10^17) <= 6.828993e-12
+# - For x >= P(10^18) = 10^18 - 11, T_tail(x) <= 6.532447e-12
+T_tail_1e17 = iv.mpf("6.828993e-12")
+T_tail_1e18 = iv.mpf("6.532447e-12")
 
 
 def iv_log_zeta(t, N=1000):
