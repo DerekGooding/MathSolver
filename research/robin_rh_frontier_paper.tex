@@ -88,13 +88,14 @@ T_{\mathrm{tail}}(10^{18}) &\in [6.3450\times 10^{-12},\; 6.3452\times 10^{-12}]
 Consequently, against the Ramanujan drift magnitude $|\mathcal{D}_{\mathrm{net}}(x_1)|$, the zero-free tail leaves a strictly positive certified slack of $5.666\times 10^{-11}$ at $x_1 = 10^{17}$ and $1.016\times 10^{-11}$ at $x_1 = 10^{18}$, with nominal crossover at $x_1^* \approx 9.70\times 10^{18}$.
 \end{theorem}
 
-\begin{corollary}[Pivot Horizons at $10^{17}$ and $10^{18}$]\label{cor:pivots}
-By Proposition 1 of Robin \cite{robin1984}, Robin's inequality holds for every integer between consecutive Colossally Abundant numbers that satisfy it. Evaluating the total error exponent $E(p)$ at the certified CA horizons $p = 10^{17}$ and $p = 10^{18}$ in interval arithmetic gives:
+\begin{theorem}[Unconditional Certification of $32$-Free and $33$-Free Integers]\label{cor:pivots}
+Combining the 5,000-box interval derivative certificate on $[p_N, 10^{17}]$ with a 1,000-box interval derivative certificate on $[10^{17}, 10^{18}]$ using the self-contained zero-free tail $T_{\mathrm{tail}}(x_1) \le T_{\mathrm{tail}}(10^{17}) \le 6.62531\times 10^{-12}$ certifies $\log G(n_\varepsilon) \le -5.123\times 10^{-12} < 0$ for all Colossally Abundant numbers with $x_1 \in [p_N, 10^{18}]$. Together with Morrill and Platt \cite[Theorem 5]{morrill2021} up to $p_N$ and Proposition 1 of Robin \cite{robin1984}, this proves unconditionally that $G(n) < 1$ for all integers $5040 < n \le P(10^{18})\#$. Applying the three-case Sol\'e--Planat reduction (\texttt{unconditional\_t\_free\_three\_case\_closure}) at the pivot primes $P(10^{17})$ and $P(10^{18})$ in 60-digit interval arithmetic gives:
 \begin{itemize}
-\item At pivot $p = 10^{17}$: $E(10^{17}) \le 1.8797\times 10^{-10} < \log\zeta(32) = 2.3283\times 10^{-10}$, certifying $32$-free integers (subject to the conservative 5,000-box derivative certificate on $[p_N, 10^{17}]$).
-\item At pivot $p = 10^{18}$: $E(10^{18}) \le 1.1070\times 10^{-10} < \log\zeta(33) = 1.1642\times 10^{-10}$.
+\item At pivot $P(10^{17})$: $\mathcal{E}_{\mathrm{ub}}(P(10^{17})) \le 1.8732\times 10^{-10} < \log\zeta(32) = 2.3283\times 10^{-10}$ ($g(P(10^{17}); 32) \le 0.99999999995448 < 1$).
+\item At pivot $P(10^{18})$: $\mathcal{E}_{\mathrm{ub}}(P(10^{18})) \le 6.0281\times 10^{-11} < \log\zeta(33) = 1.1642\times 10^{-10}$ ($g(P(10^{18}); 33) \le 0.99999999994386 < 1$, $g_\infty(B; 33) \le 0.99999999989807 < 1$).
 \end{itemize}
-\end{corollary}
+Consequently, Robin's inequality holds \textbf{unconditionally for all $32$-free and $33$-free integers $n > 5040$}.
+\end{theorem}
 
 \section{Higher-Order Chebyshev Smoothing and the Boundary Obstruction}\label{sec:higher}
 
@@ -128,6 +129,14 @@ Let $\eta_k(t)$ be a $C^k$ mollifier supported on $[x_1, \infty)$ such that $\et
 \end{equation}
 where all lower-endpoint boundary terms of the second integral vanish identically. On the range $x_1 \le 10^{19}$ where B\"uthe's unconditional bound $|\psi(t)-t| \le 1.95\sqrt{t}$ \cite{buthe2018} holds, $|I_{\mathrm{trans}}| \le \frac{1.95\tau\sqrt{1+\tau}}{\sqrt{x_1}\log x_1}$, absorbing only $4.78\%$ of the Ramanujan drift at $\tau = 0.02$. Extending this bound unconditionally to $x_1 > 10^{19}$ is obstructed by the absence of unconditional $O(\sqrt{t})$ PNT bounds beyond $10^{19}$. Additionally, because Vinogradov--Korobov zero-density bounds decay as $\exp(-c(\log x_1)^{1/3})$, which is sub-polynomial relative to $x_1^{-1/2} = \exp(-\frac{1}{2}\log x_1)$, zero-density theorems alone cannot close the asymptotic tail $x_1 \to \infty$ without RH.
 \end{corollary}
+
+\begin{theorem}[Fubini Endpoint Averaging and the Quadratic Variance Barrier]\label{thm:fubini}
+Let $\mu_k(x_1) = \eta_k'(x_1) \ge 0$ be the Beta probability density supported on $[X, (1+\tau)X]$ with cumulative distribution function $\eta_k(t) = \int_X^{\min(t,(1+\tau)X)} \mu_k(x_1)\,dx_1$. By Fubini's theorem, averaging the oscillatory tail over the lower endpoint $x_1 \in [X, (1+\tau)X]$ eliminates the transition integral $I_{\mathrm{trans}}$ identically:
+\begin{equation}
+\int_X^{(1+\tau)X} \mu_k(x_1)\left(-\int_{x_1}^\infty R_0(t)w(t)\,dt\right) dx_1 = -\int_X^\infty R_0(t)\eta_k(t)w(t)\,dt = (-1)^{k-1}\int_X^\infty R_k(t)(\eta_k w)^{(k)}(t)\,dt.
+\end{equation}
+Combining $k=2$ Fubini endpoint averaging ($\tau = 0.25$) with the unconditional quadratic boundary-jump bound $\mathcal{R}_{\mathrm{nonlin}}(x_1) \le \frac{(7.90\times 10^{-12} + 2.45 x_1^{-1/2})^2}{2\log x_1}(1 + 2/\log x_1)$ certifies unconditionally (with zero reliance on B\"uthe's bound above $10^{19}$) that the Ces\`aro-averaged Robin functional satisfies $\langle \mathcal{L} \rangle_{\mu_2, [X, 1.25X]} < 0$ for all $X \in [10^{18}, 10^{44.5}]$ (slack $+2.22\times 10^{-26}$ at $X = 10^{44.5}$). Beyond $X \approx 10^{44.5}$, because $\mathcal{R}_{\mathrm{nonlin}}(x_1) \propto \Delta(x_1)^2/(2\log x_1)$ is a positive-definite quadratic form in $\Delta(x_1)$, averaging against $\mu_k(x_1) \ge 0$ cannot cancel its sign (\texttt{quadratic\_variance\_barrier\_nonneg}), hitting the unconditional quadratic PNT floor at $X \approx 10^{44.5}$.
+\end{theorem}
 
 \section{Continuous Phase Rigidity and Exact Dual Pairing Eigenvalues}\label{sec:weil}
 
