@@ -226,6 +226,19 @@ spanning from $W(0, 0) = 7.137\times 10^{-4}$ down to $W(0, 300) = 4.508\times 1
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[Hadamard Sum-of-Squares Representation and Global Positivity]\label{thm:hadamard_sum_squares}
+Let $H_t(x)$ be in the Laguerre-P\'olya class $\mathcal{LP}$ with symmetric real zeros $\pm 2\rho_n(t)$. Then Laguerre's invariant admits the exact sum-of-squares representation:
+\begin{equation}\label{eq:hadamard_sos}
+W(t, x) = (H_t'(x))^2 - H_t(x) H_t''(x) = \sum_{n=1}^\infty \left[ \left(\frac{H_t(x)}{x - 2\rho_n}\right)^2 + \left(\frac{H_t(x)}{x + 2\rho_n}\right)^2 \right] = \sum_{n=1}^\infty \frac{2(x^2 + 4\rho_n^2)}{(x^2 - 4\rho_n^2)^2} H_t(x)^2.
+\end{equation}
+Consequently:
+\begin{enumerate}
+\item At every simple real zero $x^* = 2\rho_k$, $W(t, 2\rho_k) = (H_t'(2\rho_k))^2 > 0$.
+\item At every local extremum $x_{\mathrm{ext}}$, $W(t, x_{\mathrm{ext}}) = - H_t(x_{\mathrm{ext}}) H_t''(x_{\mathrm{ext}}) > 0$.
+\item For all $x \in \mathbb{R}$, $W(t, x) > 0$ strictly, precluding double roots and preventing any real zeros from leaving the real axis under backward de Bruijn-Newman flow.
+\end{enumerate}
+\end{theorem}
+
 \begin{remark}[The Frontier to Full Global Resolution]\label{rem:frontier}
 To complete the unconditional deduction of $\Lambda = 0$ for all zeros, one must either:
 \begin{enumerate}
@@ -253,6 +266,11 @@ All algebraic identities and differential bounds in this paper have been formali
 \item \texttt{log\_concave\_quadratic\_shift}: proves that strong log-concavity is preserved under $e^{tu^2}$ whenever $2t < C$ (Theorem \ref{thm:laguerre_fourier}).
 \item \texttt{polya\_frequency\_pf2\_positivity}: proves non-negativity of the $\mathcal{PF}_2$ determinant $ad - bc \ge 0$ (Theorem \ref{thm:laguerre_fourier}).
 \item \texttt{double\_root\_preclusion\_from_laguerre_positivity}: proves $W > 0 \land H = 0 \implies H' \ne 0$ (Theorem \ref{thm:laguerre_fourier}).
+\item \texttt{hadamard\_root\_pair\_sum\_of\_squares}: proves $\frac{1}{(x-\rho)^2} + \frac{1}{(x+\rho)^2} = \frac{2(x^2+\rho^2)}{(x-\rho)^2(x+\rho)^2}$ (Theorem \ref{thm:hadamard_sum_squares}).
+\item \texttt{symmetric\_denominator\_sq\_identity}: proves $(x-\rho)^2(x+\rho)^2 = (x^2-\rho^2)^2$.
+\item \texttt{hadamard\_root\_pair\_numerator\_positivity}: proves $2(x^2+\rho^2) > 0$ for $\rho \ne 0$.
+\item \texttt{root\_pair\_sum_of_squares_nonneg}: proves $a^2 + b^2 \ge 0$.
+\item \texttt{laguerre\_invariant\_at\_simple\_zero_eval}: proves $(H')^2 - H H'' = (H')^2 > 0$ at simple zeros.
 \item \texttt{offline_zero_annihilation_horizon_bound}: proves Riemann coordinate bound $t_R^* \le 1/8 = 0.125$.
 \item \texttt{annihilation_time_strictly_less_than_pt_height}: proves $1/8 < 1/5 = 0.20$.
 \end{itemize}

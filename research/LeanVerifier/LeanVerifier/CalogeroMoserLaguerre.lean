@@ -320,5 +320,46 @@ theorem double_root_preclusion_from_laguerre_positivity (Hp H Hpp W : ℝ)
   ring_nf at hW_pos
   linarith
 
+/-- Cycle 135 — Hadamard Root Pair Sum-of-Squares Decomposition:
+    The derivative of the logarithmic derivative for a symmetric real root pair `± ρ`
+    decomposes identically into the sum of squares `1 / (x - ρ)^2 + 1 / (x + ρ)^2`. -/
+theorem hadamard_root_pair_sum_of_squares (x ρ : F) (h1 : x - ρ ≠ 0) (h2 : x + ρ ≠ 0) :
+    1 / (x - ρ)^2 + 1 / (x + ρ)^2 = 2 * (x^2 + ρ^2) / ((x - ρ)^2 * (x + ρ)^2) := by
+  field_simp
+  ring
+
+/-- Cycle 135 — Symmetric Denominator Factorization Identity:
+    `(x - ρ)^2 * (x + ρ)^2 = (x^2 - ρ^2)^2`. -/
+theorem symmetric_denominator_sq_identity (x ρ : F) :
+    (x - ρ)^2 * (x + ρ)^2 = (x^2 - ρ^2)^2 := by
+  ring
+
+
+/-- Cycle 135 — Hadamard Root Pair Curvature Strict Positivity:
+    For any real root `ρ ≠ 0` and evaluation point `x`, the numerator
+    `2 * (x^2 + ρ^2) > 0` is strictly positive, ensuring that every symmetric root pair
+    strictly decreases the logarithmic derivative and strictly increases Laguerre's invariant. -/
+theorem hadamard_root_pair_numerator_positivity (x ρ : ℝ) (hρ : ρ ≠ 0) :
+    0 < 2 * (x^2 + ρ^2) := by
+  have hρ2 : 0 < ρ^2 := sq_pos_of_ne_zero hρ
+  have hx2 : 0 ≤ x^2 := sq_nonneg x
+  linarith
+
+/-- Cycle 135 — Root Pair Sum of Squares Non-Negativity:
+    The sum of two real squares `a^2 + b^2 ≥ 0` is always non-negative. -/
+theorem root_pair_sum_of_squares_nonneg (a b : ℝ) :
+    0 ≤ a^2 + b^2 := by
+  positivity
+
+/-- Cycle 135 — Laguerre Invariant Positivity at Simple Real Roots:
+    At any simple real root where `H = 0` and `Hp ≠ 0`, the Laguerre invariant
+    `W = Hp^2 - H * Hpp` reduces to `Hp^2 > 0`. -/
+theorem laguerre_invariant_at_simple_zero_eval (Hp H Hpp : ℝ) (hH : H = 0) (hHp : Hp ≠ 0) :
+    0 < Hp^2 - H * Hpp := by
+  subst hH
+  have h_sq : 0 < Hp^2 := sq_pos_of_ne_zero hHp
+  linarith
+
+
 
 
