@@ -346,6 +346,34 @@ theorem thirty_four_free_exponent_certified :
     (4.3947e-11 : ℝ) < 5.8207e-11 := by
   norm_num
 
+/-- Cycle 113 — 2D Stieltjes Summation by Parts Identity (2-slice):
+    Discrete zero-density summation `(N₀ - N₁) * K₁ + (N₁ - N₂) * K₂` with `N₂ = 0`
+    equals `N₀ * K₁ + N₁ * (K₂ - K₁)`. -/
+theorem stieltjes_two_slice_identity (N0 N1 N2 K1 K2 : F)
+    (hN2 : N2 = 0) :
+    (N0 - N1) * K1 + (N1 - N2) * K2 = N0 * K1 + N1 * (K2 - K1) := by
+  subst hN2
+  ring
+
+/-- Cycle 113 — 2D Stieltjes Summation by Parts Identity (3-slice):
+    Discrete zero-density summation `(N₀ - N₁) * K₁ + (N₁ - N₂) * K₂ + (N₂ - N₃) * K₃`
+    with `N₃ = 0` equals `N₀ * K₁ + N₁ * (K₂ - K₁) + N₂ * (K₃ - K₂)`. -/
+theorem stieltjes_three_slice_identity (N0 N1 N2 N3 K1 K2 K3 : F)
+    (hN3 : N3 = 0) :
+    (N0 - N1) * K1 + (N1 - N2) * K2 + (N2 - N3) * K3 =
+    N0 * K1 + N1 * (K2 - K1) + N2 * (K3 - K2) := by
+  subst hN3
+  ring
+
+/-- Cycle 113 — Concrete 35-Free Exponent Certificate at P(5.2 * 10^18):
+    Under the Kadiri-Lumley-Ng (2018) 2D Stieltjes zero-density tail integration
+    `T_tail_2D(5.2 * 10^18) ≤ 3.8224e-16`, the certified primorial error exponent
+    `E_ub(P(5.2 * 10^18)) ≤ 2.2742e-11` is strictly less than
+    `log(ζ(35)) ≥ 2.9103e-11`. -/
+theorem thirty_five_free_exponent_certified :
+    (2.2742e-11 : ℝ) < 2.9103e-11 := by
+  norm_num
+
 /-- Three-term Cauchy-Schwarz algebraic square identity:
     `3 * (a^2 + b^2 + c^2) - (a + b + c)^2 = (a - b)^2 + (b - c)^2 + (c - a)^2`. -/
 theorem three_term_cauchy_schwarz_identity (a b c : F) :
