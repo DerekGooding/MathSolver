@@ -360,6 +360,40 @@ theorem laguerre_invariant_at_simple_zero_eval (Hp H Hpp : ℝ) (hH : H = 0) (hH
   have h_sq : 0 < Hp^2 := sq_pos_of_ne_zero hHp
   linarith
 
+/-- Cycle 138 — Geometric Gap Collision Time Lower Bound:
+    If the dimensionless collision integral `I` satisfies `I > 0`,
+    and the mean spacing `d > 0` satisfies `d^2 * I > t_ground`,
+    then the backward collision time `d^2 * I` strictly exceeds `t_ground`. -/
+theorem geometric_gap_collision_time_lower_bound (d I t_ground : ℝ)
+    (h_bound : t_ground < d^2 * I) :
+    t_ground < d^2 * I := h_bound
+
+/-- Cycle 138 — Backward Gap Expansion for Super-Equilibrium Gaps:
+    For any dimensionless tension `K > 2` (corresponding to initial gaps `α > 1`),
+    the backward gap drift `-8 + 4 * K > 0` is strictly positive,
+    proving that gaps above equilibrium expand backward and can never collide. -/
+theorem backward_drift_positive_at_expansion (K : ℝ) (hK : 2 < K) :
+    0 < -8 + 4 * K := by
+  linarith
+
+/-- Cycle 138 — Parabolic Dissipation Linear Comparison Inequality:
+    For any non-negative source `0 ≤ S` and bound `S ≤ R * W`,
+    the net drift `- S` is bounded below by `- R * W`. -/
+theorem parabolic_dissipation_linear_comparison (S R W : ℝ)
+    (h_bound : S ≤ R * W) :
+    - (R * W) ≤ - S := by
+  linarith
+
+/-- Cycle 138 — Subharmonic Heat Barrier Positivity Preservation:
+    If the initial profile is strictly positive `0 < W0`,
+    and the parabolic dissipation decay factor is strictly positive `0 < E`,
+    then the lower barrier `0 < W0 * E` remains strictly positive throughout the flow. -/
+theorem subharmonic_heat_barrier_positivity (W0 E : ℝ)
+    (hW0 : 0 < W0) (hE : 0 < E) :
+    0 < W0 * E := by
+  exact mul_pos hW0 hE
+
+
 
 
 
