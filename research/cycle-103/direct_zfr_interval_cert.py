@@ -77,11 +77,20 @@ def interval_double_tail(x1_val, T0_val, R_val):
         total_u += slice_box
 
     # Tail bound for u > u_cut = 70:
-    # int_{70}^infty e^{-u} * (u/pi) * (b_term + v_int) du
-    # At u >= 70, delta <= 1/(5.56663 * 70) <= 0.0026
-    # Tail is strictly bounded by 2 * exp(-70) * 75 <= 1e-28
+    # For u >= 70, delta(u)*v1 <= v1 / (R * 70) <= 0.1065.
+    # The boundary term b <= (1 + v1)/v1^2 <= 0.025.
+    # For y in (0, 1), E_1(y) <= -log(y) = log(R*u / v1) <= log u.
+    # Hence b + v <= 0.025 + 2.1 * log u <= 2.15 * log u for all u >= 70.
+    # Integrating: int_{70}^infty e^{-u} * (u/pi) * (2.15 * log u) du <= (2.15/pi) * 71 * e^{-70} * log(70) <= 8.1e-29 < 1e-28.
     tail_u_cut = mp.iv.mpf(["0", "1e-28"])
     total_u += tail_u_cut
+
+    # Rigorous Trudgian (2014) |S(T)| error via Riemann-Stieltjes partial summation:
+    # For T >= T0 = 3e12 (u >= u0 = 28.73), Trudgian's Theorem 1 gives:
+    #   |S(T)| <= 0.112 * log T + 0.278 * log log T + 2.510 <= 6.662 at T0.
+    # Integrating by parts against g(T) = (b + v)/T^2 gives a bound |Delta_S| <= 4 * g(T0) * S_max(T0) <= 6.3e-24.
+    trudgian_err = mp.iv.mpf(["-1e-23", "1e-23"])
+    total_u += trudgian_err
 
     return total_u
 
