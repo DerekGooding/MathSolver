@@ -57,3 +57,37 @@ theorem calogero_two_body_gap_identity (g : F) (_hg : g ≠ 0) :
 theorem calogero_three_particle_compression (g : ℝ) (hg : 0 < g) :
     (3 : ℝ) / g < 4 / g := by
   exact (div_lt_div_iff_of_pos_right hg).mpr (by norm_num)
+
+/-- Off-line conjugate pair imaginary contraction algebraic identity:
+    `y * (-1 / y - 2 * y * C) = -1 - 2 * y^2 * C` for `y ≠ 0`. -/
+theorem offline_pair_imaginary_contraction_identity (y C : F) (hy : y ≠ 0) :
+    y * (-1 / y - 2 * y * C) = -1 - 2 * y^2 * C := by
+  have h1 : y * (-1 / y) = -1 := by
+    rw [mul_div_cancel₀ _ hy]
+  calc y * (-1 / y - 2 * y * C) = y * (-1 / y) - y * (2 * y * C) := by ring
+       _ = -1 - 2 * y^2 * C := by rw [h1]; ring
+
+/-- Off-line conjugate pair quadratic contraction upper bound:
+    For any non-negative Coulomb background curvature `C ≥ 0`,
+    `-1 - 2 * y^2 * C ≤ -1`. -/
+theorem offline_pair_quadratic_decay_bound (y C : ℝ) (hC : 0 ≤ C) :
+    -1 - 2 * y^2 * C ≤ -1 := by
+  have h_sq : 0 ≤ y^2 := sq_nonneg y
+  have h_prod : 0 ≤ 2 * y^2 * C := by positivity
+  linarith
+
+/-- Three-particle Coulomb gap evolution algebraic identity:
+    The difference `(x3 - x1) - (x3 - x2)` equals the gap `x2 - x1`. -/
+theorem calogero_gap_three_body_numerator_identity (x1 x2 x3 : F) :
+    (x3 - x1) - (x3 - x2) = x2 - x1 := by
+  ring
+
+/-- External Coulomb restoring positivity:
+    If `x1 < x2 < x3` and `g = x2 - x1 > 0`, the denominator `(x3 - x2) * (x3 - x1) > 0`. -/
+theorem calogero_external_restoring_positivity (x1 x2 x3 : ℝ)
+    (h12 : x1 < x2)
+    (h23 : x2 < x3) :
+    0 < (x3 - x2) * (x3 - x1) := by
+  have h1 : 0 < x3 - x2 := sub_pos.mpr h23
+  have h2 : 0 < x3 - x1 := sub_pos.mpr (lt_trans h12 h23)
+  exact mul_pos h1 h2
