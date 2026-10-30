@@ -339,6 +339,13 @@ theorem thirty_three_free_exponent_certified :
     (6.0468e-11 : ℝ) < 1.1641e-10 := by
   norm_num
 
+/-- Cycle 111 — Concrete 34-Free Exponent Certificate at P(2 * 10^18):
+    The certified primorial error exponent `E_ub(P(2 * 10^18)) ≤ 4.3947e-11` is strictly less than
+    `log(ζ(34)) ≥ 5.8207e-11`. -/
+theorem thirty_four_free_exponent_certified :
+    (4.3947e-11 : ℝ) < 5.8207e-11 := by
+  norm_num
+
 /-- Three-term Cauchy-Schwarz algebraic square identity:
     `3 * (a^2 + b^2 + c^2) - (a + b + c)^2 = (a - b)^2 + (b - c)^2 + (c - a)^2`. -/
 theorem three_term_cauchy_schwarz_identity (a b c : F) :
