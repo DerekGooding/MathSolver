@@ -91,3 +91,24 @@ theorem calogero_external_restoring_positivity (x1 x2 x3 : ℝ)
   have h1 : 0 < x3 - x2 := sub_pos.mpr h23
   have h2 : 0 < x3 - x1 := sub_pos.mpr (lt_trans h12 h23)
   exact mul_pos h1 h2
+
+/-- Curvature polynomial difference identity over ℝ:
+    `((1/2) + 2 * u^2) - 8 * ((1/16) - (1/2) * u^2 + u^4) = 6 * u^2 - 8 * u^4`. -/
+theorem curvature_polynomial_identity (u : ℝ) :
+    ((1/2 : ℝ) + 2 * u^2) - 8 * ((1/16 : ℝ) - (1/2 : ℝ) * u^2 + u^4) = 6 * u^2 - 8 * u^4 := by
+  ring
+
+/-- Curvature polynomial factorization identity over ℝ:
+    `6 * u^2 - 8 * u^4 = 2 * u^2 * (3 - 4 * u^2)`. -/
+theorem curvature_polynomial_factorization (u : ℝ) :
+    (6 : ℝ) * u^2 - 8 * u^4 = 2 * u^2 * (3 - 4 * u^2) := by
+  ring
+
+/-- Curvature polynomial non-negativity inside the interval `u^2 ≤ 1/4`:
+    If `u^2 ≤ 1/4`, then `0 ≤ 2 * u^2 * (3 - 4 * u^2)`. -/
+theorem curvature_polynomial_nonneg (u : ℝ) (hu : u^2 ≤ 1/4) :
+    0 ≤ 2 * u^2 * (3 - 4 * u^2) := by
+  have h_sq : 0 ≤ u^2 := sq_nonneg u
+  have h_term : 0 ≤ 3 - 4 * u^2 := by linarith
+  have h_prod : 0 ≤ u^2 * (3 - 4 * u^2) := mul_nonneg h_sq h_term
+  linarith
