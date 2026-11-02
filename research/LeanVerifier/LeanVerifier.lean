@@ -30,3 +30,4 @@ import LeanVerifier.JensenCubicDiscriminant
 import LeanVerifier.JensenQuarticDiscriminant
 import LeanVerifier.UniversalBilinearParabolic
 import LeanVerifier.DanskinLatticeTrap
+import LeanVerifier.QuarticSourceExplosion
