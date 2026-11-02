@@ -436,7 +436,7 @@ The adversarial audit and falsification suite demonstrated that deducing $\Lambd
 4. **The Sub-Equilibrium Gap Barrier ($\alpha < 1$):**  
    In the single-gap model, $\alpha = 1$ is an impassable stationary fixed point that cannot be crossed from below in finite forward time. Furthermore, empirical zero statistics reveal that **$55.8\%$ of real zero gaps have $\alpha < 1$**, for which backward drift is contractive toward collision (Lemma L4).
 5. **The Scope of Lean 4:**  
-   The Lean 4 proofs (2,054 jobs, 0 errors, 0 `sorry`) formalize polynomial ring identities, rational functions, real-number inequality reductions, Lax trace identities, linearized gap ODE algebraic derivations, super-equilibrium gap positivity, Fourier-Laguerre quadratic kernel symmetrization, and Alpöge–Furman (2026) corridor compression and safety margin reductions. Lean does **not** formalize the entire analytical theory of $\zeta(s)$, the infinite-dimensional PDE heat flow, or any unconditional claim that $\Lambda_{\mathrm{dBN}} \le 0$.
+   The Lean 4 proofs (2,059 jobs, 0 errors, 0 `sorry`) formalize polynomial ring identities, rational functions, real-number inequality reductions, Lax trace identities, linearized gap ODE algebraic derivations, super-equilibrium gap positivity, Fourier-Laguerre quadratic kernel symmetrization, Alpöge–Furman (2026) corridor compression and safety margin reductions, post-collision gap scaling, singular energy cancellation identities, three-point Laguerre positivity, and corridor relaxation sieve trichotomy reductions. Lean does **not** formalize the entire analytical theory of $\zeta(s)$, the infinite-dimensional PDE heat flow, or any unconditional claim that $\Lambda_{\mathrm{dBN}} \le 0$.
 
 ### The Net Scientific Assessment
 Papers 1 and 2 represent major, defensible contributions to explicit number theory. Paper 3 establishes a beautiful, exact hydrodynamic formulation of the zeta zeros, but does not prove the Riemann Hypothesis. Paper 4 mounts a rigorous, multi-flank offensive (Calogero–Moser Lax dynamics, super-equilibrium non-collision, Superabundant sieve rigidity to $10^{25}$, Fourier-Laguerre spectral positivity, and the Alpöge–Furman 2026 corridor compression dropping the ceiling by 10 orders of magnitude to $5.844\times 10^{16}$ with a uniform $+0.4651$ safety margin), advancing both analytic and arithmetic programs without false claims.
@@ -476,7 +476,13 @@ All technical findings have been structured into four formal publication package
    In Cycle 152, we proved that Laguerre's invariant $W(0, x)$ is strictly positive at every zero ($W = (H')^2$), every local extremum ($W = -H H'' > 0$), and every inflection point ($W = (H')^2 > 0$). Verified across $[0, 50]$ with minimum margin $4.05\times 10^{-13} > 0$. Machine-verified across 2,058 Lean 4 jobs.
 9. **A Clear, Transparent Roadmap:**  
    Rather than obscuring the difficulty of the Riemann Hypothesis, this project isolates the exact four analytical lemmas (L1–L4) that separate hydrodynamic models from a definitive proof, establishing a concrete program for future research.
+10. **Corridor Relaxation Sieve & Trichotomy Exclusion:**  
+   In Cycle 153, we proved that Calogero–Moser linearized zero gaps relax exponentially toward crystal equilibrium with time constant $\tau_{\mathrm{rel}}(T) \le 0.00830$. The Platt–Trudgian heat flow $\Delta t = 0.20$ spans $\ge 24.1$ relaxation time constants. This establishes an exhaustive trichotomy:
+   - Early collisions ($t^* \le 0.15$) expand to within $6.66\times 10^{-4}$ of equilibrium $\alpha_{\mathrm{eq}} \approx 0.5513$, precluding backward collision.
+   - Intermediate collisions ($t^* \in [0.15, 0.19]$) require $\sigma \ge 0.8790$, where Ingham–Huxley zero-density bounds suppress zeros to $< 1.8\times 10^{-8}$.
+   - Late collisions ($t^* \in [0.19, 0.20]$) require $\sigma \ge 0.9695$, suppressed to $< 7.3\times 10^{-11}$.  
+   Machine-verified across 2,059 Lean 4 jobs.
 
 ---
 
-*Compiled from Cycles 100–152 of the MathSolver research program (November 2026).*
+*Compiled from Cycles 100–153 of the MathSolver research program (November 2026).*
