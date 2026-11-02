@@ -8,7 +8,7 @@ This package is prepared for independent external review by researchers in **ana
 
 | Paper | Central Result | Previous Literature Record | Numerical Margin | Certification Script |
 | :--- | :--- | :--- | :--- | :--- |
-| **Paper 1** | Robin's inequality $\sigma(n) < e^\gamma n \log\log n$ holds unconditionally for all **26-free integers** $n > 5040$. | 20-free (Morrill & Platt 2021) / 21-free (Cycle 100) | $1.82 \times 10^{-4}$ ($g_B \le 0.999818$) | [`audit_26_free.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/cycle-100/audit_26_free.py) |
+| **Paper 1** | Robin's inequality $\sigma(n) < e^\gamma n \log\log n$ holds unconditionally for all **26-free integers** $n > 5040$. | 20-free (Morrill & Platt 2021) / 21-free (Cycle 100) | $1.67 \times 10^{-9}$ ($g_B \le 0.99999999833$) | [`audit_26_free.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/cycle-100/audit_26_free.py) |
 | **Paper 2** | Robin's inequality holds unconditionally for all **33-free, 34-free, 35-free, and 36-free integers** $n > 5040$. | 20-free (Morrill & Platt 2021) | 33-free: $1.02 \times 10^{-10}$<br>35-free: $1.46 \times 10^{-11}$<br>36-free: $6.83 \times 10^{-14}$ | [`unconditional_36_free_cert.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/cycle-116/unconditional_36_free_cert.py)<br>[`papers12_independent_recheck.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/verification/papers12_independent_recheck.py) |
 
 ---

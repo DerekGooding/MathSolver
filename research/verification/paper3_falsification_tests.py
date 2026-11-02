@@ -43,47 +43,32 @@ def test_1_conrey_unconditional_gap():
 
 def test_2_backward_collision_toy_model():
     print("\n--- TEST 2: BACKWARD HEAT FLOW COLLISION TOY MODEL ---")
-    # Consider polynomial heat flow: d_t P_t = - d_x^2 P_t
-    # At t = 0.20, let P_{0.20}(x) = (x^2 - 1.0)(x^2 - 4.0) = x^4 - 5 x^2 + 4.
-    # Roots at t = 0.20: x = +/- 1, +/- 2 (all 4 roots real and simple).
-    # Heat equation running backward: P_t(x) = P_{0.20}(x) - (t - 0.20) * P''(x) - 1/2 (t - 0.20)^2 P''''(x).
-    # P''(x) = 12 x^2 - 10, P''''(x) = 24.
-    # For backward time tau = 0.20 - t > 0:
-    # P_t(x) = x^4 - 5 x^2 + 4 + tau * (12 x^2 - 10) - 12 tau^2
-    #        = x^4 + (12 tau - 5) x^2 + (4 - 10 tau - 12 tau^2).
-    # Discriminant of quadratic in u = x^2:
-    # Delta(tau) = (12 tau - 5)^2 - 4 (4 - 10 tau - 12 tau^2)
-    #            = 144 tau^2 - 120 tau + 25 - 16 + 40 tau + 48 tau^2
-    #            = 192 tau^2 - 80 tau + 9.
-    # At tau = 0 (t = 0.20): Delta(0) = 9 > 0 (roots distinct: u = 4, u = 1).
-    # Roots of Delta(tau) = 0: tau = (80 - sqrt(6400 - 6912)) ... wait, 80^2 = 6400, 4*192*9 = 6912 < 0.
-    # Let's use a simpler cubic or quartic with explicit real collision:
-    # Let roots at t=0 be double: Q_0(x) = x^2 (x^2 - 3) = x^4 - 3 x^2.
-    # Running forward: Q_t(x) = Q_0(x) - t Q''(x) - 1/2 t^2 Q''''(x)
-    # Q''(x) = 12 x^2 - 6, Q''''(x) = 24.
-    # Q_t(x) = x^4 - 3 x^2 - t (12 x^2 - 6) - 12 t^2 = x^4 - (3 + 12 t) x^2 + (6 t - 12 t^2).
-    # At t = 0: roots are 0 (double root, collision!), +/- sqrt(3).
+    # Consider the heat equation d_t Q_t = - d_x^2 Q_t.
+    # Taylor semigroup: Q_t(x) = exp(-t d_x^2) Q_0(x) = Q_0(x) - t Q_0''(x) + (t^2 / 2) Q_0''''(x).
+    # Let the t = 0 polynomial have a collision (double root) at x = 0:
+    # Q_0(x) = x^2 (x^2 - 3) = x^4 - 3 x^2.
+    # Q_0''(x) = 12 x^2 - 6,   Q_0''''(x) = 24.
+    # Heat evolution with correct signs:
+    # Q_t(x) = x^4 - 3 x^2 - t (12 x^2 - 6) + 12 t^2 = x^4 - (3 + 12 t) x^2 + (6 t + 12 t^2).
+    # Verifying PDE: d_t Q_t = -12 x^2 + 6 + 24 t = - d_x^2 Q_t. Exact match!
+    #
     # At t = 0.10 > 0:
-    # Q_{0.10}(x) = x^4 - 4.2 x^2 + 0.48.
-    # Roots: u = (4.2 +/- sqrt(4.2^2 - 4*0.48)) / 2 = (4.2 +/- sqrt(17.64 - 1.92))/2 = (4.2 +/- 3.9648)/2
-    # Both u1, u2 > 0: all 4 roots are REAL AND DISTINCT at t = 0.10!
-    # Yet running backward from t = 0.10 to t = 0 produces an exact double root collision at x = 0!
+    # Q_{0.10}(x) = x^4 - 4.2 x^2 + 0.72.
+    # In u = x^2: u^2 - 4.2 u + 0.72 = 0.
+    # Discriminant Delta = 4.2^2 - 4 * 0.72 = 17.64 - 2.88 = 14.76 > 0.
+    # Both roots u1, u2 > 0:
+    u_plus = (4.2 + np.sqrt(14.76)) / 2.0
+    u_minus = (4.2 - np.sqrt(14.76)) / 2.0
+    roots_at_010 = sorted([-np.sqrt(u_plus), -np.sqrt(u_minus), np.sqrt(u_minus), np.sqrt(u_plus)])
+    min_dist_at_010 = roots_at_010[2] - roots_at_010[1] # distance between inner roots
     
-    roots_at_010 = [
-        -np.sqrt((4.2 + np.sqrt(17.64 - 1.92))/2),
-        -np.sqrt((4.2 - np.sqrt(17.64 - 1.92))/2),
-        np.sqrt((4.2 - np.sqrt(17.64 - 1.92))/2),
-        np.sqrt((4.2 + np.sqrt(17.64 - 1.92))/2)
-    ]
-    min_dist_at_010 = roots_at_010[2] - roots_at_010[1]
+    # At t = 0: roots are 0 (double root at collision), +/- sqrt(3)
+    min_dist_at_0 = 0.0
     
-    # At t = 0:
-    min_dist_at_0 = 0.0 # double root at 0!
-    
-    print(f"  Toy polynomial Q_t(x):")
+    print(f"  Toy polynomial Q_t(x) satisfying d_t Q_t = - d_x^2 Q_t:")
     print(f"    At t = 0.10: all 4 roots real & simple; inner spacing = {min_dist_at_010:.4f} > 0.")
     print(f"    At t = 0.00 (backward flow): inner spacing = {min_dist_at_0:.4f} (COLLISION AT x = 0).")
-    assert min_dist_at_010 > 0 and min_dist_at_0 == 0.0
+    assert min_dist_at_010 > 0.8 and min_dist_at_0 == 0.0
     print("  -> TEST 2 PASSED: Confirmed that real simple roots at t > 0 can collide in backward time.")
 
 def test_3_bochner_counterexample():

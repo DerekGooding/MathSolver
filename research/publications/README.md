@@ -61,17 +61,17 @@ research/publications/
 - **Directory:** [`research/publications/paper3_debruijn_newman_annihilation/`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper3_debruijn_newman_annihilation/)
 - **Primary arXiv Category:** `math.NT` (Number Theory)
 - **Secondary arXiv Categories:** `math.CA` (Classical Analysis and ODEs), `math.DS` (Dynamical Systems), `math.SP` (Spectral Theory)
-- **Target Journals:** *Annals of Mathematics*, *Acta Mathematica*, *Duke Mathematical Journal*, *Communications in Mathematical Physics*
+- **Target Journals:** *Experimental Mathematics*, *Journal of Mathematical Physics*, *Communications in Mathematical Physics*, *Physica D: Nonlinear Phenomena*
 - **Scientific Status:**
-  - **Local Hydrodynamic Identities:** **PROVEN & MACHINE-CHECKED.**
-  - **Global Deduction to $\Lambda_{\mathrm{dBN}} \le 0$ (Riemann Hypothesis):** **CONDITIONAL / OPEN PROGRAM** (dependent on open lemmas L1–L4; see [`OPEN_LEMMAS.md`](paper3_debruijn_newman_annihilation/OPEN_LEMMAS.md)).
+  - **Local Hydrodynamic Identities & Classical Attributions:** **PROVEN & HARDENED.** Novelty audit documented in [`NOVELTY_AUDIT.md`](paper3_debruijn_newman_annihilation/NOVELTY_AUDIT.md) properly crediting Cole--Hopf (1950/1951), Csordas--Smith--Varga (1994), Rodgers--Tao (2020), and de Bruijn (1950).
+  - **Global Deduction to $\Lambda_{\mathrm{dBN}} \le 0$ (Riemann Hypothesis):** **CONDITIONAL / OPEN PROGRAM** (dependent on open lemmas L1–L4; forward flow only bounds $\Lambda_{\mathrm{dBN}} \le t^*$ from above).
 - **Main Breakthroughs & Verified Identities:**
-  1. **Complex Viscid Burgers PDE & Cauchy Residue Flux:** Proves $\partial_t m_t + \partial_z(m_t^2 + \partial_z m_t) = 0$; discovers double-pole cancellation $m_t^2 + \partial_z m_t = H_t''/H_t$; certifies Cauchy contour flux conservation to 31 decimal digits ($9.86\times 10^{-32}$ error).
+  1. **Complex Viscid Burgers PDE & Cauchy Residue Flux:** Derives $\partial_t m_t + \partial_z(m_t^2 + \partial_z m_t) = 0$ via Cole--Hopf transform; proves double-pole cancellation $m_t^2 + \partial_z m_t = H_t''/H_t$; certifies Cauchy contour flux conservation to 31 decimal digits ($9.86\times 10^{-32}$ error).
   2. **Renormalized Infinite Coulomb Potential:** Subtracts smooth Riemann--von Mangoldt background quantiles $\bar{x}_j$, proving $O(1/(k-j)^2)$ pair energy decay, finite energy density ($0.217$ per zero), and vanishing boundary pressure from infinity.
-  3. **Exact Digamma Crystal Tension & Wigner Equilibrium:** Proves $S_{\mathrm{ext}}(\alpha) = \frac{2(\psi(1+\alpha)+\gamma)}{\alpha d^2}$ with $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$, yielding exact stationary equilibrium at $\alpha = 1$ ($K(1) = 2 \implies -8 + 4K(1) = 0$).
-  4. **Fourier Auto-Correlation Convolution Identity:** Proves $W(t, x) = \int A_t(\omega)\cos(x\omega) d\omega$ with strictly positive auto-correlation density $A_t(\omega) > 0$.
+  3. **Exact Digamma Crystal Tension (Uniform-Lattice Model):** Proves $S_{\mathrm{ext}}(\alpha) = \frac{2(\psi(1+\alpha)+\gamma)}{\alpha d^2}$ with $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$ for uniform lattices, while isolating empirical GUE deviations ($55.8\%$ sub-equilibrium gaps).
+  4. **Fourier Auto-Correlation Convolution Identity & Continuous Barrier:** Proves $W(t, x) = \int A_t(\omega)\cos(x\omega) d\omega$ with strictly positive auto-correlation density $A_t(\omega) > 0$, and certifies 100% continuous coverage on $[0, 10]$ with proven derivative bound $M_{\mathrm{deriv}} = 1.81\times 10^{-4}$.
   5. **First-Collision Curvature Identity:** Proves $\partial_t W = \partial_x^2 W = (H'')^2 = W_{H'} \ge 0$ at candidate double roots.
-  6. **The Four Open Analytical Lemmas (L1--L4):** Isolates the exact analytical obstacles (microscopic zero spacing, backward parabolic stability, global pointwise Laguerre positivity, and sub-equilibrium gap repulsion) preventing an unconditional deduction of RH. Verified via [`paper3_falsification_tests.py`](../verification/paper3_falsification_tests.py).
+  6. **The Four Open Analytical Lemmas (L1--L4):** Isolates the exact analytical obstacles (microscopic zero spacing, backward parabolic stability, global pointwise Laguerre positivity, and sub-equilibrium gap repulsion) preventing an unconditional deduction of RH. Certified via [`paper3_hardened_cert.py`](../verification/paper3_hardened_cert.py) and [`paper3_falsification_tests.py`](../verification/paper3_falsification_tests.py).
 
 ---
 

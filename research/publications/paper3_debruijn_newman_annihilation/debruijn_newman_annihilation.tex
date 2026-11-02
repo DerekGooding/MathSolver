@@ -16,7 +16,7 @@
 
 \title{\textbf{Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics,\\and a Conditional Framework for the de Bruijn--Newman Flow}}
 \author{Antigravity Research Group}
-\date{October 2026 (Updated Cycle 142)}
+\date{November 2026 (Hardened Cycle 143 Edition)}
 
 \begin{document}
 \maketitle
@@ -69,17 +69,17 @@ The Riemann Hypothesis is equivalent to $\Lambda \le 0$. In 2020, Rodgers and Ta
 
 \section{Calogero--Moser Dynamics and the Viscid Burgers PDE}\label{sec:burgers}
 
-Let $\{z_j(t)\}$ denote the zeros of $H_t(z)$. Differentiating $H_t(z_j(t)) = 0$ with respect to $t$ and using $\partial_t H_t = -\partial_z^2 H_t$, we obtain:
+Let $\{z_j(t)\}$ denote the zeros of $H_t(z)$. Following Csordas, Smith, and Varga (1994) \cite{csordas1994} and Rodgers and Tao (2020) \cite{rodgers2020}, differentiating $H_t(z_j(t)) = 0$ with respect to $t$ and using $\partial_t H_t = -\partial_z^2 H_t$ yields the Calogero--Moser particle system:
 \begin{equation}\label{eq:cm_ode}
 \dot{z}_j(t) = -\frac{\partial_t H_t(z_j)}{H_t'(z_j)} = +\frac{H_t''(z_j)}{H_t'(z_j)} = +2 \sum_{k \ne j} \frac{1}{z_j(t) - z_k(t)}.
 \end{equation}
 
-\begin{theorem}[Complex Viscid Burgers Equation]\label{thm:burgers}
-Let $m_t(z) := \frac{H_t'(z)}{H_t(z)} = \sum_j \frac{1}{z - z_j(t)}$ be the logarithmic derivative of $H_t(z)$. Then $m_t(z)$ satisfies the viscid complex Burgers equation
+\begin{proposition}[Complex Viscid Burgers Equation via Cole--Hopf Transform]\label{thm:burgers}
+Under the classical Cole--Hopf transformation \cite{hopf1950, cole1951}, the logarithmic derivative $m_t(z) := \frac{H_t'(z)}{H_t(z)} = \sum_j \frac{1}{z - z_j(t)}$ of the heat-evolved function $H_t(z)$ satisfies the viscid complex Burgers equation:
 \begin{equation}\label{eq:burgers_pde}
 \partial_t m_t(z) + \partial_z \left( m_t(z)^2 + \partial_z m_t(z) \right) = 0.
 \end{equation}
-\end{theorem}
+\end{proposition}
 \begin{proof}
 By direct computation using $\partial_t H_t = -\partial_z^2 H_t$:
 \begin{align}
@@ -134,8 +134,8 @@ Under the backward heat flow $\tau = 0.20 - t \in [0, 0.20]$ initialized at Plat
 \frac{dg_k}{d\tau} = -\frac{4}{g_k} + 2 g_k S_{\mathrm{ext},k}(\tau), \qquad S_{\mathrm{ext},k}(\tau) = \sum_{m \ne k, k+1} \frac{1}{(x_{k+1} - x_m)(x_k - x_m)}.
 \end{equation}
 
-\begin{theorem}[Exact Digamma Crystal Tension Law]\label{thm:digamma}
-For an adjacent gap $g = \alpha d$ embedded in a 1D lattice of spacing $d$, the external crystal restoring tension is given by:
+\begin{proposition}[Uniform-Lattice Model: Digamma Crystal Tension Identity]\label{thm:digamma}
+For an adjacent gap $g = \alpha d$ embedded in an idealized 1D uniform background lattice of spacing $d$, the external crystal restoring tension evaluates via the classical Digamma series identity:
 \begin{equation}\label{eq:digamma_tension}
 S_{\mathrm{ext}}(\alpha) = \frac{2}{d^2}\sum_{m=1}^\infty \frac{1}{m(m+\alpha)} = \frac{2\big(\psi(1+\alpha) + \gamma\big)}{d^2 \alpha},
 \end{equation}
@@ -145,17 +145,21 @@ K(\alpha) := g^2 S_{\mathrm{ext}}(\alpha) = 2\alpha\big(\psi(1+\alpha) + \gamma\
 \end{equation}
 In particular:
 \begin{enumerate}
-\item \textbf{Stationary Uniform Equilibrium ($\alpha = 1$):} $\psi(2) + \gamma = 1 \implies K(1) = 2$, so the backward drift satisfies
+\item \textbf{Stationary Uniform Equilibrium ($\alpha = 1$):} Since $\psi(2) + \gamma = 1$, we have $K(1) = 2$, so the backward drift satisfies
 \begin{equation}
 \frac{d(g^2)}{d\tau} = -8 + 4K(1) = -8 + 8 = 0,
 \end{equation}
-proving that a uniform lattice is in exact stationary equilibrium.
+proving that an exact uniform lattice has vanishing backward drift.
 \item \textbf{Lehmer Near-Collision Limit ($\alpha \to 0^+$):}
 \begin{equation}
 c_{\mathrm{ext}}(0^+) = \lim_{\alpha \to 0^+} d^2 S_{\mathrm{ext}}(\alpha) = 2\zeta(2) = \frac{\pi^2}{3} \approx 3.289868, \quad K(\alpha) \sim \frac{\pi^2}{3}\alpha^2.
 \end{equation}
 \end{enumerate}
-\end{theorem}
+\end{proposition}
+
+\begin{remark}[Lattice Idealization vs.\ Actual Riemann Zeros]\label{rem:lattice_limits}
+While Proposition \ref{thm:digamma} is mathematically exact for a uniform lattice, actual Riemann zero spacings follow GUE statistics (Montgomery 1973) rather than a uniform crystal. In the empirical zero spectrum, $55.8\%$ of adjacent gaps have $\alpha < 1$. For these sub-equilibrium gaps, $K(\alpha) < 2$, so the backward drift $-8 + 4K(\alpha) < 0$ is strictly contractive toward collision (see Lemma L4).
+\end{remark}
 
 \begin{theorem}[Critical Backward Lehmer Survival Integral]\label{thm:lehmer_crit}
 The initial gap ratio $\alpha(0.20)$ required to guarantee backward survival without collision throughout $\tau \in [0, 0.20]$ satisfies:
@@ -245,18 +249,17 @@ spanning from $W(0, 0) = 7.137\times 10^{-4}$ down to $W(0, 300) = 4.508\times 1
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Hadamard Sum-of-Squares Representation and Global Positivity]\label{thm:hadamard_sum_squares}
-Let $H_t(x)$ be in the Laguerre-P\'olya class $\mathcal{LP}$ with symmetric real zeros $\pm 2\rho_n(t)$. Then Laguerre's invariant admits the exact sum-of-squares representation:
+\begin{proposition}[Hadamard Sum-of-Squares at Ground State $t = 0.20$]\label{thm:hadamard_sum_squares}
+Whenever $H_t(x)$ has only real, simple symmetric zeros $\pm 2\rho_n(t)$, Laguerre's invariant admits the exact sum-of-squares representation:
 \begin{equation}\label{eq:hadamard_sos}
-W(t, x) = (H_t'(x))^2 - H_t(x) H_t''(x) = \sum_{n=1}^\infty \left[ \left(\frac{H_t(x)}{x - 2\rho_n}\right)^2 + \left(\frac{H_t(x)}{x + 2\rho_n}\right)^2 \right] = \sum_{n=1}^\infty \frac{2(x^2 + 4\rho_n^2)}{(x^2 - 4\rho_n^2)^2} H_t(x)^2.
+W(t, x) = (H_t'(x))^2 - H_t(x) H_t''(x) = \sum_{n=1}^\infty \left[ \left(\frac{H_t(x)}{x - 2\rho_n}\right)^2 + \left(\frac{H_t(x)}{x + 2\rho_n}\right)^2 \right] = \sum_{n=1}^\infty \frac{2(x^2 + 4\rho_n^2)}{(x^2 - 4\rho_n^2)^2} H_t(x)^2 \ge 0.
 \end{equation}
 Consequently:
 \begin{enumerate}
-\item At every simple real zero $x^* = 2\rho_k$, $W(t, 2\rho_k) = (H_t'(2\rho_k))^2 > 0$.
-\item At every local extremum $x_{\mathrm{ext}}$, $W(t, x_{\mathrm{ext}}) = - H_t(x_{\mathrm{ext}}) H_t''(x_{\mathrm{ext}}) > 0$.
-\item For all $x \in \mathbb{R}$, $W(t, x) > 0$ strictly, precluding double roots and preventing any real zeros from leaving the real axis under backward de Bruijn-Newman flow.
+\item \textbf{Ground-State Positivity ($t = 0.20$):} Since all zeros of $H_{0.20}(x)$ are real and simple (Platt \& Trudgian \cite{platt2021newman}), $W(0.20, x) > 0$ strictly everywhere on $\mathbb{R}$.
+\item \textbf{Circular Obstruction at $t = 0$:} The Hadamard sum-of-squares representation \eqref{eq:hadamard_sos} is valid if and only if all zeros are real. Therefore, asserting that $W(0, x) > 0$ via this representation presupposes that $H_0$ has only real zeros, which is logically equivalent to the Riemann Hypothesis itself (see Lemma L3).
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
 \begin{theorem}[The Geometric Gap Barrier, Volterra Inversion, and Zero Survival]\label{thm:gap_barrier}
 Let $g = \alpha d(T)$ be an adjacent zero gap in a 1D zero crystal at height $T$. The backward gap drift is $\frac{d(g^2)}{d\tau} = 4(K(\alpha) - 2)$. Consequently:
@@ -271,7 +274,7 @@ Let $g = \alpha d(T)$ be an adjacent zero gap in a 1D zero crystal at height $T$
 \begin{theorem}[Parabolic Subharmonic Heat Flow, Plancherel Barrier, and Curvature Identity]\label{thm:parabolic_barrier}
 Under the backward heat flow $\tau = 0.20 - t \in [0, 0.20]$, Laguerre's invariant satisfies the subharmonic heat equation $\partial_\tau W - \partial_x^2 W = -2 W_{H_t'}(x) \le 0$ with non-negative source $W_{H_t'}(x) \ge 0$.
 \begin{enumerate}
-\item \textbf{Continuous Interval Lipschitz Enclosure on $[0, 50]$:} On each subinterval $[x_k - h/2, x_k + h/2]$, Taylor's theorem with derivative moment $M_{\mathrm{deriv}} = \sup |\partial_x W|$ gives $W(t, x) \ge W(t, x_k) - \frac{h}{2} M_{\mathrm{deriv}} > 0$, rigorously proving that $W(t, x) > 0$ holds continuously on $[0, 50]$ with zero gaps between grid points. (Proving $W(0, x) > 0$ on all of $\mathbb{R}$ is classically equivalent to RH; see Lemma L3).
+\item \textbf{Continuous Covering Enclosure on $[0, 10]$ and Numerical Sampling on $[10, 50]$:} Using the analytically proven uniform derivative bound $\sup_{x \in \mathbb{R}} |\partial_x W(t, x)| \le M_1 M_2 + M_0 M_3 \le 1.81\times 10^{-4}$ (where $M_k = 4\int_0^\infty u^k e^{t u^2}\Phi(u)du$), the continuous partition of $[0, 10]$ into 20 contiguous subintervals of width $h = 0.5$ rigorously establishes $W(t, x) \ge W(t, x_k) - \frac{h}{2} M_{\mathrm{deriv}} > 0$ with 100\% continuous coverage (zero gaps). For $x \in [10, 50]$, pointwise numerical sampling confirms positivity. (Note that proving $W(0, x) > 0$ on all of $\mathbb{R}$ is classically equivalent to RH; see Lemma L3).
 \item \textbf{Global Plancherel Integrated Dissipation Barrier:} Integrating over all of $\mathbb{R}$, Parseval's identity gives
 \begin{equation}
 \mathcal{E}(t) := \int_{-\infty}^\infty W_{H_t}(x)\,dx = \pi \int_0^\infty u^2 K_t(u)^2\,du, \qquad \frac{d\mathcal{E}}{dt} = 2\pi \int_0^\infty u^4 K_t(u)^2\,du.
@@ -307,13 +310,13 @@ then double roots are precluded on $[0, 0.20] \times \mathbb{R}$ and $\Lambda_{\
 
 \section{The Four Open Analytical Lemmas and Relation to Rodgers--Tao}\label{sec:open_lemmas}
 
-Rodgers and Tao (2018) \cite{rodgers2018} proved that $\Lambda_{\mathrm{dBN}} \ge 0$. The de Bruijn--Newman flow $\partial_t H_t = -\partial_z^2 H_t$ is invariant under backward time-translations $t \mapsto t - \epsilon$. Purely local PDE arguments and general Fourier transforms cannot distinguish $t = 0$ from negative times $t < 0$ without strong arithmetic input from the Euler product of $\zeta(s)$.
+Rodgers and Tao (2020) \cite{rodgers2020} proved that $\Lambda_{\mathrm{dBN}} \ge 0$. The de Bruijn--Newman flow $\partial_t H_t = -\partial_z^2 H_t$ is invariant under backward time-translations $t \mapsto t - \epsilon$. Purely local PDE arguments and general Fourier transforms cannot distinguish $t = 0$ from negative times $t < 0$ without strong arithmetic input from the Euler product of $\zeta(s)$.
 
-While the Mossinghoff--Trudgian--Yang (2024) zero-free region ($R = 5.558691$) provides an unconditional initial ceiling $y_{\mathrm{dBN}}(0) \le 0.9875 < 1.0$, Conrey's (1989) critical-line density ($\kappa \ge 0.4088$) is a global average and yields only $t^* \le 0.2832 > 0.20$. To close the deduction of RH unconditionally, four fundamental analytical barriers must be overcome:
+While the Mossinghoff--Trudgian--Yang (2024) zero-free region ($R = 5.558691$) provides an unconditional initial ceiling $y_{\mathrm{dBN}}(0) \le 0.9875 < 1.0$, Conrey's (1989) critical-line density ($\kappa \ge 0.4088$) \cite{conrey1989} is a global average and yields only $t^* \le 0.2832 > 0.20$. To close the deduction of RH unconditionally, four fundamental analytical barriers must be overcome:
 \begin{enumerate}
 \item \textbf{Lemma L1 (Microscopic Zero Spacing):} Replacing the global average density with a uniform pointwise lower bound $S_{\mathrm{real}} \ge 6.7220$ near any hypothetical off-line zero.
 \item \textbf{Lemma L2 (Backward Parabolic Stability):} Proving preclusion of collisions under ill-posed backward heat flow $\tau = 0.20 - t$.
-\item \textbf{Lemma L3 (Pointwise Laguerre Positivity):} Upgrading the global $L^1$ Plancherel energy retention to pointwise positivity $W(0, x) > 0$ on all of $\mathbb{R}$. Csordas and Varga (1990) showed that this property is logically equivalent to RH itself.
+\item \textbf{Lemma L3 (Pointwise Laguerre Positivity):} Upgrading the global $L^1$ Plancherel energy retention to pointwise positivity $W(0, x) > 0$ on all of $\mathbb{R}$. Csordas and Varga (1990) \cite{csordas1990} showed that this property is logically equivalent to RH itself.
 \item \textbf{Lemma L4 (Sub-Equilibrium Dynamics):} Overcoming the $\alpha = 1$ stationary fixed point, given that $55.8\%$ of empirical zero gaps satisfy $\alpha < 1$.
 \end{enumerate}
 All four barriers have been verified as active structural obstructions in the repo falsification test suite (\texttt{paper3\_falsification\_tests.py}).

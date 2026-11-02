@@ -7,8 +7,8 @@
 
 An open-source mathematical research program, formal Lean 4 verification repository, and adversarial red-team audit suite establishing:
 - **Robin's Inequality Milestones (Papers 1 & 2):** Unconditional proof of Robin's inequality for **26-free integers** and the **33- to 36-free integer frontier** ($n > 5040$), unconditionally breaking the previous 20-free literature record established in 2021.
-- **Exact Hydrodynamic Identities (Paper 3):** Discovery and machine verification of the **viscid Burgers PDE** ($m_t + (m^2 + m_z)_z = 0$), Cauchy contour flux identity to 31 decimal places, renormalized Coulomb crystal dynamics with $O(1/|k-j|^2)$ dipole decay, and the Digamma lattice tension law.
-- **Critical Audit & Open Lemma Framework (Cycle 142):** Rigorous delineation of unconditionally proven local theorems from the **four open analytical lemmas** required for a global deduction of $\Lambda_{\mathrm{dBN}} \le 0$ (the Riemann Hypothesis), complete with an adversarial falsification test suite.
+- **Exact Hydrodynamic Identities & Classical Foundations (Paper 3):** Machine verification of the **viscid Burgers PDE** ($m_t + (m^2 + m_z)_z = 0$, derived via Cole--Hopf), Cauchy contour flux identity to 31 decimal places, renormalized Coulomb crystal dynamics with $O(1/|k-j|^2)$ dipole decay, and the Digamma lattice tension law.
+- **Novelty Audit & Hardened Verification (Cycles 142--143):** Classical attribution audit ([`NOVELTY_AUDIT.md`](research/publications/paper3_debruijn_newman_annihilation/NOVELTY_AUDIT.md)) properly crediting Cole--Hopf, Csordas--Smith--Varga, Rodgers--Tao, and de Bruijn; unified master verification certificate ([`paper3_hardened_cert.py`](research/verification/paper3_hardened_cert.py)); and rigorous delineation of unconditionally proven theorems from the **four open analytical lemmas** required for a global deduction of $\Lambda_{\mathrm{dBN}} \le 0$ (the Riemann Hypothesis).
 
 ---
 
@@ -68,17 +68,18 @@ flowchart TD
 
 | Component | Status | Mechanism / Evidence | Formalization Status |
 | :--- | :---: | :--- | :---: |
-| **Paper 1: 26-Free Robin Theorem** | **PROVEN (Pending Review)** | Boundary-jump cancellation $\Delta \le 1.6\times 10^{-14}$; interval arithmetic certified | Lean 4 checked (`RobinCriterion.lean`) |
+| **Paper 1: 26-Free Robin Theorem** | **PROVEN (Pending Review)** | Boundary-jump cancellation $\Delta \le 1.6\times 10^{-14}$; interval arithmetic certified ($\text{margin } 1.67\times 10^{-9}$) | Lean 4 checked (`RobinCriterion.lean`) |
 | **Paper 2: 33- to 36-Free Frontier** | **PROVEN (Pending Review)** | Exact IBP + 2D Stieltjes; 33-free ($10^{-10}$ margin), 35-free ($10^{-11}$ margin), 36-free ($7\times 10^{-14}$ margin) | Lean 4 checked (`HigherOrderSmoothing.lean`) |
-| **Paper 3: Burgers PDE & Cauchy Flux** | **PROVEN** | Double-pole cancellation proved in Lean 4; contour flux matches to 31 digits | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
+| **Paper 3: Burgers PDE & Cauchy Flux** | **PROVEN** | Cole--Hopf derivation; double-pole cancellation in Lean 4; contour flux matches to 31 digits | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
 | **Paper 3: Renormalized Coulomb Potential** | **PROVEN** | Dipole cancellation proved in Lean 4; $O(1/k^2)$ series converges unconditionally | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
-| **Paper 3: Digamma Tension Law** | **PROVEN** | $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$; equilibrium stationary drift $K(1) = 2$ | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
+| **Paper 3: Digamma Tension Law** | **PROVEN (Lattice Model)** | $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$; equilibrium stationary drift $K(1) = 2$; GUE empirical deviations isolated | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
 | **Paper 3: Multi-Zero Symmetrization** | **PROVEN** | Envelope descent + conjugate attraction: $d(y_{\max}^2)/dt \le -2 - 4 S_{\min} y_{\max}^2$ | Lean 4 checked (`max_offline_zero_vertical_contraction`) |
 | **Paper 3: MTY Zero-Free Ceiling** | **PROVEN** | MTY (2024) zero-free region ($R = 5.558691$) sets $y_{\mathrm{dBN}}(0) \le 0.9875 < 1.0$ | Lean 4 checked (`mty_zero_free_ceiling_strictly_below_one`) |
 | **Paper 3: Conrey Density Horizon** | **PROVEN ($t^* \le 0.2832$)** | Conrey (1989) global density alone gives $t^* \le 0.2832 > 0.20$ (FAILS $0.20$ target unconditionally) | Evaluated in `unconditional_closure_barrier_cert.py` |
 | **Paper 3: First-Collision Curvature** | **PROVEN (Algebra)** | At double roots, $\partial_x^2 W = \partial_t W = (H'')^2 = W_{H'} \ge 0$ identically ($W$ decreases backward) | Lean 4 checked (`double_root_curvature_and_drift_identity`) |
+| **Paper 3: Continuous Lipschitz Enclosure** | **PROVEN (100% Covering on $[0, 10]$)** | Continuous interval covering with proven derivative bound $M_{\mathrm{deriv}} = 1.81\times 10^{-4}$; minimum margin $2.19\times 10^{-4} > 0$ | Evaluated in `unconditional_closure_barrier_cert.py` |
 | **Paper 3: Global Plancherel Barrier** | **PROVEN ($L^1$ only)** | Parseval dissipation $R_{\mathrm{global}} \le 0.0354$ ($L^1$ positivity does not imply pointwise $W > 0$) | Lean 4 checked (`plancherel_integrated_dissipation_bound`) |
-| **Paper 3: Full Deduction $\Lambda_{\mathrm{dBN}} = 0$** | **OPEN / CONDITIONAL** | Equivalent to precluding backward collisions across all heights; conditioned on Lemmas L1–L4 | Falsification tests passing (`paper3_falsification_tests.py`) |
+| **Paper 3: Full Deduction $\Lambda_{\mathrm{dBN}} = 0$** | **OPEN / CONDITIONAL** | Forward flow bounds $\Lambda_{\mathrm{dBN}} \le t^*$ from above; backward preclusion conditioned on Lemmas L1–L4 | Hardened tests passing (`paper3_hardened_cert.py`) |
 
 ---
 
@@ -115,7 +116,8 @@ pip install mpmath numpy scipy
 # 1. Run Clean-Room Independent Re-Verification for Papers 1 & 2 (Dual Precision 60 & 120 dps):
 python research\verification\papers12_independent_recheck.py
 
-# 2. Run Paper 3 Adversarial Falsification Suite (Confirming Open Barriers L1-L4):
+# 2. Run Paper 3 Hardened Master Certificate (10/10 Checks) & Falsification Suite:
+python research\verification\paper3_hardened_cert.py
 python research\verification\paper3_falsification_tests.py
 
 # 3. Run Original Paper 1 & 2 Certificates:
@@ -139,14 +141,20 @@ MathSolver/
 ├── research/
 │   ├── publications/                          # Publication packages (LaTeX + BibTeX)
 │   │   ├── README.md                          # Master publication guide
+│   │   ├── REVIEW_PACKAGE.md                  # Unified review package across all 3 papers
 │   │   ├── paper1_primorial_26_free/          # Paper 1 submission package
 │   │   ├── paper2_spectral_frontier_33_free/  # Paper 2 submission package
-│   │   └── paper3_debruijn_newman_annihilation/ # Paper 3 submission package
+│   │   └── paper3_debruijn_newman_annihilation/ # Paper 3 submission package (NOVELTY_AUDIT.md, OPEN_LEMMAS.md)
 │   ├── LeanVerifier/                          # Lean 4 formal machine verification suite
 │   │   └── LeanVerifier/
 │   │       ├── RobinCriterion.lean            # Paper 1 formal proofs
 │   │       ├── HigherOrderSmoothing.lean      # Paper 2 formal proofs
-│   │       └── CalogeroMoserLaguerre.lean     # Paper 3 formal proofs (28 theorems)
+│   │       └── CalogeroMoserLaguerre.lean     # Paper 3 formal proofs (34 theorems)
+│   ├── verification/                          # Verification and audit scripts
+│   │   ├── paper3_hardened_cert.py            # Unified 10-check hardened certificate
+│   │   ├── paper3_falsification_tests.py      # Adversarial falsification test suite
+│   │   ├── unconditional_closure_barrier_cert.py # 100% covering Lipschitz certificate on [0, 10]
+│   │   └── red_team_report.md                 # Complete red team audit & resolution log
 │   ├── cycle-100/ to cycle-139/               # Complete cycle reports and Python certificates
 │   └── research-log.md                        # Comprehensive 139-cycle chronological log
 ```

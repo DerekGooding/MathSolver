@@ -422,7 +422,7 @@ To adhere to the strictest standards of scientific integrity, an adversarial red
 - **World-Record Robin Inequalities (Papers 1 & 2):**  
   The discovery of the **Boundary-Jump Cancellation Principle** ($\Delta \le 1.6 \times 10^{-14}$) and the **exact closed-form integration by parts for prime drift** are rigorously proved and certified in 60- and 120-digit interval arithmetic. Robin's inequality is established for all **26-free integers** and the **33- to 36-free integer frontier** ($n > 5040$), unconditionally breaking the previous 20-free literature record from 2021.
 - **Exact Hydrodynamic & Crystal Equations (Paper 3):**  
-  The discovery that the logarithmic derivative of the heat-deformed zeta function satisfies the **viscid Burgers PDE** ($m_t + (m^2 + m_z)_z = 0$) with exact double-pole cancellation is completely machine-verified in Lean 4 and matches Cauchy contour numerical integration to 31 decimal places. The renormalized Coulomb potential's $O(1/|k-j|^2)$ dipole decay and the exact Digamma lattice tension law $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$ are unconditionally proved local theorems.
+  The derivation of the viscid Burgers PDE ($m_t + (m^2 + m_z)_z = 0$) via the Cole--Hopf transform applied to the heat equation, along with exact double-pole cancellation, is completely machine-verified in Lean 4 and matches Cauchy contour numerical integration to 31 decimal places. The renormalized Coulomb potential's $O(1/|k-j|^2)$ dipole decay and the exact Digamma lattice tension law $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$ are unconditionally proved local theorems. Classical attributions (Cole--Hopf, Csordas--Smith--Varga, Rodgers--Tao, de Bruijn) are thoroughly documented in the Cycle 143 Novelty Audit (`NOVELTY_AUDIT.md`).
 
 ### 2. Why the Riemann Hypothesis is NOT Fully Proven (The Four Open Barriers)
 The adversarial audit and falsification suite demonstrated that deducing $\Lambda_{\mathrm{dBN}} \le 0$ (the Riemann Hypothesis) from these hydrodynamic equations requires overcoming four fundamental mathematical obstacles:
@@ -451,7 +451,7 @@ All technical findings have been structured into three formal publication packag
 | :--- | :--- | :--- | :---: |
 | **Paper 1** | *Boundary-Jump Cancellation, Explicit Zero Bounds, and Robin's Inequality for 26-Free Integers* | *Mathematics of Computation*, *The Ramanujan Journal*, *J. Number Theory* | **PROVEN (Pending Peer Review)**<br>World record for 26-free integers; verified CA numbers to $10^{17}$. |
 | **Paper 2** | *Chebyshev Smoothing, Unconditional 36-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria* | *Bulletin of the LMS*, *The Ramanujan Journal*, *Math. Comp.* | **PROVEN (Pending Peer Review)**<br>Derived exact 2D Stieltjes enclosures; 33- to 36-free integer frontier. |
-| **Paper 3** | *Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics, and a Conditional Framework for the de Bruijn--Newman Flow* | *Annals of Mathematics*, *Acta Mathematica*, *Duke Math. Journal*, *CMP* | **PROVEN (Local Identities)** / **CONDITIONAL (RH Deduction)**<br>Exact Burgers PDE, Cauchy flux to 31 digits, Coulomb renormalization, Digamma tension. Deducing RH depends on Lemmas L1–L4. |
+| **Paper 3** | *Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics, and a Conditional Framework for the de Bruijn--Newman Flow* | *Experimental Mathematics*, *J. Math. Phys.*, *CMP*, *Physica D* | **PROVEN (Local Identities)** / **CONDITIONAL (RH Deduction)**<br>Exact Burgers PDE, Cauchy flux to 31 digits, Coulomb renormalization, Digamma tension. Deducing RH depends on Lemmas L1–L4. |
 
 ---
 
@@ -466,4 +466,4 @@ All technical findings have been structured into three formal publication packag
 
 ---
 
-*Compiled from Cycles 100–142 of the MathSolver research program (October 2026).*
+*Compiled from Cycles 100–143 of the MathSolver research program (November 2026).*

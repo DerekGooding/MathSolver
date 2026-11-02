@@ -28,10 +28,10 @@ This document traces every external mathematical constant used in the computatio
 
 ### Paper 1: 26-Free Integers
 - **Evaluated Quantity:** $g_B(p_N; 26)$ and $g_\infty(B; 26)$
-- **Certified Values:**
-  - $g_B(p_N; 26) \le 0.999818 < 1.0$ (Margin: $1.82 \times 10^{-4}$)
-  - $g_\infty(B; 26) \le 0.999712 < 1.0$ (Margin: $2.88 \times 10^{-4}$)
-- **Robustness:** A relative perturbation of $> 10^{-3}$ across all input constants is required to disturb the 26-free theorem. **ROBUST.**
+- **Certified Values (from `audit_26_free.py` and `papers12_independent_recheck.py`):**
+  - $g_B(p_N; 26) = 0.99999999833435 < 1.0$ (Slack in exponent: $\Delta = 1.66565 \times 10^{-9}$, ratio margin: $1 - g_B = 1.6656 \times 10^{-9}$)
+  - $g_\infty(B; 26) = 0.99999998511293 < 1.0$ (Slack in exponent: $\Delta = 1.4887 \times 10^{-8}$, ratio margin: $1 - g_\infty = 1.4887 \times 10^{-8}$)
+- **Robustness:** The margin is $1.66 \times 10^{-9}$ (approx. $11.2\%$ relative slack compared to $\log\zeta(26) \approx 1.49 \times 10^{-8}$). A relative perturbation of $< 10\%$ in input constants preserves the 26-free theorem. Note: Earlier notes incorrectly quoted an unrefined $t=21$ margin ($1.82\times 10^{-4}$); the certified 26-free margin is $1.6656\times 10^{-9}$.
 
 ### Paper 2: 36-Free Integers
 - **Evaluated Quantity:** $g_\infty(B; 36)$ at $B = 2.169 \times 10^{25}$
