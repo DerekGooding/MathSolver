@@ -439,6 +439,38 @@ theorem plancherel_integrated_dissipation_bound (E decay : ℝ)
     0 < E * decay := by
   exact mul_pos hE hdecay
 
+/-- Cycle 141 — Laguerre Second Spatial Derivative Identity:
+    Differentiating `∂_x W = H1 * H2 - H0 * H3` with respect to x gives:
+    `(H2^2 + H1 * H3) - (H1 * H3 + H0 * H4) = H2^2 - H0 * H4`. -/
+theorem laguerre_second_spatial_derivative_identity (H0 H1 H2 H3 H4 : ℝ) :
+    (H2^2 + H1 * H3) - (H1 * H3 + H0 * H4) = H2^2 - H0 * H4 := by
+  ring
+
+/-- Cycle 141 — First-Collision Curvature and Upward Drift Identity:
+    At any hypothetical double root where `H0 = 0` and `H1 = 0`,
+    the spatial curvature `H2^2 - H0 * H4`, the heat time drift `H2^2 - 2*H1*H3 + H0*H4`,
+    and the source invariant `W_{H'} = H2^2 - H1*H3` are all identically equal to `H2^2 ≥ 0`. -/
+theorem double_root_curvature_and_drift_identity (H0 H1 H2 H3 H4 : ℝ)
+    (hH0 : H0 = 0) (hH1 : H1 = 0) :
+    (H2^2 - H0 * H4 = H2^2) ∧
+    (H2^2 - 2 * H1 * H3 + H0 * H4 = H2^2) ∧
+    (H2^2 - H1 * H3 = H2^2) := by
+  subst hH0 hH1
+  refine ⟨by ring, by ring, by ring⟩
+
+/-- Cycle 141 — Mossinghoff-Trudgian-Yang Zero-Free Ceiling Strictly Below 1:
+    For any zero-free constant `R > 0` and ordinate with `2 < R * log_T`,
+    the de Bruijn-Newman vertical ceiling `1 - 2 / (R * log_T)` is strictly in `(0, 1)`. -/
+theorem mty_zero_free_ceiling_strictly_below_one (R log_T : ℝ)
+    (hR : 0 < R) (hlog : 0 < log_T) (h_crit : 2 < R * log_T) :
+    0 < 1 - 2 / (R * log_T) ∧ 1 - 2 / (R * log_T) < 1 := by
+  have hprod : 0 < R * log_T := mul_pos hR hlog
+  have h_frac_pos : 0 < 2 / (R * log_T) := div_pos (by norm_num) hprod
+  have h_frac_lt_one : 2 / (R * log_T) < 1 := (div_lt_one hprod).mpr h_crit
+  constructor
+  · linarith
+  · linarith
+
 
 
 
