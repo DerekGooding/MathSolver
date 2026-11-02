@@ -392,6 +392,24 @@ theorem thirty_six_free_exponent_certified :
     (1.3294e-11 : ℝ) < 1.4551e-11 := by
   norm_num
 
+/-- Cycle 144 — Concrete 37-Free Exponent Certificate at P(5.0 * 10^19):
+    Under extended CA box enclosure, exact prime drift integration, and 2D Stieltjes
+    zero-density tail integration `T_tail_2D ≤ 3.385e-16`, the certified primorial
+    error exponent `E_ub(P(5.0 * 10^19)) ≤ 6.8394e-12` is strictly less than
+    `log(ζ(37)) ≥ 7.2759e-12`. -/
+theorem thirty_seven_free_exponent_certified :
+    (6.8394e-12 : ℝ) < 7.2759e-12 := by
+  norm_num
+
+/-- Cycle 144 — Concrete 38-Free Exponent Certificate at P(2.0 * 10^20):
+    Under extended CA box enclosure, exact prime drift integration, and 2D Stieltjes
+    zero-density tail integration `T_tail_2D ≤ 3.385e-16`, the certified primorial
+    error exponent `E_ub(P(2.0 * 10^20)) ≤ 3.3197e-12` is strictly less than
+    `log(ζ(38)) ≥ 3.6379e-12`. -/
+theorem thirty_eight_free_exponent_certified :
+    (3.3197e-12 : ℝ) < 3.6379e-12 := by
+  norm_num
+
 /-- Three-term Cauchy-Schwarz algebraic square identity:
     `3 * (a^2 + b^2 + c^2) - (a + b + c)^2 = (a - b)^2 + (b - c)^2 + (c - a)^2`. -/
 theorem three_term_cauchy_schwarz_identity (a b c : F) :

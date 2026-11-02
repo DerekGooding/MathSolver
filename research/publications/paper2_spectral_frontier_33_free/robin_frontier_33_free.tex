@@ -14,15 +14,15 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{Chebyshev Smoothing, Unconditional $36$-Free Integers,\\and Exact Spectral Obstructions in Robin's and Weil's Criteria}}
+\title{\textbf{Chebyshev Smoothing, Unconditional $38$-Free Integers,\\and Exact Spectral Obstructions in Robin's and Weil's Criteria}}
 \author{Antigravity Research Group}
-\date{October 2026}
+\date{November 2026 (Updated Cycle 144)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present a rigorous analytical, interval-arithmetic, and machine-verified study of Robin's inequality $\sigma(n) < e^\gamma n \log\log n$, its unconditional extension to $36$-free integers, and its spectral duality with Weil's explicit quadratic form. First, building on boundary-jump cancellation and first-order Chebyshev smoothing ($\psi_1(t) = \int_0^t \psi(u)\,du$), we replace external tabular tail bounds with a self-contained interval-arithmetic double-integral enclosure over the Mossinghoff--Trudgian--Yang (2024) zero-free region ($R = 5.558691$) above the Platt--Trudgian verification height $T_0 = 3\times 10^{12}$. Incorporating Kadiri--Lumley--Ng (2018) explicit 2D Stieltjes zero-density summation and closed-form integration by parts for prime-square drift $I_{\mathrm{diff}}(x_1) = \frac{e^{-v_1/2}}{v_1} + \frac{1}{2} E_1(v_1/2)$, the zero-density tail is suppressed to $T_{\mathrm{tail}}^{2D}(1.4\times 10^{19}) \le 3.385\times 10^{-16}$. Combining this with a 2,000-box derivative certificate certifies Robin's inequality pointwise for all Colossally Abundant numbers with largest prime factor $x_1 \le 1.4\times 10^{19}$ ($n \le 10^{6.08\times 10^{18}}$ decimal digits) and proves Robin's inequality unconditionally for all \textbf{$36$-free integers $n > 5040$} ($E_{\mathrm{ub}}(P(1.4\times 10^{19})) \le 1.3294\times 10^{-11} < \log\zeta(36) = 1.4552\times 10^{-11}$, $g_\infty(B; 36) < 1$).
+We present a rigorous analytical, interval-arithmetic, and machine-verified study of Robin's inequality $\sigma(n) < e^\gamma n \log\log n$, its unconditional extension to $38$-free integers, and its spectral duality with Weil's explicit quadratic form. First, building on boundary-jump cancellation and first-order Chebyshev smoothing ($\psi_1(t) = \int_0^t \psi(u)\,du$), we replace external tabular tail bounds with a self-contained interval-arithmetic double-integral enclosure over the Mossinghoff--Trudgian--Yang (2024) zero-free region ($R = 5.558691$) above the Platt--Trudgian verification height $T_0 = 3\times 10^{12}$. Incorporating Kadiri--Lumley--Ng (2018) explicit 2D Stieltjes zero-density summation and closed-form integration by parts for prime-square drift $I_{\mathrm{diff}}(x_1) = \frac{e^{-v_1/2}}{v_1} + \frac{1}{2} E_1(v_1/2)$, the zero-density tail is suppressed to $T_{\mathrm{tail}}^{2D}(1.4\times 10^{19}) \le 3.385\times 10^{-16}$. Combining this with a 4,000-box derivative certificate certifies Robin's inequality pointwise for all Colossally Abundant numbers with largest prime factor $x_1 \le 2.0\times 10^{20}$ and proves Robin's inequality unconditionally for all \textbf{$37$-free and $38$-free integers $n > 5040$} ($E_{\mathrm{ub}}(P(2.0\times 10^{20})) \le 3.3197\times 10^{-12} < \log\zeta(38) = 3.6380\times 10^{-12}$, safety margin $\Delta = 3.18\times 10^{-13} > 0$).
 
 Second, we investigate higher-order Chebyshev primitives $\psi_k(t)$ ($k \ge 2$). We prove that while un-tapered step weights retain a non-vanishing lower-endpoint boundary term $-R_1(x_1)w(x_1)$, Fubini endpoint averaging over a symmetric Beta density $\mu_k(x_1)$ eliminates the linear transition integral $I_{\mathrm{trans}}$ identically and satisfies the exact Rodrigues--Legendre derivative norm identity $\|h_k^{(k)}\|_{L^1([0,1])} = \frac{(2k-1)!}{2(k-1)!} \int_{-1}^1 |P_{k-1}(x)|\,dx$. However, we identify two analytical obstructions that prevent higher-order endpoint averaging from extending pointwise Robin bounds beyond the classical $x_1 \lesssim T_0^2$ horizon: (i) the quadratic boundary-jump remainder $\mathcal{R}_{\mathrm{nonlin}}(x_1) \propto \Delta(x_1)^2 \ge 0$ has a non-oscillatory diagonal ($\rho_1 = \rho_2$) that is not damped by $\gamma^{-k}$ under linear endpoint averaging, and (ii) passing from a window average back to pointwise $\log G(n_\varepsilon)$ incurs an un-smoothing oscillation penalty of order $\tau x_1^{\beta - 1}/\log x_1$.
 
@@ -207,7 +207,9 @@ All computations are executed in outward-directed interval arithmetic (\texttt{m
 \begin{itemize}
 \item \textbf{33-Free Integers:} Extremely robust, safety margin $\Delta g_\infty \approx 1.02\times 10^{-10}$.
 \item \textbf{35-Free Integers:} Robust, safety margin $\Delta g_\infty \approx 1.46\times 10^{-11}$.
-\item \textbf{36-Free Integers:} Frontier threshold, holds by an ultra-thin margin $\Delta g_\infty \approx 6.83\times 10^{-14}$.
+\item \textbf{36-Free Integers:} Safety margin $\Delta \approx 6.83\times 10^{-14}$ at $1.4\times 10^{19}$.
+\item \textbf{37-Free Integers:} Certified at $5.0\times 10^{19}$, safety margin $\Delta \approx 4.37\times 10^{-13}$.
+\item \textbf{38-Free Integers:} Certified at $2.0\times 10^{20}$, safety margin $\Delta \approx 3.18\times 10^{-13}$.
 \end{itemize}
 All external constants ($B, a_1, a_2, C_{\mathrm{lin}}, C_{\mathrm{crit}}$) are fully documented in the repository provenance matrix.
 

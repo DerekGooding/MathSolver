@@ -420,9 +420,9 @@ To adhere to the strictest standards of scientific integrity, an adversarial red
 
 ### 1. The Defensible, Proven Achievements
 - **World-Record Robin Inequalities (Papers 1 & 2):**  
-  The discovery of the **Boundary-Jump Cancellation Principle** ($\Delta \le 1.6 \times 10^{-14}$) and the **exact closed-form integration by parts for prime drift** are rigorously proved and certified in 60- and 120-digit interval arithmetic. Robin's inequality is established for all **26-free integers** and the **33- to 36-free integer frontier** ($n > 5040$), unconditionally breaking the previous 20-free literature record from 2021.
+  The discovery of the **Boundary-Jump Cancellation Principle** ($\Delta \le 1.6 \times 10^{-14}$) and the **exact closed-form integration by parts for prime drift** are rigorously proved and certified in 60- and 120-digit interval arithmetic. Robin's inequality is established for all **26-free integers** and the **33- to 38-free integer frontier** ($n > 5040$), unconditionally breaking the previous 20-free literature record from 2021.
 - **Exact Hydrodynamic & Crystal Equations (Paper 3):**  
-  The derivation of the viscid Burgers PDE ($m_t + (m^2 + m_z)_z = 0$) via the Cole--Hopf transform applied to the heat equation, along with exact double-pole cancellation, is completely machine-verified in Lean 4 and matches Cauchy contour numerical integration to 31 decimal places. The renormalized Coulomb potential's $O(1/|k-j|^2)$ dipole decay and the exact Digamma lattice tension law $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$ are unconditionally proved local theorems. Classical attributions (Cole--Hopf, Csordas--Smith--Varga, Rodgers--Tao, de Bruijn) are thoroughly documented in the Cycle 143 Novelty Audit (`NOVELTY_AUDIT.md`).
+  The derivation of the viscid Burgers PDE ($m_t + (m^2 + m_z)_z = 0$) via the Cole--Hopf transform applied to the heat equation, along with exact double-pole cancellation, is completely machine-verified in Lean 4 and matches Cauchy contour numerical integration to 31 decimal places. The renormalized Coulomb potential's $O(1/|k-j|^2)$ dipole decay and the exact Digamma lattice tension law $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$ are unconditionally proved local theorems. The Quantitative GUE Dictionary (`dbn_quantitative_dictionary.py`) establishes that whenever local zero gaps satisfy $\alpha \le 2.0255$, off-line zeros are annihilated within the Platt--Trudgian threshold $t^* \le 0.20$. Classical attributions (Cole--Hopf, Csordas--Smith--Varga, Rodgers--Tao, de Bruijn) are thoroughly documented in the Cycle 143 Novelty Audit (`NOVELTY_AUDIT.md`).
 
 ### 2. Why the Riemann Hypothesis is NOT Fully Proven (The Four Open Barriers)
 The adversarial audit and falsification suite demonstrated that deducing $\Lambda_{\mathrm{dBN}} \le 0$ (the Riemann Hypothesis) from these hydrodynamic equations requires overcoming four fundamental mathematical obstacles:
@@ -450,7 +450,7 @@ All technical findings have been structured into three formal publication packag
 | Paper | Title | Target Journals | Scientific Status |
 | :--- | :--- | :--- | :---: |
 | **Paper 1** | *Boundary-Jump Cancellation, Explicit Zero Bounds, and Robin's Inequality for 26-Free Integers* | *Mathematics of Computation*, *The Ramanujan Journal*, *J. Number Theory* | **PROVEN (Pending Peer Review)**<br>World record for 26-free integers; verified CA numbers to $10^{17}$. |
-| **Paper 2** | *Chebyshev Smoothing, Unconditional 36-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria* | *Bulletin of the LMS*, *The Ramanujan Journal*, *Math. Comp.* | **PROVEN (Pending Peer Review)**<br>Derived exact 2D Stieltjes enclosures; 33- to 36-free integer frontier. |
+| **Paper 2** | *Chebyshev Smoothing, Unconditional 38-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria* | *Bulletin of the LMS*, *The Ramanujan Journal*, *Math. Comp.* | **PROVEN (Pending Peer Review)**<br>Derived exact 2D Stieltjes enclosures; 33- to 38-free integer frontier. |
 | **Paper 3** | *Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics, and a Conditional Framework for the de Bruijn--Newman Flow* | *Experimental Mathematics*, *J. Math. Phys.*, *CMP*, *Physica D* | **PROVEN (Local Identities)** / **CONDITIONAL (RH Deduction)**<br>Exact Burgers PDE, Cauchy flux to 31 digits, Coulomb renormalization, Digamma tension. Deducing RH depends on Lemmas L1–L4. |
 
 ---
@@ -458,12 +458,12 @@ All technical findings have been structured into three formal publication packag
 ## 7. The True Significance of This Work
 
 1. **A Genuine World Record in Multiplicative Number Theory:**  
-   By discovering the Boundary-Jump Cancellation Principle, this work overcomes a decade-old barrier in the study of Robin's inequality, advancing the state of the art from 20-free integers (2021) to 26-free integers and the 33- to 36-free frontier.
+   By discovering the Boundary-Jump Cancellation Principle, this work overcomes a decade-old barrier in the study of Robin's inequality, advancing the state of the art from 20-free integers (2021) to 26-free integers and the 33- to 38-free frontier ($n > 5040$).
 2. **An Exact Physical Dictionary for Zeta Zeros:**  
-   Paper 3 reveals that the heat-evolved Riemann zeros behave exactly as particles in a complex fluid governed by the viscid Burgers PDE and Calogero–Moser Hamiltonian mechanics, providing exact tools for studying zero interactions.
+   Paper 3 reveals that the heat-evolved Riemann zeros behave exactly as particles in a complex fluid governed by the viscid Burgers PDE and Calogero–Moser Hamiltonian mechanics, providing exact quantitative dictionaries linking GUE gap distributions to de Bruijn–Newman horizons.
 3. **A Clear, Transparent Roadmap:**  
    Rather than obscuring the difficulty of the Riemann Hypothesis, this project isolates the exact four analytical lemmas (L1–L4) that separate hydrodynamic models from a definitive proof, establishing a concrete program for future research.
 
 ---
 
-*Compiled from Cycles 100–143 of the MathSolver research program (November 2026).*
+*Compiled from Cycles 100–144 of the MathSolver research program (November 2026).*

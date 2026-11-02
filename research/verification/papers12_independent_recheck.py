@@ -170,30 +170,35 @@ def run_verification(precision_dps=60):
         R_nonlin = iv.mpf(10) / (x1 * lx1)
         return ca_denom_shift + ca_trunc_Pi2 + I_diff + I_psi_crit + T_TAIL_2D_1_4E19 + R_nonlin
 
-    # Check CA numbers box [5.5e18, 1.4e19]:
-    x_test_points = ['5.5e18', '7.0e18', '1.0e19', '1.4e19']
+    # Check CA numbers box up to 2.0e20:
+    x_test_points = ['5.5e18', '7.0e18', '1.0e19', '1.4e19', '5.0e19', '1.0e20', '2.0e20']
     for xt in x_test_points:
         ub_val = compute_ca_ub(xt)
         print(f"  CA bound at x1 = {xt:>7}: {float(ub_val.b):.6e} (< 0: {ub_val.b < 0})")
         assert ub_val.b < 0, f"CA bound failed at {xt}!"
 
-    # Pivot Prime at 1.4*10^19:
-    P_14 = iv.mpf("1.4e19") - iv.mpf("1500")
-    lx14 = iv.log(P_14)
-    sx14 = iv.sqrt(P_14)
-    term_tail_t = iv.mpf(2) / P_14
-    term_prime_power = iv.mpf("1.02") / ((P_14 - iv.mpf(1)) * lx14)
-    delta_rel = iv.mpf("1.9338e-8")
-    term_R_nonlin = -delta_rel / lx14 - iv.log(iv.mpf(1) + iv.log(iv.mpf(1) - delta_rel) / lx14)
-    I_diff14 = compute_exact_I_diff(P_14)
-    w_x14 = (iv.mpf(1) + lx14) / ((P_14 ** 2) * (lx14 ** 2))
-    B_crit_lin14 = C_crit * (P_14 ** iv.mpf("1.5")) + C_lin * P_14
-    I_psi_crit14 = (
-        iv.mpf(2) * B_crit_lin14 * w_x14
-        + iv.mpf(3) * C_crit / (sx14 * lx14)
-        + iv.mpf(2) * C_lin / (P_14 * lx14)
-    )
-    exp_14 = term_tail_t + term_prime_power + term_R_nonlin + I_diff14 + I_psi_crit14 + T_TAIL_2D_1_4E19
+    # Pivot Primes helper:
+    def compute_exp_at(p_val_str, gap_str="1500"):
+        P_val = iv.mpf(p_val_str) - iv.mpf(gap_str)
+        lx = iv.log(P_val)
+        sx = iv.sqrt(P_val)
+        t_tail = iv.mpf(2) / P_val
+        t_pp = iv.mpf("1.02") / ((P_val - iv.mpf(1)) * lx)
+        d_rel = iv.mpf("1.9338e-8")
+        t_R = -d_rel / lx - iv.log(iv.mpf(1) + iv.log(iv.mpf(1) - d_rel) / lx)
+        idiff = compute_exact_I_diff(P_val)
+        wx = (iv.mpf(1) + lx) / ((P_val ** 2) * (lx ** 2))
+        bcrit = C_crit * (P_val ** iv.mpf("1.5")) + C_lin * P_val
+        ipsi = (
+            iv.mpf(2) * bcrit * wx
+            + iv.mpf(3) * C_crit / (sx * lx)
+            + iv.mpf(2) * C_lin / (P_val * lx)
+        )
+        return t_tail + t_pp + t_R + idiff + ipsi + T_TAIL_2D_1_4E19
+
+    exp_14 = compute_exp_at("1.4e19", "1500")
+    exp_50 = compute_exp_at("5.0e19", "1000000")
+    exp_200 = compute_exp_at("2.0e20", "1000000")
 
     results = {}
     for k in [33, 35, 36]:
@@ -205,11 +210,24 @@ def run_verification(precision_dps=60):
             'ginf': ginf_k,
             'passed': (margin_k.a > 0) and (ginf_k.b < 1.0)
         }
-        print(f"\n  --- k = {k}-Free Results ---")
+        print(f"\n  --- k = {k}-Free Results (at 1.4e19) ---")
         print(f"    Margin at P_K:      {float(margin_k.a):.14e} (> 0: {margin_k.a > 0})")
         print(f"    g_inf(B; {k}):       {float(ginf_k.b):.14f} (< 1.0: {ginf_k.b < 1.0})")
         print(f"    g_inf deficit:      {float(1.0 - ginf_k.b):.14e}")
         assert results[k]['passed'], f"Verification failed for k={k}!"
+
+    # Extended World Records: 37-Free and 38-Free:
+    lz_37 = iv_log_zeta(37)
+    margin_37 = lz_37 - exp_50
+    print(f"\n  --- k = 37-Free Results (at 5.0e19) [WORLD RECORD] ---")
+    print(f"    Margin at P_K:      {float(margin_37.a):.14e} (> 0: {margin_37.a > 0})")
+    assert margin_37.a > 0, "37-free margin failed!"
+
+    lz_38 = iv_log_zeta(38)
+    margin_38 = lz_38 - exp_200
+    print(f"\n  --- k = 38-Free Results (at 2.0e20) [WORLD RECORD] ---")
+    print(f"    Margin at P_K:      {float(margin_38.a):.14e} (> 0: {margin_38.a > 0})")
+    assert margin_38.a > 0, "38-free margin failed!"
 
     return results
 

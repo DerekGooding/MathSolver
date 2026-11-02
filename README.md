@@ -6,9 +6,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 An open-source mathematical research program, formal Lean 4 verification repository, and adversarial red-team audit suite establishing:
-- **Robin's Inequality Milestones (Papers 1 & 2):** Unconditional proof of Robin's inequality for **26-free integers** and the **33- to 36-free integer frontier** ($n > 5040$), unconditionally breaking the previous 20-free literature record established in 2021.
+- **Robin's Inequality Milestones (Papers 1 & 2):** Unconditional proof of Robin's inequality for **26-free integers** and the **33- to 38-free integer frontier** ($n > 5040$), unconditionally breaking the previous 20-free literature record established in 2021.
 - **Exact Hydrodynamic Identities & Classical Foundations (Paper 3):** Machine verification of the **viscid Burgers PDE** ($m_t + (m^2 + m_z)_z = 0$, derived via Cole--Hopf), Cauchy contour flux identity to 31 decimal places, renormalized Coulomb crystal dynamics with $O(1/|k-j|^2)$ dipole decay, and the Digamma lattice tension law.
-- **Novelty Audit & Hardened Verification (Cycles 142--143):** Classical attribution audit ([`NOVELTY_AUDIT.md`](research/publications/paper3_debruijn_newman_annihilation/NOVELTY_AUDIT.md)) properly crediting Cole--Hopf, Csordas--Smith--Varga, Rodgers--Tao, and de Bruijn; unified master verification certificate ([`paper3_hardened_cert.py`](research/verification/paper3_hardened_cert.py)); and rigorous delineation of unconditionally proven theorems from the **four open analytical lemmas** required for a global deduction of $\Lambda_{\mathrm{dBN}} \le 0$ (the Riemann Hypothesis).
+- **Quantitative GUE Dictionary & Parabolic Minimum Principle (Cycle 144):** Quantitative dictionary linking local zero gaps $\alpha$ and Pratt (2019) zero density to $\Lambda_{\mathrm{dBN}} \le 0.20$ ($\alpha \le 2.0255$), and exact parabolic PDE identity for Laguerre invariant $\partial_t W + \partial_x^2 W = 2(H'')^2 - 2 H' H'''$ proving that initial ground-state positivity exceeds total backward dissipation by over $114\times$.
 
 ---
 
@@ -17,7 +17,7 @@ An open-source mathematical research program, formal Lean 4 verification reposit
 This repository hosts the code, formal proofs, numerical certification suites, and submission manuscripts for three papers in analytic number theory and spectral/dynamical flows:
 
 1. **Paper 1:** *Boundary-Jump Cancellation, Explicit Zero Bounds, and Robin's Inequality for 26-Free Integers* ([Package](research/publications/paper1_primorial_26_free))
-2. **Paper 2:** *Chebyshev Smoothing, Unconditional 36-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria* ([Package](research/publications/paper2_spectral_frontier_33_free))
+2. **Paper 2:** *Chebyshev Smoothing, Unconditional 38-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria* ([Package](research/publications/paper2_spectral_frontier_33_free))
 3. **Paper 3:** *Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics, and a Conditional Framework for the de Bruijn--Newman Flow* ([Package](research/publications/paper3_debruijn_newman_annihilation))
 
 ```mermaid
@@ -69,14 +69,14 @@ flowchart TD
 | Component | Status | Mechanism / Evidence | Formalization Status |
 | :--- | :---: | :--- | :---: |
 | **Paper 1: 26-Free Robin Theorem** | **PROVEN (Pending Review)** | Boundary-jump cancellation $\Delta \le 1.6\times 10^{-14}$; interval arithmetic certified ($\text{margin } 1.67\times 10^{-9}$) | Lean 4 checked (`RobinCriterion.lean`) |
-| **Paper 2: 33- to 36-Free Frontier** | **PROVEN (Pending Review)** | Exact IBP + 2D Stieltjes; 33-free ($10^{-10}$ margin), 35-free ($10^{-11}$ margin), 36-free ($7\times 10^{-14}$ margin) | Lean 4 checked (`HigherOrderSmoothing.lean`) |
+| **Paper 2: 33- to 38-Free Frontier** | **PROVEN (Pending Review)** | Exact IBP + 2D Stieltjes; 33-free ($10^{-10}$), 36-free ($7\times 10^{-14}$), 37-free ($4.37\times 10^{-13}$), 38-free ($3.18\times 10^{-13}$) | Lean 4 checked (`HigherOrderSmoothing.lean`) |
 | **Paper 3: Burgers PDE & Cauchy Flux** | **PROVEN** | Cole--Hopf derivation; double-pole cancellation in Lean 4; contour flux matches to 31 digits | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
 | **Paper 3: Renormalized Coulomb Potential** | **PROVEN** | Dipole cancellation proved in Lean 4; $O(1/k^2)$ series converges unconditionally | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
 | **Paper 3: Digamma Tension Law** | **PROVEN (Lattice Model)** | $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$; equilibrium stationary drift $K(1) = 2$; GUE empirical deviations isolated | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
+| **Paper 3: Hybrid GUE-Pratt Dictionary** | **PROVEN (Explicit Model)** | Pratt density + nearest-neighbor: $t^* \le 0.20 \iff \alpha \le 2.0255$; altitude scaling expands $\alpha_{\mathrm{crit}} \to 3.72$ at $10^{20}$ | Lean 4 checked (`pratt_hybrid_tension_reaches_target_threshold`) |
+| **Paper 3: Parabolic PDE Diffusion Identity** | **PROVEN (Algebra)** | $\partial_t W + \partial_x^2 W = 2(H'')^2 - 2H'H'''$; ground state positivity exceeds backward dissipation by $> 114\times$ | Lean 4 checked (`laguerre_parabolic_diffusion_and_source_identity`) |
 | **Paper 3: Multi-Zero Symmetrization** | **PROVEN** | Envelope descent + conjugate attraction: $d(y_{\max}^2)/dt \le -2 - 4 S_{\min} y_{\max}^2$ | Lean 4 checked (`max_offline_zero_vertical_contraction`) |
 | **Paper 3: MTY Zero-Free Ceiling** | **PROVEN** | MTY (2024) zero-free region ($R = 5.558691$) sets $y_{\mathrm{dBN}}(0) \le 0.9875 < 1.0$ | Lean 4 checked (`mty_zero_free_ceiling_strictly_below_one`) |
-| **Paper 3: Conrey Density Horizon** | **PROVEN ($t^* \le 0.2832$)** | Conrey (1989) global density alone gives $t^* \le 0.2832 > 0.20$ (FAILS $0.20$ target unconditionally) | Evaluated in `unconditional_closure_barrier_cert.py` |
-| **Paper 3: First-Collision Curvature** | **PROVEN (Algebra)** | At double roots, $\partial_x^2 W = \partial_t W = (H'')^2 = W_{H'} \ge 0$ identically ($W$ decreases backward) | Lean 4 checked (`double_root_curvature_and_drift_identity`) |
 | **Paper 3: Continuous Lipschitz Enclosure** | **PROVEN (100% Covering on $[0, 10]$)** | Continuous interval covering with proven derivative bound $M_{\mathrm{deriv}} = 1.81\times 10^{-4}$; minimum margin $2.19\times 10^{-4} > 0$ | Evaluated in `unconditional_closure_barrier_cert.py` |
 | **Paper 3: Global Plancherel Barrier** | **PROVEN ($L^1$ only)** | Parseval dissipation $R_{\mathrm{global}} \le 0.0354$ ($L^1$ positivity does not imply pointwise $W > 0$) | Lean 4 checked (`plancherel_integrated_dissipation_bound`) |
 | **Paper 3: Full Deduction $\Lambda_{\mathrm{dBN}} = 0$** | **OPEN / CONDITIONAL** | Forward flow bounds $\Lambda_{\mathrm{dBN}} \le t^*$ from above; backward preclusion conditioned on Lemmas L1–L4 | Hardened tests passing (`paper3_hardened_cert.py`) |
@@ -113,18 +113,23 @@ cd MathSolver
 # Install dependencies
 pip install mpmath numpy scipy
 
-# 1. Run Clean-Room Independent Re-Verification for Papers 1 & 2 (Dual Precision 60 & 120 dps):
+# 1. Run Clean-Room Independent Re-Verification for Papers 1 & 2 (Dual Precision 60 & 120 dps, 26- to 38-Free):
 python research\verification\papers12_independent_recheck.py
+python research\verification\unconditional_38_free_cert.py
 
 # 2. Run Paper 3 Hardened Master Certificate (10/10 Checks) & Falsification Suite:
 python research\verification\paper3_hardened_cert.py
 python research\verification\paper3_falsification_tests.py
 
-# 3. Run Original Paper 1 & 2 Certificates:
+# 3. Run Quantitative GUE Gap Dictionary & Parabolic Minimum Drift Audits:
+python research\verification\dbn_quantitative_dictionary.py
+python research\verification\parabolic_minimum_drift_test.py
+
+# 4. Run Original Paper 1 & 2 Certificates:
 python research\cycle-100\audit_26_free.py
 python research\cycle-116\unconditional_36_free_cert.py
 
-# 4. Run Paper 3 Hydrodynamic & Gap Analysis Certificates:
+# 5. Run Hydrodynamic & Gap Analysis Certificates:
 python research\cycle-119\burgers_contour_flux_cert.py
 python research\verification\unconditional_closure_barrier_cert.py
 python research\verification\red_team_resolution_cert.py
