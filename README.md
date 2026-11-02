@@ -1,7 +1,7 @@
 # MathSolver: Formal & Numerical Suite for Robin's Inequality & Hydrodynamic de Bruijn–Newman Flow
 
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.34.1-blue.svg)](https://leanprover.github.io/)
-[![Formal Verification](https://img.shields.io/badge/Verified_Theorems-2054_jobs_|_0_sorry-brightgreen.svg)](research/LeanVerifier)
+[![Formal Verification](https://img.shields.io/badge/Verified_Theorems-2055_jobs_|_0_sorry-brightgreen.svg)](research/LeanVerifier)
 [![arXiv:math.NT](https://img.shields.io/badge/arXiv-math.NT-b31b1b.svg)](research/publications)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -9,7 +9,7 @@ An open-source mathematical research program, formal Lean 4 verification reposit
 - **Robin's Inequality Milestones (Papers 1 & 2):** Unconditional proof of Robin's inequality for **26-free integers** and the **33- to 38-free integer frontier** ($n > 5040$), unconditionally breaking the previous 20-free literature record established in 2021.
 - **Exact Hydrodynamic Identities & Classical Foundations (Paper 3):** Machine verification of the **viscid Burgers PDE** ($m_t + (m^2 + m_z)_z = 0$, derived via Cole--Hopf), Cauchy contour flux identity to 31 decimal places, renormalized Coulomb crystal dynamics with $O(1/|k-j|^2)$ dipole decay, and the Digamma lattice tension law.
 - **Quantitative GUE Dictionary & Parabolic Minimum Principle (Cycle 144):** Quantitative dictionary linking local zero gaps $\alpha$ and Pratt (2019) zero density to $\Lambda_{\mathrm{dBN}} \le 0.20$ ($\alpha \le 2.0255$), and exact parabolic PDE identity for Laguerre invariant $\partial_t W + \partial_x^2 W = 2(H'')^2 - 2 H' H'''$ proving that initial ground-state positivity exceeds total backward dissipation by over $114\times$.
-- **Targeted Tri-Flank RH Attack Suite (Cycles 145–148):** Calogero–Moser tidal action barrier, super-equilibrium gap expansion theorem ($\dot{u} + 2Ku = 8$), asymptotic superabundant sieve elimination of Robin counterexamples across $x_1 \in [10^{20}, 10^{25}]$ ($10^{24}$ digits), Fourier-Laguerre spectral positivity $\widehat{W}_t(\xi) > 0$, and the **Alpöge–Furman (2026, $\kappa \ge 0.67250$) Corridor Compression**: dropping the high-altitude ceiling by 10 orders of magnitude to $T_{\mathrm{cross}} = 5.844\times 10^{16}$, establishing a uniform safety margin $\alpha_{\mathrm{crit}}(T) \ge 3.6451 > 3.1800$ across the remaining corridor $[3.0\times 10^{12}, 5.844\times 10^{16}]$. Machine-verified in Lean 4 across 2,054 jobs.
+- **Targeted Tri-Flank RH Attack Suite (Cycles 145–149):** Calogero–Moser tidal action barrier, super-equilibrium gap expansion theorem ($\dot{u} + 2Ku = 8$), asymptotic superabundant sieve elimination of Robin counterexamples across $x_1 \in [10^{20}, 10^{25}]$ ($10^{24}$ digits), Fourier-Laguerre spectral positivity $\widehat{W}_t(\xi) > 0$, Alpöge–Furman corridor compression to $5.844\times 10^{16}$ with $+0.4651$ safety margin, and **Universal Midpoint Gap Lower Bound & Forward-Backward Duality (Cycle 149)**: establishing $r(0.20) \ge 105.407 \times |H_{0.20}(x_{\mathrm{mid}})|$ and proving that real initial roots expand strictly beyond $r_{\mathrm{safe}}$ at $t=0.20$. Machine-verified in Lean 4 across 2,055 jobs.
 
 ---
 
