@@ -39,3 +39,4 @@ import LeanVerifier.ForwardBackwardInversion
 import LeanVerifier.RiccatiParabolicEquipartition
 import LeanVerifier.FredholmTraceCascade
 import LeanVerifier.LogGasHessianSpectrum
+import LeanVerifier.QuantumGroundStateSubharmonicity
