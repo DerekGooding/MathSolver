@@ -32,3 +32,4 @@ import LeanVerifier.UniversalBilinearParabolic
 import LeanVerifier.DanskinLatticeTrap
 import LeanVerifier.QuarticSourceExplosion
 import LeanVerifier.ParabolicMinimumBarrier
+import LeanVerifier.BurgersCalogeroDuality
