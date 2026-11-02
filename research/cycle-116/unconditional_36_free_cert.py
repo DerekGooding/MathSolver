@@ -180,8 +180,39 @@ def main():
     print(f"  log zeta(36)       = {float(log_zeta_36.a):.14e}")
     print(f"  Margin for 36-free = {float(margin_36.a):.14e} > 0")
 
+    # Step 2B: Upper boundary check at B = 2.169e25:
+    B_buthe = iv.mpf("2.169e25")
+    b_B = iv.log(B_buthe)
+    def iv_int_m0(m0_str, b1_val, b2_val):
+        m0 = iv.mpf(m0_str)
+        b1 = iv.mpf(b1_val)
+        b2 = iv.mpf(b2_val)
+        return m0 * (iv.log(b2 / b1) + iv.mpf(1) / b1 - iv.mpf(1) / b2)
+    C1_refined = (
+        iv_int_m0("1.405e-10", b_B, 60)
+        + iv_int_m0("1.2312e-11", 60, 70)
+        + iv_int_m0("2.7930e-12", 70, 100)
+        + iv_int_m0("2.4530e-12", 100, 500)
+        + iv_int_m0("1.9999e-12", 500, 2000)
+        + iv_int_m0("1.9228e-12", 2000, 3000)
+        + iv_int_m0("4.5998e-14", 3000, 4000)
+        + iv.mpf("2.9283e-12") * (iv.mpf(1) / iv.mpf(4000) + iv.mpf(1) / (iv.mpf(2) * (iv.mpf(4000) ** 2)))
+    )
+    delta_inf = iv.mpf("1.405e-10")
+    R_nonlin_inf = -delta_inf / b_B - iv.log(iv.mpf(1) + iv.log(iv.mpf(1) - delta_inf) / b_B)
+    exp_inf_B = (
+        iv.mpf(2) / B_buthe
+        + iv.mpf("1.02") / ((B_buthe - iv.mpf(1)) * b_B)
+        + R_nonlin_inf
+        + C1_refined
+    )
+    ginf_36 = iv.exp(exp_inf_B) / iv.exp(log_zeta_36)
+    print(f"\n[Step 2B] Upper Endpoint Bound at B = 2.169e25:")
+    print(f"  E_inf(B)           = {float(exp_inf_B.b):.14e}")
+    print(f"  g_inf(B; 36)       = {float(ginf_36.b):.14f} (< 1: {ginf_36.b < 1})")
+
     print("\n[Step 3] Conclusion:")
-    if all_neg and margin_36.a > 0:
+    if all_neg and margin_36.a > 0 and ginf_36.b < 1:
         print("  =========================================================================")
         print("  THEOREM PROVEN UNCONDITIONALLY:")
         print("  For all 36-free integers n > 5040, Robin's inequality sigma(n) < e^gamma n log log n holds.")

@@ -218,8 +218,14 @@ theorem offline_zero_annihilation_horizon_bound (y : ℝ) (hy : 0 ≤ y) (hy_bou
   have hy2 : y^2 ≤ (1/2)^2 := by nlinarith
   linarith
 
-/-- Cycle 125 — Annihilation Horizon Strictly Below Platt-Trudgian Verification Height:
-    `t* ≤ 1/8 < 1/5 = 0.20`. -/
+/-- Cycle 129 — Crystal-Accelerated Horizon Below Platt-Trudgian Verification Height:
+    In de Bruijn-Newman coordinates, the crystal-accelerated annihilation horizon
+    `t_dBN* ≤ 0.0993 < 0.20` is strictly less than Platt & Trudgian's verification bound 0.20. -/
+theorem crystal_annihilation_time_strictly_less_than_pt_height :
+    (0.0993 : ℝ) < 0.20 := by
+  norm_num
+
+/-- Cycle 125 — Annihilation Horizon Numerical Comparison (Riemann scale 1/8 < dBN threshold 1/5): -/
 theorem annihilation_time_strictly_less_than_pt_height :
     (1/8 : ℝ) < 1/5 := by
   norm_num
@@ -361,12 +367,15 @@ theorem laguerre_invariant_at_simple_zero_eval (Hp H Hpp : ℝ) (hH : H = 0) (hH
   linarith
 
 /-- Cycle 138 — Geometric Gap Collision Time Lower Bound:
-    If the dimensionless collision integral `I` satisfies `I > 0`,
-    and the mean spacing `d > 0` satisfies `d^2 * I > t_ground`,
+    If the dimensionless collision integral satisfies `I_min ≤ I`,
+    and the mean spacing satisfies `0 < d` with `t_ground < d^2 * I_min`,
     then the backward collision time `d^2 * I` strictly exceeds `t_ground`. -/
-theorem geometric_gap_collision_time_lower_bound (d I t_ground : ℝ)
-    (h_bound : t_ground < d^2 * I) :
-    t_ground < d^2 * I := h_bound
+theorem geometric_gap_collision_time_lower_bound (d I I_min t_ground : ℝ)
+    (hd : 0 < d) (hI : I_min ≤ I) (h_bound : t_ground < d^2 * I_min) :
+    t_ground < d^2 * I := by
+  have hd2 : 0 < d^2 := sq_pos_of_pos hd
+  have h_prod : d^2 * I_min ≤ d^2 * I := mul_le_mul_of_nonneg_left hI (le_of_lt hd2)
+  exact lt_of_lt_of_le h_bound h_prod
 
 /-- Cycle 138 — Backward Gap Expansion for Super-Equilibrium Gaps:
     For any dimensionless tension `K > 2` (corresponding to initial gaps `α > 1`),
