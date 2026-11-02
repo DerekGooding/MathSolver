@@ -37,3 +37,4 @@ import LeanVerifier.HankelParabolicAction
 import LeanVerifier.JensenCaloricHierarchy
 import LeanVerifier.ForwardBackwardInversion
 import LeanVerifier.RiccatiParabolicEquipartition
+import LeanVerifier.FredholmTraceCascade
