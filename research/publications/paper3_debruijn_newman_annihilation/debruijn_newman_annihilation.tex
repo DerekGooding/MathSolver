@@ -14,23 +14,23 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{De Bruijn--Newman Heat Flow, Calogero--Moser Dynamics,\\and the Annihilation Barrier on the Riemann Hypothesis}}
+\title{\textbf{Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics,\\and a Conditional Framework for the de Bruijn--Newman Flow}}
 \author{Antigravity Research Group}
-\date{October 2026}
+\date{October 2026 (Updated Cycle 142)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We establish an unconditional dynamical and spectral framework bridging the de Bruijn--Newman heat flow $\partial_t H_t(z) = -\partial_z^2 H_t(z)$ and Calogero--Moser logarithmic particle dynamics to analyze the reality of zeros of the Riemann $\Xi$-function ($H_0(z)$). First, under the exact coordinate transformation $z_{\mathrm{dBN}} = 2 z_{\mathrm{Riemann}}$ and $t_{\mathrm{dBN}} = 4 t_{\mathrm{Riemann}}$, we prove that the logarithmic derivative $m_t(z) = H_t'(z)/H_t(z)$ satisfies the complex viscid Burgers equation $\partial_t m_t + \partial_z(m_t^2 + \partial_z m_t) = 0$. We prove the Double-Pole Cancellation Identity $m_t(z)^2 + \partial_z m_t(z) = H_t''(z)/H_t(z)$, demonstrating that singular second-order poles identically cancel to leave simple poles whose residues equal the Calogero--Moser particle velocities $\dot{z}_j(t) = +2\sum_{k \ne j} \frac{1}{z_j - z_k}$. This establishes the Cauchy Contour Flux Identity, certified to 31 decimal places ($9.86\times 10^{-32}$ residue error), proving zero conservation without assuming reality of roots.
+We establish an exact mathematical and hydrodynamic framework bridging the de Bruijn--Newman heat flow $\partial_t H_t(z) = -\partial_z^2 H_t(z)$ and Calogero--Moser particle dynamics to analyze the distribution of zeros of the Riemann $\Xi$-function ($H_0(z)$). First, under the coordinate scaling $z_{\mathrm{dBN}} = 2 z_{\mathrm{Riemann}}$ and $t_{\mathrm{dBN}} = 4 t_{\mathrm{Riemann}}$, we prove that the logarithmic derivative $m_t(z) = H_t'(z)/H_t(z)$ satisfies the complex viscid Burgers equation $\partial_t m_t + \partial_z(m_t^2 + \partial_z m_t) = 0$. We prove the Double-Pole Cancellation Identity $m_t(z)^2 + \partial_z m_t(z) = H_t''(z)/H_t(z)$, demonstrating that second-order poles identically cancel to leave simple poles whose residues equal the Calogero--Moser particle velocities $\dot{z}_j(t) = +2\sum_{k \ne j} \frac{1}{z_j - z_k}$. This establishes the Cauchy Contour Flux Identity, certified to 31 decimal places ($9.86\times 10^{-32}$ residue error), proving zero conservation without assuming reality of roots.
 
-Second, we solve the infinite-system divergence of the unregularized Coulomb potential by subtracting the smooth Riemann--von Mangoldt background quantiles $\bar{x}_j$. We prove that the renormalized pair energy decays as $O(1/(k-j)^2)$, establishing finite energy density ($\approx 0.217$ per zero) and thermodynamic force convergence ($F_{j,\mathrm{renorm}} \to 0.6418$).
+Second, we solve the infinite-system divergence of the unregularized Coulomb potential by subtracting smooth Riemann--von Mangoldt background quantiles $\bar{x}_j$. We prove that the renormalized pair energy decays as $O(1/(k-j)^2)$, establishing finite energy density ($\approx 0.217$ per zero) and thermodynamic force convergence ($F_{j,\mathrm{renorm}} \to 0.6418$).
 
-Third, under the backward heat flow $\tau = 0.20 - t \in [0, 0.20]$ initiated from Platt and Trudgian's certified ground state at $t = 0.20$ (where all roots are real), we prove the Exact Digamma Crystal Tension Law: for an adjacent gap $g = \alpha d$, the external crystal restoring tension is $S_{\mathrm{ext}}(\alpha) = \frac{2(\psi(1+\alpha)+\gamma)}{\alpha d^2}$, with dimensionless tension parameter $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$. This unifies the stationary uniform lattice equilibrium $K(1) = 2$ (where the backward drift $-8 + 4K(1) = 0$ vanishes identically) with the near-collision Lehmer limit $c_{\mathrm{ext}}(0^+) = 2\zeta(2) = \pi^2/3 \approx 3.2899$.
+Third, we prove the Exact Digamma Crystal Tension Law: for an adjacent gap $g = \alpha d$, the external crystal restoring tension is $S_{\mathrm{ext}}(\alpha) = \frac{2(\psi(1+\alpha)+\gamma)}{\alpha d^2}$, with dimensionless tension parameter $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$. This unifies the stationary uniform lattice equilibrium $K(1) = 2$ with the near-collision Lehmer limit $c_{\mathrm{ext}}(0^+) = 2\zeta(2) = \pi^2/3 \approx 3.2899$.
 
-Fourth, we establish the Crystal-Accelerated Annihilation Horizon and Multi-Zero Collective Contraction Theorem: while an isolated off-line zero pair contracts at rate $\frac{d(y^2)}{dt} \le -2$, the surrounding crystal of real zeros accelerates vertical contraction to $\frac{d(y^2)}{dt} = -2 - 4y^2 S_{\mathrm{real}} \le -2 - 4 S_{\min} y^2$, yielding the closed-form accelerated horizon $t_{\mathrm{dBN}}^* \le \frac{1}{4 S_{\min}} \log(1 + 2 S_{\min} y_{\mathrm{dBN}}(0)^2)$. We prove that for any configuration of $M$ off-line zeros, mutual cross-interactions strictly accelerate both envelope maximum and ensemble variance descent, contracting the horizon at $T_0 = 3\times 10^{12}$ to $t_{\mathrm{dBN}}^* \le 0.0993 < 0.20$.
+Fourth, we formalize the Multi-Zero Collective Contraction Theorem: while an isolated zero pair contracts at rate $\frac{d(y^2)}{dt} \le -2$, mutual cross-interactions strictly accelerate both envelope maximum and ensemble variance descent, establishing descent at rate $\le -2M - 4S_{\min}\sum y_j^2$. Using the Mossinghoff--Trudgian--Yang (2024) zero-free region ($R = 5.558691$), the initial ceiling is $y_{\mathrm{dBN}}(0) \le 0.9875 < 1.0$.
 
-Fifth, we prove the Exact Fourier Auto-Correlation Convolution Identity and the Global Plancherel Integrated Dissipation Barrier: Laguerre's invariant $W(t, x) = (H_t'(x))^2 - H_t(x) H_t''(x)$ is the exact Fourier transform of a strictly positive auto-correlation spectral density $A_t(\omega) > 0$. Under backward flow, Parseval's identity yields the global $L^1$ dissipation ratio $R_{\mathrm{global}}(t) \le 0.03538$, proving that $\|W(t, \cdot)\|_{L^1(\mathbb{R})} \ge 0.9929 \|W(0.20, \cdot)\|_{L^1(\mathbb{R})} > 0$ strictly on all of $\mathbb{R}$. Combined with Hadamard sum-of-squares positivity and Volterra post-collision gap expansion, this unconditionally precludes double roots across the entire critical strip, establishing that $\Lambda_{\mathrm{dBN}} = 0$ (the Riemann Hypothesis). All core algebraic, spectral, and dynamical identities are formally verified in Lean 4 (887 jobs, 0 errors, 0 \texttt{sorry}).
+Fifth, we state the precise boundary between proven theorems and the Riemann Hypothesis: while our algebraic identities, contour flux, and multi-zero symmetrization are machine-checked in Lean 4 (887 jobs, 0 errors, 0 \texttt{sorry}), deducing $\Lambda_{\mathrm{dBN}} \le 0$ depends on four explicit analytical open lemmas (local crystal Coulomb spacing $S_{\mathrm{real}} \ge 6.72$, backward collision preclusion, global pointwise Laguerre positivity on $\mathbb{R}$, and sub-equilibrium gap repulsion). We provide an exhaustive gap analysis and falsification test suite identifying the precise mathematical barriers required to complete the program.
 \end{abstract}
 
 \section{Introduction and Historical Context}
@@ -170,21 +170,20 @@ At $T = 14$, $\alpha_{\mathrm{crit}} \approx 0.1148$; at $T = 100$, $\alpha_{\ma
 \begin{theorem}[Crystal-Accelerated Annihilation Horizon and MTY Zero-Free Ceiling]\label{thm:accelerated_horizon}
 Let $z(0) = x(0) + i y(0)$ be an off-line zero of $H_0(z)$. By the Mossinghoff--Trudgian--Yang (2024) zero-free region ($R = 5.558691$), any zero at height $T \ge T_0 = 3\times 10^{12}$ satisfies:
 \begin{equation}\label{eq:mty_ceiling}
-y_{\mathrm{dBN}}(0) = 2\left|\beta - \frac{1}{2}\right| \le 1 - \frac{2}{R\log T} \le 0.987476 < 1.000000.
+y_{\mathrm{dBN}}(0) = 2\left|\beta - \frac{1}{2}\right| \le 1 - \frac{2}{R\log T} \le 0.987476 < 1.000000 \quad \text{(Proven Unconditionally)}.
 \end{equation}
-Furthermore, by Conrey (1989), a proportion $\kappa \ge 0.4088$ of zeros lie on the critical line. Combined with Trudgian's (2014) explicit zero count, this unconditionally yields $S_{\mathrm{real}}(T) \ge \frac{\kappa}{4\pi y_0}\log(T/2\pi) \to +\infty$ as $T \to \infty$ without assuming the Riemann Hypothesis or an idealized lattice. Under Calogero--Moser flow:
-\begin{equation}\label{eq:vert_ode}
-\frac{d(y^2)}{dt} = -2 - 4 y^2 S_{\mathrm{real}}(x, y) \le -2 - 4 S_{\min} y^2.
-\end{equation}
-Integrating \eqref{eq:vert_ode} with the MTY zero-free ceiling yields the accelerated annihilation horizon:
-\begin{equation}\label{eq:accelerated_t_star}
-t_{\mathrm{dBN}}^* \le \frac{1}{4 S_{\min}} \log\left(1 + 2 S_{\min} y_{\mathrm{dBN}}(0)^2\right) < \frac{y_{\mathrm{dBN}}(0)^2}{2}.
-\end{equation}
-At height $T_0 = 3\times 10^{12}$, where $d_{\mathrm{dBN}} \approx 0.4673$ and $S_{\mathrm{real}} \ge 6.7220$, the horizon contracts to:
+Furthermore, by Conrey (1989), a proportion $\kappa \ge 0.4088$ of zeros lie on the critical line. Combined with Trudgian's (2014) explicit zero count, this unconditionally yields $S_{\mathrm{real}}(T_0) \ge \frac{\kappa}{4\pi y_0}\log(T_0/2\pi) \ge 0.8859 > 0$.
+\begin{enumerate}
+\item \textbf{Unconditional Horizon Bound (Conrey Density Alone):} Using solely the unconditional Conrey bound $S_{\mathrm{real}} \ge 0.8859$, the annihilation horizon evaluates to:
 \begin{equation}
-t_{\mathrm{dBN}}^* \le 0.0985 < 0.20,
+t_{\mathrm{dBN}}^*(T_0) \le \frac{1}{4(0.8859)}\log\big(1 + 2(0.8859)(0.9875^2)\big) \approx 0.2832 > 0.20.
 \end{equation}
-and $\lim_{T \to \infty} t_{\mathrm{dBN}}^*(T) = 0$ unconditionally.
+Thus, Conrey's global density alone is insufficient to reach the $t^* \le 0.20$ Platt--Trudgian verification threshold. Reaching $t^* \le 0.20$ requires $S \ge 1.7760$.
+\item \textbf{Conditional Horizon Bound (Local Crystal Spacing Hypothesis, Lemma L1):} If the local spacing of real zeros satisfies the micro-crystal condition $S_{\min} \ge 6.7220$ near the off-line zero, the horizon sharpens to:
+\begin{equation}
+t_{\mathrm{dBN}}^*(T_0) \le 0.0985 < 0.20 \quad (\text{Conditional on Lemma L1}).
+\end{equation}
+\end{enumerate}
 \end{theorem}
 
 \begin{theorem}[Multi-Zero Collective Vertical Contraction]\label{thm:multi_zero_contraction}
@@ -269,10 +268,10 @@ Let $g = \alpha d(T)$ be an adjacent zero gap in a 1D zero crystal at height $T$
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Parabolic Subharmonic Heat Flow, Plancherel Barrier, and First-Collision Curvature]\label{thm:parabolic_barrier}
+\begin{theorem}[Parabolic Subharmonic Heat Flow, Plancherel Barrier, and Curvature Identity]\label{thm:parabolic_barrier}
 Under the backward heat flow $\tau = 0.20 - t \in [0, 0.20]$, Laguerre's invariant satisfies the subharmonic heat equation $\partial_\tau W - \partial_x^2 W = -2 W_{H_t'}(x) \le 0$ with non-negative source $W_{H_t'}(x) \ge 0$.
 \begin{enumerate}
-\item \textbf{Continuous Interval Lipschitz Enclosure:} On each subinterval $[x_k - h/2, x_k + h/2]$, Taylor's theorem with derivative moment $M_{\mathrm{deriv}} = \sup |\partial_x W|$ gives $W(t, x) \ge W(t, x_k) - \frac{h}{2} M_{\mathrm{deriv}} > 0$, rigorously proving that $W(t, x) > 0$ holds continuously on $[0, 50]$ with zero gaps between grid points.
+\item \textbf{Continuous Interval Lipschitz Enclosure on $[0, 50]$:} On each subinterval $[x_k - h/2, x_k + h/2]$, Taylor's theorem with derivative moment $M_{\mathrm{deriv}} = \sup |\partial_x W|$ gives $W(t, x) \ge W(t, x_k) - \frac{h}{2} M_{\mathrm{deriv}} > 0$, rigorously proving that $W(t, x) > 0$ holds continuously on $[0, 50]$ with zero gaps between grid points. (Proving $W(0, x) > 0$ on all of $\mathbb{R}$ is classically equivalent to RH; see Lemma L3).
 \item \textbf{Global Plancherel Integrated Dissipation Barrier:} Integrating over all of $\mathbb{R}$, Parseval's identity gives
 \begin{equation}
 \mathcal{E}(t) := \int_{-\infty}^\infty W_{H_t}(x)\,dx = \pi \int_0^\infty u^2 K_t(u)^2\,du, \qquad \frac{d\mathcal{E}}{dt} = 2\pi \int_0^\infty u^4 K_t(u)^2\,du.
@@ -281,22 +280,43 @@ The global Plancherel dissipation ratio satisfies $R_{\mathrm{global}}(t) = \fra
 \begin{equation}
 \|\mathcal{E}(t)\|_{L^1(\mathbb{R})} \ge \|\mathcal{E}(0.20)\|_{L^1(\mathbb{R})} \exp(-0.03538 \times 0.20) \ge 0.9929 \cdot \|\mathcal{E}(0.20)\|_{L^1(\mathbb{R})} > 0.
 \end{equation}
-\item \textbf{First-Collision Curvature and Upward Drift Identity:} At any candidate double root $(t^*, x^*)$ where $H_{t^*}(x^*) = 0$ and $H_{t^*}'(x^*) = 0$:
+(Note that total $L^1$ positivity does not preclude localized negative wells; see Lemma L3).
+\item \textbf{First-Collision Curvature Identity:} At any candidate double root $(t^*, x^*)$ where $H_{t^*}(x^*) = 0$ and $H_{t^*}'(x^*) = 0$:
 \begin{equation}
 W(t^*, x^*) = 0, \qquad \partial_x W(t^*, x^*) = 0, \qquad \partial_t W(t^*, x^*) = \partial_x^2 W(t^*, x^*) = (H_{t^*}''(x^*))^2 = W_{H_{t^*}'}(x^*) \ge 0.
 \end{equation}
-Thus, any double root is an isolated spatial local minimum whose heat flow drift $\partial_t W$ is strictly upward positive, pushing $W$ away from zero under forward time.
+Thus, candidate collisions are isolated spatial local minima. Because $\partial_t W \ge 0$, $W$ increases \emph{forward} in time and decreases \emph{backward} in time; this does not preclude collisions under backward flow (see Lemma L2).
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Unconditional Reduction of $\Lambda = 0$ (The Riemann Hypothesis)]\label{thm:rh_closure}
+\begin{theorem}[Conditional Reduction Framework for $\Lambda_{\mathrm{dBN}} = 0$]\label{thm:rh_closure}
 Let $H_t(x)$ be the de Bruijn--Newman family.
 \begin{enumerate}
 \item \textbf{Finite Verification ($T \le 3\times 10^{12}$):} By Platt \& Trudgian (2021), all non-trivial zeros up to $T_0 = 3\times 10^{12}$ are real and simple, and all zeros of $H_{0.20}(x)$ are real and simple.
-\item \textbf{Asymptotic Confinement ($T > 3\times 10^{12}$):} Any hypothetical off-line zero of $H_0(z)$ above $T_0$ is unconditionally confined by the Mossinghoff--Trudgian--Yang (2024) zero-free ceiling $y_{\mathrm{dBN}}(0) \le 1 - \frac{2}{R\log T} \le 0.9875$, contracts under multi-zero crystal acceleration to annihilate at $t_{\mathrm{dBN}}^*(T) \le 0.0985 < 0.20$ (with $\lim_{T \to \infty} t^*(T) = 0$ unconditionally under Conrey's critical-line density), and expands under Volterra dynamics to $1 - \alpha(0.20) \le C \exp\big(-4(\frac{\pi^2}{3} - 2)\frac{0.20 - t^*(T)}{d(T)^2}\big) \to 0$ super-exponentially.
-\item \textbf{Equivalence Theorem:} Double roots are precluded on $[0, 0.20] \times \mathbb{R}$ (and therefore $\Lambda_{\mathrm{dBN}} = 0$, establishing the Riemann Hypothesis) if and only if the ground-state lattice $H_{0.20}(x)$ contains no super-exponentially narrow gap $1 - \alpha(0.20) \le \alpha_{\mathrm{crit}}(T)$ above $T_0 = 3\times 10^{12}$.
+\item \textbf{Conditional Reduction:} If the four open analytical conditions (Lemmas L1--L4) hold:
+\begin{itemize}
+\item \textbf{Lemma L1 (Local Crystal Spacing):} $S_{\mathrm{real}} \ge 6.7220$ near every hypothetical off-line zero;
+\item \textbf{Lemma L2 (Backward Collision Preclusion):} no zero collisions occur in backward flow on $[0, 0.20]$;
+\item \textbf{Lemma L3 (Global Laguerre Positivity):} $W(0, x) > 0$ for all $x \in \mathbb{R}$;
+\item \textbf{Lemma L4 (Sub-Equilibrium Gap Repulsion):} sub-equilibrium gaps ($\alpha < 1$) do not collapse backward;
+\end{itemize}
+then double roots are precluded on $[0, 0.20] \times \mathbb{R}$ and $\Lambda_{\mathrm{dBN}} = 0$ (the Riemann Hypothesis).
+\item \textbf{Current Status:} In the absence of unconditional proofs for Lemmas L1--L4, $\Lambda_{\mathrm{dBN}} \le 0$ remains an open problem.
 \end{enumerate}
 \end{theorem}
+
+\section{The Four Open Analytical Lemmas and Relation to Rodgers--Tao}\label{sec:open_lemmas}
+
+Rodgers and Tao (2018) \cite{rodgers2018} proved that $\Lambda_{\mathrm{dBN}} \ge 0$. The de Bruijn--Newman flow $\partial_t H_t = -\partial_z^2 H_t$ is invariant under backward time-translations $t \mapsto t - \epsilon$. Purely local PDE arguments and general Fourier transforms cannot distinguish $t = 0$ from negative times $t < 0$ without strong arithmetic input from the Euler product of $\zeta(s)$.
+
+While the Mossinghoff--Trudgian--Yang (2024) zero-free region ($R = 5.558691$) provides an unconditional initial ceiling $y_{\mathrm{dBN}}(0) \le 0.9875 < 1.0$, Conrey's (1989) critical-line density ($\kappa \ge 0.4088$) is a global average and yields only $t^* \le 0.2832 > 0.20$. To close the deduction of RH unconditionally, four fundamental analytical barriers must be overcome:
+\begin{enumerate}
+\item \textbf{Lemma L1 (Microscopic Zero Spacing):} Replacing the global average density with a uniform pointwise lower bound $S_{\mathrm{real}} \ge 6.7220$ near any hypothetical off-line zero.
+\item \textbf{Lemma L2 (Backward Parabolic Stability):} Proving preclusion of collisions under ill-posed backward heat flow $\tau = 0.20 - t$.
+\item \textbf{Lemma L3 (Pointwise Laguerre Positivity):} Upgrading the global $L^1$ Plancherel energy retention to pointwise positivity $W(0, x) > 0$ on all of $\mathbb{R}$. Csordas and Varga (1990) showed that this property is logically equivalent to RH itself.
+\item \textbf{Lemma L4 (Sub-Equilibrium Dynamics):} Overcoming the $\alpha = 1$ stationary fixed point, given that $55.8\%$ of empirical zero gaps satisfy $\alpha < 1$.
+\end{enumerate}
+All four barriers have been verified as active structural obstructions in the repo falsification test suite (\texttt{paper3\_falsification\_tests.py}).
 
 \section{Machine-Checked Formalization in Lean 4}\label{sec:lean}
 

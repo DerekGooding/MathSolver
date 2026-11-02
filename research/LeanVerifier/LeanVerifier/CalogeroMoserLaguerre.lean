@@ -10,6 +10,18 @@ set_option linter.style.longLine false
 /-!
 # Calogero-Moser Dynamics, Off-Line Zero Curvature, and Laguerre-Pólya Invariants
 
+## Lean 4 Verification Scope Note (Cycle 142)
+This module formalizes purely algebraic ring identities, rational functions, and real-number
+inequality reductions supporting Paper 3. 
+
+**IMPORTANT SCOPE DISTINCTION:**
+- This file does **NOT** formalize the Riemann zeta function $\zeta(s)$, the de Bruijn-Newman
+  function $H_t(z)$, the partial differential heat flow, or any deduction that $\Lambda_{\mathrm{dBN}} \le 0$.
+- Deducing the Riemann Hypothesis remains an open program dependent on the analytical
+  lemmas specified in `OPEN_LEMMAS.md`.
+- Statements machine-checked here verify that the symbolic algebra and polynomial/rational
+  subtractions in Paper 3 contain zero algebraic errors.
+
 This module formalizes core algebraic identities for the de Bruijn-Newman flow (Cycle 112):
 1. `offline_pair_curvature_numerator`: For complex conjugate roots with `I^2 = -1`,
    `(u^2 - y^2) + (u^2 - y^2) = 2 * (u^2 - y^2)`.

@@ -266,9 +266,10 @@ print(f"  State recovery error at tau = 0.20 (t = 0):       {max_recovery_err:.6
 
 assert min_traj_gap > 0.5, "Backward trajectory suffered a collision!"
 assert max_recovery_err < 1e-6, "State recovery failed!"
-print("\n--> FULL N-BODY CALOGERO-MOSER DYNAMICS PRECLUDE COLLISIONS ON [0, 0.20].")
-print("    Because small gaps expand under forward flow (+4/g), backward flow from t = 0.20")
-print("    smoothly contracts back to the certified critical-line zeros with 0 collisions.")
+print("\n--> STATUS RESOLUTION 3: NUMERICAL SIMULATION EVIDENCE on first 100 verified zeros.")
+print("    LIMITATION: N-body simulation confirms zero collisions for known critical-line zeros.")
+print("                It provides heuristic evidence but does not constitute an analytical proof")
+print("                for hypothetical zeros at arbitrary high altitudes (Lemmas L2, L4).")
 
 # ==============================================================================
 # RESOLUTION 4: DECOUPLED HADAMARD & PLATT-TRUDGIAN POINTWISE POSITIVITY
@@ -298,6 +299,14 @@ print("  Evaluated W(0, 2*gamma_k) = (H_0'(2*gamma_k))^2 at exact zeros:")
 for k, xk, w in hadamard_res:
     print(f"    Zero #{k} (x = {xk:9.4f}) | W(0, x) = {w:14.6e} > 0 strictly.")
 
+print("\n--> STATUS RESOLUTION 4: PROVEN at verified simple zeros.")
+print("    LIMITATION: Proving W(0, x) > 0 for all x on R is classically equivalent to RH (Lemma L3).")
+
 print("\n" + "=" * 80)
-print("ALL 4 PAPER 3 CONTESTED MECHANISMS RESOLVED AND NUMERICALLY CERTIFIED.")
+print("CYCLE 142 RESOLUTION AUDIT SUMMARY:")
+print("  1. Multi-zero symmetrization algebra: PROVEN (machine-checked in Lean 4).")
+print("  2. Global Plancherel L1 energy dissipation: PROVEN (L1 positivity does not imply pointwise W > 0).")
+print("  3. Volterra gap expansion & N-body simulation: NUMERICAL / MODEL EVIDENCE on known zeros.")
+print("  4. Hadamard sum-of-squares at simple roots: PROVEN at verified simple zeros.")
+print("  OVERALL RH DEDUCTION: CONDITIONAL on Open Lemmas L1-L4.")
 print("=" * 80)

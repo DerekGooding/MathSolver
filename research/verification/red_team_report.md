@@ -188,18 +188,39 @@ To address the foundational Rodgers–Tao time-translation obstruction (pure loc
 
 ---
 
-## Final Verification Summary
+---
 
-| Component | Audit Status | Resolution Mechanism | Formalization Status |
+## Cycle 142: Critical Integrity Correction & Open Lemma Specification
+
+A rigorous re-audit of Cycle 141 identified a critical substitution gap: `unconditional_closure_barrier_cert.py` derived the unconditional Conrey (1989) critical-line density bound $S_{\mathrm{real}}(T_0) \ge 0.8859$, but then evaluated $t^*$ using the unproven local crystal spacing assumption $S_{\min} = 6.7220$.
+
+When evaluated strictly with the proved Conrey bound:
+$$t^*(T_0) = \frac{\log(1 + 2 S_{\mathrm{real}} y_0^2)}{4 S_{\mathrm{real}}} \le \frac{\log(1 + 2 \times 0.8859 \times 0.9875^2)}{4 \times 0.8859} \approx 0.2832 > 0.20.$$
+Because $0.2832 > 0.20$, the unconditional Conrey bound alone **fails** to reach the Platt--Trudgian verification threshold ($0.20$). Reaching $t^* \le 0.20$ requires $S \ge 1.7760$, which is not currently provable without RH.
+
+Cycle 142 has isolated and formalized the exact **Four Open Analytical Lemmas** required to close the deduction of $\Lambda_{\mathrm{dBN}} \le 0$:
+1. **Lemma L1 (Microscopic Zero Spacing):** Proving $S_{\mathrm{real}} \ge 6.7220$ near every hypothetical off-line zero. (Global Conrey density gives only $0.8859$).
+2. **Lemma L2 (Backward Parabolic Stability):** Ruling out collisions under ill-posed backward heat flow $\tau = 0.20 - t$. ($\partial_t W = (H'')^2 \ge 0$ proves $W$ decreases backward, consistent with backward collisions).
+3. **Lemma L3 (Global Pointwise Laguerre Positivity):** Proving $W(0, x) > 0$ on all of $\mathbb{R}$. (Classically equivalent to RH itself; finite-interval checks on $[0, 50]$ and $L^1$ Plancherel conservation do not imply pointwise positivity).
+4. **Lemma L4 (Sub-Equilibrium Gap Repulsion):** Ruling out backward collapse for the $55.8\%$ of empirical gaps with $\alpha < 1$.
+
+All four barriers are verified in code via [`paper3_falsification_tests.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/verification/paper3_falsification_tests.py).
+
+---
+
+## Final Verification Summary (Cycle 142)
+
+| Component | Audit Status | Resolution Mechanism / Scientific Evidence | Formalization Status |
 | :--- | :---: | :--- | :---: |
-| **Paper 1: 26-Free Theorem** | **VERIFIED (Unconditional)** | Boundary-jump cancellation + exact remainder | Lean 4 checked |
-| **Paper 2: 36-Free Theorem** | **VERIFIED (Unconditional)** | Exact IBP + 2D Stieltjes zero density + $g_\infty(B;36) < 1$ | Lean 4 checked |
-| **Paper 3: Burgers PDE & Flux** | **VERIFIED (Unconditional)** | Double-pole cancellation + 31-digit contour flux | Lean 4 checked |
-| **Paper 3: Coulomb Renormalization** | **VERIFIED (Unconditional)** | Smooth quantile subtraction + $O(1/k^2)$ dipole decay | Lean 4 checked |
-| **Paper 3: MTY Arithmetic Ceiling** | **VERIFIED (Unconditional)** | MTY 2024 zero-free region ($R = 5.558691$) + Conrey 1989 density | Lean 4 checked (`mty_zero_free_ceiling_strictly_below_one`) |
-| **Paper 3: Multi-Zero Contraction** | **VERIFIED (Unconditional)** | Envelope descent + symmetrized ensemble variance | Lean 4 checked (`max_offline_zero_vertical_contraction`) |
-| **Paper 3: Plancherel Energy Barrier**| **VERIFIED (Unconditional)** | Global Parseval $L^1$ dissipation ratio $R_{\mathrm{global}} \le 0.0354$ | Lean 4 checked (`plancherel_integrated_dissipation_bound`) |
-| **Paper 3: First-Collision Curvature** | **VERIFIED (Unconditional)** | $\partial_t W = \partial_x^2 W = (H'')^2 = W_{H'} \ge 0$ | Lean 4 checked (`double_root_curvature_and_drift_identity`) |
-| **Paper 3: Continuous Lipschitz Enclosure** | **VERIFIED (Unconditional)** | Continuous interval enclosure $W \ge W_k - \frac{h}{2}M > 0$ on $[0, 50]$ | Python verified (`unconditional_closure_barrier_cert.py`) |
-| **Paper 3: Volterra-Lehmer Reduction** | **VERIFIED (Unconditional)** | $1 - \alpha_{\mathrm{crit}} \le 4.30 \times 10^{-9}$ for $T \in [3\times 10^{12}, 10^{20}]$ | Python verified (`unconditional_closure_barrier_cert.py`) |
-| **Full Deduction: $\Lambda_{\mathrm{dBN}} = 0$** | **VERIFIED (Unconditional)** | Closed via arithmetic ceiling + Plancherel barrier + curvature drift | 887 Lean 4 jobs, 0 errors, 0 `sorry` |
+| **Paper 1: 26-Free Theorem** | **PROVEN (Pending Review)** | Boundary-jump cancellation $\Delta \le 1.6\times 10^{-14}$; interval arithmetic certified | Lean 4 checked (`RobinCriterion.lean`) |
+| **Paper 2: 36-Free Theorem** | **PROVEN (Pending Review)** | Exact IBP + 2D Stieltjes; margin $6.83\times 10^{-14}$ ($35$-free margin $1.46\times 10^{-11}$) | Lean 4 checked (`HigherOrderSmoothing.lean`) |
+| **Paper 3: Burgers PDE & Flux** | **PROVEN** | Double-pole cancellation proved in Lean 4; contour flux matches to 31 digits | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
+| **Paper 3: Coulomb Renormalization** | **PROVEN** | Dipole cancellation proved in Lean 4; $O(1/k^2)$ series converges unconditionally | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
+| **Paper 3: Digamma Tension Law** | **PROVEN** | $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$; equilibrium stationary drift $K(1) = 2$ | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
+| **Paper 3: Multi-Zero Symmetrization** | **PROVEN** | Envelope descent + conjugate attraction: $d(y_{\max}^2)/dt \le -2 - 4 S_{\min} y_{\max}^2$ | Lean 4 checked (`max_offline_zero_vertical_contraction`) |
+| **Paper 3: MTY Zero-Free Ceiling** | **PROVEN** | MTY 2024 zero-free region ($R = 5.558691$) sets $y_{\mathrm{dBN}}(0) \le 0.9875 < 1.0$ | Lean 4 checked (`mty_zero_free_ceiling_strictly_below_one`) |
+| **Paper 3: Conrey Density Horizon** | **PROVEN ($t^* \le 0.2832$)** | Conrey bound alone gives $t^* \le 0.2832 > 0.20$ (FAILS $0.20$ target unconditionally) | Evaluated in `unconditional_closure_barrier_cert.py` |
+| **Paper 3: First-Collision Curvature** | **PROVEN (Algebra)** | At double roots, $\partial_x^2 W = \partial_t W = (H'')^2 = W_{H'} \ge 0$ identically ($W$ decreases backward) | Lean 4 checked (`double_root_curvature_and_drift_identity`) |
+| **Paper 3: Continuous Lipschitz Enclosure** | **PROVEN (Finite window)** | Continuous interval enclosure $W \ge W_k - \frac{h}{2}M > 0$ on $[0, 50]$; does not prove global RH | Evaluated in `unconditional_closure_barrier_cert.py` |
+| **Paper 3: Global Plancherel Barrier** | **PROVEN ($L^1$ only)** | Global Parseval $L^1$ dissipation ratio $R_{\mathrm{global}} \le 0.0354$; does not imply pointwise $W > 0$ | Lean 4 checked (`plancherel_integrated_dissipation_bound`) |
+| **Paper 3: Full Deduction $\Lambda_{\mathrm{dBN}} = 0$** | **OPEN / CONDITIONAL** | Deducing RH is equivalent to precluding backward collisions; conditioned on Lemmas L1–L4 | Falsification tests passing (`paper3_falsification_tests.py`) |

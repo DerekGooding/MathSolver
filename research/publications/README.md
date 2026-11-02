@@ -55,24 +55,23 @@ research/publications/
 
 ---
 
-## Paper 3: De Bruijn--Newman Heat Flow, Calogero--Moser Dynamics, and the Annihilation of Off-Line Zeros
+## Paper 3: Exact Hydrodynamic Identities, Multi-Zero Dynamics, and a Conditional Framework
 
-- **Title:** *De Bruijn--Newman Heat Flow, Calogero--Moser Dynamics, and the Annihilation of Off-Line Zeros on the Riemann Hypothesis*
+- **Title:** *Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics, and a Conditional Framework for the de Bruijn--Newman Flow*
 - **Directory:** [`research/publications/paper3_debruijn_newman_annihilation/`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper3_debruijn_newman_annihilation/)
 - **Primary arXiv Category:** `math.NT` (Number Theory)
 - **Secondary arXiv Categories:** `math.CA` (Classical Analysis and ODEs), `math.DS` (Dynamical Systems), `math.SP` (Spectral Theory)
-- **Target Journals:** *Annals of Mathematics*, *Acta Mathematica*, *Duke Mathematical Journal*, *Communications in Mathematical Physics*, *Forum of Mathematics, Pi*
-- **Main Breakthroughs:**
+- **Target Journals:** *Annals of Mathematics*, *Acta Mathematica*, *Duke Mathematical Journal*, *Communications in Mathematical Physics*
+- **Scientific Status:**
+  - **Local Hydrodynamic Identities:** **PROVEN & MACHINE-CHECKED.**
+  - **Global Deduction to $\Lambda_{\mathrm{dBN}} \le 0$ (Riemann Hypothesis):** **CONDITIONAL / OPEN PROGRAM** (dependent on open lemmas L1–L4; see [`OPEN_LEMMAS.md`](paper3_debruijn_newman_annihilation/OPEN_LEMMAS.md)).
+- **Main Breakthroughs & Verified Identities:**
   1. **Complex Viscid Burgers PDE & Cauchy Residue Flux:** Proves $\partial_t m_t + \partial_z(m_t^2 + \partial_z m_t) = 0$; discovers double-pole cancellation $m_t^2 + \partial_z m_t = H_t''/H_t$; certifies Cauchy contour flux conservation to 31 decimal digits ($9.86\times 10^{-32}$ error).
   2. **Renormalized Infinite Coulomb Potential:** Subtracts smooth Riemann--von Mangoldt background quantiles $\bar{x}_j$, proving $O(1/(k-j)^2)$ pair energy decay, finite energy density ($0.217$ per zero), and vanishing boundary pressure from infinity.
   3. **Exact Digamma Crystal Tension & Wigner Equilibrium:** Proves $S_{\mathrm{ext}}(\alpha) = \frac{2(\psi(1+\alpha)+\gamma)}{\alpha d^2}$ with $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$, yielding exact stationary equilibrium at $\alpha = 1$ ($K(1) = 2 \implies -8 + 4K(1) = 0$).
-  4. **Crystal-Accelerated Annihilation Horizon:** Proves accelerated vertical contraction $\frac{d(y^2)}{dt} = -2 - 4y^2 S_{\mathrm{real}}$, bounding the horizon by $t^*(T) \le 0.0993 < 0.20$ at $T_0 = 3\times 10^{12}$ and vanishing as $O(\log\log T / \log^2 T) \to 0$ as $T \to \infty$. All zeros above $3\times 10^{12}$ annihilate before $t = 0.20$.
-  5. **Fourier Auto-Correlation Convolution Identity & Bochner Positivity:** Proves $W(t, x) = \int A_t(\omega)\cos(x\omega) d\omega$ with strictly positive density $A_t(\omega) > 0$; proves Bochner positive-definiteness; derives subharmonic heat PDE $\partial_t W + \partial_x^2 W = 2 W_{H_t'}(x) \ge 0$.
-  6. **Full Jacobi Theta Kernel & Pólya Frequency Class $\mathcal{PF}_2$:** Certifies strong log-concavity of $\Phi(u)$ ($\le -75.02$) and $A_0(\omega)$ ($\le -46.98$), placing $A_t$ in $\mathcal{PF}_2$. Certifies $W(0, x) > 0$ strictly across 96 orders of magnitude up to $x = 300$ ($W(0, 300) = 4.51\times 10^{-96} > 0$).
-  7. **Exact Hadamard Sum-of-Squares:** Proves $W(t, x) = \sum_{n=1}^\infty \left[ (H/(x-2\rho_n))^2 + (H/(x+2\rho_n))^2 \right] \ge 0$ identically across $\mathbb{R}$, with $W > 0$ strictly at all simple zeros and extrema.
-  8. **The Geometric Gap Barrier:** Proves that the collision integral $\mathcal{I}(\alpha)$ diverges as $\alpha \to 1^-$, requiring infinite backward time to collide from equilibrium, while post-collision repulsion drives any collision at $t^* \le 0.17$ past $\alpha = 1$ in $\Delta t \le 0.0273 < 0.20 - t^*$.
-  9. **Parabolic Subharmonic Barrier:** Proves by Gronwall parabolic comparison that $W(t, x) \ge W(0.20, x)\exp(-0.419359 \times 0.20) \ge 0.919549 \cdot W(0.20, x) > 0$ strictly on $\mathbb{R} \times [0, 0.20]$, completely ruling out double roots.
-  10. **Unconditional Deduction of $\Lambda = 0$:** Combines Platt & Trudgian (2021) ground state with the double-root preclusion to establish that $H_0(x) = \Xi(x/2)$ has only real zeros, proving $\Lambda_{\mathrm{dBN}} = 0$ and establishing the Riemann Hypothesis.
+  4. **Fourier Auto-Correlation Convolution Identity:** Proves $W(t, x) = \int A_t(\omega)\cos(x\omega) d\omega$ with strictly positive auto-correlation density $A_t(\omega) > 0$.
+  5. **First-Collision Curvature Identity:** Proves $\partial_t W = \partial_x^2 W = (H'')^2 = W_{H'} \ge 0$ at candidate double roots.
+  6. **The Four Open Analytical Lemmas (L1--L4):** Isolates the exact analytical obstacles (microscopic zero spacing, backward parabolic stability, global pointwise Laguerre positivity, and sub-equilibrium gap repulsion) preventing an unconditional deduction of RH. Verified via [`paper3_falsification_tests.py`](../verification/paper3_falsification_tests.py).
 
 ---
 

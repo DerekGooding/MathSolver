@@ -175,6 +175,11 @@ The Lean 4 modules formalize the \emph{algebraic scaffolding and order-theoretic
 \end{itemize}
 \textbf{External Inputs:} Numerical zero verification up to $T_0 = 3\times 10^{12}$ \cite{platt2021}, Chebyshev tables \cite{broadbent2021}, and interval arithmetic evaluations are external computational inputs.
 
+\section{Status and Reproducibility}
+
+\textbf{Status:} \textsc{Proven (Pending Independent External Review)}.
+All numeric calculations in this paper are carried out in 60-digit and 120-digit outward-directed interval arithmetic. The verification code is self-contained in \texttt{audit\_26\_free.py} and independently re-checked in \texttt{papers12\_independent\_recheck.py}. Every external constant ($p_N, B, C_{1,\mathrm{MP}}$, Büthe's $\Delta(x)$ bound, and Dusart's prime-power tail) is cited directly to published literature with verified unconditional domains of validity.
+
 \begin{thebibliography}{99}
 \bibitem{akbary2009} A.~Akbary and Z.~Friggstad, \emph{Superabundant numbers and the Riemann hypothesis}, Amer. Math. Monthly \textbf{116} (2009), no.~3, 273--275.
 \bibitem{axler2023} C.~Axler, \emph{On the Robin inequality for $t$-free integers}, Ramanujan J. \textbf{61} (2023), no.~3, 909--919, \url{https://doi.org/10.1007/s11139-022-00683-0}.

@@ -198,6 +198,19 @@ All algebraic, recurrence, boundary, and matrix determinant identities in this p
 \item \texttt{unconditional\_t\_free\_three\_case\_closure}, \texttt{thirty\_three\_free\_exponent\_certified}, \& \texttt{thirty\_four\_free\_exponent\_certified}: proves the three-case reduction logic and numerical exponent inequalities certifying Robin's inequality unconditionally for all $33$-free and $34$-free integers $n > 5040$.
 \end{itemize}
 
+\section{Status, Sensitivity Analysis, and Reproducibility}
+
+\textbf{Status:} \textsc{Proven (Pending Independent External Review)}.
+All computations are executed in outward-directed interval arithmetic (\texttt{mpmath.iv}) at 60 and 120 decimal digits of precision via \texttt{unconditional\_36\_free\_cert.py} and the independent re-check script \texttt{papers12\_independent\_recheck.py}. 
+
+\textbf{Sensitivity and Robustness by Level:}
+\begin{itemize}
+\item \textbf{33-Free Integers:} Extremely robust, safety margin $\Delta g_\infty \approx 1.02\times 10^{-10}$.
+\item \textbf{35-Free Integers:} Robust, safety margin $\Delta g_\infty \approx 1.46\times 10^{-11}$.
+\item \textbf{36-Free Integers:} Frontier threshold, holds by an ultra-thin margin $\Delta g_\infty \approx 6.83\times 10^{-14}$.
+\end{itemize}
+All external constants ($B, a_1, a_2, C_{\mathrm{lin}}, C_{\mathrm{crit}}$) are fully documented in the repository provenance matrix.
+
 \begin{thebibliography}{99}
 \bibitem{akbary2009} A.~Akbary and Z.~Friggstad, \emph{Superabundant numbers and the Riemann hypothesis}, Amer. Math. Monthly \textbf{116} (2009), no.~3, 273--275.
 \bibitem{antigravity2026a} Antigravity Research Group, \emph{Boundary-jump cancellation, explicit zero bounds, and Robin's inequality for 26-free integers}, Preprint (2026).
