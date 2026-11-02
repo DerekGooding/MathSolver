@@ -9,3 +9,6 @@ import LeanVerifier.SuperabundantSieve
 import LeanVerifier.TwoBodyCollisionBarrier
 import LeanVerifier.SuperabundantAsymptoticSieve
 import LeanVerifier.FisherInformationLaguerre
+import LeanVerifier.GapDynamicsODE
+import LeanVerifier.FourierLaguerreKernel
+import LeanVerifier.AltitudeAnnihilationCeiling
