@@ -41,3 +41,4 @@ import LeanVerifier.FredholmTraceCascade
 import LeanVerifier.LogGasHessianSpectrum
 import LeanVerifier.QuantumGroundStateSubharmonicity
 import LeanVerifier.CoulombTemporalConvexity
+import LeanVerifier.SpectralResolventRigidity
