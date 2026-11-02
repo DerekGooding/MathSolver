@@ -6,3 +6,6 @@ import LeanVerifier.HigherOrderSmoothing
 import LeanVerifier.CalogeroMoserLaguerre
 import LeanVerifier.CalogeroMoserLax
 import LeanVerifier.SuperabundantSieve
+import LeanVerifier.TwoBodyCollisionBarrier
+import LeanVerifier.SuperabundantAsymptoticSieve
+import LeanVerifier.FisherInformationLaguerre
