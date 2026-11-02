@@ -36,3 +36,4 @@ import LeanVerifier.BurgersCalogeroDuality
 import LeanVerifier.HankelParabolicAction
 import LeanVerifier.JensenCaloricHierarchy
 import LeanVerifier.ForwardBackwardInversion
+import LeanVerifier.RiccatiParabolicEquipartition
