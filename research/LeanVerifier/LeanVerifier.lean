@@ -14,3 +14,4 @@ import LeanVerifier.FourierLaguerreKernel
 import LeanVerifier.AltitudeAnnihilationCeiling
 import LeanVerifier.AlpogeFurmanCorridor
 import LeanVerifier.MidpointGapBound
+import LeanVerifier.PostCollisionGapScaling
