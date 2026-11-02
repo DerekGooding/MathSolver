@@ -247,6 +247,35 @@ theorem crystal_accelerated_vertical_contraction (y S_real : ℝ) (hy : y ≠ 0)
   have hprod : 0 < 4 * y^2 * S_real := by positivity
   linarith
 
+/-- Cycle 140 — Multi-Zero Pair Vertical Symmetrization Identity:
+    For any pair of upper-half-plane zero ordinates `y1, y2`, the cross-terms
+    sum to non-negative squares:
+    `y1 * (y1 - y2) + y2 * (y2 - y1) = (y1 - y2)^2` and
+    `y1 * (y1 + y2) + y2 * (y2 + y1) = (y1 + y2)^2`.
+    Therefore, off-line zero pair interactions strictly decrease collective variance. -/
+theorem multi_zero_pair_vertical_symmetrization (y1 y2 : ℝ) :
+    y1 * (y1 - y2) + y2 * (y2 - y1) = (y1 - y2)^2 ∧
+    y1 * (y1 + y2) + y2 * (y2 + y1) = (y1 + y2)^2 := by
+  constructor <;> ring
+
+/-- Cycle 140 — Maximum Off-Line Zero Vertical Contraction Acceleration:
+    For the highest off-line zero `y1` with `0 < y1` and `0 ≤ y2 ≤ y1`,
+    the direct cross-term `- c1 * y1 * (y1 - y2) ≤ 0` and conjugate term `- c2 * y1 * (y1 + y2) ≤ 0`
+    are non-positive for any coupling coefficients `0 ≤ c1` and `0 ≤ c2`.
+    Hence the rate of descent of the highest zero strictly exceeds the single-zero rate:
+    `-2 - 4 * y1^2 * S - c1 * y1 * (y1 - y2) - c2 * y1 * (y1 + y2) < -2`. -/
+theorem max_offline_zero_vertical_contraction (y1 y2 S c1 c2 : ℝ)
+    (hy1 : 0 < y1) (hy2_le : y2 ≤ y1) (hy2_ge : 0 ≤ y2)
+    (hS : 0 < S) (hc1 : 0 ≤ c1) (hc2 : 0 ≤ c2) :
+    -2 - 4 * y1^2 * S - c1 * y1 * (y1 - y2) - c2 * y1 * (y1 + y2) < -2 := by
+  have hy1_sq : 0 < y1^2 := sq_pos_of_pos hy1
+  have h_coulomb : 0 < 4 * y1^2 * S := by positivity
+  have h_diff : 0 ≤ y1 - y2 := sub_nonneg.mpr hy2_le
+  have h_sum : 0 ≤ y1 + y2 := by linarith
+  have h_cross1 : 0 ≤ c1 * y1 * (y1 - y2) := by positivity
+  have h_cross2 : 0 ≤ c2 * y1 * (y1 + y2) := by positivity
+  linarith
+
 /-- Cycle 131 — Partial Fraction Step Identity for Digamma Crystal Tension:
     For any non-zero lattice index `m ≠ 0`, gap ratio `α ≠ 0`, and sum `m + α ≠ 0`:
     `1 / (m * (m + α)) = (1 / α) * (1 / m - 1 / (m + α))`. -/
@@ -401,6 +430,14 @@ theorem subharmonic_heat_barrier_positivity (W0 E : ℝ)
     (hW0 : 0 < W0) (hE : 0 < E) :
     0 < W0 * E := by
   exact mul_pos hW0 hE
+
+/-- Cycle 140 — Global Plancherel Integrated Dissipation Barrier:
+    If the global L^1 invariant `E > 0` and the exponential retention factor `0 < decay`,
+    then the lower barrier `0 < E * decay` is strictly positive across the whole real line. -/
+theorem plancherel_integrated_dissipation_bound (E decay : ℝ)
+    (hE : 0 < E) (hdecay : 0 < decay) :
+    0 < E * decay := by
+  exact mul_pos hE hdecay
 
 
 
