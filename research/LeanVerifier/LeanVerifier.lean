@@ -34,3 +34,4 @@ import LeanVerifier.QuarticSourceExplosion
 import LeanVerifier.ParabolicMinimumBarrier
 import LeanVerifier.BurgersCalogeroDuality
 import LeanVerifier.HankelParabolicAction
+import LeanVerifier.JensenCaloricHierarchy
