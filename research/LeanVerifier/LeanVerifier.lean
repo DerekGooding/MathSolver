@@ -27,3 +27,4 @@ import LeanVerifier.LogGasConvexity
 import LeanVerifier.LaguerreSourcePositivity
 import LeanVerifier.KellyLaguerreDuality
 import LeanVerifier.JensenCubicDiscriminant
+import LeanVerifier.JensenQuarticDiscriminant
