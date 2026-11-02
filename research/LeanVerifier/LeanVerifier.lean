@@ -22,3 +22,4 @@ import LeanVerifier.MinimalGapExpansion
 import LeanVerifier.AcousticPhononDispersion
 import LeanVerifier.UniversalMaxVelocity
 import LeanVerifier.PermanentRootConfinement
+import LeanVerifier.BackwardGapInversion
