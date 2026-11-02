@@ -20,3 +20,4 @@ import LeanVerifier.LaguerreThreePointPositivity
 import LeanVerifier.CorridorRelaxationSieve
 import LeanVerifier.MinimalGapExpansion
 import LeanVerifier.AcousticPhononDispersion
+import LeanVerifier.UniversalMaxVelocity
