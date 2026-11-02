@@ -25,3 +25,4 @@ import LeanVerifier.PermanentRootConfinement
 import LeanVerifier.BackwardGapInversion
 import LeanVerifier.LogGasConvexity
 import LeanVerifier.LaguerreSourcePositivity
+import LeanVerifier.KellyLaguerreDuality
