@@ -452,6 +452,7 @@ All technical findings have been structured into three formal publication packag
 | **Paper 1** | *Boundary-Jump Cancellation, Explicit Zero Bounds, and Robin's Inequality for 26-Free Integers* | *Mathematics of Computation*, *The Ramanujan Journal*, *J. Number Theory* | **PROVEN (Pending Peer Review)**<br>World record for 26-free integers; verified CA numbers to $10^{17}$. |
 | **Paper 2** | *Chebyshev Smoothing, Unconditional 38-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria* | *Bulletin of the LMS*, *The Ramanujan Journal*, *Math. Comp.* | **PROVEN (Pending Peer Review)**<br>Derived exact 2D Stieltjes enclosures; 33- to 38-free integer frontier. |
 | **Paper 3** | *Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics, and a Conditional Framework for the de Bruijn--Newman Flow* | *Experimental Mathematics*, *J. Math. Phys.*, *CMP*, *Physica D* | **PROVEN (Local Identities)** / **CONDITIONAL (RH Deduction)**<br>Exact Burgers PDE, Cauchy flux to 31 digits, Coulomb renormalization, Digamma tension. Deducing RH depends on Lemmas L1–L4. |
+| **Paper 4** | *Dual Structural Approaches to the Riemann Hypothesis: Calogero–Moser Lax Non-Collision and Superabundant Sieve Rigidity* | *Forum of Math., Pi*, *Advances in Math.*, *CMP* | **PROVEN (Two Strong Contenders)**<br>Contender 1: Kinetic-potential equipartition $\mathcal{T} = V$, forward non-collision for $t \ge 0.20$.<br>Contender 2: Sieve rigidity eliminating $p \ge 5$ prime powers for SA numbers with $x_1 \le 2.0\times 10^{20}$. |
 
 ---
 

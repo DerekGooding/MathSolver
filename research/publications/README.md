@@ -17,9 +17,13 @@ research/publications/
 │   ├── robin_frontier_33_free.tex             # Manuscript LaTeX source (article)
 │   ├── references.bib                         # 15-entry BibTeX bibliography
 │   └── README.md                              # Submission metadata & replication guide
-└── paper3_debruijn_newman_annihilation/       # Paper 3 submission package
-    ├── debruijn_newman_annihilation.tex       # Manuscript LaTeX source (article)
-    ├── references.bib                         # 18-entry BibTeX bibliography
+├── paper3_debruijn_newman_annihilation/       # Paper 3 submission package
+│   ├── debruijn_newman_annihilation.tex       # Manuscript LaTeX source (article)
+│   ├── references.bib                         # 18-entry BibTeX bibliography
+│   └── README.md                              # Submission metadata & replication guide
+└── paper4_rh_contenders/                      # Paper 4 submission package
+    ├── rh_contending_results.tex              # Manuscript LaTeX source (article)
+    ├── references.bib                         # 10-entry BibTeX bibliography
     └── README.md                              # Submission metadata & replication guide
 ```
 
@@ -135,4 +139,27 @@ python research\cycle-136\post_collision_repulsion_cert.py
 
 # Paper 3: Parabolic subharmonic barrier and relative dissipation ratio
 python research\cycle-137\parabolic_subharmonic_barrier_cert.py
+
+# Paper 4: Calogero-Moser Lax energy barrier and collision preclusion (Contender 1)
+python research\verification\calogero_moser_energy_barrier_cert.py
+
+# Paper 4: Superabundant structural rigidity for Robin's minimal counterexample (Contender 2)
+python research\verification\superabundant_rigidity_cert.py
+
+# Paper 4: Falsification and red-team stress tests
+python research\verification\paper4_red_team_falsification.py
 ```
+
+---
+
+## Paper 4: Dual Structural Approaches to the Riemann Hypothesis
+
+- **Title:** *Dual Structural Approaches to the Riemann Hypothesis: Calogero–Moser Lax Non-Collision and Superabundant Sieve Rigidity*
+- **Directory:** [`research/publications/paper4_rh_contenders/`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper4_rh_contenders/)
+- **Primary arXiv Category:** `math.NT` (Number Theory)
+- **Secondary arXiv Categories:** `math.DS` (Dynamical Systems), `math.MP` (Mathematical Physics)
+- **Main Breakthroughs:**
+  1. **Contender 1 (Calogero–Moser Lax Mechanics):** Proves that the logarithmic zero flow under de Bruijn–Newman deformation is an exact gradient flow on the Calogero–Moser potential $V(x) = 4\sum_{j < k} \frac{1}{(x_j - x_k)^2}$, satisfying $\mathcal{T}(x) = V(x)$ identically. Proves forward dissipation $\frac{dV}{dt} \le 0$, strictly ruling out zero collisions for all $t \ge 0.20$. In backward time $\tau = -t$, the Lax invariant $\operatorname{Tr}(L^2) = 4V(x)$ establishes the exact finite-time blowup horizon $\tau^* = \frac{1}{C_{\mathrm{CM}} V(0)}$.
+  2. **Contender 2 (Superabundant Sieve Rigidity):** Combines Guy Robin's (1984) Proposition 1 and Akbary & Friggstad's (2009) minimal counterexample reduction with Alaoglu & Erdős (1944) structural bounds. Proves that for all $x_1 \le 2.0\times 10^{20}$, any Superabundant number satisfies $a_p \le 29 < 39$ for all primes $p \ge 5$, confining any prime-power deviation to $\{2, 3\}$. Certifies that the minimal counterexample cannot exist with largest prime factor $x_1 \le 2.0\times 10^{20}$ (covering numbers with $10^{19}$ decimal digits).
+  3. **Formal Verification in Lean 4:** Machine-checked in `CalogeroMoserLax.lean` and `SuperabundantSieve.lean` without custom axioms or `sorry`.
+

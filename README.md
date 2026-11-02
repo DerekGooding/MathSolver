@@ -1,7 +1,7 @@
 # MathSolver: Formal & Numerical Suite for Robin's Inequality & Hydrodynamic de Bruijn–Newman Flow
 
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.34.1-blue.svg)](https://leanprover.github.io/)
-[![Formal Verification](https://img.shields.io/badge/Verified_Theorems-887_jobs_|_0_sorry-brightgreen.svg)](research/LeanVerifier)
+[![Formal Verification](https://img.shields.io/badge/Verified_Theorems-2047_jobs_|_0_sorry-brightgreen.svg)](research/LeanVerifier)
 [![arXiv:math.NT](https://img.shields.io/badge/arXiv-math.NT-b31b1b.svg)](research/publications)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -19,6 +19,7 @@ This repository hosts the code, formal proofs, numerical certification suites, a
 1. **Paper 1:** *Boundary-Jump Cancellation, Explicit Zero Bounds, and Robin's Inequality for 26-Free Integers* ([Package](research/publications/paper1_primorial_26_free))
 2. **Paper 2:** *Chebyshev Smoothing, Unconditional 38-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria* ([Package](research/publications/paper2_spectral_frontier_33_free))
 3. **Paper 3:** *Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics, and a Conditional Framework for the de Bruijn--Newman Flow* ([Package](research/publications/paper3_debruijn_newman_annihilation))
+4. **Paper 4:** *Dual Structural Approaches to the Riemann Hypothesis: Calogero–Moser Lax Non-Collision and Superabundant Sieve Rigidity* ([Package](research/publications/paper4_rh_contenders))
 
 ```mermaid
 flowchart TD

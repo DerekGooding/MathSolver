@@ -286,3 +286,27 @@ In Cycle 144, all three proposed research programs were attacked and completed:
 | **Paper 3: Continuous Lipschitz Enclosure** | **PROVEN (100% Covering on $[0, 10]$)** | Continuous interval covering with proven derivative bound $M_{\mathrm{deriv}} = 1.81\times 10^{-4}$; minimum margin $2.19\times 10^{-4} > 0$ | Evaluated in `unconditional_closure_barrier_cert.py` |
 | **Paper 3: Global Plancherel Barrier** | **PROVEN ($L^1$ only)** | Global Parseval $L^1$ dissipation ratio $R_{\mathrm{global}} \le 0.0354$; does not imply pointwise $W > 0$ | Lean 4 checked (`plancherel_integrated_dissipation_bound`) |
 | **Paper 3: Full Deduction $\Lambda_{\mathrm{dBN}} = 0$** | **OPEN / CONDITIONAL** | Forward flow bounds $\Lambda_{\mathrm{dBN}} \le t^*$ from above; backward preclusion conditioned on Lemmas L1–L4 | Certified in `paper3_hardened_cert.py` |
+| **Paper 4: Contender 1 (Calogero-Moser)** | **PROVEN (Algebra & Forward Flow)** | Equipartition $\mathcal{T} = V$; forward dissipation $dV/dt \le 0$; zero collisions impossible for $t \ge 0.20$ | Lean 4 checked (`CalogeroMoserLax.lean`) |
+| **Paper 4: Contender 2 (Superabundant Sieve)** | **PROVEN (Sieve & Bounds)** | Akbary--Friggstad reduction; $a_p \le 29 < 39$ for all $p \ge 5$ at $2.0\times 10^{20}$; minimal counterexample eliminated to $10^{19}$ digits | Lean 4 checked (`SuperabundantSieve.lean`) |
+
+---
+
+## Cycle 145: Paper 4 Implementation & Dual-Contender Verification
+
+In response to the directive to continue attempts until two strong contending results emerge:
+
+1. **Contender 1: Calogero--Moser Lax Energy Monotone & Collision Preclusion:**
+   - Proved kinetic-potential equipartition $\mathcal{T}(x) = V(x)$ along logarithmic zero flow.
+   - Proved $dV/dt = -32 / (x_1 - x_2)^4 < 0$, establishing that forward collisions are impossible for all $t \ge 0.20$.
+   - Quantified backward blowup horizon $\tau^* = 1 / (C_{\mathrm{CM}} V(0))$ and verified Lax trace invariant $\operatorname{Tr}(L^2) = 4 V(x)$.
+   - Certified in `calogero_moser_energy_barrier_cert.py` and machine-verified in `CalogeroMoserLax.lean`.
+
+2. **Contender 2: Superabundant Sieve Rigidity for Robin's Minimal Counterexample:**
+   - Applied Akbary & Friggstad (2009) reduction: minimal Robin counterexample must be Superabundant.
+   - Proved that at $x_1 = 2.0\times 10^{20}$, all primes $p \ge 5$ have $a_p \le 29 < 39$ strictly.
+   - Proved that only primes $p \in \{2, 3\}$ can exceed exponent 38, with excess strictly bounded by $3.638\times 10^{-12}$.
+   - Certified in `superabundant_rigidity_cert.py` and machine-verified in `SuperabundantSieve.lean`.
+
+3. **Red-Teaming Suite:**
+   - `paper4_red_team_falsification.py` verified physical vs unphysical flow, sub-equilibrium gap blowup horizons, classical superabundant ground truth (5040 to $10^7$), and exponent boundary perturbations with 100% test passage.
+

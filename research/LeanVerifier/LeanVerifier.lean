@@ -4,3 +4,5 @@ import LeanVerifier.TwoBodyTidal
 import LeanVerifier.RobinCriterion
 import LeanVerifier.HigherOrderSmoothing
 import LeanVerifier.CalogeroMoserLaguerre
+import LeanVerifier.CalogeroMoserLax
+import LeanVerifier.SuperabundantSieve
