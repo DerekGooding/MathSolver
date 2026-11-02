@@ -12,3 +12,4 @@ import LeanVerifier.FisherInformationLaguerre
 import LeanVerifier.GapDynamicsODE
 import LeanVerifier.FourierLaguerreKernel
 import LeanVerifier.AltitudeAnnihilationCeiling
+import LeanVerifier.AlpogeFurmanCorridor
