@@ -43,3 +43,4 @@ import LeanVerifier.QuantumGroundStateSubharmonicity
 import LeanVerifier.CoulombTemporalConvexity
 import LeanVerifier.SpectralResolventRigidity
 import LeanVerifier.BakryEmeryLogSobolev
+import LeanVerifier.DarbouxJacobiWronskian
