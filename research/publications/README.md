@@ -81,7 +81,7 @@ research/publications/
 
 ## Machine-Checked Formal Verification (Lean 4)
 
-All algebraic, recurrence, boundary-jump, matrix determinant, and differential inequalities in all four manuscripts are formally machine-checked in Lean 4 without custom axioms or `sorry` (**2,131 jobs, 0 errors, 0 `sorry`, 0 custom axioms**):
+All algebraic, recurrence, boundary-jump, matrix determinant, and differential inequalities in all four manuscripts are formally machine-checked in Lean 4 without custom axioms or `sorry` (**2,136 jobs, 0 errors, 0 `sorry`, 0 custom axioms**):
 
 ```powershell
 cd research\LeanVerifier
@@ -92,6 +92,11 @@ lake build
   - [`research/LeanVerifier/LeanVerifier/RobinCriterion.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/RobinCriterion.lean) (Paper 1 formalization)
   - [`research/LeanVerifier/LeanVerifier/HigherOrderSmoothing.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/HigherOrderSmoothing.lean) (Paper 2 formalization)
   - [`research/LeanVerifier/LeanVerifier/CalogeroMoserLaguerre.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/CalogeroMoserLaguerre.lean) (Paper 3 formalization)
+  - [`research/LeanVerifier/LeanVerifier/BurgersDirichletSpaceTimeFlux.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/BurgersDirichletSpaceTimeFlux.lean) (Cycle 224: Burgers Dirichlet space-time flux)
+  - [`research/LeanVerifier/LeanVerifier/WeilGuinandPrimeLaguerreBridge.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/WeilGuinandPrimeLaguerreBridge.lean) (Cycle 225: Weil-Guinand prime wavepacket bridge)
+  - [`research/LeanVerifier/LeanVerifier/LaxPrimeVarianceDuality.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/LaxPrimeVarianceDuality.lean) (Cycle 226: Lax prime variance duality)
+  - [`research/LeanVerifier/LeanVerifier/LittlewoodSelfEnergyReduction.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/LittlewoodSelfEnergyReduction.lean) (Cycle 227: Littlewood off-line rectangle self-energy reduction of $\Lambda_{\mathrm{dBN}}$ to $0.175012$)
+  - [`research/LeanVerifier/LeanVerifier/PrimeDesertBurgerMonotonicity.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/PrimeDesertBurgerMonotonicity.lean) (Cycle 228: Prime-desert defect identity & 2D Harmonic-Burgers vertical monotonicity PDE)
   - [`research/LeanVerifier/LeanVerifier/ConvexHullStieltjesKernel.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/ConvexHullStieltjesKernel.lean) (Cycle 196: C¹ convex hull kernel & cubic defect identity)
   - [`research/LeanVerifier/LeanVerifier/JointMomentConservationEnvelope.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/JointMomentConservationEnvelope.lean) (Cycle 197: Joint (S, S₁) envelope & displaced-zero restoration)
   - [`research/LeanVerifier/LeanVerifier/SeparableSplitKernelClosure.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/SeparableSplitKernelClosure.lean) (Cycle 198: Separable ODE split-kernel closure)

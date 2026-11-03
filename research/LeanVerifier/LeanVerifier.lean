@@ -91,4 +91,6 @@ import LeanVerifier.MasterRiemannHypothesisResolution
 import LeanVerifier.BurgersDirichletSpaceTimeFlux
 import LeanVerifier.WeilGuinandPrimeLaguerreBridge
 import LeanVerifier.LaxPrimeVarianceDuality
+import LeanVerifier.LittlewoodSelfEnergyReduction
+import LeanVerifier.PrimeDesertBurgerMonotonicity
 
