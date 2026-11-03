@@ -49,3 +49,4 @@ import LeanVerifier.DarbouxSylvesterQuartic
 import LeanVerifier.QuarticLaxMomentDuality
 import LeanVerifier.CollisionTubeMeasureSieve
 import LeanVerifier.BacklundTrudgianCoulombFloor
+import LeanVerifier.RolleLaguerreGapFloor
