@@ -54,3 +54,6 @@ import LeanVerifier.MesoscopicStiffnessStability
 import LeanVerifier.ThirtyNineFortyFreeRobin
 import LeanVerifier.KeiperLiSpectralPositivity
 import LeanVerifier.NymanBeurlingL2Projection
+import LeanVerifier.SecondOrderStieltjesCoulomb
+import LeanVerifier.DanskinStripExclusion
+import LeanVerifier.FortyOneFortyTwoFreeRobin

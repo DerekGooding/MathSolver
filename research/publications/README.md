@@ -44,16 +44,16 @@ research/publications/
 
 ---
 
-## Paper 2: Chebyshev Smoothing, Unconditional 40-Free Integers, and Spectral Obstructions
+## Paper 2: Chebyshev Smoothing, Unconditional 42-Free Integers, and Spectral Obstructions
 
-- **Title:** *Chebyshev Smoothing, Unconditional 40-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria*
+- **Title:** *Chebyshev Smoothing, Unconditional 42-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria*
 - **Directory:** [`research/publications/paper2_spectral_frontier_33_free/`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper2_spectral_frontier_33_free/)
 - **Primary arXiv Category:** `math.NT` (Number Theory)
 - **Secondary arXiv Categories:** `math.CA` (Classical Analysis and ODEs), `math.SP` (Spectral Theory)
 - **Target Journals:** *Bulletin of the London Mathematical Society*, *The Ramanujan Journal*, *Mathematics of Computation*
 - **Main Breakthroughs:**
-  1. **Self-Contained Zero-Free Tail Enclosure:** Formulates and evaluates a direct 2,000-slice interval-arithmetic double-integral over the Mossinghoff--Trudgian zero-free region ($R = 5.558691$) above $T_0 = 3\times 10^{12}$, explicitly accounting for off-line attenuation $x_1^{\beta-1} = e^{-\delta(u)\log x_1}$ to establish certified pointwise slack to $x_1 \le 4.0\times 10^{21}$.
-  2. **Unconditional 33-Free to 40-Free Records:** Evaluates the three-case Sol\'e--Planat reduction at dynamic pivots up to $P(3.5\times 10^{21})$ using closed-form integration by parts for prime square drift $I_{\mathrm{diff}}(x_1) = \frac{e^{-v_1/2}}{v_1} + \frac{1}{2} E_1(v_1/2)$, unconditionally proving Robin's inequality for **all $39$-free and $40$-free integers $n > 5040$** (new world record, certified in Cycle 187).
+  1. **Self-Contained Zero-Free Tail Enclosure:** Formulates and evaluates a direct 2,000-slice interval-arithmetic double-integral over the Mossinghoff--Trudgian zero-free region ($R = 5.558691$) above $T_0 = 3\times 10^{12}$, explicitly accounting for off-line attenuation $x_1^{\beta-1} = e^{-\delta(u)\log x_1}$ to establish certified pointwise slack to $x_1 \le 6.0\times 10^{22}$.
+  2. **Unconditional 33-Free to 42-Free Records:** Evaluates the three-case Sol\'e--Planat reduction at dynamic pivots up to $P(6.0\times 10^{22})$ using closed-form integration by parts for prime square drift $I_{\mathrm{diff}}(x_1) = \frac{e^{-v_1/2}}{v_1} + \frac{1}{2} E_1(v_1/2)$, unconditionally proving Robin's inequality for **all $41$-free and $42$-free integers $n > 5040$** (new world record, certified in Cycle 192).
   3. **Higher-Order Chebyshev Smoothing & The Quadratic Variance Barrier:** Proves that averaging against a Beta mollifier $\mu_k(x_1)$ eliminates the linear transition integral $I_{\mathrm{trans}}$ identically, but reveals the Quadratic Variance Barrier $\mathcal{R}_{\mathrm{nonlin}} \ge 0$, which is resolved up to $10^{93}$ via Gallagher-Plancherel $L^2$ mean-value suppression.
   4. **Exact Hyperbolic Dual Pairing Eigenvalues in Weil's Quadratic Form:** Derives the closed-form generalized eigenvalues $\lambda_{\pm} = T \pm \sinh(\delta_0 T)/\delta_0$ of the $2\times 2$ Gram pairing of an off-line zero quartet $\rho = 1/2 \pm \delta_0 \pm i\gamma_0$ in Weil's explicit quadratic form, proving critical line non-negativity ($\lambda_{\min} = 0$) versus exponential negative instability ($\lambda_{\min} \sim -e^{\delta_0 T}/(2\delta_0) \to -\infty$) for off-line zeros.
 
