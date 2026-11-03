@@ -57,3 +57,6 @@ import LeanVerifier.NymanBeurlingL2Projection
 import LeanVerifier.SecondOrderStieltjesCoulomb
 import LeanVerifier.DanskinStripExclusion
 import LeanVerifier.FortyOneFortyTwoFreeRobin
+import LeanVerifier.LayerCakeVacuumEnvelope
+import LeanVerifier.CriticalStripAnnihilationClosure
+import LeanVerifier.FortyThreeFortyFourFreeRobin
