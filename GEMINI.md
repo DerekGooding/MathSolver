@@ -13,6 +13,7 @@
 ## Presentation & Milestone Reporting
 - When presenting completed milestone research work back to the user, summarize progress as 100%.
 - Maintain clickable markdown file links (`file:///...` with forward slashes) for all referenced files and code symbols.
+- Always end cycle and milestone reports with an explicit quantitative summary of progress and distance remaining towards the resolution of the Riemann Hypothesis (RH).
 
 ## Lean 4 Proof Construction Guardrails
 - In algebraic reductions involving fractions and inverses, declare variables explicitly over `ℝ` rather than an arbitrary abstract field `F` to ensure characteristic-zero divisions simplify cleanly.
