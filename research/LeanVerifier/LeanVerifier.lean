@@ -50,3 +50,4 @@ import LeanVerifier.QuarticLaxMomentDuality
 import LeanVerifier.CollisionTubeMeasureSieve
 import LeanVerifier.BacklundTrudgianCoulombFloor
 import LeanVerifier.RolleLaguerreGapFloor
+import LeanVerifier.MesoscopicStiffnessStability
