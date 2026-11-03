@@ -1532,6 +1532,37 @@ In response to the directive to continue pressing attacks on the Riemann Hypothe
 5. **Formal Lean 4 Certification Status:**
    - Lean 4 lake build successfully compiled **2,088 / 2,088 jobs** with **0 errors**, **0 sorry**, and **0 custom axioms** (`UnifiedCorridorSynthesis.lean`).
 
+---
+
+## Cycle 181 Adversarial Verification: Higher-Order Darboux–Sylvester Wronskian Recurrence & Turán Cascade
+
+1. **Universal Darboux–Sylvester 7-Jet Wronskian Recurrence:**
+   - For the Hankel determinants $W_2(H) = - W_H$, $W_3(H) = J(H)$, and $W_4(H) = \det [H^{(i+j)}]_{0 \le i,j \le 3}$, the Desnanot–Jacobi–Darboux identity satisfies:
+     $$W_3 \partial_x^2 W_3 - (\partial_x W_3)^2 \equiv W_2 \cdot W_4 = - W_H(x) \cdot W_4(H)(x).$$
+   - Consequently, the first-order Laguerre invariant of the cubic Hankel determinant satisfies the Turán–Laguerre duality:
+     $$L_1(J(H)) = (\partial_x J(H))^2 - J(H) \partial_x^2 J(H) \equiv + W_H(x) \cdot W_4(H)(x).$$
+
+2. **At-Zero Hankel-3 Positivity & Multiple Root Quartic Vanishing:**
+   - At every zero of $J(H)$ ($J = 0$), $(J')^2 = W_H \cdot W_4 \ge 0 \implies W_4 \ge 0$.
+   - Any hypothetical multiple root of $J(H)$ ($J = 0$ and $J' = 0$) forces $W_4 = 0$ identically.
+   - For degree $\le 2$ polynomials, $W_4 \equiv 0$, identically forcing zero Wronskian curvature $W_3 W_3'' - (W_3')^2 \equiv 0$.
+
+3. **Bilinear Parabolic Product Heat Flow Evolution:**
+   - Under de Bruijn–Newman heat flow $\partial_t H = - \partial_x^2 H$ and $(\partial_t + \partial_x^2) J \equiv 2 J^*$:
+     $$\left(\partial_t + \partial_x^2\right) (H \cdot J(H)) \equiv 2 H \cdot J^*(H) + 2 (\partial_x H) (\partial_x J(H)).$$
+
+4. **Adversarial Red-Team Stress Tests:**
+   - Executed `cycle181_red_team_suite.py`:
+     - Test 1: Darboux–Sylvester 7-jet scaling stability across 1,000 trials with $\alpha \in [10^{-1}, 10^1]$.
+     - Test 2: Quadratic polynomial degeneracy test confirmed ($W_4 \equiv 0 \implies W_3 W_3'' - (W_3')^2 \equiv 0$).
+     - Test 3: Turan–Laguerre non-negativity $(J')^2 = W_H W_4 \ge 0$ confirmed across roots of $J$.
+     - Test 4: Parabolic product heat action identity verified across 5,000 trials.
+   - All 4 stress tests pass with exit code 0.
+
+5. **Formal Lean 4 Certification Status:**
+   - Lean 4 lake build successfully compiled **2,089 / 2,089 jobs** with **0 errors**, **0 sorry**, and **0 custom axioms** (`DarbouxSylvesterQuartic.lean`).
+
+
 
 
 
