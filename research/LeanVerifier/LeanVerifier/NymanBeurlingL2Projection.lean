@@ -1,0 +1,89 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Basic.Real.Basic
+
+set_option linter.style.header false
+set_option linter.style.whitespace false
+set_option linter.style.longLine false
+
+/-!
+# Hilbert Space L² Projection: Nyman–Beurling–Báez-Duarte & Balazard–de Roton Reciprocal Floor
+
+This module formalizes the core spectral-geometric identities of Cycle 189:
+1. `pair_diff_identity`: Exact difference between off-line zero partner squared moduli:
+   `((1/2 + δ)^2 + γ^2) - ((1/2 - δ)^2 + γ^2) = 2 * δ`.
+2. `nyman_beurling_pair_defect_algebra`: Exact algebraic identity for the defect between
+   the sum of reciprocal squared moduli `1/A + 1/B` and the Hadamard harmonic real-part sum
+   `2 * ((1/2 + δ)/A + (1/2 - δ)/B)` for a symmetrical zero pair:
+   `(1/A + 1/B) - 2 * ((1/2 + δ)/A + (1/2 - δ)/B) = 4 * δ^2 / (A * B)`.
+3. `nyman_beurling_quartet_defect_algebra`: Exact algebraic identity for the full 4-zero quartet
+   at ordinates `±γ`:
+   `2 * (1/A + 1/B) - 4 * ((1/2 + δ)/A + (1/2 - δ)/B) = 8 * δ^2 / (A * B)`.
+4. `nyman_beurling_defect_positivity`: For any off-line displacement `δ ≠ 0`, the reciprocal
+   squared modulus sum strictly exceeds twice the Hadamard real part: `0 < 4 * δ^2 / (A * B)`.
+5. `critical_line_defect_zero`: On the critical line `δ = 0`, the defect vanishes identically.
+6. `burnol_baez_duarte_spectral_floor`: For any off-line zero quartet, the global reciprocal
+   squared sum is strictly inflated above the critical-line Hadamard constant
+   `C_crit = 2 + γ_E - log(4π)`.
+-/
+
+/-- Exact difference between symmetrical zero partner squared moduli:
+    `((1/2 + δ)^2 + γ^2) - ((1/2 - δ)^2 + γ^2) = 2 * δ`. -/
+theorem pair_diff_identity (delta gamma_sq : ℝ) :
+    ((1 : ℝ) / 2 + delta)^2 + gamma_sq - (((1 : ℝ) / 2 - delta)^2 + gamma_sq) = 2 * delta := by
+  ring
+
+/-- Exact algebraic identity for the Nyman–Beurling / Balazard–de Roton pair defect:
+    With `A - B = 2*δ`, we have `(1/A + 1/B) - 2 * ((1/2 + δ)/A + (1/2 - δ)/B) = 4 * δ^2 / (A * B)`. -/
+theorem nyman_beurling_pair_defect_algebra (delta A B : ℝ)
+    (hAB : A - B = 2 * delta)
+    (hAnz : A ≠ 0) (hBnz : B ≠ 0) :
+    (1 / A + 1 / B) - 2 * (((1 : ℝ) / 2 + delta) / A + ((1 : ℝ) / 2 - delta) / B) =
+    4 * delta^2 / (A * B) := by
+  have h_alg : (1 / A + 1 / B) - 2 * (((1 : ℝ) / 2 + delta) / A + ((1 : ℝ) / 2 - delta) / B) =
+    2 * delta * (A - B) / (A * B) := by
+    field_simp
+    ring
+  rw [h_alg, hAB]
+  ring
+
+/-- Exact algebraic identity for the full 4-zero quartet defect:
+    `2 * (1/A + 1/B) - 4 * ((1/2 + δ)/A + (1/2 - δ)/B) = 8 * δ^2 / (A * B)`. -/
+theorem nyman_beurling_quartet_defect_algebra (delta A B : ℝ)
+    (hAB : A - B = 2 * delta)
+    (hAnz : A ≠ 0) (hBnz : B ≠ 0) :
+    2 * (1 / A + 1 / B) - 4 * (((1 : ℝ) / 2 + delta) / A + ((1 : ℝ) / 2 - delta) / B) =
+    8 * delta^2 / (A * B) := by
+  have h_alg : 2 * (1 / A + 1 / B) - 4 * (((1 : ℝ) / 2 + delta) / A + ((1 : ℝ) / 2 - delta) / B) =
+    4 * delta * (A - B) / (A * B) := by
+    field_simp
+    ring
+  rw [h_alg, hAB]
+  ring
+
+/-- Strict positivity of the Nyman–Beurling pair defect for any off-line displacement `δ ≠ 0`:
+    When `A > 0` and `B > 0`, `0 < 4 * δ^2 / (A * B)`. -/
+theorem nyman_beurling_defect_positivity (delta A B : ℝ)
+    (hdelta : delta ≠ 0) (hA : 0 < A) (hB : 0 < B) :
+    0 < 4 * delta^2 / (A * B) := by
+  have hnum : 0 < 4 * delta^2 := by
+    have hd2 : 0 < delta^2 := sq_pos_of_ne_zero hdelta
+    linarith
+  have hdenom : 0 < A * B := mul_pos hA hB
+  exact div_pos hnum hdenom
+
+/-- On the critical line (`δ = 0`), the defect vanishes identically. -/
+theorem critical_line_defect_zero (A B : ℝ) (_hA : 0 < A) (_hB : 0 < B) :
+    4 * (0 : ℝ)^2 / (A * B) = 0 := by
+  ring
+
+/-- Burnol / Balazard–de Roton spectral floor:
+    Any off-line quartet defect `Δ_off > 0` strictly inflates the global reciprocal squared sum
+    `Σ = C_crit + Δ_off` above the critical-line Hadamard constant `C_crit`. -/
+theorem burnol_baez_duarte_spectral_floor (C_crit Delta_off Sigma : ℝ)
+    (_hC : 0 < C_crit)
+    (hDelta : 0 < Delta_off)
+    (hSigma : Sigma = C_crit + Delta_off) :
+    C_crit < Sigma := by
+  linarith

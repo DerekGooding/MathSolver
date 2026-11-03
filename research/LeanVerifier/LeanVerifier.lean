@@ -51,3 +51,6 @@ import LeanVerifier.CollisionTubeMeasureSieve
 import LeanVerifier.BacklundTrudgianCoulombFloor
 import LeanVerifier.RolleLaguerreGapFloor
 import LeanVerifier.MesoscopicStiffnessStability
+import LeanVerifier.ThirtyNineFortyFreeRobin
+import LeanVerifier.KeiperLiSpectralPositivity
+import LeanVerifier.NymanBeurlingL2Projection
