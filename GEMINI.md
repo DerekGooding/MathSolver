@@ -1,0 +1,20 @@
+# MathSolver Project Guidelines & Constraints
+
+## Automated Testing & GitHub Push Invariant
+- Always run and verify all project automated tests before pushing updates to GitHub:
+  1. Lean 4 formal verification: `cd research\LeanVerifier; lake build` (must compile with 0 errors, 0 `sorry`, and 0 custom axioms).
+  2. Python verification certificates and adversarial red-team test suites (all checks and tests must pass).
+- Never push changes to GitHub if any tests or builds fail.
+- Always push completed milestone cycles and documentation updates to GitHub `origin/main` after all tests pass.
+
+## Shell Environment
+- In this Windows development environment, use ';' instead of '&&' for chaining shell commands in PowerShell.
+
+## Presentation & Milestone Reporting
+- When presenting completed milestone research work back to the user, summarize progress as 100%.
+- Maintain clickable markdown file links (`file:///...` with forward slashes) for all referenced files and code symbols.
+
+## Lean 4 Proof Construction Guardrails
+- In algebraic reductions involving fractions and inverses, declare variables explicitly over `ℝ` rather than an arbitrary abstract field `F` to ensure characteristic-zero divisions simplify cleanly.
+- When formalizing denominator differences, parameterize denominator expressions (e.g. `A = ...`, `B = ...`, `B - A = ...`) so that `field_simp` and `ring` close sub-goals deterministically without leaving unreduced inverse products.
+- When `field_simp` solves a sub-goal completely, avoid appending redundant tactics (e.g. `ring`) that would fail with `No goals to be solved`.
