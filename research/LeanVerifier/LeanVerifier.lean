@@ -48,3 +48,4 @@ import LeanVerifier.UnifiedCorridorSynthesis
 import LeanVerifier.DarbouxSylvesterQuartic
 import LeanVerifier.QuarticLaxMomentDuality
 import LeanVerifier.CollisionTubeMeasureSieve
+import LeanVerifier.BacklundTrudgianCoulombFloor
