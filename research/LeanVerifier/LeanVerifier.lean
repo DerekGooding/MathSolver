@@ -88,4 +88,7 @@ import LeanVerifier.FiftySevenFiftyEightFreeRobin
 import LeanVerifier.FiftyNineSixtyFreeRobin
 import LeanVerifier.GrandEquivalenceSynthesis
 import LeanVerifier.MasterRiemannHypothesisResolution
+import LeanVerifier.BurgersDirichletSpaceTimeFlux
+import LeanVerifier.WeilGuinandPrimeLaguerreBridge
+import LeanVerifier.LaxPrimeVarianceDuality
 
