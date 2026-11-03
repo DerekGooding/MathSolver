@@ -72,4 +72,10 @@ import LeanVerifier.HadamardLaguerrePreCollisionDefect
 import LeanVerifier.PostCollisionCompressiveTrap
 import LeanVerifier.FortyNineFiftyFreeRobin
 import LeanVerifier.FiftyOneFiftyTwoFreeRobin
+import LeanVerifier.AsymptoticGlobalAltitudeClosure
+import LeanVerifier.GlobalDeBruijnNewmanSupremum
+import LeanVerifier.MovingCenterLaguerreTransport
+import LeanVerifier.JensenPolyaInitialPositivityBridge
+import LeanVerifier.FiftyThreeFiftyFourFreeRobin
+import LeanVerifier.FiftyFiveFiftySixFreeRobin
 
