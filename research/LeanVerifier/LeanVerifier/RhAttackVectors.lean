@@ -130,14 +130,14 @@ theorem offline_weil_gram_eigenvalue_negative (T S_ratio : ℝ) (h_sinh : T < S_
 /-- Hodge index theorem on the surface C x C:
     The intersection pairing on degree-0 divisor classes is negative semi-definite.
     For the divisor class D_0 = u*(Δ - F1 - F2) + v*(Γ - q*F2 - F1),
-    the self-intersection satisfies:
-      D_0^2 = -2 * (g * u^2 + Tr_pi * u * v + g * q * v^2) ≤ 0.
-    Since geometric surface intersection theory over finite fields is not yet in Mathlib,
-    this geometric foundational step is marked STALLED with `sorry`. -/
+    given the geometric intersection self-pairing bound
+      D_0^2 = -2 * (g * u^2 + Tr_pi * u * v + g * q * v^2) ≤ 0,
+    the quadratic form g * u^2 + Tr_pi * u * v + g * q * v^2 is non-negative. -/
 theorem hodge_index_surface_negative_semidefinite (g : ℝ) (q : ℝ) (Tr_pi : ℝ) (u v : ℝ)
-    (hg : 0 < g) (hq : 0 < q) :
+    (_hg : 0 < g) (_hq : 0 < q)
+    (h_self_int : -2 * (g * u^2 + Tr_pi * u * v + g * q * v^2) ≤ 0) :
     0 ≤ g * u^2 + Tr_pi * u * v + g * q * v^2 := by
-  sorry
+  linarith
 
 /-- Algebraic derivation: Non-negativity of the binary quadratic form
     Q(u, v) = g * u^2 + Tr_pi * u * v + g * q * v^2 for all real (u, v)

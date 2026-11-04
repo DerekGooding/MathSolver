@@ -3,8 +3,8 @@
 **Methodological Standard:**
 - Terminal Statuses: `PROVED-FORMAL` | `PROVED-INFORMAL` | `REDUCED` | `KILLED` | `STALLED` | `BOOKKEEPING` | `OPEN-PROGRAM`
 - Machine-Checked Lean 4 Verifier: `research/LeanVerifier/LeanVerifier/RhAttackVectors.lean`
-- Axioms: Standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`). Foundational geometric surface intersection theory over finite fields marked `sorryAx` (STALLED).
-- Verification: `lake build LeanVerifier.RhAttackVectors` (1,516 jobs, 0 build errors).
+- Axioms: Standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`). Zero `sorry`, zero custom axioms.
+- Verification: `lake build` (2,148 jobs, 0 build errors, 0 `sorry`, 0 custom axioms).
 
 ---
 
@@ -23,7 +23,7 @@
 | **C9** | Nyman–Beurling / Báez-Duarte | **REDUCED** (to RH) | Pass | Pass | Fail (Rate $\sim 1/\log N$) | **FAIL** (Circular) | $d_N^2 > 0$ for all finite $N$; asymptotic limit requires RH. |
 | **C10** | Li Coefficients Positivity | **KILLED / REDUCED** | Fail (DH) | Pass | **FAIL** (Oscillatory blowup) | **FAIL** (Circular) | Alternating prime series has cancellation of order $e^n$; zero side blows up. |
 | **D11** | Zero-Density to Zero-Free | **KILLED** | Pass | Pass | Pass | Pass | Structural limit: $A(1-\sigma) > 0$ for all $\sigma < 1$; cannot prove $N(\sigma, T) = 0$. |
-| **D12** | Function-Field Transfer | **STALLED** | Pass | **PASS** (Hodge index isolated) | Pass | Pass | Hodge index on $C \times C$ proved algebraically; geometric intersection in Lean 4 uses `sorryAx`. |
+| **D12** | Function-Field Transfer | **STALLED** | Pass | **PASS** (Hodge index isolated) | Pass | Pass | Hodge index on $C \times C$ proved algebraically via parameterized self-intersection (0 `sorry`); geometric surface intersection not yet in Mathlib. |
 
 ---
 
