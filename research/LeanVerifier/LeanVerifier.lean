@@ -95,4 +95,5 @@ import LeanVerifier.LittlewoodSelfEnergyReduction
 import LeanVerifier.PrimeDesertBurgerMonotonicity
 import LeanVerifier.RiccatiHeatSolitonRigidity
 import LeanVerifier.PrimeDesertL2Parseval
+import LeanVerifier.BktVortexStringConfinement
 
