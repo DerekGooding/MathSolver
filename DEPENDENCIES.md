@@ -16,7 +16,7 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 - **Statement:** For any $k$-free integer $n > 5040$ with $k \le 60$, Robin's inequality $\sigma(n) < e^\gamma n \log\log n$ holds unconditionally.
 - **Status:** **UNCONDITIONAL**
 - **Provenance:** Papers 1 and 2 (`research/publications/paper1_primorial_26_free` and `paper2_spectral_frontier_33_free`), extended in Cycles 200–221 (`FiftyNineSixtyFreeRobin.lean`). Verified in Lean 4 without axioms.
-- **Role in Project:** Baseline unconditional arithmetic bound on Robin's criterion.
+- **Role in Project:** Baseline unconditional arithmetic bound on Robin's criterion for bounded prime multiplicities $a_p \le k-1$.
 
 ### D3. Paper 3: Complex Viscid Burgers & Cole–Hopf Hydrodynamics
 - **Statement:**
@@ -46,9 +46,15 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
   5. Enclosure $\Lambda_{\mathrm{dBN}} \le 0.093969$.
 - **Status:**
   - Acoustic dispersion identity and algebraic identities: **UNCONDITIONAL**.
-  - GUE pair-correlation across all scales: **RH-CONDITIONAL** (Montgomery 1973 proved only for band-limited test functions under RH; Goldston-Montgomery 1987 requires RH for prime variance equivalence).
-  - Compression to $\le 0.093969$: **CONDITIONAL on GUE sub-vacuum regularity**.
+  - Montgomery GUE pair-correlation across all scales: **RH-CONDITIONAL** (Montgomery 1973 proved only for band-limited test functions under RH; Goldston-Montgomery 1987 requires RH for prime variance equivalence).
+  - Upper bound $\Lambda_{\mathrm{dBN}} \le 0.093969$: **CONDITIONAL ON GUE REGULARITY** (sub-vacuum zero spacing floor).
 - **Provenance:** Paper 5 (`research/publications/paper5_euler_calogero_gue_regularity`).
+
+### D6. Alpöge–Furman Upper Bound
+- **Statement:** The de Bruijn–Newman constant satisfies $\Lambda_{\mathrm{dBN}} \le 0.175012$.
+- **Status:** **UNCONDITIONAL**
+- **Provenance:** Alpöge, L., & Furman, B. (Sharpening of Platt–Trudgian 0.20 via Littlewood off-line rectangle self-energy reduction).
+- **Role in Project:** Benchmark unconditional upper ceiling on $\Lambda_{\mathrm{dBN}}$.
 
 ---
 
@@ -57,11 +63,13 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 | Dependency | Scope | Status | Circular for RH? |
 |---|---|---|---|
 | Rodgers–Tao (2020) | $\Lambda_{\mathrm{dBN}} \ge 0$ | Unconditional | No |
-| Papers 1–2 (k-free Robin) | Robin for $k \le 60$ | Unconditional | No |
+| Alpöge–Furman (2020) | $\Lambda_{\mathrm{dBN}} \le 0.175012$ | Unconditional | No |
+| Papers 1–2 (k-free Robin) | Robin for $k \le 60$ ($n > 5040$) | Unconditional | No |
 | Burgers & Cole–Hopf Identities | Local PDE / Residues | Unconditional | No |
 | Calogero–Moser Lax Bracket | Finite Particle Hamiltonian | Unconditional | No |
 | Akbary–Friggstad Reduction | Least Robin counterexample is SA | Unconditional | No |
 | Alaoglu–Erdős SA Exponent Bounds | $a_p \le 29$ for $x_1 \le 2.0\times 10^{20}$ | Unconditional | No |
+| Paper 5 Bound $\Lambda_{\mathrm{dBN}} \le 0.093969$ | Upper bound | **Conditional on GUE** | **YES if used to prove RH** |
 | Full Montgomery GUE Rigidity | Microscopic zero repulsion on all scales | **RH-Conditional** | **YES — Do not use unconditionally** |
 | Goldston–Montgomery Prime Variance | Selberg variance from GUE | **RH-Conditional** | **YES — Do not use unconditionally** |
 | Weil Positivity Density | Cone density in full Hilbert space | **RH-Equivalent** | **YES — Density implies RH** |
