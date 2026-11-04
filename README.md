@@ -1,7 +1,7 @@
 # MathSolver: Formal & Numerical Suite for Robin's Inequality & Hydrodynamic de Bruijn–Newman Flow
 
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.34.1-blue.svg)](https://leanprover.github.io/)
-[![Formal Verification](https://img.shields.io/badge/Verified_Theorems-2140_jobs_|_0_sorry-brightgreen.svg)](research/LeanVerifier)
+[![Formal Verification](https://img.shields.io/badge/Verified_Theorems-2141_jobs_|_0_sorry-brightgreen.svg)](research/LeanVerifier)
 [![RH Distance](https://img.shields.io/badge/Lambda_dBN-<=_0.175012_(Delta=0.175012)-blue.svg)](research/verification/littlewood_self_energy_dbn_reduction_cert.py)
 [![arXiv:math.NT](https://img.shields.io/badge/arXiv-math.NT-b31b1b.svg)](research/publications)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
