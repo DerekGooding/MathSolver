@@ -81,7 +81,7 @@ research/publications/
 
 ## Machine-Checked Formal Verification (Lean 4)
 
-All algebraic, recurrence, boundary-jump, matrix determinant, and differential inequalities in all four manuscripts are formally machine-checked in Lean 4 without custom axioms or `sorry` (**2,136 jobs, 0 errors, 0 `sorry`, 0 custom axioms**):
+All algebraic, recurrence, boundary-jump, matrix determinant, and differential inequalities in all four manuscripts are formally machine-checked in Lean 4 without custom axioms or `sorry` (**2,138 jobs, 0 errors, 0 `sorry`, 0 custom axioms**):
 
 ```powershell
 cd research\LeanVerifier
@@ -97,6 +97,8 @@ lake build
   - [`research/LeanVerifier/LeanVerifier/LaxPrimeVarianceDuality.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/LaxPrimeVarianceDuality.lean) (Cycle 226: Lax prime variance duality)
   - [`research/LeanVerifier/LeanVerifier/LittlewoodSelfEnergyReduction.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/LittlewoodSelfEnergyReduction.lean) (Cycle 227: Littlewood off-line rectangle self-energy reduction of $\Lambda_{\mathrm{dBN}}$ to $0.175012$)
   - [`research/LeanVerifier/LeanVerifier/PrimeDesertBurgerMonotonicity.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/PrimeDesertBurgerMonotonicity.lean) (Cycle 228: Prime-desert defect identity & 2D Harmonic-Burgers vertical monotonicity PDE)
+  - [`research/LeanVerifier/LeanVerifier/RiccatiHeatSolitonRigidity.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/RiccatiHeatSolitonRigidity.lean) (Cycle 229: Backward Riccati-Heat soliton balance & sub-equilibrium collision squeeze)
+  - [`research/LeanVerifier/LeanVerifier/PrimeDesertL2Parseval.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/PrimeDesertL2Parseval.lean) (Cycle 230: Prime-desert $L^2$ Parseval defect coercivity & Selberg variance obstruction)
   - [`research/LeanVerifier/LeanVerifier/ConvexHullStieltjesKernel.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/ConvexHullStieltjesKernel.lean) (Cycle 196: C¹ convex hull kernel & cubic defect identity)
   - [`research/LeanVerifier/LeanVerifier/JointMomentConservationEnvelope.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/JointMomentConservationEnvelope.lean) (Cycle 197: Joint (S, S₁) envelope & displaced-zero restoration)
   - [`research/LeanVerifier/LeanVerifier/SeparableSplitKernelClosure.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/SeparableSplitKernelClosure.lean) (Cycle 198: Separable ODE split-kernel closure)

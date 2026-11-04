@@ -93,4 +93,6 @@ import LeanVerifier.WeilGuinandPrimeLaguerreBridge
 import LeanVerifier.LaxPrimeVarianceDuality
 import LeanVerifier.LittlewoodSelfEnergyReduction
 import LeanVerifier.PrimeDesertBurgerMonotonicity
+import LeanVerifier.RiccatiHeatSolitonRigidity
+import LeanVerifier.PrimeDesertL2Parseval
 
