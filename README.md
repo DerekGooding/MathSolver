@@ -16,12 +16,13 @@ An open-source mathematical research program, formal Lean 4 verification reposit
 
 ## 🏛️ Executive Summary
 
-This repository hosts the code, formal proofs, numerical certification suites, and submission manuscripts for three papers in analytic number theory and spectral/dynamical flows:
+This repository hosts the code, formal proofs, numerical certification suites, and submission manuscripts for five papers in analytic number theory, spectral flows, and integrable hydrodynamic regularity:
 
 1. **Paper 1:** *Boundary-Jump Cancellation, Explicit Zero Bounds, and Robin's Inequality for 26-Free Integers* ([Package](research/publications/paper1_primorial_26_free))
 2. **Paper 2:** *Chebyshev Smoothing, Unconditional 38-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria* ([Package](research/publications/paper2_spectral_frontier_33_free))
 3. **Paper 3:** *Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics, and a Conditional Framework for the de Bruijn--Newman Flow* ([Package](research/publications/paper3_debruijn_newman_annihilation))
 4. **Paper 4:** *Dual Structural Approaches to the Riemann Hypothesis: Calogero–Moser Lax Non-Collision and Superabundant Sieve Rigidity* ([Package](research/publications/paper4_rh_contenders))
+5. **Paper 5:** *Euler–Calogero Hydrodynamics, Montgomery GUE Rigidity, and the de Bruijn–Newman Constant* ([Package](research/publications/paper5_euler_calogero_gue_regularity))
 
 ```mermaid
 flowchart TD
