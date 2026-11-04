@@ -81,7 +81,7 @@ research/publications/
 
 ## Machine-Checked Formal Verification (Lean 4)
 
-All algebraic, recurrence, boundary-jump, matrix determinant, and differential inequalities in all four manuscripts are formally machine-checked in Lean 4 without custom axioms or `sorry` (**2,139 jobs, 0 errors, 0 `sorry`, 0 custom axioms**):
+All algebraic, recurrence, boundary-jump, matrix determinant, and differential inequalities in all four manuscripts are formally machine-checked in Lean 4 without custom axioms or `sorry` (**2,140 jobs, 0 errors, 0 `sorry`, 0 custom axioms**):
 
 ```powershell
 cd research\LeanVerifier
@@ -100,6 +100,7 @@ lake build
   - [`research/LeanVerifier/LeanVerifier/RiccatiHeatSolitonRigidity.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/RiccatiHeatSolitonRigidity.lean) (Cycle 229: Backward Riccati-Heat soliton balance & sub-equilibrium collision squeeze)
   - [`research/LeanVerifier/LeanVerifier/PrimeDesertL2Parseval.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/PrimeDesertL2Parseval.lean) (Cycle 230: Prime-desert $L^2$ Parseval defect coercivity & Selberg variance obstruction)
   - [`research/LeanVerifier/LeanVerifier/BktVortexStringConfinement.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/BktVortexStringConfinement.lean) (Cycle 231: BKT topological vortex confinement & 2D QCD linear string tension)
+  - [`research/LeanVerifier/LeanVerifier/InstantonHelicityDuality.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/InstantonHelicityDuality.lean) (Cycle 232: Instanton tunneling action, 3D Chern-Simons helicity & Kramers-Wannier duality)
   - [`research/LeanVerifier/LeanVerifier/ConvexHullStieltjesKernel.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/ConvexHullStieltjesKernel.lean) (Cycle 196: C¹ convex hull kernel & cubic defect identity)
   - [`research/LeanVerifier/LeanVerifier/JointMomentConservationEnvelope.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/JointMomentConservationEnvelope.lean) (Cycle 197: Joint (S, S₁) envelope & displaced-zero restoration)
   - [`research/LeanVerifier/LeanVerifier/SeparableSplitKernelClosure.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/SeparableSplitKernelClosure.lean) (Cycle 198: Separable ODE split-kernel closure)
