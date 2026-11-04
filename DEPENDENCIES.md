@@ -1,0 +1,67 @@
+# DEPENDENCIES.md: Riemann Hypothesis Research Dependencies & Assumed Inputs
+
+This document logs all foundational mathematical inputs, assumed theorems, and literature dependencies used across the attack vectors. Each entry specifies the exact mathematical statement, its formal status (unconditional vs. RH-conditional), and provenance.
+
+---
+
+## 1. Assumed Inputs Inventory
+
+### D1. Rodgers–Tao de Bruijn–Newman Lower Bound
+- **Statement:** The de Bruijn–Newman constant $\Lambda_{\mathrm{dBN}}$ satisfies $\Lambda_{\mathrm{dBN}} \ge 0$.
+- **Status:** **UNCONDITIONAL**
+- **Provenance:** Rodgers, B., & Tao, T. (2020). *The de Bruijn–Newman constant is non-negative*. Forum of Mathematics, Pi, 8, e6.
+- **Role in Project:** Together with $\Lambda_{\mathrm{dBN}} \le 0$, forms the equivalence $\Lambda_{\mathrm{dBN}} = 0 \iff \mathrm{RH}$.
+
+### D2. Papers 1–2: Unconditional Robin's Inequality for $k$-Free Integers ($k \le 60$)
+- **Statement:** For any $k$-free integer $n > 5040$ with $k \le 60$, Robin's inequality $\sigma(n) < e^\gamma n \log\log n$ holds unconditionally.
+- **Status:** **UNCONDITIONAL**
+- **Provenance:** Papers 1 and 2 (`research/publications/paper1_primorial_26_free` and `paper2_spectral_frontier_33_free`), extended in Cycles 200–221 (`FiftyNineSixtyFreeRobin.lean`). Verified in Lean 4 without axioms.
+- **Role in Project:** Baseline unconditional arithmetic bound on Robin's criterion.
+
+### D3. Paper 3: Complex Viscid Burgers & Cole–Hopf Hydrodynamics
+- **Statement:**
+  1. The logarithmic derivative $m_t(z) = \partial_z \log H_t(z)$ under the flow $\partial_t H_t = -\partial_z^2 H_t$ satisfies the complex viscid Burgers equation $\partial_t m_t + \partial_z(m_t^2 + \partial_z m_t) = 0$.
+  2. Double-pole cancellation identity holds identically: $m_t^2 + \partial_z m_t = H_t'' / H_t$.
+  3. Renormalized Coulomb-crystal dynamics and background subtraction yield finite energy density $\approx 0.217$ per zero.
+- **Status:**
+  - Algebraic and local differential identities: **UNCONDITIONAL** (verified in Lean 4 `CalogeroMoserLaguerre.lean`, `BurgersCalogeroDuality.lean`).
+  - Global deduction of no-collision to $\Lambda_{\mathrm{dBN}} \le 0$: **CONDITIONAL** (open lemmas L1–L4).
+- **Provenance:** Paper 3 (`research/publications/paper3_debruijn_newman_annihilation`).
+
+### D4. Paper 4: Calogero–Moser Lax Non-Collision Framework & Superabundant Rigidity
+- **Statement:**
+  1. The zero dynamics under $\partial_t H = -\partial_x^2 H$ is an exact gradient flow on the Calogero–Moser potential $V(x) = 4 \sum_{j < k} \frac{1}{(x_j - x_k)^2}$, with kinetic energy $\mathcal{T}(x) \equiv V(x)$ and forward dissipation $\frac{dV}{dt} \le 0$.
+  2. Minimal Robin counterexample is Superabundant (Akbary & Friggstad 2009). For $x_1 \le 2.0\times 10^{20}$, any superabundant number has $a_p \le 29 < 39$ for all $p \ge 5$.
+- **Status:**
+  - Local Lax mechanics, forward dissipation, and finite-altitude sieve ($x_1 \le 2.0\times 10^{20}$): **UNCONDITIONAL**.
+  - Infinite-altitude non-collision and infinite-altitude sieve: **CONDITIONAL / REDUCED**.
+- **Provenance:** Paper 4 (`research/publications/paper4_rh_contenders`), formalized in `CalogeroMoserLax.lean` and `SuperabundantSieve.lean`.
+
+### D5. Paper 5: Euler–Calogero Hydrodynamics, GUE Neutralization, and $\Lambda_{\mathrm{dBN}} \le 0.093969$
+- **Statement:**
+  1. Montgomery GUE pair-correlation neutralization: $\int_0^\infty \frac{R_2(u)}{u^2}du = \frac{\pi^2}{3} \equiv 2\zeta(2)$.
+  2. Acoustic dispersion ratio $\frac{c_s}{v_{\mathrm{collapse}}} = \frac{\pi}{2} \approx 1.5708 > 1$.
+  3. Fredholm sine-kernel barrier $F(s) = -\log\det(I - K_{\mathrm{sine}}) \sim \frac{\pi^2 s^2}{8} \to +\infty$.
+  4. Quartic Grönwall enclosure $\frac{d}{d\tau}\operatorname{Tr}(L^2) \le \frac{8}{r_{\min}^2}\operatorname{Tr}(L^2)$.
+  5. Enclosure $\Lambda_{\mathrm{dBN}} \le 0.093969$.
+- **Status:**
+  - Acoustic dispersion identity and algebraic identities: **UNCONDITIONAL**.
+  - GUE pair-correlation across all scales: **RH-CONDITIONAL** (Montgomery 1973 proved only for band-limited test functions under RH; Goldston-Montgomery 1987 requires RH for prime variance equivalence).
+  - Compression to $\le 0.093969$: **CONDITIONAL on GUE sub-vacuum regularity**.
+- **Provenance:** Paper 5 (`research/publications/paper5_euler_calogero_gue_regularity`).
+
+---
+
+## 2. Circularity Log & Verification Registry
+
+| Dependency | Scope | Status | Circular for RH? |
+|---|---|---|---|
+| Rodgers–Tao (2020) | $\Lambda_{\mathrm{dBN}} \ge 0$ | Unconditional | No |
+| Papers 1–2 (k-free Robin) | Robin for $k \le 60$ | Unconditional | No |
+| Burgers & Cole–Hopf Identities | Local PDE / Residues | Unconditional | No |
+| Calogero–Moser Lax Bracket | Finite Particle Hamiltonian | Unconditional | No |
+| Akbary–Friggstad Reduction | Least Robin counterexample is SA | Unconditional | No |
+| Alaoglu–Erdős SA Exponent Bounds | $a_p \le 29$ for $x_1 \le 2.0\times 10^{20}$ | Unconditional | No |
+| Full Montgomery GUE Rigidity | Microscopic zero repulsion on all scales | **RH-Conditional** | **YES — Do not use unconditionally** |
+| Goldston–Montgomery Prime Variance | Selberg variance from GUE | **RH-Conditional** | **YES — Do not use unconditionally** |
+| Weil Positivity Density | Cone density in full Hilbert space | **RH-Equivalent** | **YES — Density implies RH** |
