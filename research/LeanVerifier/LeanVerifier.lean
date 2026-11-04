@@ -102,4 +102,5 @@ import LeanVerifier.CalogeroEpsilonRegularity
 import LeanVerifier.EulerCalogeroGueRigidity
 import LeanVerifier.SineKernelFredholmRegularity
 import LeanVerifier.DiscreteContinuumHilbertDefect
+import LeanVerifier.QuarticLaxGronwallEnclosure
 

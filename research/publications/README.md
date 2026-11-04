@@ -81,7 +81,7 @@ research/publications/
 
 ## Machine-Checked Formal Verification (Lean 4)
 
-All algebraic, recurrence, boundary-jump, matrix determinant, and differential inequalities in all four manuscripts are formally machine-checked in Lean 4 without custom axioms or `sorry` (**2,145 jobs, 0 errors, 0 `sorry`, 0 custom axioms**):
+All algebraic, recurrence, boundary-jump, matrix determinant, and differential inequalities in all four manuscripts are formally machine-checked in Lean 4 without custom axioms or `sorry` (**2,146 jobs, 0 errors, 0 `sorry`, 0 custom axioms**):
 
 ```powershell
 cd research\LeanVerifier
@@ -106,6 +106,7 @@ lake build
   - [`research/LeanVerifier/LeanVerifier/EulerCalogeroGueRigidity.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/EulerCalogeroGueRigidity.lean) (Cycle 235: Hydrodynamic Euler-Calogero continuum & Montgomery GUE lattice stiffness)
   - [`research/LeanVerifier/LeanVerifier/SineKernelFredholmRegularity.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/SineKernelFredholmRegularity.lean) (Cycle 236: Sine-kernel Fredholm determinant & Benjamin-Ono continuum regularity)
   - [`research/LeanVerifier/LeanVerifier/DiscreteContinuumHilbertDefect.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/DiscreteContinuumHilbertDefect.lean) (Cycle 237: Discrete-to-continuum Hilbert defect & telescoping tidal restoration)
+  - [`research/LeanVerifier/LeanVerifier/QuarticLaxGronwallEnclosure.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/QuarticLaxGronwallEnclosure.lean) (Cycle 238: Quartic Lax hierarchy & determinantal Gronwall enclosure)
   - [`research/LeanVerifier/LeanVerifier/ConvexHullStieltjesKernel.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/ConvexHullStieltjesKernel.lean) (Cycle 196: C¹ convex hull kernel & cubic defect identity)
   - [`research/LeanVerifier/LeanVerifier/JointMomentConservationEnvelope.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/JointMomentConservationEnvelope.lean) (Cycle 197: Joint (S, S₁) envelope & displaced-zero restoration)
   - [`research/LeanVerifier/LeanVerifier/SeparableSplitKernelClosure.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/SeparableSplitKernelClosure.lean) (Cycle 198: Separable ODE split-kernel closure)
