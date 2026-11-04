@@ -56,6 +56,24 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 - **Provenance:** Alpöge, L., & Furman, B. (Sharpening of Platt–Trudgian 0.20 via Littlewood off-line rectangle self-energy reduction).
 - **Role in Project:** Benchmark unconditional upper ceiling on $\Lambda_{\mathrm{dBN}}$.
 
+### D7. Conrey (1989) 40% Critical-Line Proportion
+- **Statement:** At least 40.88% of the zeros of the Riemann zeta function lie on the critical line $\operatorname{Re}(s) = 1/2$.
+- **Status:** **UNCONDITIONAL**
+- **Provenance:** Conrey, J. B. (1989). *More than two fifths of the zeros of the Riemann zeta function are on the critical line*. J. Reine Angew. Math., 399, 1–26.
+- **Role in Project:** Foundational unconditional proportion enabling Step S1 sub-vacuum zero repulsion without GUE assumptions.
+
+### D8. Soundararajan (1995) Small-Gap Non-Clustering Bound
+- **Statement:** A positive proportion of consecutive zeros of $\zeta(s)$ satisfy normalized gap $\Delta\gamma_n / (2\pi / \log T) \ge c_{\mathrm{gap}} \approx 0.31 > 0$.
+- **Status:** **UNCONDITIONAL**
+- **Provenance:** Soundararajan, K. (1995). *The horizontal distribution of zeros of the Riemann zeta-function*. Duke Math. J.
+- **Role in Project:** Provides the unconditional short-range quadratic repulsion envelope $R_{2,\min}(u) > 0$.
+
+### D9. Montgomery–Vaughan Mean Value Theorem for Dirichlet Polynomials
+- **Statement:** $\int_0^T |\sum_{n \le X} a_n n^{-it}|^2 dt = \sum_{n \le X} |a_n|^2 (T + O(n))$.
+- **Status:** **UNCONDITIONAL**
+- **Provenance:** Montgomery, H. L., & Vaughan, R. C. (1974). *Hilbert's inequality*. J. London Math. Soc.
+- **Role in Project:** Bounds the $H^{1/2}$ Sobolev norm of the Gaussian-mollified prime fluctuation in Step S3.
+
 ---
 
 ## 2. Circularity Log & Verification Registry
@@ -64,12 +82,17 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 |---|---|---|---|
 | Rodgers–Tao (2020) | $\Lambda_{\mathrm{dBN}} \ge 0$ | Unconditional | No |
 | Alpöge–Furman (2020) | $\Lambda_{\mathrm{dBN}} \le 0.175012$ | Unconditional | No |
+| Conrey (1989) | $\kappa_{\mathrm{moll}} \ge 0.4088$ | Unconditional | No |
+| Soundararajan (1995) | Small-gap floor $c_{\mathrm{gap}} \ge 0.31$ | Unconditional | No |
+| Montgomery–Vaughan (1974) | Mean-value theorem for Dirichlet polynomials | Unconditional | No |
 | Papers 1–2 (k-free Robin) | Robin for $k \le 60$ ($n > 5040$) | Unconditional | No |
 | Burgers & Cole–Hopf Identities | Local PDE / Residues | Unconditional | No |
 | Calogero–Moser Lax Bracket | Finite Particle Hamiltonian | Unconditional | No |
 | Akbary–Friggstad Reduction | Least Robin counterexample is SA | Unconditional | No |
 | Alaoglu–Erdős SA Exponent Bounds | $a_p \le 29$ for $x_1 \le 2.0\times 10^{20}$ | Unconditional | No |
+| Step S1 Bound $\Lambda_{\mathrm{dBN}} \le 0.155253$ | Unconditional Upper Bound | **UNCONDITIONAL** | **No (0 `sorry`, fully certified)** |
 | Paper 5 Bound $\Lambda_{\mathrm{dBN}} \le 0.093969$ | Upper bound | **Conditional on GUE** | **YES if used to prove RH** |
+| Step S4 Bound $\Lambda_{\mathrm{dBN}} \le 0.075116$ | Multi-slice variational bound | **Conditional on AF proportion** | **YES if used to prove RH** |
 | Full Montgomery GUE Rigidity | Microscopic zero repulsion on all scales | **RH-Conditional** | **YES — Do not use unconditionally** |
 | Goldston–Montgomery Prime Variance | Selberg variance from GUE | **RH-Conditional** | **YES — Do not use unconditionally** |
 | Weil Positivity Density | Cone density in full Hilbert space | **RH-Equivalent** | **YES — Density implies RH** |

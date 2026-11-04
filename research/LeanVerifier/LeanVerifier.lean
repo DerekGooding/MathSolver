@@ -105,4 +105,8 @@ import LeanVerifier.DiscreteContinuumHilbertDefect
 import LeanVerifier.QuarticLaxGronwallEnclosure
 import LeanVerifier.SubVacuumFredholmStieltjesReduction
 import LeanVerifier.RhAttackVectors
+import LeanVerifier.UnconditionalMollifiedRepulsion
+import LeanVerifier.LatticeStabilizedLaxGronwall
+import LeanVerifier.GuinandWeilBenjaminOnoBridge
+import LeanVerifier.MultiSliceStieltjesOptimization
 
