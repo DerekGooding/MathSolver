@@ -109,4 +109,8 @@ import LeanVerifier.UnconditionalMollifiedRepulsion
 import LeanVerifier.LatticeStabilizedLaxGronwall
 import LeanVerifier.GuinandWeilBenjaminOnoBridge
 import LeanVerifier.MultiSliceStieltjesOptimization
+import LeanVerifier.HeatRegularizedWeilCoercivity
+import LeanVerifier.HigherLittlewoodMomentCascade
+import LeanVerifier.CalogeroBenjaminOnoSolitonTrap
+import LeanVerifier.SelbergPrimeMultiplicativityRigidity
 

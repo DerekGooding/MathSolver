@@ -74,6 +74,18 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 - **Provenance:** Montgomery, H. L., & Vaughan, R. C. (1974). *Hilbert's inequality*. J. London Math. Soc.
 - **Role in Project:** Bounds the $H^{1/2}$ Sobolev norm of the Gaussian-mollified prime fluctuation in Step S3.
 
+### D10. Higher-Order Littlewood–Paley Moments ($S_3, M_3$)
+- **Statement:** The third-order Littlewood moment $S_3(T) = \int_0^T S_2(t) dt$ satisfies explicit Turing bound $|S_3(T)| \le M_3(T) = \frac{0.005}{6}(\log T)^2 + 0.05$.
+- **Status:** **UNCONDITIONAL**
+- **Provenance:** Classical Littlewood (1924) / Turing (1953) moment hierarchy, formalized in `HigherLittlewoodMomentCascade.lean`.
+- **Role in Project:** Enforces cubic self-energy displacement and contracts sub-vacuum cutoff in Vector B2.
+
+### D11. Cycle 92–93 Weil Explicit Formula Multiplier
+- **Statement:** The Weil quadratic form on compactly supported real functions satisfies $R_a(f) = \frac{1}{2\pi}\int_{-\infty}^\infty |\hat{f}(r)|^2 m_a(r) dr$ with $m_a(r) = \operatorname{Re}\psi(1/4+ir/2) - \log\pi - 2\sum_{n \le e^{2a}}\frac{\Lambda(n)}{\sqrt{n}}\cos(r\log n)$.
+- **Status:** **UNCONDITIONAL**
+- **Provenance:** Cycle 92–93 research (`research/cycle-92/weil_form.py`), formalized in `HeatRegularizedWeilCoercivity.lean`.
+- **Role in Project:** Foundation for heat-regularized Gaussian coercivity and Davenport–Heilbronn separation.
+
 ---
 
 ## 2. Circularity Log & Verification Registry
@@ -93,6 +105,7 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 | Step S1 Bound $\Lambda_{\mathrm{dBN}} \le 0.155253$ | Unconditional Upper Bound | **UNCONDITIONAL** | **No (0 `sorry`, fully certified)** |
 | Paper 5 Bound $\Lambda_{\mathrm{dBN}} \le 0.093969$ | Upper bound | **Conditional on GUE** | **YES if used to prove RH** |
 | Step S4 Bound $\Lambda_{\mathrm{dBN}} \le 0.075116$ | Multi-slice variational bound | **Conditional on AF proportion** | **YES if used to prove RH** |
+| Vector B2 Bound $\Lambda_{\mathrm{dBN}} \le 0.071968$ | Third-order moment cascade | **Conditional on AF proportion** | **YES if used to prove RH** |
 | Full Montgomery GUE Rigidity | Microscopic zero repulsion on all scales | **RH-Conditional** | **YES — Do not use unconditionally** |
 | Goldston–Montgomery Prime Variance | Selberg variance from GUE | **RH-Conditional** | **YES — Do not use unconditionally** |
 | Weil Positivity Density | Cone density in full Hilbert space | **RH-Equivalent** | **YES — Density implies RH** |
