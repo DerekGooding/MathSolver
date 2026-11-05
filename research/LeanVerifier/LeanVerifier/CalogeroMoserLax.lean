@@ -14,12 +14,13 @@ variable {F : Type*} [Field F]
 /-!
 # CalogeroMoserLax: Contender 1 Formal Verification (Paper 4)
 This module provides machine-checked algebraic proofs for the Calogero-Moser
-repulsion and potential gradient flow dissipation governing zeros under the de Bruijn-Newman flow:
+repulsion, cyclic identity, and potential gradient flow dissipation:
 1. `two_particle_velocity_repulsion`: Relative velocity is 4 / (x2 - x1).
 2. `two_particle_kinetic_potential_equality`: (1/2)(v1^2 + v2^2) = 4 / (x1 - x2)^2 == V(x1, x2).
-3. `two_particle_forward_dissipation`: dV/dt = -32 / (x1 - x2)^4.
-4. `two_particle_forward_dissipation_negative`: dV/dt < 0 on ℝ for all distinct particles.
+3. `two_particle_forward_dissipation`: dV/dt = -32 / (x1 - x2)^4 for two particles.
+4. `two_particle_forward_dissipation_negative`: dV/dt < 0 on ℝ for all distinct two-particle pairs.
 5. `calogero_moser_action_barrier`: 4 = V * r^2.
+6. `three_particle_cyclic_identity`: Classical cyclic summation identity for 3 particles.
 -/
 
 /-- Two particles on the real line with logarithmic velocity experience relative repulsion: v2 - v1 = 4 / (x2 - x1). -/
@@ -83,5 +84,31 @@ theorem calogero_moser_action_barrier (r V : ℝ) (hr : 0 < r) (hV : V = 4 / r^2
   rw [hV]
   have hrsq_ne : r^2 ≠ 0 := ne_of_gt (sq_pos_of_ne_zero (ne_of_gt hr))
   exact (div_mul_cancel₀ 4 hrsq_ne).symm
+
+/-- Exact three-particle cyclic Calogero identity over ℝ:
+    `1 / ((a - b) * (a - c)) + 1 / ((b - a) * (b - c)) + 1 / ((c - a) * (c - b)) = 0`. -/
+theorem three_particle_cyclic_identity (a b c : ℝ)
+    (hab : a - b ≠ 0) (hbc : b - c ≠ 0) (hca : c - a ≠ 0) :
+    1 / ((a - b) * (a - c)) + 1 / ((b - a) * (b - c)) + 1 / ((c - a) * (c - b)) = 0 := by
+  have hac : a - c ≠ 0 := by
+    intro h
+    apply hca
+    have : c - a = - (a - c) := by ring
+    rw [this, h, neg_zero]
+  have hba : b - a ≠ 0 := by
+    intro h
+    apply hab
+    have : a - b = - (b - a) := by ring
+    rw [this, h, neg_zero]
+  have hcb : c - b ≠ 0 := by
+    intro h
+    apply hbc
+    have : b - c = - (c - b) := by ring
+    rw [this, h, neg_zero]
+  have hab_ac : (a - b) * (a - c) ≠ 0 := mul_ne_zero hab hac
+  have hba_bc : (b - a) * (b - c) ≠ 0 := mul_ne_zero hba hbc
+  have hca_cb : (c - a) * (c - b) ≠ 0 := mul_ne_zero hca hcb
+  field_simp [hab, hbc, hca, hac, hba, hcb, hab_ac, hba_bc, hca_cb]
+  ring
 
 end LeanVerifier

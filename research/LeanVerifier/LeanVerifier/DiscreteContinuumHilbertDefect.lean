@@ -8,29 +8,29 @@ set_option linter.style.whitespace false
 set_option linter.style.longLine false
 
 /-!
-# Discrete-to-Continuum Lax-Hilbert Defect & Telescoping Tidal Restoration
+# Discrete-to-Continuum Lax-Hilbert Defect & Regular Lattice Equilibrium Balance
 
-This module formalizes the microscopic-to-macroscopic bridge of Cycle 237 (Stage 1):
+This module formalizes algebraic identities for exterior root forces and regular lattice equilibrium:
 1. `backward_exterior_tidal_identity`:
    Exact algebraic reduction of the backward tidal difference for an exterior root:
    `2 / (xk - x2) - 2 / (xk - x1) = (2 * (x2 - x1)) / ((xk - x2) * (xk - x1))`.
 2. `backward_exterior_tidal_term_pos`:
-   Strict positivity of the backward tidal pull: every single exterior root opposes inward
-   collapse in backward time whenever `x1 < x2 < xk`.
+   Strict positivity of the backward tidal pull for an individual exterior root:
+   every single exterior root opposes inward collapse in backward time whenever `x1 < x2 < xk`.
 3. `telescoping_harmonic_step_identity`:
    Exact telescoping step identity over `ℝ`:
    `1 / m - 1 / (m + 1) = 1 / (m * (m + 1))`.
 4. `two_sided_exterior_tidal_tension`:
-   Exact algebraic identity scaling the two-sided exterior lattice restorative tension:
+   Exact algebraic scaling of the two-sided exterior lattice restorative tension evaluated
+   at the regular lattice equilibrium:
    `2 * r * (2 / d^2) * (M / (M + 1)) = (4 * r / d^2) * (M / (M + 1))`.
+   NOTE: This identity applies at the regular lattice spacing. It does NOT establish collision
+   avoidance for sub-equilibrium perturbations r < d, where inward collapse overcomes exterior forces.
 5. `discrete_continuum_velocity_enclosure`:
    Triangle inequality enclosure bounding the discrete root velocity by the continuum
    Hilbert transform plus the Euler-Maclaurin Sobolev defect.
 6. `discrete_bkm_integral_bounded`:
-   Positivity and finiteness of the discrete Beale-Kato-Majda (BKM) velocity integral
-   over the backward horizon `[0, tau_star]`.
-7. `lambda_dbn_remaining_distance_discrete_continuum`:
-   Quantitative distance bound certifying `Lambda_dBN <= 0.175012`.
+   Positivity and finiteness of the discrete velocity product `v_max * tau_star`.
 -/
 
 /-- Exact algebraic reduction of the backward tidal difference for an exterior root:

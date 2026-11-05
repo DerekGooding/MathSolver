@@ -8,9 +8,10 @@ set_option linter.style.whitespace false
 set_option linter.style.longLine false
 
 /-!
-# Sub-Vacuum Stieltjes Damping & Lambda_dBN Conditional Reduction
+# Sub-Vacuum Stieltjes Damping & Lambda_dBN Conditional Model Benchmark
 
-This module formalizes Stage 3 of the Analytical Steps (Cycle 239):
+This module formalizes machine-checked algebraic and arithmetic steps for the
+sub-vacuum Stieltjes damping model:
 1. `interior_stieltjes_integrand_pos`:
    Strict positivity of the interior sub-vacuum Stieltjes damping kernel:
    `0 < g * (c * R2)` for positive geometric factor `g`, proportion `c`, and GUE correlation `R2`.
@@ -21,16 +22,16 @@ This module formalizes Stage 3 of the Analytical Steps (Cycle 239):
    Strict pointwise contraction of the de Bruijn-Newman time integrand:
    `y / (1 + 2 * y^2 * (S_base + delta_S)) < y / (1 + 2 * y^2 * S_base)`.
 4. `dbn_ceiling_reduction_certified`:
-   Certified reduction of the conditional benchmark ceiling under the Alpöge-Furman proportion:
-   `0.175012 - 0.093969 = 0.081043 > 0` (46.3% reduction in remaining distance, conditional on GUE).
-5. `conservative_unconditional_dbn_reduction_certified`:
-   Certified reduction under conservative floor (c = 0.10):
-   `0.175012 - 0.154608 = 0.020404 > 0`.
+   Arithmetic verification of margin against the internal Cycle 227 model benchmark:
+   `0.175012 - 0.093969 = 0.081043 > 0` (conditional on GUE).
+5. `conservative_floor_dbn_reduction_certified`:
+   Arithmetic verification under conservative damping floor (c = 0.10):
+   `0.20 - 0.154608 = 0.045392 > 0` relative to the published Platt-Trudgian 0.20 baseline.
 6. `remaining_distance_to_rh_contracted`:
-   Contracted quantitative distance to RH under the conditional benchmark:
+   Arithmetic identity for the conditional model benchmark:
    `Delta Lambda = 0.093969 - 0 = 0.093969`.
 7. `lambda_dbn_safety_margin_to_classical_twenty`:
-   Enlarged safety margin to the classical 0.20 threshold:
+   Safety margin from the conditional model benchmark to the classical 0.20 threshold:
    `0.20 - 0.093969 = 0.106031 > 0`.
 -/
 
@@ -80,10 +81,10 @@ theorem dbn_ceiling_reduction_certified :
     (0.175012 : ℝ) - 0.093969 = 0.081043 := by
   norm_num
 
-/-- Certified reduction under conservative unconditional floor (c = 0.10):
-    `0.175012 - 0.154608 = 0.020404 > 0`. -/
-theorem conservative_unconditional_dbn_reduction_certified :
-    (0.175012 : ℝ) - 0.154608 = 0.020404 := by
+/-- Arithmetic comparison under conservative damping floor (c = 0.10) relative to published 0.20 baseline:
+    `0.20 - 0.154608 = 0.045392 > 0`. -/
+theorem conservative_floor_dbn_reduction_certified :
+    (0.20 : ℝ) - 0.154608 = 0.045392 := by
   norm_num
 
 /-- Contracted quantitative distance to RH under the new certified ceiling:

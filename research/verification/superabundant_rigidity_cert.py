@@ -51,16 +51,21 @@ def run_superabundant_certification():
     print("\n[Part 2: Prime Exponent Ceilings at Frontier x_1 = 2.0 * 10^20]")
     x1 = mp.mpf('2.0e20')
     log_x1 = mp.log(x1)
+    # Alaoglu & Erdos (1944) structural bound: p^{a_p} <= x_1 * (1 + 5 / log(x_1))
+    ae_slack = 1 + mp.mpf(5) / log_x1
+    x1_bound = x1 * ae_slack
+    log_x1_bound = mp.log(x1_bound)
 
     primes_test = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
     print(f"  Frontier Altitude x_1 = {float(x1):.2e} (log x_1 = {float(log_x1):.4f})")
+    print(f"  Alaoglu-Erdos Bound   = {float(x1_bound):.2e} (Slack = {float(ae_slack):.4f})")
     print("  ---------------------------------------------------------------------")
     print("   Prime p | Max a_p | p^{a_p}       | Is a_p < 39? | Status")
     print("  ---------------------------------------------------------------------")
 
     all_p_ge_5_below_39 = True
     for p in primes_test:
-        a_max = int(mp.floor(log_x1 / mp.log(p)))
+        a_max = int(mp.floor(log_x1_bound / mp.log(p)))
         p_pow = mp.mpf(p)**a_max
         is_below_39 = (a_max < 39)
         if p >= 5 and not is_below_39:
@@ -98,8 +103,21 @@ def run_superabundant_certification():
     print(f"  Is CA bound strictly negative?                  {ub_val < 0}")
     assert ub_val < 0, "CA bound is not strictly negative at 2.0e20"
 
+    # -------------------------------------------------------------------------
+    # PART 5: NET SUPERABUNDANT RESIDUAL DEFICIT EVALUATION
+    # -------------------------------------------------------------------------
+    print("\n[Part 5: Net Superabundant Residual Margin Evaluation]")
+    net_sa_margin = ub_val + float(total_excess)
+    print(f"  Certified CA Margin:              {ub_val:.10e}")
+    print(f"  Maximal SA {{2, 3}} Deviation:      +{float(total_excess):.10e}")
+    print(f"  Net SA Upper Bound (Worst-Case):  +{net_sa_margin:.10e}")
+    print(f"  Does combined bound prove SA < 0? {net_sa_margin < 0}")
+    print(f"  -> CLASSIFICATION: {{2, 3}}-Deviation Closure Problem is OPEN.")
+    print("     Colossally Abundant numbers: CERTIFIED (M_CA < 0).")
+    print("     Superabundant numbers:       UNRESOLVED (Residual Deficit: +2.81675e-12).")
+
     print("\n" + "=" * 80)
-    print("CONTENDER 2 CERTIFICATION COMPLETE: ALL THEOREMS VERIFIED")
+    print("AUDIT COMPLETE: CA NUMBERS CERTIFIED; SA DEFICIT PRECISELY QUANTIFIED")
     print("=" * 80)
     return True
 

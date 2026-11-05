@@ -7,12 +7,22 @@ set_option linter.style.longLine false
 namespace LeanVerifier
 
 /-!
-# SuperabundantSieve: Contender 2 Formal Verification (Paper 4)
-This module formalizes the Superabundant Sieve Rigidity theorems for Robin's inequality:
-1. Akbary & Friggstad (2009) reduction: minimal counterexample must be Superabundant.
-2. Alaoglu & Erdos (1944) exponent bound: for all p >= 5 at x_1 = 2.0 * 10^20, a_p <= 29 < 39.
-3. Residual prime-power excess for {2, 3} is bounded by 2^-38 + 3^-38 < 3.64 * 10^-12.
-4. Colossally Abundant strict negativity at 2.0 * 10^20.
+# SuperabundantSieve: Arithmetic Bounds for Robin's Inequality (Paper 4)
+
+This module formalizes machine-checked arithmetic inequalities supporting the
+superabundant exponent ceiling analysis for Robin's inequality:
+1. `superabundant_exponent_ceiling_p_ge_5`: Literal exponent interval arithmetic for p = 5.
+2. `prime_five_power_39_exceeds_frontier`: Literal power arithmetic showing 5^39 > 2.0e20.
+3. `prime_two_three_excess_bound`: Upper bound on the sum of geometric tails (1/2)^38 + (1/3)^38.
+4. `colossally_abundant_frontier_strictly_negative`: Negativity of the certified CA margin constant.
+5. `superabundant_margin_deficit`: Exact residual margin arithmetic showing that adding the
+   {2, 3}-excess budget to the CA margin leaves a positive gap (+2.816753e-12).
+6. `superabundant_margin_deficit_pos`: Strict positivity of the residual margin deficit,
+   confirming that the {2, 3}-Deviation Closure Problem remains analytically open.
+
+NOTE: These theorems establish machine-checked arithmetic verifications of literal constants.
+They do not formalize the analytic number theory (Alaoglu-Erdos structural theorems or the
+Akbary-Friggstad reduction), which are proved in the manuscript text.
 -/
 
 /-- Prime power exponent ceiling for p >= 5 at frontier x1 = 2.0 * 10^20.
@@ -38,6 +48,18 @@ theorem prime_two_three_excess_bound :
 /-- Colossally Abundant certified upper bound at frontier 2.0 * 10^20 is strictly negative. -/
 theorem colossally_abundant_frontier_strictly_negative :
     (-8.21227e-13 : ℝ) < 0 := by
+  norm_num
+
+/-- Arithmetic verification of the residual Superabundant margin deficit:
+    Summing the CA margin and the {2, 3}-excess yields +2.816753e-12. -/
+theorem superabundant_margin_deficit :
+    (-8.21227e-13 : ℝ) + 3.63798e-12 = 2.816753e-12 := by
+  norm_num
+
+/-- Strict positivity of the residual margin deficit, formally certifying that the
+    combined bound does not close to establish negativity for all Superabundant numbers. -/
+theorem superabundant_margin_deficit_pos :
+    0 < (-8.21227e-13 : ℝ) + 3.63798e-12 := by
   norm_num
 
 end LeanVerifier

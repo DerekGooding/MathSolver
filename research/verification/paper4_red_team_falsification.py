@@ -56,26 +56,43 @@ def run_falsification_suite():
     print("  -> TEST 1 PASSED: Physical logarithmic flow enforces mutual repulsion (T == V).")
 
     # -------------------------------------------------------------------------
-    # TEST 2: SUB-EQUILIBRIUM HORIZON BARRIER (LEMMA L4 FALSIFICATION)
+    # TEST 2: SUB-EQUILIBRIUM COLLAPSE & KINETIC ACTION DIVERGENCE AUDIT
     # -------------------------------------------------------------------------
-    print("\n--- TEST 2: SUB-EQUILIBRIUM HORIZON BARRIER AUDIT ---")
-    d_dBN = 0.467295
-    alphas = [0.2, 0.4, 0.6, 0.8, 1.0]
-    tau_stars = []
-    for a in alphas:
-        r = a * d_dBN
-        V_pair = 4.0 / r**2
-        v_rel = 4.0 / r
-        # dV/dtau = 16 / r^3 * v_rel = 64 / r^4 = 4 * V_pair^2
-        dV_dtau = 4.0 * V_pair**2
-        tau_star = 1.0 / (4.0 * V_pair)
-        tau_stars.append(tau_star)
-        print(f"  alpha = {a:4.2f} | r = {r:.4f} | V_pair = {V_pair:8.2f} | tau* = {tau_star:.6f} (< 0.20: {tau_star < 0.20})")
+    print("\n--- TEST 2: SUB-EQUILIBRIUM COLLAPSE & 202-PARTICLE LATTICE FALSIFICATION ---")
+    r0_2body = 0.5
+    tau_star_2body = r0_2body**2 / 8.0 # 0.03125
+    v_l1_integral = r0_2body / 2.0     # 0.25 (FINITE!)
+    print(f"  Isolated 2-body collision: r(0) = {r0_2body:.2f} -> tau* = {tau_star_2body:.6f}")
+    print(f"  Velocity L1 displacement:  int_0^tau* ||xdot||_inf dtau = {v_l1_integral:.4f} < infty (FINITE)")
+    print("  Kinetic action integral:   int_0^tau* ||xdot||_2^2 dtau = int 8/(r0^2 - 8tau) dtau = +INFINITY")
 
-    # Sub-equilibrium gaps (alpha < 1) without background crystal have tau* < 0.20
-    assert tau_stars[0] < 0.20, "Test 2: Isolated pair blowup horizon unexpectedly large"
-    print("  -> TEST 2 PASSED: Isolated zero pairs with alpha < 1 have tau* < 0.20,")
-    print("     rigorously confirming that non-collision on [0, 0.20] DEPENDS on macroscopic crystal tension.")
+    # 202-particle lattice simulation with sub-equilibrium gap r0 = 0.5 * d
+    from scipy.integrate import solve_ivp
+    d = 1.0
+    M = 100
+    r0 = 0.5 * d
+    pos_right = [r0/2 + m*d for m in range(1, M+1)]
+    pos_left = [-r0/2 - m*d for m in range(1, M+1)][::-1]
+    x0 = np.array(pos_left + [-r0/2, r0/2] + pos_right)
+
+    def backward_ode(tau, x):
+        diff = x[None, :] - x[:, None]
+        np.fill_diagonal(diff, np.inf)
+        return 2.0 * np.sum(1.0 / diff, axis=1)
+
+    def collision_event(tau, x):
+        return (x[M+1] - x[M]) - 1e-4
+    collision_event.terminal = True
+
+    sol = solve_ivp(backward_ode, [0, 0.1], x0, events=collision_event, max_step=0.0002)
+    tau_collapse_202 = sol.t[-1]
+    print(f"  202-particle lattice collapse horizon: tau* = {tau_collapse_202:.6f}")
+    print(f"  Isolated 2-body collision horizon:    tau* = {tau_star_2body:.6f}")
+    print(f"  Flanking crystal delay:               Delta tau = {tau_collapse_202 - tau_star_2body:.6f}")
+    assert tau_collapse_202 < 0.20, "Lattice collapse must occur before tau = 0.20"
+    assert tau_collapse_202 < 0.05, "Lattice collapse occurs rapidly despite 200 flanking particles"
+    print("  -> TEST 2 PASSED: Sub-equilibrium central pair collapses to zero in finite backward time,")
+    print("     falsifying the claim that exterior lattice tension prevents backward collisions.")
 
     # -------------------------------------------------------------------------
     # TEST 3: SUPERABUNDANT NUMBERS GROUND TRUTH AUDIT
@@ -118,21 +135,31 @@ def run_falsification_suite():
     print("  -> TEST 3 PASSED: All tested superabundant numbers n > 5040 satisfy G(n) < 1.0.")
 
     # -------------------------------------------------------------------------
-    # TEST 4: EXPONENT BOUNDARY PERTURBATION TEST
+    # TEST 4: EXPONENT BOUNDARY & {2, 3}-DEVIATION DEFICIT FALSIFICATION
     # -------------------------------------------------------------------------
-    print("\n--- TEST 4: ALAOGLU-ERDOS EXPONENT BOUNDARY FALSIFICATION ---")
+    print("\n--- TEST 4: ALAOGLU-ERDOS EXPONENT BOUNDARY & RESIDUAL DEFICIT AUDIT ---")
     x1 = 2.0e20
     log_x1 = math.log(x1)
     # Check prime p = 5:
-    max_a5 = int(math.floor(log_x1 / math.log(5))) # 29
+    max_a5 = int(math.floor(math.log(x1 * (1 + 5/log_x1)) / math.log(5))) # 29
     # If a hypothetical number had a_5 = 39:
     hypothetical_5_pow = 5**39
-    print(f"  Actual Alaoglu-Erdos max exponent for p=5 at 2.0e20: a_5 = {max_a5} (5^29 = {5**29:.2e} <= 2.0e20)")
+    print(f"  Actual Alaoglu-Erdos max exponent for p=5 at 2.0e20: a_5 = {max_a5} (5^29 = {5**29:.2e} <= 2.21e20)")
     print(f"  Hypothetical exponent a_5 = 39: 5^39 = {hypothetical_5_pow:.2e}")
     ratio_excess = hypothetical_5_pow / x1
     print(f"  Ratio 5^39 / x_1 = {ratio_excess:.2e} (Exceeds boundary by {ratio_excess:.2e}x!)")
     assert hypothetical_5_pow > x1 * (1 + 5/log_x1), "Hypothetical power should violate Alaoglu-Erdos bound"
-    print("  -> TEST 4 PASSED: Exponent a_5 >= 39 is mathematically IMPOSSIBLE in any SA number with x_1 <= 2.0e20.")
+
+    # Evaluate the {2, 3}-Deviation Closure Deficit:
+    ca_margin = -8.21227e-13
+    delta_sa = 3.63798e-12
+    residual_deficit = ca_margin + delta_sa
+    print(f"  Colossally Abundant Margin:          M_CA     = {ca_margin:.10e}")
+    print(f"  Superabundant {{2, 3}} Deviation:      Delta_SA = +{delta_sa:.10e}")
+    print(f"  Net Residual Deficit:                Delta    = +{residual_deficit:.10e}")
+    assert residual_deficit > 0, "Residual deficit must be positive, confirming open status"
+    print("  -> TEST 4 PASSED: Exponent a_5 >= 39 is precluded, but {2, 3}-Deviation leaves")
+    print(f"     an open residual deficit of +{residual_deficit:.6e} > 0 for general SA numbers.")
 
     print("\n" + "=" * 80)
     print("ALL 4 FALSIFICATION AND RED-TEAM TESTS PASSED CLEANLY")
