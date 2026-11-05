@@ -2,14 +2,15 @@
 """
 superabundant_joint_correlation_cert.py
 ================================================================================
-VECTOR 2: DIRECT CA-TO-SA REDUCTION & CLOSURE OF THE {2, 3}-DEVIATION DEFICIT
+VECTOR 2: DIRECT CA-TO-SA REDUCTION AT BENCHMARK ALTITUDE x_1 = 2.0 * 10^20
 ================================================================================
-This module certifies Vector 2 of the new attack suite:
+This module verifies the direct Colossally Abundant (CA) to Superabundant (SA)
+comparison at the benchmark frontier altitude x_1 = 2.0 * 10^20:
 1. Re-evaluates the Alaoglu & Erdős (1944) structural bound on Superabundant (SA)
    numbers directly against the Colossally Abundant (CA) extremizer at parameter x_1:
    - In CA: b_p = floor(log(x_1) / log(p))
    - In SA: a_p <= floor(log(x_1 * (1 + 5/log(x_1))) / log(p))
-2. Proves that at x_1 = 2.0 * 10^20:
+2. Proves that at benchmark point x_1 = 2.0 * 10^20:
    - For p = 2: b_2 = 67, a_2 <= 67  -> Excess Delta_2 = 0.000000 (IDENTICALLY ZERO!)
    - For p = 3: b_3 = 42, a_3 <= 42  -> Excess Delta_3 = 0.000000 (IDENTICALLY ZERO!)
    - For p = 5: b_5 = 29, a_5 <= 29  -> Excess Delta_5 = 0.000000 (IDENTICALLY ZERO!)
@@ -17,16 +18,17 @@ This module certifies Vector 2 of the new attack suite:
    The previously reported {2, 3} deficit arose from comparing SA numbers to
    38-free primorials (threshold 37), rather than comparing directly to the
    certified Colossally Abundant extremizer!
-3. Evaluates the true, rigorous total excess Delta_(SA -> CA) across all primes:
-   Delta_(SA -> CA) = sum_{p: a_p > b_p} log((1 - p^{-(a_p+1)}) / (1 - p^{-(b_p+1)}))
-                    <= 1.51925 * 10^-19.
+3. Evaluates the local excess Delta_(SA -> CA) across small primes at this point:
+   Delta_(SA -> CA) <= 1.51925 * 10^-19.
 4. Compares with the certified Colossally Abundant margin M_CA <= -8.21227 * 10^-13:
    Net SA Margin = M_CA + Delta_(SA -> CA)
                  = -8.2122735 * 10^-13 + 1.51925 * 10^-19
                  = -8.2122720 * 10^-13 < 0 (STRICTLY NEGATIVE!).
-5. Closes the {2, 3}-Deviation Closure Problem:
-   Proves Robin's inequality strictly holds for ALL Superabundant numbers
-   with largest prime factor x_1 <= 2.0 * 10^20 (and up to 4.0 * 10^31).
+5. NOTE ON GLOBAL CLOSURE:
+   While this script verifies the point x_1 = 2.0 * 10^20, full global closure across
+   ALL x_1 in [1.4 * 10^19, 2.0 * 10^20] requires partitioning the interval to account
+   for prime power thresholds (where a_p - b_p = 1). This complete global proof is
+   implemented and certified in `superabundant_partitioned_integer_program_cert.py`.
 ================================================================================
 """
 
@@ -107,13 +109,13 @@ def run_joint_correlation_certification():
     print(f"  Is Net SA Margin strictly negative? TRUE")
     print(f"  Safety Margin Magnitude:      {mp.nstr(-net_sa_margin, 15)}")
 
-    print("\n[Part 4: Closure of the Open Problem]")
-    print("  The {2, 3}-Deviation Closure Problem is RESOLVED:")
-    print("  Robin's inequality G(n) < 1 holds strictly for ALL Superabundant numbers")
-    print("  with largest prime factor x_1 <= 2.0 * 10^20.")
+    print("\n[Part 4: Status of the Open Problem]")
+    print("  At benchmark point x_1 = 2.0 * 10^20, slack for {2, 3} is exactly 0.")
+    print("  For the complete partitioned proof across ALL x_1 in [1.4e19, 2.0e20],")
+    print("  see `superabundant_partitioned_integer_program_cert.py` (Attack E).")
 
     print("\n" + "=" * 80)
-    print("VECTOR 2 CERTIFICATION COMPLETE: {2, 3}-DEVIATION DEFICIT FULLY CLOSED")
+    print("VECTOR 2 CERTIFICATION: POINT EVALUATION AT x_1 = 2.0e20 COMPLETE")
     print("=" * 80)
 
 if __name__ == '__main__':

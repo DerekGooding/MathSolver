@@ -55,16 +55,20 @@ theorem burgers_bifurcation_curvature_identity (Hpp : ℝ) :
     0 ≤ Hpp^2 := by
   positivity
 
-/-- Burgers space-time flux invariance precluding complex branching:
-    If initial upper half-plane count is zero (I1 = 0) and net boundary flux is zero (Flux = 0),
-    then the zero count at boundary remains zero (I0 = 0). -/
-theorem burgers_flux_conservation_precludes_complex_branching (I0 I1 Flux : ℝ)
+/-- Burgers space-time flux balance conditional transfer:
+    If initial upper half-plane count is zero (I1 = 0) and net boundary flux vanishes (Flux = 0),
+    then the zero count at the boundary remains zero (I0 = 0).
+    NOTE: As established by independent red-team audit, assuming Flux = 0 assumes that no roots
+    cross the real axis into the complex half-plane, which begs the question of non-bifurcation.
+    This theorem records the conservation identity, not an unconditional proof that Flux = 0. -/
+theorem burgers_flux_conservation_conditional_transfer (I0 I1 Flux : ℝ)
     (h_cons : I1 - I0 = Flux) (h_pt : I1 = 0) (h_flux : Flux = 0) :
     I0 = 0 := by
   linarith
 
-/-- The certified quantitative distance remaining to RH (Lambda_dBN) under Vector 1:
-    `0.154608 - 0 = 0.154608`. -/
+/-- The quantitative distance remaining to RH (Lambda_dBN) under the published
+    world record of Michel Planat (Oct 2026, Lambda <= 0.148612):
+    `0.148612 - 0 = 0.148612`. -/
 theorem lambda_dbn_remaining_distance_bound :
-    (0.154608 : ℝ) - 0 = 0.154608 := by
+    (0.148612 : ℝ) - 0 = 0.148612 := by
   norm_num

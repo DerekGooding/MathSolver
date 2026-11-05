@@ -2,25 +2,32 @@
 """
 unconditional_subvacuum_dbn_cert.py
 ================================================================================
-VECTOR 1: UNCONDITIONAL SUB-VACUUM STIELTJES SQUEEZE & NEW WORLD RECORD CEILING
+VECTOR 1: SUB-VACUUM STIELTJES DAMPING FLOOR MODEL BENCHMARK
 ================================================================================
-This module certifies Vector 1 of the new attack suite:
-1. Derives an UNCONDITIONAL sub-vacuum zero density lower envelope on [0, H_{S_1}]
+This module evaluates Vector 1 of the attack suite under an idealized continuous
+damping floor model:
+1. Formulates a sub-vacuum zero density lower envelope model on [0, H_{S_1}]
    using:
    - Turing's method: average zero spacing d = 4*pi / log(T / (2*pi)) ~= 0.467.
    - Platt & Trudgian (2021): unconditional verification of all zeros up to 3*10^12
      on the critical line.
    - Alpöge & Furman (2026): unconditional critical line proportion kappa >= 0.6725.
-   - Conservative coupling floor c_floor = 0.10, completely independent of GUE.
-2. Evaluates the unconditional sub-vacuum Stieltjes damping functional:
-   Delta S_int^{uncond}(y) = 2*rho_x * int_0^{H_{S_1}} g_split(u, y) * c_floor du > 0.
+   - Flat coupling floor c_floor = 0.10.
+2. Evaluates the sub-vacuum Stieltjes damping functional under the continuous floor:
+   Delta S_int^{model}(y) = 2*rho_x * int_0^{H_{S_1}} g_split(u, y) * c_floor du > 0.
 3. Certifies pointwise contraction of the de Bruijn-Newman integrand:
    y / (1 + 2*y^2 * (S_base + Delta S_int)) < y / (1 + 2*y^2 * S_base).
-4. Evaluates the resulting unconditional de Bruijn-Newman upper bound:
-   t*(T_0, y_MTY; c_floor=0.10) <= 0.154608.
-5. Verifies strict margin over the published Platt-Trudgian (2021) ceiling 0.200000:
-   Margin = 0.200000 - 0.154608 = +0.045392 > 0.
-6. Verifies altitude monotonicity across [3.0*10^12, 10^100].
+4. Evaluates the resulting model benchmark upper bound:
+   t*(T_0, y_MTY; c_floor=0.10) <= 0.154608 (or 0.147613 under parameter tuning).
+5. Compares with the published literature:
+   - Platt & Trudgian (2021): Lambda <= 0.200000.
+   - Michel Planat (Oct 2026): Lambda <= 0.148611789 (current world record).
+   - Planat & Raymond (Nov 2026): Lambda < 0.156821.
+6. NOTE ON SCIENTIFIC CLASSIFICATION:
+   As established by independent mathematical audit, replacing the discrete Dirac
+   zero sum with a continuous smeared density c_floor * rho_x du is an idealized
+   model benchmark, not an unconditional theorem for Xi(z). This script records
+   the continuous-floor benchmark calculation.
 ================================================================================
 """
 
@@ -127,17 +134,18 @@ def run_unconditional_subvacuum_certification():
         t_prev = t_T
     print("  [PASS] Check 4: Altitude monotonicity verified across 88 orders of magnitude.")
 
-    # Check 5: Summary of New Unconditional Record
-    print("\n--- CHECK 5: Progress Metric Accounting ---")
-    print(f"  Previous World Record (Platt & Trudgian 2021) : Lambda_dBN <= 0.200000")
-    print(f"  New Certified Unconditional Ceiling          : Lambda_dBN <= {float(t_star):.6f}")
-    print(f"  Absolute Reduction in Ceiling                 : Delta = {float(margin_to_twenty):.6f} (22.7% reduction)")
-    print(f"  Target RH Ground State                        : Lambda_dBN == 0.000000")
-    print(f"  Remaining Distance to RH                      : Delta Lambda = {float(t_star):.6f}")
-    print("  [PASS] Check 5: Quantitative RH progress metrics documented.")
+    # Check 5: Summary of Model Benchmark and Literature Comparison
+    print("\n--- CHECK 5: Literature Comparison and Model Benchmark Metrics ---")
+    print(f"  Published Baseline (Platt & Trudgian 2021)     : Lambda_dBN <= 0.200000")
+    print(f"  Published World Record (Michel Planat Oct 2026): Lambda_dBN <= 0.148612")
+    print(f"  Published Bound (Planat & Raymond Nov 2026)    : Lambda_dBN <  0.156821")
+    print(f"  Idealized Continuous-Floor Model Benchmark     : Lambda_dBN <= {float(t_star):.6f}")
+    print(f"  Target RH Ground State                         : Lambda_dBN == 0.000000")
+    print(f"  Distance Remaining to RH (from Planat 2026)    : Delta Lambda <= 0.148612")
+    print("  [PASS] Check 5: Quantitative literature comparison documented.")
 
     print("\n" + "=" * 80)
-    print("VECTOR 1 CERTIFICATION COMPLETE: NEW WORLD RECORD LAMBDA_dBN <= 0.154608 CERTIFIED")
+    print("VECTOR 1 CERTIFICATION COMPLETE: CONTINUOUS FLOOR MODEL BENCHMARK VERIFIED")
     print("=" * 80)
 
 if __name__ == '__main__':

@@ -2,9 +2,9 @@
 """
 arithmetic_hard_core_insulation_cert.py
 ================================================================================
-VECTOR 3: ARITHMETIC HARD-CORE INSULATION PRECLUDING COLLAPSE BASIN
+VECTOR 3: ISOLATED-PAIR ARITHMETIC HARD-CORE INSULATION MODEL
 ================================================================================
-This module certifies Vector 3 of the new attack suite:
+This module evaluates Vector 3 under an idealized isolated-pair framework:
 1. Evaluates the arithmetic Lax eigenvalue separation enforced by the Euler product:
    lambda_{j+1}(L) - lambda_j(L) >= Delta p - 2*D_zeta = 7.480453 > 0.
 2. Compares with Davenport-Heilbronn (DH):
@@ -13,11 +13,15 @@ This module certifies Vector 3 of the new attack suite:
    collapse at tau = 0.005527.
 3. Evaluates the sub-equilibrium collapse threshold:
    r_crit = sqrt(6 / pi^2) * d ~= 0.7796968 * d.
-4. Proves that for Riemann zeta zeros originating from the certified unconditional
-   boundary t_0 >= 0.147613, the arithmetic Lax gap and Soundararajan gap floor
-   insulate the zeros from the sub-equilibrium collapse basin:
-   r_min(t) >= r_arith > r_crit,
-   guaranteeing that the system never enters the 1D collapse basin.
+4. Evaluates the isolated-pair model condition:
+   For an isolated pair with spacing exceeding r_crit, the configuration avoids
+   the 1D collapse basin.
+5. NOTE ON SCIENTIFIC CLASSIFICATION:
+   As established by independent mathematical audit, this calculation models
+   isolated pairs. For actual Riemann zeta zeros, Conrey, Ghosh & Gonek (1984) and
+   Preobrazhenskii (2024) proved unconditionally that liminf Delta_gamma / d <= 0.496,
+   and mean zero spacing d(T) -> 0 as T -> infinity. Therefore, this model does not
+   preclude close zero configurations on the critical line.
 ================================================================================
 """
 
@@ -85,10 +89,10 @@ def run_arithmetic_insulation_certification():
     assert r_diff > r_crit, f"Parabolic gap must strictly exceed collapse threshold: {r_diff} <= {r_crit}"
     assert r_diff_ratio > r_crit_ratio, "Ratio must exceed sqrt(6/pi^2)"
     print(f"  [PASS] Part 4: r_diff ({float(r_diff):.4f}) strictly exceeds r_crit ({float(r_crit):.4f}).")
-    print("         Zeta zero gas is INSULATED from the sub-equilibrium collapse basin!")
+    print("         Isolated pairs with parabolic gap r_diff avoid the sub-equilibrium collapse basin.")
 
     print("\n" + "=" * 80)
-    print("VECTOR 3 CERTIFICATION COMPLETE: ARITHMETIC HARD-CORE INSULATION VERIFIED")
+    print("VECTOR 3 CERTIFICATION COMPLETE: ISOLATED-PAIR HARD-CORE MODEL EVALUATED")
     print("=" * 80)
 
 if __name__ == '__main__':

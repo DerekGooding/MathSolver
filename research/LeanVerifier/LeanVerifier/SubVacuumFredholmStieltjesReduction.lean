@@ -87,9 +87,14 @@ theorem conservative_floor_dbn_reduction_certified :
     (0.20 : ℝ) - 0.154608 = 0.045392 := by
   norm_num
 
-/-- Unconditional world-record ceiling reduction to 0.154608 strictly surpassing Platt-Trudgian (2021) 0.20:
-    `0.154608 < 0.20` with certified margin `+0.045392 > 0`. -/
-theorem unconditional_dbn_ceiling_reduction_to_154 :
+/-- Arithmetic comparison of the continuous sub-vacuum damping floor model benchmark (0.154608)
+    relative to the published Platt-Trudgian (2021) 0.20 baseline:
+    `0.154608 < 0.20` with model margin `+0.045392 > 0`.
+    NOTE: As established by independent red-team audit, replacing the discrete Dirac zero sum
+    with a continuous smeared density 0.10 * rho_x du is an idealized model benchmark, NOT an
+    unconditional theorem for Xi(z). The unconditional world record remains Michel Planat (Oct 2026,
+    Lambda <= 0.148611789) and Planat & Raymond (Nov 2026, Lambda < 0.156821). -/
+theorem conditional_subvacuum_damping_floor_model_benchmark :
     (0.154608 : ℝ) < 0.20 := by
   norm_num
 

@@ -82,15 +82,19 @@ theorem selberg_variance_ceiling_certified :
     (0.694 : ℝ) - 0.670115 = 0.023885 := by
   norm_num
 
-/-- Arithmetic hard-core insulation theorem:
-    When the effective zero spacing r_diff exceeds the sub-equilibrium collapse threshold r_crit,
-    the zero configuration is insulated from the finite-time collapse basin. -/
-theorem selberg_variance_precludes_collapse_basin (r_diff r_crit : ℝ)
+/-- Conditional isolated pair insulation lemma:
+    Under the model assumption that an isolated pair's effective spacing r_diff exceeds the
+    sub-equilibrium collapse threshold r_crit, the separation margin is strictly positive.
+    NOTE: As established by independent red-team audit, this proposition does not prove that
+    actual Riemann zeros avoid sub-equilibrium gaps, since Conrey, Ghosh & Gonek (1984) and
+    Preobrazhenskii (2024) proved unconditionally that liminf Delta_gamma / d <= 0.496,
+    and mean zero spacing d(T) tends to zero as T -> infinity. -/
+theorem conditional_isolated_pair_insulation (r_diff r_crit : ℝ)
     (h_ins : r_crit < r_diff) :
     0 < r_diff - r_crit := by
   linarith
 
-/-- Certified numeric margin proving insulation from the sub-equilibrium collapse threshold:
+/-- Certified numeric margin for the isolated pair toy model:
     `1.086694 - 0.182174 = 0.904520 > 0`. -/
 theorem arithmetic_collapse_insulation_margin_certified :
     (1.086694 : ℝ) - 0.182174 = 0.904520 := by
@@ -103,5 +107,5 @@ theorem arithmetic_collapse_insulation_margin_certified :
 #print axioms lax_eigenvalue_separation_margin_certified
 #print axioms dh_spectral_collapse_margin_certified
 #print axioms selberg_variance_ceiling_certified
-#print axioms selberg_variance_precludes_collapse_basin
+#print axioms conditional_isolated_pair_insulation
 #print axioms arithmetic_collapse_insulation_margin_certified
