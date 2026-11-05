@@ -8,9 +8,9 @@ set_option linter.style.whitespace false
 set_option linter.style.longLine false
 
 /-!
-# Sub-Vacuum Fredholm-Littlewood Stieltjes Damping & Lambda_dBN Compression
+# Sub-Vacuum Stieltjes Damping & Lambda_dBN Conditional Reduction
 
-This module formalizes Stage 3 of the Final Analytical Steps (Cycle 239):
+This module formalizes Stage 3 of the Analytical Steps (Cycle 239):
 1. `interior_stieltjes_integrand_pos`:
    Strict positivity of the interior sub-vacuum Stieltjes damping kernel:
    `0 < g * (c * R2)` for positive geometric factor `g`, proportion `c`, and GUE correlation `R2`.
@@ -21,13 +21,13 @@ This module formalizes Stage 3 of the Final Analytical Steps (Cycle 239):
    Strict pointwise contraction of the de Bruijn-Newman time integrand:
    `y / (1 + 2 * y^2 * (S_base + delta_S)) < y / (1 + 2 * y^2 * S_base)`.
 4. `dbn_ceiling_reduction_certified`:
-   Certified reduction of the de Bruijn-Newman upper bound ceiling under the Alpöge-Furman proportion:
-   `0.175012 - 0.093969 = 0.081043 > 0` (46.3% reduction in remaining distance).
+   Certified reduction of the conditional benchmark ceiling under the Alpöge-Furman proportion:
+   `0.175012 - 0.093969 = 0.081043 > 0` (46.3% reduction in remaining distance, conditional on GUE).
 5. `conservative_unconditional_dbn_reduction_certified`:
-   Certified reduction under conservative unconditional floor (c = 0.10):
+   Certified reduction under conservative floor (c = 0.10):
    `0.175012 - 0.154608 = 0.020404 > 0`.
 6. `remaining_distance_to_rh_contracted`:
-   Contracted quantitative distance to RH under the new certified ceiling:
+   Contracted quantitative distance to RH under the conditional benchmark:
    `Delta Lambda = 0.093969 - 0 = 0.093969`.
 7. `lambda_dbn_safety_margin_to_classical_twenty`:
    Enlarged safety margin to the classical 0.20 threshold:

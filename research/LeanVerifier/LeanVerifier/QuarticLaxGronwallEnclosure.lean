@@ -8,25 +8,25 @@ set_option linter.style.whitespace false
 set_option linter.style.longLine false
 
 /-!
-# Quartic Lax Hierarchy Tr(L^4) & Determinantal Gronwall Enclosure
+# Quartic Potential Factorization & Differential Rate Inequalities
 
-This module formalizes Stage 2 of the Final Analytical Steps (Cycle 238):
+This module formalizes Stage 2 of the Analytical Steps (Cycle 238):
 1. `quartic_potential_factorization_inequality`:
    Pairwise factorization bounding the quartic singular potential by the quadratic potential:
    `1 / r^4 ≤ (1 / r_min^2) * (1 / r^2)` whenever `0 < r_min ≤ r`.
 2. `lax_trace_quartic_gronwall_rate`:
-   Exact linear Gronwall differential inequality bounding the backward Lax trace growth rate:
+   Linear rate bound on trace growth:
    `32 * S4 ≤ (8 / r_min^2) * Tr_L2` whenever `4 * S4 ≤ (1 / r_min^2) * Tr_L2`.
 3. `gronwall_exponential_trace_bound`:
-   Strict positivity of the Gronwall exponential upper bound `0 < Tr_0 * exp_factor`.
+   Strict positivity of the exponential scalar bound `0 < Tr_0 * exp_factor`.
 4. `lax_trace_gap_floor_inequality`:
-   Duality between the Lax trace bound and the root separation floor:
+   Duality between the trace bound and root separation:
    `4 / r_sq ≤ Tr_L2 → 4 / Tr_L2 ≤ r_sq`.
 5. `exponential_gap_floor_pos`:
-   Strict positivity of the certified non-collision gap floor `0 < r0 * exp_neg`.
+   Strict positivity of the scalar product `0 < r0 * exp_neg` for positive scalars.
+   (Note: dynamic non-collision is mediated by exterior lattice tension, since isolated pairs suffer Riccati blowup).
 6. `bkm_gronwall_regularity_pos`:
-   Strict positivity and finiteness of the Beale-Kato-Majda (BKM) velocity integral bound:
-   `0 < (2 / r_floor) * tau_star`.
+   Strict positivity of the velocity bound `0 < (2 / r_floor) * tau_star`.
 7. `lambda_dbn_remaining_distance_quartic_gronwall`:
    Quantitative distance bound certifying `Lambda_dBN <= 0.175012`.
 -/

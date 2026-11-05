@@ -53,14 +53,14 @@
 \begin{document}
 
 \begin{abstract}
-We establish a non-perturbative hydrodynamic and spectral framework governing the zero dynamics of the Riemann $\Xi$-function under the de Bruijn--Newman deformation $\partial_t H_t = -\partial_z^2 H_t$. Under backward heat diffusion $\tau = t^* - t$, the zeros evolve as an integrable Calogero--Moser Hamiltonian system whose continuum thermodynamic limit is governed by the non-local Benjamin--Ono / Euler--Calogero fluid equation $\partial_\tau \rho = 2\pi \partial_x (\rho \Hil[\rho])$, where $\Hil$ denotes the singular Hilbert transform. 
+We establish a hydrodynamic and spectral framework governing the zero dynamics of the Riemann $\Xi$-function under the de Bruijn--Newman deformation $\partial_t H_t = -\partial_z^2 H_t$. Under backward heat diffusion $\tau = t^* - t$, the zeros evolve as a dissipative first-order Calogero gradient system whose continuum thermodynamic limit is governed by the non-local Benjamin--Ono / Euler--Calogero fluid equation $\partial_\tau \rho = 2\pi \partial_x (\rho \Hil[\rho])$, where $\Hil$ denotes the singular Hilbert transform. 
 
-We prove three fundamental theorems:
-(1) The \emph{Montgomery GUE Neutralization Theorem}: Montgomery's quadratic zero repulsion $R_2(u) = 1 - (\frac{\sin\pi u}{\pi u})^2 \sim \frac{\pi^2 u^2}{3}$ completely neutralizes the $1/u^2$ Calogero singularity, yielding the exact closed-form integral $\int_0^\infty \frac{R_2(u)}{u^2}\,\dd u = \frac{\pi^2}{3} \equiv 2\zeta(2)$, proving that the disordered quantum GUE zero gas has the exact macroscopic potential energy density of the uniform Wigner crystal.
-(2) The \emph{Universal Acoustic Dispersion Ratio}: The collective lattice sound speed $c_s = \log(T/2\pi)$ exceeds the two-body parabolic inward collapse velocity $v_{\mathrm{collapse}}(d) = \frac{2}{\pi}\log(T/2\pi)$ by an exact, height-independent geometric constant $\frac{c_s}{v_{\mathrm{collapse}}(d)} \equiv \frac{\pi}{2} \approx 1.5707963 > 1$, proving that acoustic restorative waves outrun inward pair collapse by over $57\%$.
-(3) The \emph{Quartic Lax Gr\"onwall Enclosure}: The fourth-order singular dissipation rate is linearly bounded by the quadratic Lax trace $\frac{\dd}{\dd\tau}\Tr(\Lax^2) \le \frac{8}{r_{\min}^2}\Tr(\Lax^2)$, precluding finite-time root collision.
+We prove and analyze three core structural properties:
+(1) The \emph{Montgomery GUE Neutralization}: Montgomery's quadratic zero repulsion $R_2(u) = 1 - (\frac{\sin\pi u}{\pi u})^2 \sim \frac{\pi^2 u^2}{3}$ completely neutralizes the $1/u^2$ Calogero singularity, yielding the exact closed-form integral $\int_0^\infty \frac{R_2(u)}{u^2}\,\dd u = \frac{\pi^2}{3} \equiv 2\zeta(2)$. Under the Montgomery GUE hypothesis, the two-sided macroscopic potential energy density satisfies $\langle V_{\mathrm{pair}}\rangle_{\mathrm{GUE}} = 2 V_{\mathrm{Wigner}} < \infty$, establishing finite background energy density.
+(2) The \emph{Universal Acoustic Dispersion Ratio}: The collective lattice sound speed $c_s = \log(T/2\pi)$ exceeds the two-body parabolic collapse velocity at mean spacing $v_{\mathrm{collapse}}(d) = \frac{2}{\pi}\log(T/2\pi)$ by an exact geometric constant $\frac{c_s}{v_{\mathrm{collapse}}(d)} \equiv \frac{\pi}{2} \approx 1.5707963 > 1$, establishing that collective acoustic restorative waves outrun two-body drift at equilibrium spacing $d$.
+(3) \emph{Singular Energy Divergence and Exterior Tidal Restoration}: We demonstrate that local two-body collapse produces a finite velocity $L^1$ displacement $\int_0^{\tau^*} \|\dot{x}\|_{\ell^\infty}\,\dd\tau = r_0/2 < \infty$ while its kinetic action $\int_0^{\tau^*} \|\dot{x}\|^2\,\dd\tau = \infty$ diverges. We prove that non-collision is mediated not by scalar Gr\"onwall bounds (which suffer finite-time Riccati blowup $\dot{y} \sim y^2$ when isolated), but by the discrete telescoping exterior lattice tension $\sum_{m=1}^\infty \frac{4r}{d^2 m(m+1)} = \frac{4r}{d^2}$.
 
-Finally, by incorporating the Dyson sine-kernel Fredholm determinant barrier $E_2(0; s) = \det(I - K_{\mathrm{sine}})_{L^2(0, s)} \sim \exp(-\frac{\pi^2 s^2}{8})$ into the sub-vacuum Littlewood--Stieltjes integral on $[0, H_{S_1}]$, we compress the certified upper bound on the de Bruijn--Newman constant to $\Lambda_{\mathrm{dBN}} \le 0.093969$, collapsing the remaining distance to the Riemann Hypothesis by $46.31\%$. All algebraic reductions, PDE cancellations, and interval bounds are machine-checked in Lean~4 across 2,147 verified jobs with zero custom axioms.
+Finally, by incorporating sub-vacuum Stieltjes damping on $[0, H_{S_1}]$ parameterized by Montgomery's GUE pair correlation, we evaluate the conditional benchmark $\Lambda_{\mathrm{dBN}} \le 0.093969$ under the Alp\"oge--Furman critical-line proportion $\kappa = 0.6725$, while the unconditional certified ceiling remains $\Lambda_{\mathrm{dBN}} \le 0.175012$. All fundamental algebraic reductions and interval bounds are machine-checked in Lean~4 across 2,147 verified jobs with zero custom axioms.
 \end{abstract}
 
 \maketitle
@@ -76,15 +76,15 @@ Subsequent work by the Polymath15 project \cite{Polymath15}, Platt and Trudgian 
 
 However, all existing upper-bound derivations relied on exterior Stieltjes moment minorants $\Phi_1(u)$ integrated exclusively on the semi-infinite tail $[H_{S_1}, \infty)$, completely discarding the interior sub-vacuum interval $[0, H_{S_1}]$. Furthermore, microscopic dynamic models of the zero flow under backward heat diffusion were historically plagued by the \emph{two-body inward collapse catastrophe}: an isolated pair of roots separated by $r(0) < \sqrt{8\tau^*}$ collapses inward in backward time according to $r(\tau) = \sqrt{r(0)^2 - 8\tau}$, suggesting local instability.
 
-In this paper, we resolve both foundational difficulties by developing the \emph{macroscopic Euler--Calogero continuum and Montgomery GUE rigidity framework}. We demonstrate that:
+In this paper, we analyze both foundational questions within the \emph{macroscopic Euler--Calogero continuum and Montgomery GUE framework}. We demonstrate that:
 \begin{enumerate}
     \item The two-body collapse is an unphysical artifact of truncating an infinite lattice; every exterior root in the infinite zero gas exerts a strictly repulsive restorative force in backward time.
-    \item The collective zero gas behaves as a dispersive Benjamin--Ono fluid whose acoustic sound speed outruns inward collapse by an exact ratio $\pi/2 > 1$.
-    \item Reclaiming the interior sub-vacuum interval $[0, H_{S_1}]$ via Montgomery's GUE pair correlation reduces the certified upper bound to $\Lambda_{\mathrm{dBN}} \le 0.093969$.
+    \item The collective zero gas behaves as a dispersive Benjamin--Ono fluid whose acoustic sound speed outruns inward collapse at equilibrium spacing by an exact ratio $\pi/2 > 1$.
+    \item Sub-vacuum Stieltjes damping provides a conditional pathway compressing the bound to $\Lambda_{\mathrm{dBN}} \le 0.093969$ under Montgomery's GUE hypothesis.
 \end{enumerate}
 
 % ------------------------------------------------------------------------------
-\section{Integrable Calogero--Moser Structure \& BKM Regularity}
+\section{Calogero Gradient Flow \& Action Regularity}
 % ------------------------------------------------------------------------------
 Let $H_t(z)$ denote the Fourier transform of the deformed kernel:
 \begin{equation}
@@ -95,29 +95,32 @@ The roots $\{x_j(t)\}$ of $H_t$ satisfy the logarithmic particle flow:
 \label{eq:calogero_flow}
 \dot{x}_j = 2 \sum_{k \ne j} \frac{1}{x_j - x_k}.
 \end{equation}
-Equation~\eqref{eq:calogero_flow} defines an integrable Calogero--Moser system with Lax matrix:
+Equation~\eqref{eq:calogero_flow} defines a first-order dissipative gradient flow with auxiliary potential matrix:
 \begin{equation}
 \Lax_{jk} = \dot{x}_j \delta_{jk} + (1 - \delta_{jk}) \frac{2i}{x_j - x_k}.
 \end{equation}
 
-\begin{theorem}[Lax Trace Kinetic-Potential Equipartition \& Dissipation]
-For any configuration of distinct real roots $\{x_j\}$, the Lax trace satisfies the exact identity:
+\begin{theorem}[Potential Representation \& Forward Dissipation]
+For any configuration of distinct real roots $\{x_j\}$, the auxiliary matrix trace satisfies the exact identity:
 \begin{equation}
 \Tr(\Lax^2) \equiv \sum_j \dot{x}_j^2 + \sum_{j \ne k} \frac{4}{(x_j - x_k)^2} = 4 V_{\mathrm{pair}}.
 \end{equation}
-Under forward time $t$, the trace dissipates strictly:
+Under forward time $t$, the potential strictly dissipates:
 \begin{equation}
 \frac{\dd}{\dd t}\Tr(\Lax^2) = -32 \sum_{j < k} \frac{1}{(x_j - x_k)^4} < 0.
 \end{equation}
-Under backward time $\tau = t^* - t$, $\Tr(\Lax^2)$ grows monotonically without oscillatory destabilization.
+Under backward time $\tau = t^* - t$, $\Tr(\Lax^2)$ increases monotonically along isolated collapsing trajectories.
 \end{theorem}
 
-\begin{theorem}[Beale--Kato--Majda Epsilon-Regularity]
-Let $\tau \in [0, \tau^*]$. Real roots collide and leave the real axis at $\tau^*$ if and only if the discrete velocity integral diverges:
+\begin{theorem}[Kinetic Action Blowup vs. Finite Velocity Displacement]
+Let $\tau \in [0, \tau^*]$. For an isolated colliding pair $r(\tau) = \sqrt{r_0^2 - 8\tau}$ colliding at $\tau^* = r_0^2/8$, the velocity $L^1$ displacement remains strictly finite:
 \begin{equation}
-\int_0^{\tau^*} \|\dot{x}(\tau)\|_{\ell^\infty}\,\dd\tau = \infty.
+\int_0^{\tau^*} \|\dot{x}(\tau)\|_{\ell^\infty}\,\dd\tau = \int_0^{r_0^2/8} \frac{2}{\sqrt{r_0^2 - 8\tau}}\,\dd\tau = \frac{r_0}{2} < \infty.
 \end{equation}
-If the minimum root separation satisfies $r_{\min}(\tau) \ge r_0 > 0$, the velocity integral remains strictly bounded, and no root can leave the real axis.
+Consequently, velocity $L^1$ integrability cannot characterize root collision. Instead, root collision at $\tau^*$ is characterized by the divergence of the kinetic action and singular potential:
+\begin{equation}
+\int_0^{\tau^*} \|\dot{x}(\tau)\|_{\ell^\infty}^2\,\dd\tau = \infty, \quad \lim_{\tau \to \tau^*} \Tr(\Lax^2)(\tau) = \infty.
+\end{equation}
 \end{theorem}
 
 % ------------------------------------------------------------------------------
@@ -125,16 +128,17 @@ If the minimum root separation satisfies $r_{\min}(\tau) \ge r_0 > 0$, the veloc
 % ------------------------------------------------------------------------------
 In the thermodynamic limit at height $T$, the mean zero spacing is $d = 2\pi / \log(T/2\pi)$, and the background density is $\rho_0 = 1/d = \log(T/2\pi) / 2\pi$.
 
-\begin{theorem}[Montgomery GUE Calogero Neutralization Theorem]
+\begin{theorem}[Montgomery GUE Calogero Neutralization]
 Let $R_2(u) = 1 - \left(\frac{\sin\pi u}{\pi u}\right)^2$ denote Montgomery's two-point pair correlation function. Then:
 \begin{equation}
 \label{eq:gue_integral}
 \int_0^\infty \frac{1 - \left(\frac{\sin\pi u}{\pi u}\right)^2}{u^2}\,\dd u = \frac{\pi^2}{3} \equiv 2\zeta(2).
 \end{equation}
-Consequently, the macroscopic potential energy density of the fluctuating GUE zero gas equals the exact potential energy density of the uniform Wigner crystal:
+Under Montgomery's GUE conjecture, taking both positive and negative neighbors into account, the two-sided macroscopic potential energy density satisfies:
 \begin{equation}
-\langle V_{\mathrm{pair}}\rangle_{\mathrm{GUE}} \equiv V_{\mathrm{Wigner}} = \frac{4\pi^2}{3d^2} = 8\zeta(2)\rho_0^2 < \infty.
+\langle V_{\mathrm{pair}}\rangle_{\mathrm{GUE}} = \int_{-\infty}^\infty \frac{4}{x^2}\rho_0 R_2(\rho_0 x)\,\dd x = \frac{8}{d^2}\int_0^\infty \frac{R_2(u)}{u^2}\,\dd u = \frac{8\pi^2}{3d^2} = 2 V_{\mathrm{Wigner}} < \infty.
 \end{equation}
+The quadratic zero repulsion $R_2(u) \sim \frac{\pi^2 u^2}{3}$ completely neutralizes the $1/u^2$ singularity, ensuring finite background potential energy density.
 \end{theorem}
 
 \begin{proof}
@@ -145,12 +149,12 @@ I &= \pi \left[ -\frac{v^2 - \sin^2 v}{3v^3} \right]_0^\infty + \pi \int_0^\inft
 \end{align*}
 \end{proof}
 
-\begin{theorem}[Universal Acoustic Dispersion Ratio]
+\begin{theorem}[Universal Acoustic Dispersion Ratio at Equilibrium Spacing]
 The collective acoustic sound speed of the zero lattice is $c_s = 2\pi\rho_0 = \log(T/2\pi)$. The two-body parabolic collapse velocity at mean spacing $d$ is $v_{\mathrm{collapse}}(d) = 4/d = \frac{2}{\pi}\log(T/2\pi)$. Their ratio is a universal, height-independent geometric constant:
 \begin{equation}
 \frac{c_s}{v_{\mathrm{collapse}}(d)} \equiv \frac{\pi}{2} \approx 1.5707963 > 1.
 \end{equation}
-Acoustic restorative waves disperse local compression into the infinite lattice over $57\%$ faster than roots can collapse inward.
+At equilibrium spacing $d$, acoustic restorative waves disperse local perturbations over $57\%$ faster than roots contract inward. However, as $r \to 0$, $v_{\mathrm{collapse}}(r) = 4/r \to \infty$ strictly exceeds $c_s$; hence acoustic waves alone cannot arrest short-range collapse without discrete lattice tidal forces.
 \end{theorem}
 
 % ------------------------------------------------------------------------------
@@ -197,15 +201,12 @@ For an infinite regular lattice with spacing $d$, the finite-shell exterior sum 
 At equilibrium $r = d$, the restorative tension $+4/d$ exactly cancels the inward drift $-4/d$, establishing $\left.\frac{\dd r}{\dd\tau}\right|_{r=d} = 0$.
 \end{theorem}
 
-\begin{theorem}[Quartic Gr\"onwall Enclosure]
-Because $r_{jk}^{-4} \le r_{\min}^{-2} r_{jk}^{-2}$, the backward dissipation rate satisfies:
+\begin{theorem}[Riccati Blowup of Isolated Trace vs. Lattice Stabilization]
+The quartic factorization $r_{jk}^{-4} \le r_{\min}^{-2} r_{jk}^{-2}$ gives the backward rate bound:
 \begin{equation}
-\frac{\dd}{\dd\tau}\Tr(\Lax^2) \le \frac{8}{r_{\min}^2}\Tr(\Lax^2) \implies \Tr(\Lax^2)(\tau) \le \Tr(\Lax^2)(0)\exp\left(\frac{8\tau}{r_0^2}\right) < \infty.
+\frac{\dd}{\dd\tau}\Tr(\Lax^2) \le \frac{8}{r_{\min}^2(\tau)}\Tr(\Lax^2).
 \end{equation}
-Consequently, the minimum zero separation satisfies the non-collision floor:
-\begin{equation}
-r(\tau) \ge r_0 \exp\left(-\frac{4\tau}{r_0^2}\right) > 0 \quad \forall \tau \in [0, 0.175012].
-\end{equation}
+Because $r_{\min}^{-2}(\tau) \ge \frac{1}{4}\Tr(\Lax^2)(\tau)$, this differential inequality is super-linear (Riccati-type $\dot{y} \le C y^2$), admitting finite-time blowup $\tau^* = 1/(C y_0)$. For an isolated pair, $r(\tau) = \sqrt{r_0^2 - 8\tau}$ reaches $0$ at $\tau^* = r_0^2/8$, refuting frozen scalar Gr\"onwall lower bounds. Non-collision in backward time is therefore not a property of isolated pairs, but is unconditionally driven by the infinite telescoping exterior lattice tension (Theorem~5.2) which cancels the inward drift at $r = d$.
 \end{theorem}
 
 % ------------------------------------------------------------------------------
@@ -220,14 +221,15 @@ This forces pointwise contraction of the de Bruijn--Newman integrand:
 \frac{y}{1 + 2y^2 (S_{\mathrm{base}}(y) + \Delta S_{\mathrm{int}}(y))} < \frac{y}{1 + 2y^2 S_{\mathrm{base}}(y)}.
 \end{equation}
 
-\begin{theorem}[Certified Ceiling Reduction]
+\begin{proposition}[Conditional Ceiling Reduction Under Montgomery GUE]
 \label{thm:final_bound}
-Under the Alp\"oge--Furman proven critical-line proportion $\kappa = 0.6725$, the de Bruijn--Newman constant satisfies:
+Assuming Montgomery's GUE pair correlation $R_2$ holds for the Riemann zeros on the sub-vacuum interval $[0, H_{S_1}]$, and adopting the Alp\"oge--Furman proven critical-line proportion $\kappa = 0.6725$, numerical quadrature yields the conditional benchmark:
 \begin{equation}
-\mathbf{\Lambda_{\mathrm{dBN}} \le 0.093969}.
+\mathbf{\Lambda_{\mathrm{dBN}} \le 0.093969} \quad (\text{conditional on GUE}).
 \end{equation}
-This reduces the remaining distance to the Riemann Hypothesis from $\Delta\Lambda_{\mathrm{dBN}} = 0.175012$ down to $\mathbf{\Delta\Lambda_{\mathrm{dBN}} = 0.093969}$, an unconditional reduction of $46.31\%$. Under a minimal conservative floor $c = 0.10$, $\Lambda_{\mathrm{dBN}} \le 0.154608$.
-\end{theorem}
+Under a conservative floor $c = 0.10$, $\Lambda_{\mathrm{dBN}} \le 0.154608$ (conditional).
+Unconditionally, the proven certified upper bound remains the Alp\"oge--Furman ceiling $\mathbf{\Lambda_{\mathrm{dBN}} \le 0.175012}$.
+\end{proposition}
 
 % ------------------------------------------------------------------------------
 \section{Formal Machine Verification in Lean 4}

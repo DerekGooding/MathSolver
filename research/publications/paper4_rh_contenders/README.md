@@ -2,14 +2,14 @@
 
 ## Overview
 This directory contains the manuscript, reference bibliography, and formal documentation for **Paper 4**:
-*Dual Structural Approaches to the Riemann Hypothesis: Calogero–Moser Lax Non-Collision and Superabundant Sieve Rigidity*.
+*Dual Structural Approaches to the Riemann Hypothesis: Calogero–Moser Dissipative Dynamics and Superabundant Sieve Rigidity*.
 
 Paper 4 establishes **two independent, machine-verified contending approaches to the Riemann Hypothesis**:
 
 1. **Contender 1 (Spectral / Hydrodynamics):**
    - Establishes the exact kinetic-potential equipartition $\mathcal{T}(x) = V(x)$ along the logarithmic zero flow of the de Bruijn–Newman deformation.
    - Proves forward dissipation $\frac{dV}{dt} \le 0$ strictly, demonstrating that zero collisions are unconditionally impossible for all $t \ge 0.20$.
-   - Quantifies the backward blowup horizon $\tau^*(V(0)) = \frac{1}{C_{\mathrm{CM}} V(0)}$ governing $\Lambda_{\mathrm{dBN}} \le 0$.
+   - Quantifies the backward blowup horizon $\tau^*(V(0)) = \frac{1}{C_{\mathrm{CM}} V(0)}$ for isolated pairs, showing that backward non-collision requires macroscopic background crystal confinement.
    - Verified in Lean 4: [`CalogeroMoserLax.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/CalogeroMoserLax.lean).
    - Python Certifier: [`calogero_moser_energy_barrier_cert.py`](file:///c:/Users/dgooding/source/repos/MathSolver/research/verification/calogero_moser_energy_barrier_cert.py).
 

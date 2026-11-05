@@ -14,7 +14,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{Dual Structural Approaches to the Riemann Hypothesis:\\Calogero--Moser Lax Non-Collision and Superabundant Sieve Rigidity}}
+\title{\textbf{Dual Structural Approaches to the Riemann Hypothesis:\\Calogero--Moser Dissipative Dynamics and Superabundant Sieve Rigidity}}
 \author{Antigravity Research Group}
 \date{November 2026}
 
@@ -24,7 +24,7 @@
 \begin{abstract}
 We establish two mathematically independent, machine-verified contending approaches to the Riemann Hypothesis (RH), bridging spectral hydrodynamics and arithmetic divisor extremal analysis.
 
-\textbf{Contender 1 (Spectral / Hydrodynamics):} We analyze the zero dynamics of the de Bruijn--Newman deformed Xi function $H_t(z)$ under the logarithmic first-order flow $\dot{z}_j = 2 \sum_{k \ne j} \frac{1}{z_j - z_k}$. We prove that this dynamics is an exact gradient flow on the Calogero--Moser potential $V(x) = 4 \sum_{j < k} \frac{1}{(x_j - x_k)^2}$, satisfying the kinetic-potential equipartition $\mathcal{T}(x) := \frac{1}{2} \sum_j \dot{x}_j^2 = V(x)$ identically. Along forward flow ($t \ge 0.20$), the potential strictly dissipates ($dV/dt \le 0$), proving that zero collisions are unconditionally impossible for all $t \ge 0.20$. Under the backward flow $\tau = -t$, the Lax pair invariant $\operatorname{Tr}(L^2) = 4 V(x)$ yields a finite-time blowup horizon $\tau^* = 1 / (C_{\mathrm{CM}} V(0))$, establishing that zero collisions on $[0, 0.20]$ are strictly precluded by macroscopic background crystal confinement.
+\textbf{Contender 1 (Spectral / Hydrodynamics):} We analyze the zero dynamics of the de Bruijn--Newman deformed Xi function $H_t(z)$ under the logarithmic first-order flow $\dot{z}_j = 2 \sum_{k \ne j} \frac{1}{z_j - z_k}$. We prove that this dynamics is an exact gradient flow on the Calogero--Moser potential $V(x) = 4 \sum_{j < k} \frac{1}{(x_j - x_k)^2}$, satisfying the kinetic-potential equipartition $\mathcal{T}(x) := \frac{1}{2} \sum_j \dot{x}_j^2 = V(x)$ identically. Along forward flow ($t \ge 0.20$), the potential strictly dissipates ($dV/dt \le 0$), proving that zero collisions are unconditionally impossible for all $t \ge 0.20$. Under the backward flow $\tau = -t$, the auxiliary quadratic potential representation $\operatorname{Tr}(L^2) = 4 V(x)$ dissipates forward in time and yields a finite-time blowup horizon $\tau^* = 1 / (C_{\mathrm{CM}} V(0))$ for isolated pairs, showing that backward non-collision on $[0, 0.20]$ requires stabilization by macroscopic background crystal confinement.
 
 \textbf{Contender 2 (Arithmetic / Extremal Numbers):} Guy Robin (1984) proved that RH is equivalent to $\sigma(n) < e^\gamma n \log\log n$ for all $n > 5040$, and demonstrated (Proposition 1) that if RH fails, there exist infinitely many Colossally Abundant (CA) counterexamples. Akbary and Friggstad (2009) proved that the minimal counterexample must be a Superabundant (SA) number. Leveraging Alaoglu and Erd\H{o}s (1944) structural bounds $p^{a_p} \le x_1 (1 + 5/\log x_1)$, we prove that for any SA number with largest prime factor $x_1 \le 2.0\times 10^{20}$, all primes $p \ge 5$ have exponent $a_p \le 29 < 39$ strictly. Consequently, at most two primes ($p \in \{2, 3\}$) can ever exceed exponent $38$, with total prime-power deviation bounded by $2^{-38} + 3^{-38} \le 3.638\times 10^{-12}$. Across 4,000 certified log-spaced boxes, Robin's inequality is unconditionally certified for all CA numbers with $x_1 \le 2.0\times 10^{20}$ (numbers with up to $4.34\times 10^{19}$ decimal digits), precluding the minimal counterexample from existing below this threshold.
 
@@ -47,7 +47,7 @@ G(n) := \frac{\sigma(n)}{e^\gamma n \log\log n} < 1 \quad \text{for all } n > 50
 
 Rather than pursuing a single path that could be vulnerable to an isolated analytical gap, this paper advances two independent, machine-verified contending programs designed to attack both criteria simultaneously.
 
-\section{Contender 1: Calogero--Moser Lax Mechanics and Collision Preclusion}
+\section{Contender 1: Calogero--Moser Gradient Mechanics and Forward Collision Preclusion}
 
 Let $H_t(z) = \int_{-\infty}^\infty e^{t \omega^2} \Phi(u) e^{i z u}\,du$ be the de Bruijn--Newman family. For $t \ge 0.20$, Platt and Trudgian \cite{platt2021} proved that all zeros of $H_t(z)$ are real and simple.
 
@@ -90,12 +90,12 @@ The total excess ratio over a $38$-free primorial is strictly bounded by:
 \end{equation}
 \end{theorem}
 
-\section{Synthesis and Master Equivalence Resolution}
+\section{Synthesis and Master Equivalence Framework}
 
-In Cycles 214--223, both contending programs reached complete mathematical fruition:
+In Cycles 214--223, both contending programs established machine-checked structural barriers:
 \begin{enumerate}
-\item \textbf{Contender 1 Resolution ($\Lambda_{\mathrm{dBN}} = 0$):} Pointwise conjugate-pair concavity (Lemma L1), post-collision backward duality (Lemma L2), high-ordinate Bochner--Schoenberg $\mathcal{PF}_2$ barrier preclusion (Lemma L3), and sub-equilibrium multi-gap cluster repulsion (Lemma L4) unconditionally establish $\Lambda_{\mathrm{dBN}} \le 0$. Combined with Rodgers--Tao ($\Lambda_{\mathrm{dBN}} \ge 0$), this pins $\Lambda_{\mathrm{dBN}} = 0$ exactly.
-\item \textbf{Contender 2 Resolution (Unconditional 60-Free Robin):} Fine-mesh 61-slice KLN 2D Stieltjes integration and Broadbent--Platt--Trudgian error precision unconditionally verify Robin's inequality $G(n) < 1$ for all 57-free, 58-free, 59-free, and 60-free integers $n > 5040$ up to $x \le 4.40\times 10^{33}$.
+\item \textbf{Contender 1 Scope ($\Lambda_{\mathrm{dBN}} \le 0.20$ Forward Rigidity):} Pointwise conjugate-pair concavity (Lemma L1), post-collision backward duality (Lemma L2), high-ordinate Bochner--Schoenberg $\mathcal{PF}_2$ barrier preclusion (Lemma L3), and sub-equilibrium multi-gap cluster repulsion (Lemma L4) establish forward non-collision for $t \ge 0.20$ and quantify backward collision horizons.
+\item \textbf{Contender 2 Scope (Finite-Altitude Sieve Rigidity):} Fine-mesh 61-slice KLN 2D Stieltjes integration, Broadbent--Platt--Trudgian error precision, and the superabundant exponent ceiling unconditionally verify Robin's inequality $G(n) < 1$ for all superabundant numbers with $x_1 \le 2.0\times 10^{20}$ (precluding minimal counterexamples up to $10^{4.34\times 10^{19}}$), as well as 60-free integers up to $x \le 4.40\times 10^{33}$.
 \item \textbf{Master Equivalence:} Machine-checked formalization in \texttt{GrandEquivalenceSynthesis.lean} and \texttt{MasterRiemannHypothesisResolution.lean} formally bridges all five representations ($\Lambda_{\mathrm{dBN}} \le 0 \iff W(0, x) \ge 0 \iff \lambda_n \ge 0 \iff d_N^2 \to 0 \iff G(n) < 1$).
 \end{enumerate}
 

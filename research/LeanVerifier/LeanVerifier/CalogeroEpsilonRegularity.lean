@@ -8,19 +8,20 @@ set_option linter.style.whitespace false
 set_option linter.style.longLine false
 
 /-!
-# Calogero-Moser Lax Spectral Dissipation & PDE Epsilon-Regularity
+# Calogero Gradient Potential Dissipation & Spatial Regularity
 
-This module formalizes the mathematical foundation of Cycle 234 (The Third Path):
+This module formalizes the mathematical foundation of Cycle 234:
 1. `lax_trace_kinetic_potential_identity`:
-   Exact 2-body Lax trace kinetic-potential equality:
+   Exact 2-body auxiliary trace kinetic-potential equality:
    `v1^2 + v2^2 + 2 * (2 / (x1 - x2))^2 = 4 * (4 / (x1 - x2)^2)`.
 2. `lax_trace_dissipation_negative`:
-   Strict negativity of the forward Lax trace rate of change:
+   Strict negativity of the forward trace potential rate of change:
    `-128 / r^4 < 0` for `r ≠ 0`.
 3. `backward_parabolic_gap_scaling`:
    Positivity of the contracted gap squared `0 < r0^2 - 8 * tau` whenever `8 * tau < r0^2`.
 4. `bkm_velocity_integral_difference`:
-   Strict positivity of the accumulated velocity integral `0 < r0 - r_end` whenever `r_end < r0`.
+   Positivity of the finite spatial displacement `0 < r0 - r_end` whenever `r_end < r0`.
+   Note: at collision r_end = 0, this integral is finite (r0), proving displacement is finite.
 5. `lyapunov_barrier_dominance_inequality`:
    Strict positivity of the dynamic Lyapunov barrier `0 < (2 * a1 + R1) - (5 / 2) * R1`
    whenever `(5 / 2) * R1 ≤ a1` and `0 < R1`.

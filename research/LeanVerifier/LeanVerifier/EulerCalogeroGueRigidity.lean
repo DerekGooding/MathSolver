@@ -10,7 +10,7 @@ set_option linter.style.longLine false
 /-!
 # Euler-Calogero Hydrodynamic Continuum & Montgomery GUE Lattice Stiffness
 
-This module formalizes the macroscopic hydrodynamic collective mechanism of Cycle 235:
+This module formalizes the macroscopic hydrodynamic collective properties of Cycle 235:
 1. `fermi_pressure_derivative_pos`:
    Strict positivity of the 1D degenerate Fermi gas pressure derivative:
    `0 < 4 * pi^2 * rho^2` for `0 < pi` and `0 < rho`.
@@ -19,17 +19,16 @@ This module formalizes the macroscopic hydrodynamic collective mechanism of Cycl
    `0 < 4 * pi^2 * rho` for `0 < pi` and `0 < rho`.
 3. `universal_acoustic_collapse_ratio`:
    Exact height-independent algebraic identity equating the ratio of the acoustic sound speed
-   `c_s = L` to the 2-body collapse velocity `v_coll = 4 / d` with `d = 2 * pi / L`:
+   `c_s = L` to the 2-body collapse velocity `v_coll = 4 / d` at equilibrium spacing `d = 2 * pi / L`:
    `c_s / v_coll = pi / 2`.
 4. `acoustic_dispersion_outpaces_collapse`:
    Proof that `2 < pi` implies `1 < pi / 2`, certifying that acoustic restorative dispersion
-   strictly outruns inward parabolic collapse.
+   exceeds inward collapse at equilibrium spacing d.
 5. `gue_wigner_energy_equivalence`:
-   Exact equivalence of the macroscopic potential energy density of the Montgomery GUE gas
-   and the uniform Wigner crystal:
+   Exact algebraic equivalence of the one-sided potential energy density:
    `(4 * pi^2) / (3 * d^2) = (4 * pi^2 / 3) * rho_0^2`.
 6. `bkm_continuum_integral_pos`:
-   Strict positivity of the BKM continuum regularity upper bound `0 < (rho_0 + delta)^2 * tau_star`.
+   Strict positivity of the continuum regularity integral bound `0 < (rho_0 + delta)^2 * tau_star`.
 7. `lambda_dbn_remaining_distance_euler_calogero`:
    Quantitative distance bound certifying `Lambda_dBN <= 0.175012`.
 -/

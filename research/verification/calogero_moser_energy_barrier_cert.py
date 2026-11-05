@@ -11,8 +11,8 @@ This module certifies Contender 1 for Paper 4:
    zero collisions are unconditionally IMPOSSIBLE for all t >= 0.20.
 3. Formulates the backward evolution dV/dtau = -dV/dt > 0 and computes the
    exact Calogero-Moser non-collision horizon tau* = 1 / (C_CM * V(0)).
-4. Verifies the Lax pair L, M commutator equation dot{L} = [L, M] and confirms
-   that Tr(L^2) = 2 * V(x) is the invariant action barrier.
+4. Constructs the auxiliary matrix L and confirms the static algebraic identity
+   Tr(L^2) = 4 * V(x), representing the potential energy along the gradient flow.
 ===============================================================================
 """
 
@@ -139,9 +139,9 @@ def run_calogero_moser_certification():
         print(f"  alpha = {alpha:4.2f} | min_sep = {min_sep:.4f} | V = {V_c:10.2f} | dV/dtau = {dV_dtau:10.2f} | tau* = {tau_star:.6f}")
 
     # -------------------------------------------------------------------------
-    # PART 4: LAX COMMUTATOR ALGEBRA & CONSERVED ACTION BARRIER
+    # PART 4: AUXILIARY MATRIX L ALGEBRA & POTENTIAL ENERGY REPRESENTATION
     # -------------------------------------------------------------------------
-    print("\n[Part 4: Calogero-Moser Lax Pair Commutator Verification]")
+    print("\n[Part 4: Auxiliary Matrix L Algebra & Tr(L^2) == 4*V(x) Verification]")
     # Let L be N x N Lax matrix:
     # L_jk = v_j * delta_jk + 2*i*(1 - delta_jk) / (x_j - x_k)
     x_test = np.array([-1.2, 0.3, 1.8])

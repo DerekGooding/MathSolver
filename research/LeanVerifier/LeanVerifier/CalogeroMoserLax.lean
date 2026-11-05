@@ -14,10 +14,10 @@ variable {F : Type*} [Field F]
 /-!
 # CalogeroMoserLax: Contender 1 Formal Verification (Paper 4)
 This module provides machine-checked algebraic proofs for the Calogero-Moser
-repulsion and Hamiltonian dissipation governing zeros under the de Bruijn-Newman flow:
+repulsion and potential gradient flow dissipation governing zeros under the de Bruijn-Newman flow:
 1. `two_particle_velocity_repulsion`: Relative velocity is 4 / (x2 - x1).
 2. `two_particle_kinetic_potential_equality`: (1/2)(v1^2 + v2^2) = 4 / (x1 - x2)^2 == V(x1, x2).
-3. `two_particle_forward_dissipation`: dV/dt = -16 / (x1 - x2)^4.
+3. `two_particle_forward_dissipation`: dV/dt = -32 / (x1 - x2)^4.
 4. `two_particle_forward_dissipation_negative`: dV/dt < 0 on ℝ for all distinct particles.
 5. `calogero_moser_action_barrier`: 4 = V * r^2.
 -/

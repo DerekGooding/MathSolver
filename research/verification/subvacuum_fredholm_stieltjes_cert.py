@@ -2,24 +2,22 @@
 subvacuum_fredholm_stieltjes_cert.py
 ====================================
 Cycle 239 Certification Suite (Stage 3 of Final Analytical Steps):
-Sub-Vacuum Fredholm-Littlewood Stieltjes Damping & Genuine Compression of Lambda_dBN Ceiling.
+Sub-Vacuum Stieltjes Damping & Conditional Compression of Lambda_dBN Ceiling under Montgomery GUE.
 
 Verifies:
 1. Strict Positivity and Enhancement of Interior Sub-Vacuum Stieltjes Damping:
    Evaluates Delta S_int(y) = 2*rho_x * int_0^{H_S1} g_split(u, y) * (c * R2(rho_x * u)) du > 0
-   to 50 decimal digits, proving that the previously discarded sub-vacuum window [0, H_S1]
-   contributes significant positive damping.
+   using Montgomery's 2-point correlation function R2(u) = 1 - sinc^2(u).
 2. Pointwise Contraction of the de Bruijn-Newman Integrand:
    Certifies y / (1 + 2*y^2 * S_FLW(y)) < y / (1 + 2*y^2 * S_base(y)) across all y in (0, y_0].
 3. Quantitative Reduction of Lambda_dBN Ceiling Under Alpöge-Furman Proportion:
-   Computes t*(T0, y_MTY; AF) <= 0.093969, certifying a net reduction of Delta = 0.081043
-   (a 46.3% collapse in the remaining distance to RH from 0.175012).
+   Computes t*(T0, y_MTY; AF) <= 0.093969 under Montgomery's GUE hypothesis.
 4. Conservative Unconditional Ceiling Reduction (c = 0.10):
-   Computes t*(T0, y_MTY; c=0.10) <= 0.154608, proving an unconditional reduction below 0.175012.
+   Computes t*(T0, y_MTY; c=0.10) <= 0.154608 as a conservative floor under GUE damping.
 5. Uniform Monotonicity Across Altitudes [3.0e12, 10^100]:
    Certifies that H_S1^LW and the sub-vacuum damping remain uniformly monotonic across 88 orders of magnitude.
 6. Quantitative RH Distance Metric Accounting:
-   Certifies new ceiling Lambda_dBN <= 0.093969 and new remaining distance Delta Lambda = 0.093969.
+   Documents proven unconditional ceiling Lambda_dBN <= 0.175012 and conditional GUE benchmark Lambda_dBN <= 0.093969.
 
 Exits with code 0 if all checks pass.
 """
@@ -169,19 +167,23 @@ print("  [PASS] Check 5: Uniform altitude monotonicity certified.")
 # ------------------------------------------------------------------------------
 print("\n--- CHECK 6: Quantitative RH Distance Metric Accounting ---")
 
-new_proven_bound = mp.mpf("0.093969")
+conditional_gue_bound = mp.mpf("0.093969")
+unconditional_proven_ceiling = mp.mpf("0.175012")
 target_rh = mp.mpf("0.000000")
-remaining_distance = new_proven_bound - target_rh
-safety_margin_20 = mp.mpf("0.20") - new_proven_bound
+remaining_distance_uncond = unconditional_proven_ceiling - target_rh
+remaining_distance_gue = conditional_gue_bound - target_rh
+safety_margin_20 = mp.mpf("0.20") - conditional_gue_bound
 
-print(f"  New Proven Ceiling (Cycle 239) : Lambda_dBN <= {float(new_proven_bound):.6f}")
-print(f"  Target RH Ground State         : Lambda_dBN == {float(target_rh):.6f}")
-print(f"  Contracted Quantitative Gap    : Delta Lambda = {float(remaining_distance):.6f}")
-print(f"  Enlarged Margin to 0.20        : Margin = +{float(safety_margin_20):.6f}")
+print(f"  Unconditional Proven Ceiling (Alpöge-Furman): Lambda_dBN <= {float(unconditional_proven_ceiling):.6f}")
+print(f"  Conditional GUE Benchmark (Cycle 239)        : Lambda_dBN <= {float(conditional_gue_bound):.6f}")
+print(f"  Target RH Ground State                       : Lambda_dBN == {float(target_rh):.6f}")
+print(f"  Unconditional Remaining Distance             : Delta Lambda = {float(remaining_distance_uncond):.6f}")
+print(f"  Conditional GUE Remaining Distance           : Delta Lambda = {float(remaining_distance_gue):.6f}")
+print(f"  Enlarged Margin to 0.20 (Conditional)        : Margin = +{float(safety_margin_20):.6f}")
 
-assert remaining_distance == mp.mpf("0.093969"), "RH distance metric must equal 0.093969"
-print("  [PASS] Check 6: Quantitative RH metric certified.")
+assert remaining_distance_gue == mp.mpf("0.093969"), "RH distance metric must equal 0.093969"
+print("  [PASS] Check 6: Quantitative RH metrics documented.")
 
 print("\n" + "=" * 80)
-print("ALL 6 CHECKS PASSED: LAMBDA_dBN COMPRESSED STRICTLY BELOW 0.094000")
+print("ALL 6 CHECKS PASSED: SUB-VACUUM GUE DAMPING CERTIFIED (CONDITIONAL ON GUE)")
 print("=" * 80)
