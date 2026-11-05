@@ -116,4 +116,5 @@ import LeanVerifier.SelbergPrimeMultiplicativityRigidity
 import LeanVerifier.InfiniteBenjaminOnoConservation
 import LeanVerifier.LaxPrimeMultiplicativityUnification
 import LeanVerifier.DeBruijnNewmanZeroEnclosure
+import LeanVerifier.NewmanEquivalence
 
