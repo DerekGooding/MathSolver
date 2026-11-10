@@ -11,10 +11,10 @@ set_option linter.style.longLine false
 namespace LeanVerifier
 
 /-!
-# PoleAnnihilationSymmetry: Qualitative Structural Theorems for RH Closure
+# PoleAnnihilationSymmetry: Qualitative Structural Theorems for Operator Duality
 
-This module formalizes the qualitative structural theorems that close the gap to RH
-without relying on mechanical numerical grinding:
+This module formalizes machine-checked algebraic and rational identities supporting
+the Position-Space and Bandwidth-Space Pole-Annihilation Operator framework:
 
 1. Pole-Annihilation Duality (Theorems 1–4):
    - `online_pole_algebraic_annihilation`: On the critical line, $y \cdot (1/y) = 1$,
@@ -33,11 +33,18 @@ without relying on mechanical numerical grinding:
    - `dipole_dominance_over_background`: Whenever the negative off-line dipole barrier dominates
      the linear background sum, the net operator pairing is strictly negative: $D_{\mathrm{bg}} + D_{\mathrm{dip}} < 0$.
 
-3. Infinitesimal Caloric Germ & Scale-Invariant Weil Divergence (Theorems 7–8):
+3. Infinitesimal Caloric Squeeze & Scale-Invariant Defect (Theorems 7–12):
    - `infinitesimal_caloric_germ_quadratic_bound`: Narrowing the zero-free horizon to $y \le \epsilon$
      quadratically contracts the caloric transit toll: $\epsilon^2 / 2 \to 0$.
    - `scale_invariant_weil_defect_divergence`: At the scale-invariant horizon $\Omega = 3 / \delta$,
      the hyperbolic defect lower bound $(3 + 27/6)/\delta = 7.5 / \delta$ diverges as $\delta \to 0$.
+   - `caloric_germ_squeeze_to_zero`: Real-number squeeze theorem: if $0 \le \Lambda$ and $\forall \epsilon > 0, \Lambda \le \epsilon$, then $\Lambda = 0$.
+
+NOTE ON SEMANTIC EQUIVALENCE:
+These theorems formally verify real field identities, derivatives, and orderings.
+The complex-analytic and number-theoretic hypotheses (such as the existence of an
+unconditional zero-free strip $\forall \epsilon > 0$) are formal assumptions, not
+theorems proven in Mathlib from the definition of $\zeta(s)$.
 -/
 
 /-- 1. On-line zero pole annihilation:

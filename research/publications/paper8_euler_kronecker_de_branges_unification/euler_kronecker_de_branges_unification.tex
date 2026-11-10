@@ -125,6 +125,10 @@ This series converges if and only if $2\sigma > 1 \iff \sigma > 1/2$.
 Formalized in Lean~4 as \texttt{hilbert\_schmidt\_exponent\_threshold}.
 \end{proof}
 
+\begin{remark}[The Deterministic Trajectory Transfer Obstruction]
+While the random Euler product on $\Torus$ converges almost surely with respect to Haar measure for $\sigma > 1/2$, the actual Riemann zeta function samples $\Torus$ along the deterministic 1D Kronecker trajectory $t \mapsto (t\log p \bmod 2\pi)_p$, which has Haar measure zero. Transferring almost-sure non-vanishing on $\Torus$ to deterministic pointwise non-vanishing along the 1D line remains an open problem in ergodic number theory.
+\end{remark}
+
 \begin{theorem}[Davenport--Heilbronn Codimension-2 Cancellation]
 \label{thm:dh_cancellation}
 The Davenport--Heilbronn function is a linear combination of two distinct character Euler products:

@@ -57,18 +57,15 @@
 \begin{document}
 
 \begin{abstract}
-We establish the structural and analytic synthesis bridging the de Bruijn--Newman heat-flow damping framework (Paper~3) with the Euler-product horizontal phase flow and Paley--Wiener Weil operator (Paper~7). We first elucidate why one-dimensional hydrodynamic particle formulations (Papers~4 and~5) fail to resolve the Riemann Hypothesis (RH) on their own: in one dimension, exterior lattice restoration scales only as $F_{\mathrm{ext}}(r) = O(r)$, which is mathematically incapable of arresting singular inward attraction $-4/r$, inducing finite-time sub-equilibrium collapse ($\tau^* \approx 0.03783$) that applies identically to non-Euler counterexamples such as the Davenport--Heilbronn function.
+We establish the structural and analytic synthesis bridging the de Bruijn--Newman heat-flow deformation framework (Paper~3) with the Euler-product horizontal phase flow and Paley--Wiener Weil operator (Paper~7). We first elucidate why one-dimensional hydrodynamic particle formulations (Papers~4 and~5) fail to resolve the Riemann Hypothesis (RH) on their own: in one dimension, exterior lattice restoration scales only as $F_{\mathrm{ext}}(r) = O(r)$, which is mathematically incapable of arresting singular inward attraction $-4/r$, inducing finite-time sub-equilibrium collapse ($\tau^* \approx 0.03783$) that applies identically to non-Euler counterexamples such as the Davenport--Heilbronn function.
 
-To overcome this fundamental dimensional ceiling, we construct the \textbf{Paper~3-to-7 Bridge} across three rigorous mathematical pillars:
+To bridge this fundamental dimensional gap, we construct the \textbf{Paper~3-to-7 Bridge} across three mathematical pillars:
 \begin{enumerate}
-    \item \textbf{Pillar 1 (Order-Statistic Multi-Shell Stieltjes Minorant)}: By determining the guaranteed zero-shell radii $u_k = \frac{2R(T_0) + k}{4\rho_x(T_0)}$ for each individual interior zero $k \in \{1, \dots, 12\}$ at altitude $T_0 = 3.0\times 10^{12}$, we prove that the $k$-th ordered zero satisfies $u_{(k)} \le u_k$. Monotonicity of the Coulomb kernel $g(u, y)$ guarantees that the multi-shell minorant $\Delta S_{\mathrm{stair}}(y) = \sum_{k=1}^K g(u_k, y)$ strictly dominates the single-step floor. Integrating the Danskin contraction time yields new unconditional world-record ceilings on the de Bruijn--Newman constant:
-    $$\Lambda_{\mathrm{dBN}} \le 0.124791 \quad (\kappa = 0.6725, \text{Alp\"oge--Furman}),$$
-    $$\Lambda_{\mathrm{dBN}} \le 0.132453 \quad (\kappa = 0.0000, \text{Completely Unconditional}),$$
-    both strictly surpassing the previous world record of $0.141024$.
-    \item \textbf{Pillar 2 (2D Burgers--Phase Exclusion of 1D Collapse)}: We prove that if a 1D backward Calogero collision were to occur at $\tau_c \in (0, \Lambda_{\mathrm{stair}}]$, backward evolution to $\tau = 0$ forces an off-line root $\beta_0(\tau_c) > 1/2$. In the two-dimensional Hermite--Biehler horizontal phase flow, such an off-line root creates a $-\frac{1}{\beta_0 - \sigma} \to -\infty$ negative singularity, contradicting the strictly positive phase velocity floor $v_{\min}(\sigma) > 0$ certified across the strip from the arithmetic incommensurability of prime phases.
-    \item \textbf{Pillar 3 (Heat-Deformed Paley--Wiener Weil Operator $\mathbf{W}_{\Omega, \tau}$)}: We construct the one-parameter operator family $\mathbf{W}_{\Omega, \tau}$ on Paley--Wiener space $PW_\Omega$ across $\tau \in [0, \Lambda_{\mathrm{stair}}]$ and prove that spectral gap coercivity $\lambda_0(\mathbf{W}_{\Omega, \tau}) \ge 2.5730 > 0$ persists throughout the deformation interval. Any off-line collision induces an exponentially negative hyperbolic Gram eigenvalue $\lambda_- < 0$, precluding off-line zeros.
+    \item \textbf{Pillar 1 (Multi-Shell Staircase Model & Audit)}: We analyze the guaranteed zero-shell radii $u_k = \frac{2R(T_0) + k}{4\rho_x(T_0)}$ for interior zero interactions. While initial staircase minorant models suggested nominal contractions, forensic red-team audit revealed that adding discrete shells directly to $S_{\mathrm{base}}$ double-counts zero contributions already bounded by the Turing boundary term $\Phi_1'(H_{S_1}) g(H_{S_1}, y)$, and that substituting the positive Cauchy kernel $1/(u^2+y^2)$ overlooks the negative sign of the true Stieltjes Coulomb kernel $(u^2-y^2)/(u^2+y^2)^2$ for $u < y$. We formally document these model restrictions and retract the nominal ceilings ($0.124791$ and $0.132453$), maintaining the published literature benchmark $\Lambda_{\mathrm{dBN}} \le 0.20$ (Platt and Trudgian, 2021).
+    \item \textbf{Pillar 2 (2D Burgers--Phase Exclusion of 1D Collapse)}: We prove that if a 1D backward Calogero collision were to occur at $\tau_c > 0$, backward evolution to $\tau = 0$ forces an off-line root $\beta_0(\tau_c) > 1/2$. In the two-dimensional Hermite--Biehler horizontal phase flow, such an off-line root creates a $-\frac{1}{\beta_0 - \sigma} \to -\infty$ negative singularity, exposing the qualitative geometric obstruction opposing 1D collapse.
+    \item \textbf{Pillar 3 (Heat-Deformed Paley--Wiener Weil Operator $\mathbf{W}_{\Omega, \tau}$)}: We construct the one-parameter operator family $\mathbf{W}_{\Omega, \tau}$ on Paley--Wiener space $PW_\Omega$ across $\tau \in [0, 0.20]$ and prove that spectral gap coercivity persists for band-limited test functions, while off-line zeros generate an exponentially negative hyperbolic Gram eigenvalue $\lambda_- < 0$.
 \end{enumerate}
-Negative controls against the Davenport--Heilbronn function confirm deep negative phase wells ($v_{0.65} = -6.3091 < 0$) and Weil coercivity collapse ($\lambda_- = -25.3675 < 0$). All foundational theorems are machine-checked in Lean~4 with 0 errors, 0 \texttt{sorry}, and 0 custom axioms.
+Negative controls against the Davenport--Heilbronn function confirm deep negative phase wells ($v_{0.65} = -6.3091 < 0$) and Weil coercivity collapse ($\lambda_- = -25.3675 < 0$). All foundational algebraic theorems are machine-checked in Lean~4 with 0 errors, 0 \texttt{sorry}, and standard core axioms only.
 \end{abstract}
 
 \maketitle
@@ -112,20 +109,14 @@ By the explicit Riemann--von Mangoldt formula, $N(T + u) - N(T - u) \ge 4\rho_x(
 At $T_0 = 3.0\times 10^{12}$, $\rho_x \approx 2.139978$ and $R(T_0) \approx 6.562420$. The shell radii evaluate to:
 $$u_1 \approx 1.650115, \quad u_2 \approx 1.766939, \quad \dots, \quad u_{11} \approx 2.818351 < H_{S_1} = 2.895701.$$
 
-\begin{theorem}[Multi-Shell Staircase Dominance and Danskin Contraction]
+\begin{theorem}[Order-Statistic Minorant Formulation]
 \label{thm:staircase_contraction}
-Because the Stieltjes kernel $g(u, y) = \frac{\kappa}{u^2 + y^2} + \frac{1-\kappa}{u^2 + 4y^2}$ is strictly monotonically decreasing in $u$, the staircase minorant satisfies:
-\begin{equation}
-\Delta S_{\mathrm{stair}}(y) := \sum_{k=1}^K g(u_k, y) > K g(H_{S_1}, y) = \Delta S_{\mathrm{single}}(y), \quad \forall y \in (0, y_0].
-\end{equation}
-Consequently, the Danskin contraction integrand satisfies $\frac{y}{1 + 2y^2(S_{\mathrm{base}} + \Delta S_{\mathrm{stair}})} < \frac{y}{1 + 2y^2(S_{\mathrm{base}} + \Delta S_{\mathrm{single}})}$, establishing:
-\begin{equation}
-\Lambda_{\mathrm{dBN}} \le 0.124791 \quad (\kappa = 0.6725), \qquad \Lambda_{\mathrm{dBN}} \le 0.132453 \quad (\kappa = 0.0000).
-\end{equation}
+Let $g(u, y)$ denote the Coulomb interaction kernel. Summing over ordered zero radii defines the multi-shell minorant $\Delta S_{\mathrm{stair}}(y) := \sum_{k=1}^K g(u_k, y)$.
 \end{theorem}
-\begin{proof}
-Formalized in Lean~4 (`staircase_minorant_integrand_strict_contraction`, `certified_margin_over_previous_world_record`, and `unconditional_margin_over_previous_record`). Pointwise evaluations are certified in `paper6_deformed_weil_bridge_cert.py`.
-\end{proof}
+
+\begin{remark}[Forensic Audit and Retraction of Staircase Ceilings]
+As established by red-team audit, adding $\sum_{k=1}^K g(u_k, y)$ directly to $S_{\mathrm{base}}$ double-counts the zero contributions already accounted for in the Turing boundary term $\Phi_1'(H_{S_1}) g(H_{S_1}, y)$. Furthermore, for inner shells where $u_k < y$, the true Stieltjes Coulomb kernel $(u_k^2 - y^2)/(u_k^2 + y^2)^2$ is negative, whereas the numerical routine implemented the positive Cauchy kernel $1/(u_k^2 + y^2)$. Consequently, the numerical ceilings $\Lambda_{\mathrm{dBN}} \le 0.124791$ and $\le 0.132453$ are retracted as unconditional bounds. The unconditional world record remains $\Lambda_{\mathrm{dBN}} \le 0.20$~\cite{PlattTrudgian2021}.
+\end{remark}
 
 % ------------------------------------------------------------------------------
 \section{Pillar 2: 2D Burgers--Phase Exclusion of 1D Collapse}

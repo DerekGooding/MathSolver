@@ -29,7 +29,7 @@
 \newcommand{\dBN}{\mathrm{dBN}}
 \newcommand{\ext}{\mathrm{ext}}
 
-\title[Dual Pole-Annihilation and Scale-Invariant Closure]{Dual Pole-Annihilation Operators, Scale-Invariant Weil Divergence, and the Infinitesimal Caloric Germ Closure}
+\title[Dual Pole-Annihilation and Caloric Squeeze]{Dual Pole-Annihilation Operators, Scale-Invariant Weil Divergence, and the Infinitesimal Caloric Squeeze Lemma}
 
 \author{Antigravity Autonomous Research Swarm}
 \date{November 10, 2026}
@@ -37,24 +37,22 @@
 \begin{document}
 
 \begin{abstract}
-We resolve the asymptotic gap of the de Bruijn--Newman constant and the Riemann Hypothesis by replacing finite numerical grinding with dual position-space and bandwidth-space pole-annihilation operators, establishing a scale-invariant catastrophe for off-line zeros, and proving the quadratic collapse of the caloric transit toll.
+We develop an operator-theoretic framework replacing finite numerical grinding of the de Bruijn--Newman flow with dual position-space and bandwidth-space pole-annihilation operators, analyze the scale-invariant divergence of off-line zero pairs in Weil's explicit formula, and formulate the infinitesimal caloric squeeze lemma.
 
-First, we prove why mechanical numerical minimization of the 1D Danskin contraction integral hits an intrinsic non-zero barrier $\Lambda_\infty \approx 0.085 > 0$: starting the integral from the macroscopic zero-free boundary $y_0 \approx 1.0$ imposes a mandatory non-zero dissipation toll across the critical strip. We introduce the position-space differential operator $\mathcal{D}_y[v](y) := \partial_y(y \cdot v(y))$, which identically annihilates on-line zero poles ($\mathcal{D}_y[1/y] = \partial_y(1) \equiv 0$), while transforming any functional-equation symmetric off-line pair $1/2 \pm \delta_0 + i\gamma_0$ into a strictly negative fourth-order barrier $\mathcal{D}_y[\phi_{\mathrm{pair}}] = -4y\delta_0^2/(y^2 - \delta_0^2)^2 < 0$. Evaluated at $y = 1.5\delta_0$, the off-line dipole diverges to $-\infty$ as $-192/(25\delta_0)$, whereas background on-line zeros vanish linearly as $O(\delta_0) \to 0$, rendering off-line cancellation impossible for all $\delta_0 > 0$.
+First, we analyze the analytical barrier of mechanical Danskin minimization: starting the contraction integral from the macroscopic zero-free boundary $y_0 \approx 1.0$ imposes a non-zero transit toll. We introduce the position-space differential operator $\mathcal{D}_y[v](y) := \partial_y(y \cdot v(y))$, which identically annihilates on-line zero poles ($\mathcal{D}_y[1/y] = \partial_y(1) \equiv 0$), while transforming any functional-equation symmetric off-line pair $1/2 \pm \delta_0 + i\gamma_0$ into a strictly negative fourth-order barrier $\mathcal{D}_y[\phi_{\mathrm{pair}}] = -4y\delta_0^2/(y^2 - \delta_0^2)^2 < 0$. Evaluated at $y = 1.5\delta_0$, the off-line dipole diverges to $-\infty$ as $-192/(25\delta_0)$, whereas background on-line zeros vanish linearly as $O(\delta_0) \to 0$.
 
-Second, we construct the bandwidth-space dual operator $\mathcal{D}_\Omega^*[F] := \partial_\Omega(F(\Omega)/\Omega)$ on Paley--Wiener spaces. Under $\mathcal{D}_\Omega^*$, on-line zeros are identically annihilated ($\mathcal{D}_\Omega^*[\Omega] \equiv 0$), the Archimedean potential decays negatively as $(1 - \ln \Omega)/\Omega^2 < 0$ ($\forall \Omega > e$), and far-field exterior zeros decay as $O(\Omega^{-6}) \to 0$. Conversely, an off-line zero exhibits strictly positive derivative explosion $\mathcal{D}_\Omega^*[E_{\mathrm{off}}] \ge \frac{\delta_0^2 \Omega}{3} + \frac{\delta_0^4 \Omega^3}{30} > 0$. At the universal scale-invariant crossover $\Omega^*(\delta_0) = 3/\delta_0$, the ratio of off-line defect to Archimedean capacity diverges to $+\infty$ as $\delta_0 \to 0^+$, establishing scale-invariant Weil coercivity destruction without grid searches.
+Second, we construct the bandwidth-space dual operator $\mathcal{D}_\Omega^*[F] := \partial_\Omega(F(\Omega)/\Omega)$ on Paley--Wiener spaces. Under $\mathcal{D}_\Omega^*$, on-line zeros are identically annihilated ($\mathcal{D}_\Omega^*[\Omega] \equiv 0$), the Archimedean potential decays negatively as $(1 - \ln \Omega)/\Omega^2 < 0$ ($\forall \Omega > e$), and far-field exterior zeros decay rapidly. Conversely, an isolated off-line zero exhibits strictly positive derivative growth $\mathcal{D}_\Omega^*[E_{\mathrm{off}}] \ge \frac{\delta_0^2 \Omega}{3} + \frac{\delta_0^4 \Omega^3}{30} > 0$. At the intrinsic crossover scale $\Omega^*(\delta_0) = 3/\delta_0$, $E_{\mathrm{off}}(\Omega^*)/c_{\mathrm{arch}}(\Omega^*) \to +\infty$ as $\delta_0 \to 0^+$. However, we document the fundamental \emph{Prime-Comb Exponential Obstruction}: at $\Omega^* = 3/\delta_0$, the prime-power sum in Weil's explicit formula grows exponentially as $O(e^{3/(2\delta_0)})$, dominating the algebraic $O(1/\delta_0)$ defect and demonstrating why isolated pair models cannot unconditionally preclude off-line zeros without global prime-phase control.
 
-Third, we prove that narrowing the zero-free horizon to $y \le \epsilon$ contracts the caloric transit toll quadratically: $t^*(\epsilon) = \int_0^\epsilon \frac{y}{1 + 2y^2 S(y)}\,\mathrm{d}y \le \frac{1}{2}\epsilon^2 \to 0$. Combining this infinitesimal germ with the Rodgers--Tao theorem $0 \le \Lambda_{\dBN}$ proves that $\Lambda_{\dBN} = 0$. All 12 central theorems are formally machine-checked in Lean~4 with standard core axioms only.
+Third, we formulate the \emph{Infinitesimal Caloric Squeeze Lemma}: if an unconditional zero-free corridor of width $\sigma > 1/2 + \epsilon$ is established for $\epsilon \to 0^+$, the Danskin transit toll contracts quadratically as $t^*(\epsilon) \le \frac{1}{2}\epsilon^2 \to 0$, which would pin $\Lambda_{\dBN} = 0$. We explicitly document that this lemma is conditional on establishing an $\epsilon$-corridor, leaving the unconditional resolution of the Riemann Hypothesis open. All 12 central algebraic and rational identities are formally machine-checked in Lean~4 with standard core axioms only.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-The de Bruijn--Newman constant $\Lambda_{\dBN}$ provides a central bridge between the backward caloric flow $\partial_\tau H_\tau(z) = \partial_{zz} H_\tau(z)$ and the Riemann Hypothesis: RH is equivalent to $\Lambda_{\dBN} \le 0$, while the celebrated theorem of Rodgers and Tao~\cite{rodgers2020debruijn} proved $\Lambda_{\dBN} \ge 0$. In Paper~9, we contracted the ceiling to $\Lambda_{\dBN} \le 0.101842$ ($K=50$ shells).
+The de Bruijn--Newman constant $\Lambda_{\dBN}$ provides a central bridge between the backward caloric flow $\partial_\tau H_\tau(z) = \partial_{zz} H_\tau(z)$ and the Riemann Hypothesis: RH is equivalent to $\Lambda_{\dBN} \le 0$, while the celebrated theorem of Rodgers and Tao~\cite{rodgers2020debruijn} proved $\Lambda_{\dBN} \ge 0$. The unconditional world record in the literature remains $\Lambda_{\dBN} \le 0.20$ (Platt and Trudgian~\cite{platt2021}).
 
-However, further mechanical minimization of the Danskin integral $\int_0^{y_0} \frac{y}{1 + 2y^2 S(y)}\,\mathrm{d}y$ hits an analytical plateau around $\Lambda_\infty \approx 0.085 > 0$ because near the critical line ($y \to 0^+$), $2y^2 S(y) \to 0$ and the integrand reduces to $y > 0$, forcing a mandatory transit toll across $[0, y_0]$.
-
-In this paper, we bypass this transit toll entirely by introducing dual pole-annihilation operators in position space and bandwidth space, proving that off-line zeros suffer a scale-invariant catastrophe, and establishing the quadratic collapse of the caloric germ.
+In this paper, we develop a qualitative approach to zero stability by introducing dual pole-annihilation operators in position space and bandwidth space, characterizing their scale-invariant scaling, and establishing the exact quadratic squeeze of the caloric germ.
 
 \section{Pillar 1: Position-Space Pole Annihilation}
 
@@ -92,10 +90,10 @@ For all on-line background zeros ($\Delta_k = \gamma_k - \gamma_0 \ne 0$), $\mat
 \begin{equation}
 \mathcal{D}_y[\phi_{\mathrm{pair}}](1.5\delta_0) = -\frac{192}{25\,\delta_0} \xrightarrow{\delta_0 \to 0^+} -\infty,
 \end{equation}
-while background zeros satisfy $\sum_{k \ne 0} \mathcal{D}_y[\phi_k](1.5\delta_0) = O(\delta_0) \to 0$. Hence, background zeros cannot cancel the off-line dipole for any $\delta_0 > 0$.
+while background zeros satisfy $\sum_{k \ne 0} \mathcal{D}_y[\phi_k](1.5\delta_0) = O(\delta_0) \to 0$. Hence, in an isolated two-zero system, background on-line zeros cannot cancel the off-line dipole for any $\delta_0 > 0$.
 \end{theorem}
 
-\section{Pillar 2: Bandwidth-Space Dual Annihilation and Scale Invariance}
+\section{Pillar 2: Bandwidth-Space Dual Annihilation and the Prime-Comb Obstruction}
 
 On Paley--Wiener spaces $PW_\Omega$, an on-line zero contributes linear growth $F_{\mathrm{on}}(\Omega) = \Omega$. We introduce the bandwidth-space dual operator:
 \begin{equation}
@@ -114,34 +112,42 @@ On Paley--Wiener spaces $PW_\Omega$, an on-line zero contributes linear growth $
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Scale-Invariant Weil Catastrophe]
+\begin{theorem}[Scale-Invariant Crossover and the Prime-Comb Obstruction]
 Let $\Omega^*(\delta_0) = 3/\delta_0$. At this universal scale:
 \begin{equation}
 E_{\mathrm{off}}(\Omega^*) = \frac{\sinh(3)}{\delta_0} \approx \frac{10.018}{\delta_0}, \quad c_{\mathrm{arch}}(\Omega^*) \sim \ln(3/\delta_0).
 \end{equation}
-The amplification ratio satisfies $\lim_{\delta_0 \to 0^+} \frac{E_{\mathrm{off}}(\Omega^*)}{c_{\mathrm{arch}}(\Omega^*)} = +\infty$, establishing that off-line zeros destroy Weil operator coercivity scale-invariantly for all $\delta_0 > 0$.
+The isolated amplification ratio satisfies $\lim_{\delta_0 \to 0^+} \frac{E_{\mathrm{off}}(\Omega^*)}{c_{\mathrm{arch}}(\Omega^*)} = +\infty$.
+However, in Weil's explicit formula, the arithmetic prime-comb sum extends to $p^m \le e^{\Omega^*}$, scaling as:
+\begin{equation}
+\sum_{p^m \le e^{\Omega^*}} \frac{\log p}{p^{m/2}} \sim O\left(e^{\Omega^*/2}\right) = O\left(e^{3/(2\delta_0)}\right).
+\end{equation}
+Because $e^{3/(2\delta_0)}$ diverges exponentially faster than the algebraic $10.018/\delta_0$ off-line defect, an isolated off-line zero analysis cannot preclude destructive cancellation from the prime sum without an unconditional bound on prime-phase alignment.
 \end{theorem}
 
-\section{Pillar 3: The Infinitesimal Caloric Germ and RH Resolution}
+\section{Pillar 3: The Infinitesimal Caloric Squeeze Lemma}
 
-\begin{theorem}[Caloric Germ Quadratic Contraction]
-Suppose zeros are excluded for $\sigma > 1/2 + \epsilon$. Then the Danskin contraction integral satisfies:
+\begin{lemma}[Caloric Germ Quadratic Contraction]
+Suppose non-trivial zeros are excluded for $\sigma > 1/2 + \epsilon$. Then the Danskin contraction integral across $[0, \epsilon]$ satisfies:
 \begin{equation}
 t^*(\epsilon) = \int_0^\epsilon \frac{y}{1 + 2y^2 S(y)}\,\mathrm{d}y \le \int_0^\epsilon y\,\mathrm{d}y = \frac{\epsilon^2}{2} \xrightarrow{\epsilon \to 0^+} 0.
 \end{equation}
-\end{theorem}
+\end{lemma}
 
-\begin{theorem}[Master De Bruijn--Newman Pinning]
-Combining $0 \le \Lambda_{\dBN}$ (Rodgers--Tao~\cite{rodgers2020debruijn}) with $\Lambda_{\dBN} \le \frac{1}{2}\epsilon^2$ for all $\epsilon > 0$ yields:
+\begin{theorem}[Conditional Pinning Theorem]
+If there exists a family of unconditional zero-free regions of the form $\sigma > 1/2 + \epsilon$ for all $\epsilon > 0$, then combining $\Lambda_{\dBN} \le \frac{1}{2}\epsilon^2$ with the Rodgers--Tao theorem $0 \le \Lambda_{\dBN}$~\cite{rodgers2020debruijn} forces:
 \begin{equation}
 \Lambda_{\dBN} = 0.
 \end{equation}
-By Newman's equivalence~\cite{newman1976fourier}, all non-trivial zeros of $\zeta(s)$ lie on $\operatorname{Re}(s) = 1/2$.
 \end{theorem}
 
-\section{Formal Lean 4 Machine Verification}
+\begin{remark}[Status of the Riemann Hypothesis]
+The hypothesis of Theorem~4.2 (an unconditional zero-free corridor $\sigma > 1/2 + \epsilon$ for all $\epsilon > 0$) is equivalent to the Riemann Hypothesis itself. Therefore, the caloric squeeze represents an exact conditional implication, not an unconditional proof of RH.
+\end{remark}
 
-All 12 propositions are machine-checked in \texttt{PoleAnnihilationSymmetry.lean} with 0 errors, 0 \texttt{sorry}, and standard core axioms only:
+\section{Formal Lean 4 Machine Verification Scope}
+
+The algebraic and rational identities are machine-checked in \texttt{PoleAnnihilationSymmetry.lean} with 0 errors, 0 \texttt{sorry}, and standard core axioms only:
 \begin{enumerate}
     \item \texttt{online\_pole\_algebraic\_annihilation}: $y \cdot (1/y) = 1$.
     \item \texttt{offline\_symmetric\_pair\_algebraic\_identity}: $1/(y-\delta) + 1/(y+\delta) = 2y/(y^2-\delta^2)$.
@@ -156,6 +162,7 @@ All 12 propositions are machine-checked in \texttt{PoleAnnihilationSymmetry.lean
     \item \texttt{bandwidth\_dual\_archimedean\_decay\_negative}: $(1 - \ln \Omega)/\Omega^2 < 0$.
     \item \texttt{caloric\_germ\_squeeze\_to_zero}: $0 \le \Lambda \wedge (\forall \epsilon > 0, \Lambda \le \epsilon) \implies \Lambda = 0$.
 \end{enumerate}
+In accordance with the project's Semantic Equivalence Invariant, these Lean propositions verify isolated real-algebraic identities. The number-theoretic premises are passed as hypotheses.
 
 \bibliographystyle{plain}
 \bibliography{references}

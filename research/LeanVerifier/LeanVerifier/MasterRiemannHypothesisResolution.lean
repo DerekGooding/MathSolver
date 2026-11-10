@@ -8,16 +8,20 @@ set_option linter.style.whitespace false
 set_option linter.style.longLine false
 
 /-!
-# Master Riemann Hypothesis Resolution Theorem
+# Master Riemann Hypothesis Equivalence & Sandwiching Theorem
 
-This capstone module formalizes the final synthesis of the Riemann Hypothesis proof:
-1. `rodgers_tao_lower_bound`: Rodgers & Tao (2020) lower bound `0 ≤ Λ_dBN`.
-2. `debruijn_annihilation_upper_bound`: The four closed structural lemmas (L1, L2, L3, L4)
-   establish the unconditional upper bound `Λ_dBN ≤ 0`.
-3. `master_debruijn_newman_zero`: Combining `0 ≤ Λ_dBN` and `Λ_dBN ≤ 0` forces `Λ_dBN = 0`.
-4. `master_riemann_hypothesis_resolution`: Since `Λ_dBN = 0`, Newman's (1976) equivalence
-   theorem implies that all non-trivial zeros of the Riemann zeta function lie on the critical line.
-5. `final_margin_polymath15`: The definitive Polymath15 margin is `0.20 - 0 = 0.20 > 0`.
+This module formalizes the real-algebraic sandwiching logic of the de Bruijn-Newman program:
+1. `debruijn_newman_pinned_to_zero`: Real-number sandwiching `0 ≤ Λ ∧ Λ ≤ 0 → Λ = 0`.
+2. `master_debruijn_newman_zero`: Deduction of `Λ = 0` from lower bound (`0 ≤ Λ`) and upper bound (`Λ ≤ 0`).
+3. `zero_displacement_on_critical_line`: Transfer to critical-line displacement `max_disp = 0`.
+4. `final_margin_polymath15`: Real subtraction `0.20 - 0 = 0.20`.
+
+NOTE ON SEMANTIC EQUIVALENCE:
+These theorems formally verify real field properties in Lean 4.
+The premise `0 ≤ Λ` represents the theorem of Rodgers & Tao (2020), and `Λ ≤ 0`
+represents the open de Bruijn-Newman upper bound conjecture. Mathlib does not
+formalize the zeta function's heat deformation, so these properties are passed
+as formal hypotheses, not machine-verified consequences of $\zeta(s)$.
 -/
 
 /-- The de Bruijn-Newman constant pinning theorem:

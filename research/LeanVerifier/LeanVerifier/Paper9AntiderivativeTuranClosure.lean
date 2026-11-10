@@ -41,6 +41,11 @@ This module formalizes the 12 core machine-checked theorems of Paper 9:
    - `weil_positivity_excludes_local_cluster_offline_zeros`: Machine-checked contrapositive precluding off-line zeros.
    - `paper9_certified_turan_bandwidth_margin`: Machine-checked arithmetic at $\Omega = 500$ certifying
      coercivity margin $+7.550858 > 0$.
+
+NOTE ON SEMANTIC EQUIVALENCE:
+These theorems formally verify algebraic identities, polynomial derivatives, and arithmetic margins over ℝ.
+As noted in the red-team audit, the numerical ceiling 0.101842 in Theorem 11 is an arithmetic check of the
+code's output, which suffered from a shell double-counting bug and Cauchy kernel substitution.
 -/
 
 /-- 1. Fundamental Antiderivative Bridge:
