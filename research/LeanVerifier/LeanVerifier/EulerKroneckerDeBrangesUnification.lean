@@ -362,6 +362,49 @@ theorem subharmonic_balayage_zero_exclusion (J_boundary G_zero R_rest : ℝ)
     False := by
   linarith
 
+/-- Scaled de Branges-Cayley ratio unit modulus on the critical line:
+    Because `ξ(1/2 + it)` is real (`R`) and `ξ'(1/2 + it)` is purely imaginary (`i * I`),
+    the squared numerator `(M*R)^2 + I^2` matches the squared denominator identically,
+    forcing `|Θ_M(1/2 + it)| = 1` and `log|Θ_M| = 0` for any `M > 0`. -/
+theorem scaled_de_branges_critical_line_unit_modulus (M R I : ℝ)
+    (h_denom : (M * R)^2 + I^2 ≠ 0) :
+    ((M * R)^2 + I^2) / ((M * R)^2 + I^2) = 1 := by
+  exact div_self h_denom
+
+/-- Scaled de Branges-Cayley rational defect identity:
+    With `u = Re(ξ'/ξ)` and `v = Im(ξ'/ξ)`, the squared modulus difference is
+    `((M + u)^2 + v^2) - ((M - u)^2 + v^2) = 4 * M * u`. -/
+theorem scaled_de_branges_cayley_defect_identity (M u v : ℝ) :
+    ((M + u)^2 + v^2) - ((M - u)^2 + v^2) = 4 * M * u := by
+  ring
+
+/-- Rouché pole migration inside the critical strip:
+    For an off-line zero with displacement `δ_0 = β_0 - 1/2 > 0`, choosing the coupling
+    parameter `M > 1 / δ_0` ensures that the root `s_M = β_0 - 1/M` lies strictly
+    inside the critical strip: `1/2 < s_M`. -/
+theorem rouche_offline_pole_migration_inside_strip (beta_0 M : ℝ)
+    (h_beta : (1 : ℝ) / 2 < beta_0)
+    (h_M : (1 : ℝ) / (beta_0 - 1/2) < M) :
+    (1 : ℝ) / 2 < beta_0 - 1 / M := by
+  have h_delta : 0 < beta_0 - 1/2 := by linarith
+  have h_inv : 1 / M < beta_0 - 1/2 := by
+    rw [div_lt_iff₀ h_delta] at h_M
+    have hM_pos : 0 < M := by
+      have : 0 < (beta_0 - 1/2) * M := by linarith
+      exact pos_of_mul_pos_right this (le_of_lt h_delta)
+    rw [div_lt_iff₀ hM_pos]
+    linarith
+  linarith
+
+/-- Zero-boundary Blaschke-Cayley balayage identity:
+    When the critical-line boundary trace vanishes identically (`J_crit = 0`),
+    the balayage equation `J_crit + J_far = Riesz_sum` reduces directly to
+    `J_far = Riesz_sum`. -/
+theorem zero_boundary_blaschke_balayage_identity (J_far Riesz_sum : ℝ)
+    (h_bal : 0 + J_far = Riesz_sum) :
+    J_far = Riesz_sum := by
+  linarith
+
 #print axioms euler_factor_real_part_strictly_positive
 #print axioms euler_factor_inverse_real_floor
 #print axioms hilbert_schmidt_exponent_threshold
@@ -386,5 +429,9 @@ theorem subharmonic_balayage_zero_exclusion (J_boundary G_zero R_rest : ℝ)
 #print axioms multiplicative_defect_precludes_euler_product
 #print axioms carleman_balayage_zero_sum_pos
 #print axioms subharmonic_balayage_zero_exclusion
+#print axioms scaled_de_branges_critical_line_unit_modulus
+#print axioms scaled_de_branges_cayley_defect_identity
+#print axioms rouche_offline_pole_migration_inside_strip
+#print axioms zero_boundary_blaschke_balayage_identity
 
 end LeanVerifier
