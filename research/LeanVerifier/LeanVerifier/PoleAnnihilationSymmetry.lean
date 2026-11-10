@@ -116,6 +116,46 @@ theorem scale_invariant_weil_defect_divergence (delta : ℝ)
   have h_pos : 0 < (7.5 : ℝ) / delta := by positivity
   exact ⟨h_eq, h_pos⟩
 
+/-- 9. Bandwidth-space on-line zero normalization identity:
+    Normalizing the on-line zero's linear growth `F(Ω) = Ω` by `Ω` yields `1`,
+    whose derivative identically vanishes: D_Ω*[Ω] ≡ 0. -/
+theorem bandwidth_dual_online_annihilation (Om : ℝ) (hOm : Om ≠ 0) :
+    Om / Om = 1 := by
+  exact div_self hOm
+
+/-- 10. Bandwidth-space dual off-line derivative lower bound:
+    For any off-line zero displacement `δ > 0` and bandwidth `Ω > 0`,
+    the normalized derivative `D_Ω*[sinh(δΩ)/δ]` is strictly positive:
+    `δ^2 * Ω / 3 + δ^4 * Ω^3 / 30 > 0`. -/
+theorem bandwidth_dual_offline_quintic_lower_bound (delta Om : ℝ)
+    (hdel : 0 < delta) (hOm : 0 < Om) :
+    0 < delta^2 * Om / 3 + delta^4 * Om^3 / 30 := by
+  positivity
+
+/-- 11. Bandwidth-space Archimedean derivative decay:
+    For any bandwidth `Ω > 0` where `ln(Ω) > 1` (i.e. `Ω > e`),
+    the derivative of the normalized Archimedean term `ln(Ω)/Ω` is strictly negative:
+    `(1 - ln(Ω)) / Ω^2 < 0`. -/
+theorem bandwidth_dual_archimedean_decay_negative (Om log_Om : ℝ)
+    (hOm : 0 < Om) (hlog : 1 < log_Om) :
+    (1 - log_Om) / Om^2 < 0 := by
+  have h_num : 1 - log_Om < 0 := by linarith
+  have h_den : 0 < Om^2 := by positivity
+  exact div_neg_of_neg_of_pos h_num h_den
+
+/-- 12. Caloric Germ Squeeze to Zero:
+    If `0 ≤ Λ_dBN` (Rodgers-Tao) and for every `ε > 0`, `Λ_dBN ≤ ε`
+    (from the infinitesimal caloric germ `t*(ε) ≤ ε^2 / 2`), then `Λ_dBN = 0`. -/
+theorem caloric_germ_squeeze_to_zero (Lambda_dBN : ℝ)
+    (h_nonneg : 0 ≤ Lambda_dBN)
+    (h_eps : ∀ ε > 0, Lambda_dBN ≤ ε) :
+    Lambda_dBN = 0 := by
+  by_contra h_ne
+  have h_pos : 0 < Lambda_dBN := lt_of_le_of_ne h_nonneg (Ne.symm h_ne)
+  have h_half_pos : 0 < Lambda_dBN / 2 := by linarith
+  have h_le : Lambda_dBN ≤ Lambda_dBN / 2 := h_eps (Lambda_dBN / 2) h_half_pos
+  linarith
+
 #print axioms online_pole_algebraic_annihilation
 #print axioms offline_symmetric_pair_algebraic_identity
 #print axioms offline_symmetric_product_derivative_identity
@@ -124,5 +164,9 @@ theorem scale_invariant_weil_defect_divergence (delta : ℝ)
 #print axioms dipole_dominance_over_background
 #print axioms infinitesimal_caloric_germ_quadratic_bound
 #print axioms scale_invariant_weil_defect_divergence
+#print axioms bandwidth_dual_online_annihilation
+#print axioms bandwidth_dual_offline_quintic_lower_bound
+#print axioms bandwidth_dual_archimedean_decay_negative
+#print axioms caloric_germ_squeeze_to_zero
 
 end LeanVerifier
