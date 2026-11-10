@@ -216,6 +216,39 @@ theorem subvacuum_boundary_damping_nonnegative (phi_prime g_outer : ℝ)
     0 ≤ phi_prime * g_outer := by
   exact mul_nonneg hphi hg
 
+/-- Non-double-counted staircase weight conservation identity:
+    Transferring `K` zero weights from the boundary `H` to discrete shell positions `u_k`
+    subtracts `K` from the boundary multiplier `Phi_1'`, preserving the exact total zero count:
+    `(Phi_1' - K) * g_H + sum_gk = Phi_1' * g_H + (sum_gk - K * g_H)`. -/
+theorem non_double_counted_staircase_weight_conservation (phi_prime K g_H sum_gk : ℝ) :
+    (phi_prime - K) * g_H + sum_gk = phi_prime * g_H + (sum_gk - K * g_H) := by
+  ring
+
+/-- Exact algebraic identity for the difference of Coulomb kernels:
+    `(u^2 - c^2)/(u^2 + c^2)^2 - (H^2 - c^2)/(H^2 + c^2)^2` has numerator
+    equal to `(H^2 - u^2) * ((u^2 - c^2) * (H^2 - c^2) - 4 * c^4)`. -/
+theorem coulomb_kernel_difference_numerator_identity (u H c : ℝ) :
+    (u^2 - c^2) * (H^2 + c^2)^2 - (H^2 - c^2) * (u^2 + c^2)^2 =
+      (H^2 - u^2) * ((u^2 - c^2) * (H^2 - c^2) - 4 * (c^2)^2) := by
+  ring
+
+/-- Positivity of the Coulomb difference in the decreasing outer regime:
+    When `3 * c^2 < u^2`, `u^2 < H^2`, and `0 ≤ c^2`, the factor
+    `(u^2 - c^2) * (H^2 - c^2) - 4 * c^4` is strictly positive. -/
+theorem coulomb_outer_decreasing_factor_pos (u2 H2 c2 : ℝ)
+    (hu : 3 * c2 < u2) (hH : u2 < H2) (hc : 0 ≤ c2) :
+    0 < (u2 - c2) * (H2 - c2) - 4 * c2^2 := by
+  have hid : (u2 - c2) * (H2 - c2) - 4 * c2^2 =
+    (u2 - 3 * c2) * (H2 - c2) + 2 * c2 * (H2 - 3 * c2) := by ring
+  rw [hid]
+  have h1 : 0 < u2 - 3 * c2 := by linarith
+  have h2 : 0 < H2 - c2 := by linarith
+  have h3 : 0 ≤ 2 * c2 := by linarith
+  have h4 : 0 < H2 - 3 * c2 := by linarith
+  have hpos1 : 0 < (u2 - 3 * c2) * (H2 - c2) := mul_pos h1 h2
+  have hpos2 : 0 ≤ 2 * c2 * (H2 - 3 * c2) := mul_nonneg h3 (le_of_lt h4)
+  linarith
+
 #print axioms order_statistic_radius_strictly_inner
 #print axioms coulomb_kernel_strictly_negative_for_inner_shell
 #print axioms coulomb_kernel_zero_at_boundary
@@ -232,5 +265,8 @@ theorem subvacuum_boundary_damping_nonnegative (phi_prime g_outer : ℝ)
 #print axioms danskin_integrand_trivial_upper_bound
 #print axioms danskin_denominator_monotonicity
 #print axioms subvacuum_boundary_damping_nonnegative
+#print axioms non_double_counted_staircase_weight_conservation
+#print axioms coulomb_kernel_difference_numerator_identity
+#print axioms coulomb_outer_decreasing_factor_pos
 
 end LeanVerifier

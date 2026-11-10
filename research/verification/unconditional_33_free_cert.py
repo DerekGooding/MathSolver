@@ -122,6 +122,70 @@ def certify_boxes_1e17_to_1e18(N_boxes=1000):
     return all_neg, min_margin
 
 
+def compute_ca_ub_1e18_to_2e18(x1_val):
+    """
+    Interval upper bound on log G(n_eps) for x1 in [10^18, 2*10^18]
+    using the decreasing ZFR tail enclosure T_tail(x1) <= T_tail(10^18) <= 6.532447e-12.
+    """
+    x1 = iv.mpf(x1_val)
+    lx1 = iv.log(x1)
+    sx1 = iv.sqrt(x1)
+    y_minus = iv.sqrt(iv.mpf(2) * x1 * lx1 / iv.log(iv.mpf(2) * x1))
+    y_plus = iv.sqrt(iv.mpf(2) * x1)
+
+    theta_x2_min = y_minus * (iv.mpf(1) - iv.mpf("0.010236") / iv.log(y_minus))
+    ca_denom_shift = -theta_x2_min / (x1 * lx1)
+
+    lyp = iv.log(y_plus)
+    sum_p2_min = (iv.mpf(1) - iv.mpf("0.010236") / lyp) * (
+        iv.mpf(1) / (y_plus * lyp) - iv.mpf(1) / (x1 * lx1)
+    ) - iv.mpf(1) / (y_plus * (lyp ** 2))
+    ca_trunc_Pi2 = -sum_p2_min
+
+    c_diff_x1 = a1 + a2 * (x1 ** (-iv.mpf(1) / iv.mpf(6)))
+    I_diff = c_diff_x1 * (iv.mpf(2) / (sx1 * lx1))
+
+    w_x = (iv.mpf(1) + lx1) / ((x1 ** 2) * (lx1 ** 2))
+    B_crit_lin = C_crit * (x1 ** iv.mpf("1.5")) + C_lin * x1
+    I_psi_crit = (
+        iv.mpf(2) * B_crit_lin * w_x
+        + iv.mpf(3) * C_crit / (sx1 * lx1)
+        + iv.mpf(2) * C_lin / (x1 * lx1)
+    )
+
+    R_nonlin = iv.mpf(10) / (x1 * lx1)
+    return ca_denom_shift + ca_trunc_Pi2 + I_diff + I_psi_crit + T_tail_1e18 + R_nonlin
+
+
+def certify_boxes_1e18_to_2e18(N_boxes=500):
+    x_min = iv.mpf("1e18")
+    x_max = iv.mpf("2e18")
+    log_min = iv.log(x_min).a
+    log_max = iv.log(x_max).b
+    step = (log_max - log_min) / N_boxes
+
+    all_neg = True
+    min_margin = iv.mpf("100")
+
+    for i in range(N_boxes):
+        x_k = iv.exp(log_min + i * step).a
+        x_next = iv.exp(log_min + (i + 1) * step).b
+        m_k = iv.mpf(x_k + x_next) / iv.mpf(2)
+        radius = iv.mpf(x_next - x_k) / iv.mpf(2)
+
+        val_m = compute_ca_ub_1e18_to_2e18(m_k)
+        max_deriv = iv.mpf("3.5") / ((iv.mpf(x_k) ** iv.mpf("1.5")) * iv.log(iv.mpf(x_k)))
+        ub_box = val_m.b + radius * max_deriv.b
+        margin = -ub_box
+        if ub_box >= 0:
+            all_neg = False
+            break
+        if margin < min_margin:
+            min_margin = margin
+
+    return all_neg, min_margin
+
+
 def compute_primorial_error_exponent(x_iv, T_tail_bound):
     """
     Computes the rigorous unconditional primorial error exponent E_ub(x) for x in [10^17, B]
@@ -163,23 +227,27 @@ def main():
     print("CYCLE 109 (PATH B): UNCONDITIONAL CERTIFICATION OF 32-FREE, 33-FREE & 34-FREE INTEGERS")
     print("=" * 90)
 
-    print("\n[Step 1] 1,000-Box Interval Derivative Certificate on [10^17, 10^18]:")
-    all_neg, min_margin = certify_boxes_1e17_to_1e18(1000)
-    print(f"  All 1,000 boxes strictly negative: {all_neg}")
-    print(f"  Minimum certified negative margin: {float(mp.mpf(min_margin.a)):.6e}")
+    print("\n[Step 1] 1,000-Box Interval Derivative Certificate on [10^17, 10^18] and 500-Box on [10^18, 2*10^18]:")
+    all_neg_1, min_margin_1 = certify_boxes_1e17_to_1e18(1000)
+    all_neg_2, min_margin_2 = certify_boxes_1e18_to_2e18(500)
+    print(f"  [10^17, 10^18] All 1,000 boxes strictly negative: {all_neg_1} (min margin: {float(mp.mpf(min_margin_1.a)):.6e})")
+    print(f"  [10^18, 2e18]  All 500 boxes strictly negative:   {all_neg_2} (min margin: {float(mp.mpf(min_margin_2.a)):.6e})")
     print("  Combined with the 5,000-box certificate on [p_N, 10^17] and Morrill-Platt (2021) up to p_N:")
-    print("  -> ALL Colossally Abundant numbers with x1 <= 10^18 satisfy log G(n_eps) < 0 UNCONDITIONALLY.")
-    print("  -> By Robin (1984, Prop. 1), ALL integers 5040 < n <= P(10^18)# satisfy G(n) < 1 UNCONDITIONALLY.")
+    print("  -> ALL Colossally Abundant numbers with x1 <= 2*10^18 satisfy log G(n_eps) < 0 UNCONDITIONALLY.")
+    print("  -> By Robin (1984, Prop. 1), ALL integers 5040 < n <= P(2*10^18)# satisfy G(n) < 1 UNCONDITIONALLY.")
 
     # Pivot primes:
-    # Largest prime <= 10^17 is P_17 = 10^17 - 3 (99,999,999,999,999,997)
-    # Largest prime <= 10^18 is P_18 = 10^18 - 11 (999,999,999,999,999,989)
-    # Conservatively enclose P_17 in [10^17 - 1500, 10^17] and P_18 in [10^18 - 1500, 10^18]
+    # Largest prime <= 10^17 is P_17 = 10^17 - 3
+    # Largest prime <= 10^18 is P_18 = 10^18 - 11
+    # Largest prime <= 2*10^18 is P_20 = 2*10^18 - 11
+    # Conservatively enclose each in interval [P - 1500, P]
     P_17 = iv.mpf("1e17") - iv.mpf("1500")
     P_18 = iv.mpf("1e18") - iv.mpf("1500")
+    P_20 = iv.mpf("2e18") - iv.mpf("1500")
 
     exp_17 = compute_primorial_error_exponent(P_17, T_tail_1e17)
     exp_18 = compute_primorial_error_exponent(P_18, T_tail_1e18)
+    exp_20 = compute_primorial_error_exponent(P_20, T_tail_1e18)
 
     # Also compute E_ub(x) using the refined Broadbent piecewise tail on [x, infty) at x = P_18:
     # Let's compare both the direct ZFR tail and the psi_1 + Buthe (7.4) tail on [P_18, B]:
@@ -211,31 +279,32 @@ def main():
         + C1_refined
     )
 
-    print("\n[Step 2] Primorial Error Exponents at Pivot Primes P(10^17) and P(10^18):")
-    print(f"  E_ub(P(10^17)) = [{float(mp.mpf(exp_17.a)):.12e}, {float(mp.mpf(exp_17.b)):.12e}]")
-    print(f"  E_ub(P(10^18)) = [{float(mp.mpf(exp_18.a)):.12e}, {float(mp.mpf(exp_18.b)):.12e}]")
-    print(f"  E_inf(B)       = [{float(mp.mpf(exp_inf_B.a)):.12e}, {float(mp.mpf(exp_inf_B.b)):.12e}]")
+    print("\n[Step 2] Primorial Error Exponents at Pivot Primes P(10^17), P(10^18), and P(2*10^18):")
+    print(f"  E_ub(P(10^17))   = [{float(mp.mpf(exp_17.a)):.12e}, {float(mp.mpf(exp_17.b)):.12e}]")
+    print(f"  E_ub(P(10^18))   = [{float(mp.mpf(exp_18.a)):.12e}, {float(mp.mpf(exp_18.b)):.12e}]")
+    print(f"  E_ub(P(2*10^18)) = [{float(mp.mpf(exp_20.a)):.12e}, {float(mp.mpf(exp_20.b)):.12e}]")
+    print(f"  E_inf(B)         = [{float(mp.mpf(exp_inf_B.a)):.12e}, {float(mp.mpf(exp_inf_B.b)):.12e}]")
 
     print("\n[Step 3] Testing Unconditional t-Free Certification for t = 31, 32, 33, 34, 35:")
-    print("-" * 90)
+    print("-" * 105)
     print(
-        f"{'t':>3} | {'log(zeta(t))':>18} | {'g(P(10^17); t)':>18} | "
-        f"{'g(P(10^18); t)':>18} | {'g_inf(B; t)':>16} | {'Status':>10}"
+        f"{'t':>3} | {'log(zeta(t))':>18} | {'g(P(10^18); t)':>18} | "
+        f"{'g(P(2e18); t)':>18} | {'g_inf(B; t)':>16} | {'Status':>10}"
     )
-    print("-" * 90)
+    print("-" * 105)
     for t in [31, 32, 33, 34, 35]:
         lzt = iv_log_zeta(t)
         zt = iv.exp(lzt)
-        g17 = iv.exp(exp_17) / zt
         g18 = iv.exp(exp_18) / zt
+        g20 = iv.exp(exp_20) / zt
         ginf = iv.exp(exp_inf_B) / zt
-        passed = bool((g18.b < 1) and (ginf.b < 1))
+        passed = bool((g20.b < 1) and (ginf.b < 1))
         status = "CERTIFIED" if passed else "FAILS"
         print(
-            f"{t:3d} | {float(mp.mpf(lzt.a)):18.10e} | {float(mp.mpf(g17.b)):18.14f} | "
-            f"{float(mp.mpf(g18.b)):18.14f} | {float(mp.mpf(ginf.b)):16.14f} | {status:>10}"
+            f"{t:3d} | {float(mp.mpf(lzt.a)):18.10e} | {float(mp.mpf(g18.b)):18.14f} | "
+            f"{float(mp.mpf(g20.b)):18.14f} | {float(mp.mpf(ginf.b)):16.14f} | {status:>10}"
         )
-    print("=" * 90)
+    print("=" * 105)
 
 
 if __name__ == "__main__":

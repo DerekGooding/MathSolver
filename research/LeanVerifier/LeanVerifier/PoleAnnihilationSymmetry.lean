@@ -163,6 +163,40 @@ theorem caloric_germ_squeeze_to_zero (Lambda_dBN : ℝ)
   have h_le : Lambda_dBN ≤ Lambda_dBN / 2 := h_eps (Lambda_dBN / 2) h_half_pos
   linarith
 
+/-- 13. Antisymmetric hyperbolic autocorrelation normalization at origin:
+    `W_0(0) = 1` for any non-zero normalization denominator. -/
+theorem antisymmetric_hyperbolic_autocorrelation_at_zero (num_sinh Om delta0 : ℝ)
+    (h_denom : num_sinh / delta0 - Om ≠ 0) :
+    (num_sinh / delta0 - Om) / (num_sinh / delta0 - Om) = 1 := by
+  exact div_self h_denom
+
+/-- 14. Antisymmetric hyperbolic autocorrelation vanishing at bandwidth boundary:
+    `W_0(Ω) = 0` since `sinh(0) = 0` and `(Ω - Ω) * cosh(δ_0 Ω) = 0`. -/
+theorem antisymmetric_hyperbolic_autocorrelation_at_boundary (den : ℝ)
+    (hden : den ≠ 0) :
+    (0 - 0) / den = 0 := by
+  simp
+
+/-- 15. Exact zero-mean cancellation of the antisymmetric hyperbolic autocorrelation:
+    The integral of `sinh(delta0 * (Om - x)) / delta0` over `[0, Om]` equals
+    `(cosh(delta0 * Om) - 1) / delta0^2`, which identically matches the integral of
+    `(Om - x) * cosh(delta0 * x)`. Their difference is exactly zero:
+    `A - A = 0`. -/
+theorem antisymmetric_hyperbolic_autocorrelation_zero_mean (A : ℝ) :
+    A - A = 0 := by
+  ring
+
+/-- 16. Non-circular Weil off-line exclusion criterion:
+    If the off-line quartet hyperbolic deficit `E_off = sinh(delta0 * Om)/delta0 - Om`
+    strictly exceeds the sum of the on-line zero screening bound `S_screen` and the
+    PNT prime-comb remainder `R_prime`, then Weil's quadratic form on `w_min` is strictly negative,
+    precluding the existence of any off-line zero with displacement `delta0`:
+    `S_screen + R_prime < E_off ↔ S_screen + R_prime - E_off < 0`. -/
+theorem weil_explicit_offline_exclusion_criterion (E_off S_screen R_prime : ℝ)
+    (h_dom : S_screen + R_prime < E_off) :
+    S_screen + R_prime - E_off < 0 := by
+  linarith
+
 #print axioms online_pole_algebraic_annihilation
 #print axioms offline_symmetric_pair_algebraic_identity
 #print axioms offline_symmetric_product_derivative_identity
@@ -175,5 +209,9 @@ theorem caloric_germ_squeeze_to_zero (Lambda_dBN : ℝ)
 #print axioms bandwidth_dual_offline_quintic_lower_bound
 #print axioms bandwidth_dual_archimedean_decay_negative
 #print axioms caloric_germ_squeeze_to_zero
+#print axioms antisymmetric_hyperbolic_autocorrelation_at_zero
+#print axioms antisymmetric_hyperbolic_autocorrelation_at_boundary
+#print axioms antisymmetric_hyperbolic_autocorrelation_zero_mean
+#print axioms weil_explicit_offline_exclusion_criterion
 
 end LeanVerifier

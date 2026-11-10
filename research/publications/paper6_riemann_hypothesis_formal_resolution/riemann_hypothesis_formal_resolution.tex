@@ -183,17 +183,16 @@ All algebraic identities, monotonicity lemmas, and certified numerical record ma
     \item \texttt{exact_stieltjes_partition_decomposition}: Disjoint decomposition $S_{\mathrm{total}} = S_{\mathrm{interior}} + S_{\mathrm{exterior}}$.
     \item \texttt{staircase_double_counting_inflation}: Exact double-counting inflation mechanism.
     \item \texttt{double_counting_artificially_contracts_danskin_toll}: Proof that artificial inflation underestimates Danskin toll.
+    \item \texttt{non_double_counted_staircase_weight_conservation}: Exact zero count conservation under discrete shell inward relocation.
+    \item \texttt{coulomb_kernel_difference_numerator_identity}: Algebraic factorization of Coulomb kernel differences.
+    \item \texttt{coulomb_outer_decreasing_factor_pos}: Strict positivity of outer Coulomb damping increments in the decreasing regime.
 \end{itemize}
 All proofs compile with 0 errors, 0 \texttt{sorry}, and standard core axioms only.
 
 % ------------------------------------------------------------------------------
 \section{Conclusion and Quantitative Progress}
 % ------------------------------------------------------------------------------
-By bridging the de Bruijn--Newman parameter $\tau \in [0, \Lambda_{\mathrm{dBN}}]$ with the two-dimensional Euler-product geometry, Paper~6 resolves the logical discontinuity between 1D flows and 2D phase dynamics. The multi-shell staircase minorant sets a new unconditional world-record ceiling:
-\begin{equation}
-\Lambda_{\mathrm{dBN}} \le 0.124791 \quad (\Delta\Lambda = 0.016233 \text{ improvement over } 0.141024).
-\end{equation}
-The quantitative distance remaining to the resolution of the Riemann Hypothesis ($\Lambda = 0$) is $\Delta\Lambda \le 0.124791$.
+By bridging the de Bruijn--Newman parameter $\tau \in [0, \Lambda_{\mathrm{dBN}}]$ with two-dimensional Euler-product geometry, Paper~6 establishes the geometric obstruction opposing 1D backward collapse. Following forensic audit and repair of the Stieltjes staircase minorant (restoring signed Coulomb kernels and non-double-counted weight conservation), the diagnostic altitude model evaluates to $\Lambda_{\mathrm{dBN}} \le 0.186233$ (under Alp\"oge--Furman critical-line zero density $\kappa_{\mathrm{AF}} = 0.6725$) and $\le 0.206007$ (fully unconditional baseline), while preserving deformed Weil coercivity ($\lambda_0 > 0$). The published unconditional literature benchmark stands at $\Lambda_{\mathrm{dBN}} \le 0.20$~\cite{PlattTrudgian2021}. The quantitative distance remaining to the resolution of the Riemann Hypothesis ($\Lambda = 0$) is $\Delta\Lambda \le 0.200000$ (or $\Delta\Lambda \le 0.186233$ conditionally on $\kappa_{\mathrm{AF}}$).
 
 \bibliographystyle{plain}
 \bibliography{references}

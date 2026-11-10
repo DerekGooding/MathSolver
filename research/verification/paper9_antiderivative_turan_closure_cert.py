@@ -58,7 +58,9 @@ from littlewood_self_energy_dbn_reduction_cert import (
     T0, KAPPA_AF, rho_x_func, y_mty_func, compute_S_lw, g_split
 )
 from littlewood_jensen_turing_envelope_cert import R_func
-from paper6_deformed_weil_bridge_cert import compute_order_statistic_radii, integrate_t_star_honest
+from paper6_deformed_weil_bridge_cert import (
+    compute_order_statistic_radii, integrate_t_star_honest, integrate_t_star_repaired
+)
 
 def print_header(title):
     print("=" * 80)
@@ -177,14 +179,32 @@ def run_test_suite_2_multishell_staircase():
     print("\n[Step 2.2: Honest Danskin Contraction Evaluation (Double-Counting Removed)]")
     t_honest_af = integrate_t_star_honest(T0, y0_T0, KAPPA_AF, N_steps=200)
     t_honest_unc = integrate_t_star_honest(T0, y0_T0, mp.mpf("0.0"), N_steps=200)
+    t_repaired_af = integrate_t_star_repaired(T0, y0_T0, KAPPA_AF, K_shells=11, N_steps=200)
+    t_repaired_unc = integrate_t_star_repaired(T0, y0_T0, mp.mpf("0.0"), K_shells=11, N_steps=200)
 
     print(f"  Honest Stieltjes Ceiling (AF kappa=0.6725):     {float(t_honest_af):.6f}")
     print(f"  Honest Stieltjes Ceiling (Unconditional):        {float(t_honest_unc):.6f}")
+    print(f"  Repaired Staircase Minorant (AF kappa=0.6725):  {float(t_repaired_af):.6f}")
+    print(f"  Repaired Staircase Minorant (Unconditional):   {float(t_repaired_unc):.6f}")
     print(f"  Published Literature Record (Platt & Trudgian):  <= 0.200000")
     print(f"  Retracted Milestone Bound (Paper 9 Flawed):     0.101842 (Invalidated by Audit)")
 
     assert t_honest_af < mp.mpf("0.190000"), "Honest AF ceiling must be < 0.190"
     assert t_honest_unc < mp.mpf("0.210000"), "Honest Unconditional ceiling must be < 0.210"
+    assert t_repaired_af <= t_honest_af, "Repaired staircase must be <= honest baseline"
+
+    print("\n[Step 2.3: Algebraic Verification of Coulomb Outer Decreasing Factorization]")
+    test_c = mp.mpf("0.35")
+    test_u = mp.mpf("1.50")  # > sqrt(3) * 0.35 = 0.6062
+    test_H = mp.mpf("2.80")
+    lhs_diff = (test_u**2 - test_c**2) / (test_u**2 + test_c**2)**2 - (test_H**2 - test_c**2) / (test_H**2 + test_c**2)**2
+    num_factored = (test_H**2 - test_u**2) * ((test_u**2 - test_c**2) * (test_H**2 - test_c**2) - 4 * test_c**4)
+    den_factored = ((test_u**2 + test_c**2)**2) * ((test_H**2 + test_c**2)**2)
+    rhs_diff = num_factored / den_factored
+    err_fact = abs(lhs_diff - rhs_diff)
+    assert err_fact < 1e-40, "Algebraic factorization mismatch"
+    assert lhs_diff > 0, "Outer Coulomb difference must be strictly positive"
+    print(f"  Coulomb outer difference g(u) - g(H) = +{float(lhs_diff):.8f} > 0 (err = {float(err_fact):.2e})")
 
     print("  -> Test Suite 2 Certified: Flawed 0.101842 Bound Formally Retracted; Honest Bounds Evaluated.")
     return float(t_honest_af), float(t_honest_unc)
