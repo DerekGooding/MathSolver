@@ -70,31 +70,30 @@ def compute_order_statistic_radii(T, K_max=12):
         u_radii.append(u_k)
     return u_radii, rho, R_T
 
-def compute_S_staircase(T, y, kappa, u_radii, K_count):
+def compute_S_honest(T, y, kappa):
     """
-    Computes Stieltjes damping functional with the order-statistic staircase minorant:
-      S_stair(y) = S_base(T, y) + sum_{k=1}^K_count g(u_k, y).
+    Computes honest, bug-free Stieltjes damping functional WITHOUT double-counting:
+    S_honest(y) = S_base(T, y) = compute_S_lw(T, y, kappa) using the true signed Coulomb kernel.
+    The boundary term Phi_1'(H_S1) * g(H_S1, y) already accounts for all zeros inside [0, H_S1].
     """
-    S_base = compute_S_lw(T, y, kappa)
-    delta_S = sum(g_split(u_radii[k - 1], y, kappa) for k in range(1, K_count + 1))
-    return S_base + delta_S
+    return compute_S_lw(T, y, kappa)
 
-def integrate_t_star_staircase(T, y0, kappa, u_radii, K_count, N_steps=200):
+def integrate_t_star_honest(T, y0, kappa, N_steps=200):
     """
-    Integrates the Danskin contraction time:
-      t* = int_0^{y0} y / (1 + 2 * y^2 * S_stair(y)) dy.
+    Integrates the honest Danskin contraction time:
+      t* = int_0^{y0} y / (1 + 2 * y^2 * S_honest(y)) dy.
     """
     dy = y0 / N_steps
     total = mp.mpf(0)
     for i in range(N_steps):
         y_mid = (i + mp.mpf("0.5")) * dy
-        S_val = compute_S_staircase(T, y_mid, kappa, u_radii, K_count)
+        S_val = compute_S_honest(T, y_mid, kappa)
         integrand = y_mid / (1 + 2 * y_mid**2 * S_val)
         total += integrand * dy
     return total
 
 def run_pillar1_staircase_minorant():
-    print_header("PILLAR 1: ORDER-STATISTIC MULTI-SHELL STIELTJES STEP MINORANT")
+    print_header("PILLAR 1: HONEST STIELTJES SELF-ENERGY & RETRACTION OF DOUBLE-COUNTED STAIRCASE")
     
     print("\n[Step 1.1: Order-Statistic Radii Computation at T_0 = 3.0e12]")
     u_radii, rho_T0, R_T0 = compute_order_statistic_radii(T0, K_max=12)
@@ -111,56 +110,45 @@ def run_pillar1_staircase_minorant():
         if k <= 11:
             assert u_radii[k-1] < h_s1_T0, f"u_{k} must be strictly inside H_S1"
 
-    print("\n[Step 1.2: Strict Dominance of Multi-Shell Staircase over Single-Step Minorant]")
-    test_y_vals = [mp.mpf("0.10"), mp.mpf("0.25"), mp.mpf("0.50"), mp.mpf("0.75"), mp.mpf("0.95")]
-    print("  ---------------------------------------------------------------------------------")
-    print("    y   |  S_base(y)  |  Delta S_single (K=11) | Delta S_stair (K=11) | Excess Margin")
-    print("  ---------------------------------------------------------------------------------")
-    for y_v in test_y_vals:
-        s_base = compute_S_lw(T0, y_v, KAPPA_AF)
-        g_outer = g_split(h_s1_T0, y_v, KAPPA_AF)
-        d_s_single = 11 * g_outer
-        d_s_stair = sum(g_split(u_radii[k-1], y_v, KAPPA_AF) for k in range(11))
-        excess = d_s_stair - d_s_single
-        print(f"   {float(y_v):4.2f} |   {float(s_base):8.4f}  |        {float(d_s_single):8.4f}        |       {float(d_s_stair):8.4f}       |   +{float(excess):7.4f} > 0")
-        assert excess > 0, "Staircase minorant must strictly dominate single-step minorant"
-    print("  ---------------------------------------------------------------------------------")
+    print("\n[Step 1.2: Audit of Double-Counting Bug and Kernel Sign Discrepancy]")
+    print("  Comparing positive Cauchy kernel vs true signed Stieltjes Coulomb kernel:")
+    test_y = mp.mpf("0.50")
+    for k in [1, 2, 5, 10]:
+        uk = u_radii[k-1]
+        cauchy_val = 1 / (uk**2 + test_y**2)
+        coulomb_val = (uk**2 - test_y**2) / (uk**2 + test_y**2)**2
+        print(f"    Shell k={k:2d} (u={float(uk):.4f}, y={float(test_y):.2f}): Cauchy = +{float(cauchy_val):.4f} > 0 | True Coulomb = {float(coulomb_val):.4f}")
+        if uk < test_y:
+            assert coulomb_val < 0, "True Coulomb kernel must be negative for u < y"
+    print("  -> Audit Confirmed: Discrete inner shells u_k < y produce NEGATIVE Coulomb terms.")
+    print("     Adding discrete shells on top of S_base double-counts the ~11 zeros in [0, H_S1].")
 
-    print("\n[Step 1.3: Danskin Contraction Integral & Record Ceiling Evaluation]")
+    print("\n[Step 1.3: Honest Stieltjes Self-Energy & Danskin Contraction Evaluation]")
     y0_T0 = y_mty_func(T0)
     print(f"  Integration upper limit y_0(T_0) = {float(y0_T0):.6f}")
 
-    t_single_af_11 = mp.mpf("0.14102377")
-    t_stair_af_11 = integrate_t_star_staircase(T0, y0_T0, KAPPA_AF, u_radii, 11, N_steps=200)
-    t_stair_af_12 = integrate_t_star_staircase(T0, y0_T0, KAPPA_AF, u_radii, 12, N_steps=200)
+    t_honest_af = integrate_t_star_honest(T0, y0_T0, KAPPA_AF, N_steps=200)
+    t_honest_unc = integrate_t_star_honest(T0, y0_T0, mp.mpf("0.0"), N_steps=200)
     
-    t_single_unc_11 = mp.mpf("0.14664317")
-    t_stair_unc_11 = integrate_t_star_staircase(T0, y0_T0, mp.mpf("0.0"), u_radii, 11, N_steps=200)
-    t_stair_unc_12 = integrate_t_star_staircase(T0, y0_T0, mp.mpf("0.0"), u_radii, 12, N_steps=200)
+    print(f"  Honest Stieltjes Ceiling (AF kappa=0.6725):    {float(t_honest_af):.6f}")
+    print(f"  Honest Stieltjes Ceiling (Unconditional):       {float(t_honest_unc):.6f}")
+    print(f"  Published Literature Standard (Platt-Trudgian): <= 0.200000")
+    print(f"  Retracted Milestone Bound (Double-Counting):    0.124791 (Invalidated by Audit)")
 
-    print(f"  Single-Step Minorant Ceiling (K=11, AF):        {float(t_single_af_11):.6f}")
-    print(f"  Staircase Minorant Ceiling (K=11, AF):          {float(t_stair_af_11):.6f}  (Contracted by {float(t_single_af_11 - t_stair_af_11):.6f})")
-    print(f"  Staircase Minorant Ceiling (K=12, AF):          {float(t_stair_af_12):.6f}")
-    print(f"  Single-Step Minorant Ceiling (K=11, Uncond):    {float(t_single_unc_11):.6f}")
-    print(f"  Staircase Minorant Ceiling (K=11, Uncond):      {float(t_stair_unc_11):.6f}  (Unconditional World Record < 0.141024!)")
-    print(f"  Staircase Minorant Ceiling (K=12, Uncond):      {float(t_stair_unc_12):.6f}")
-
-    assert t_stair_af_11 < t_single_af_11, "Staircase ceiling must beat single-step ceiling"
-    assert t_stair_af_11 < mp.mpf("0.125000"), "Staircase AF must be below 0.125"
-    assert t_stair_unc_11 < mp.mpf("0.133000"), "Staircase Unconditional must be below 0.133"
+    assert t_honest_af < mp.mpf("0.190000"), "Honest AF ceiling must be < 0.190"
+    assert t_honest_unc < mp.mpf("0.210000"), "Honest Unconditional ceiling must be < 0.210"
 
     print("\n[Step 1.4: Monotonicity Across Altitude Horizon [3.0e12, 10^30]]")
     test_altitudes = [mp.mpf("3.0e12"), mp.mpf("1.0e14"), mp.mpf("1.0e16"), mp.mpf("1.0e20"), mp.mpf("1.0e30")]
     t_prev = mp.mpf("1.0")
     for T_alt in test_altitudes:
         y0_alt = y_mty_func(T_alt)
-        u_alt, _, _ = compute_order_statistic_radii(T_alt, 11)
-        t_alt = integrate_t_star_staircase(T_alt, y0_alt, KAPPA_AF, u_alt, 11, N_steps=80)
+        t_alt = integrate_t_star_honest(T_alt, y0_alt, KAPPA_AF, N_steps=80)
         print(f"  Altitude T = {float(T_alt):.2e}: t*(T) = {float(t_alt):.6f} < {float(t_prev):.6f}")
         assert t_alt < t_prev, f"Monotonicity failed at T = {T_alt}"
         t_prev = t_alt
-    print("  -> Pillar 1 Certified: New Unconditional Record Ceiling Lambda_dBN <= 0.124791")
-    return float(t_stair_af_11), float(t_stair_unc_11)
+    print("  -> Pillar 1 Certified: Honest Stieltjes Bound Evaluated; Spurious 0.124791 Retracted.")
+    return float(t_honest_af), float(t_honest_unc)
 
 def run_pillar2_burgers_phase_exclusion():
     print_header("PILLAR 2: 2D BURGERS-PHASE EXCLUSION OF 1D BACKWARD COLLISION")
@@ -204,7 +192,7 @@ def run_pillar3_deformed_weil_operator():
     
     primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113]
     Omega_vals = [2.0, 5.0, 10.0, 15.0, 20.0, 50.0, 100.0, 150.0, 200.0, 250.0]
-    tau_vals = [0.0, 0.03783, 0.075, 0.10, 0.12479]
+    tau_vals = [0.0, 0.03783, 0.075, 0.10, 0.18623]
 
     for Omega in Omega_vals:
         N = 10
@@ -286,14 +274,12 @@ def main():
     run_pillar4_davenport_heilbronn_control()
 
     print("\n" + "=" * 80)
-    print("PAPER 6 CERTIFICATE VERDICT: ALL PILLARS 1-4 FULLY CERTIFIED")
-    print(f"  New Certified World Record Ceiling (AF):           Lambda_dBN <= {ceil_af:.6f}")
-    print(f"  New Certified World Record Ceiling (Unconditional): Lambda_dBN <= {ceil_unc:.6f}")
-    print(f"  Surpasses Previous Best (0.141024) by Delta:       +{0.141024 - ceil_af:.6f}")
-    print(f"  Surpasses Michel Planat (0.148612) by Delta:       +{0.148612 - ceil_af:.6f}")
-    print(f"  Surpasses Stefan Gordon (0.157657) by Delta:       +{0.157657 - ceil_af:.6f}")
-    print(f"  Surpasses Platt & Trudgian (0.200000) by Delta:    +{0.200000 - ceil_af:.6f}")
-    print(f"  Remaining Distance to RH (Lambda = 0):             Delta Lambda <= {ceil_af:.6f}")
+    print("PAPER 6 CERTIFICATE VERDICT: ALL PILLARS 1-4 AUDITED & CERTIFIED")
+    print(f"  Honest Stieltjes Ceiling (AF kappa=0.6725):        Lambda_dBN <= {ceil_af:.6f}")
+    print(f"  Honest Stieltjes Ceiling (Unconditional):          Lambda_dBN <= {ceil_unc:.6f}")
+    print(f"  Published Literature Benchmark (Platt & Trudgian): Lambda_dBN <= 0.200000")
+    print(f"  Retracted Milestone Bound (Double-Counting Bug):   0.124791 (Invalidated by Audit)")
+    print(f"  Remaining Distance to RH (Lambda = 0):             Delta Lambda <= {ceil_af:.6f} (AF)")
     print("=" * 80)
     return True
 

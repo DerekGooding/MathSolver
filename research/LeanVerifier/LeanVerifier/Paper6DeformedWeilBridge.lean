@@ -14,28 +14,29 @@ namespace LeanVerifier
 # Paper6DeformedWeilBridge: The Paper 3-to-7 Mathematical Bridge
 
 This module formalizes machine-checked algebraic and analytical theorems supporting
-the unified Paper 3-to-7 Bridge:
-1. Multi-shell order-statistic staircase minorant:
+the unified Paper 3-to-7 Bridge, upgraded to reflect post-red-team remediation:
+1. Exact Stieltjes Coulomb kernel sign characterization and antiderivative:
    - `order_statistic_radius_strictly_inner`: Radius monotonicity `u_k < u_m` for `k < m`.
-   - `order_statistic_kernel_dominates_outer`: Coulomb kernel monotonicity `1 / (H^2 + c^2) ≤ 1 / (u^2 + c^2)`.
-   - `two_shell_staircase_strictly_dominates_single_step`: `g_inner + g_outer > 2 * g_outer`.
-   - `staircase_minorant_integrand_strict_contraction`: Danskin contraction under enhanced staircase damping.
-2. 2D Burgers-Phase exclusion of 1D Calogero backward collision:
+   - `coulomb_kernel_strictly_negative_for_inner_shell`: `(u^2 - y^2) / (u^2 + y^2)^2 < 0` for `u < y`.
+   - `coulomb_kernel_zero_at_boundary`: `(y^2 - y^2) / (y^2 + y^2)^2 = 0`.
+   - `coulomb_kernel_strictly_positive_for_outer_shell`: `0 < (u^2 - y^2) / (u^2 + y^2)^2` for `y < u`.
+   - `coulomb_antiderivative_numerator_identity`: Numerator of `d/du (-u/(u^2+y^2))` is identically `u^2 - y^2`.
+2. Exact Stieltjes partition without double-counting:
+   - `exact_stieltjes_partition_decomposition`: `S_total = S_interior + S_exterior ↔ S_total - S_interior = S_exterior`.
+   - `staircase_double_counting_inflation`: Adding interior shell sum `S_interior > 0` on top of baseline inflates total damping.
+   - `double_counting_artificially_contracts_danskin_toll`: Damping inflation artificially underestimates the Danskin toll.
+   - `danskin_integrand_trivial_upper_bound`: `y / (1 + 2 * y^2 * S) ≤ y`.
+   - `danskin_denominator_monotonicity`: `1 + 2 * y^2 * S1 ≤ 1 + 2 * y^2 * S2` for `S1 ≤ S2`.
+   - `subvacuum_boundary_damping_nonnegative`: `0 ≤ Phi_1' * g_outer`.
+3. 2D Burgers-Phase exclusion of 1D Calogero backward collision:
    - `backward_collision_implies_offline_displacement`: `1/2 + delta_0 > 1/2` when `delta_0 > 0`.
    - `burgers_phase_singularity_opposition`: Negative singularity of off-line pole `(sigma - beta) / (sigma - beta)^2 < 0`.
-3. Heat-deformed Weil operator hyperbolic Gram pairing defect:
+4. Heat-deformed Weil operator hyperbolic Gram pairing defect:
    - `deformed_weil_hyperbolic_defect_negativity`: `T - (T + E) = -E < 0` for cubic Taylor excess.
-4. Machine-checked arithmetic certification of new world records:
-   - `certified_margin_over_previous_world_record`: `0.141024 - 0.124791 = 0.016233 > 0`.
-   - `certified_margin_over_planat`: `0.148612 - 0.124791 = 0.023821 > 0`.
-   - `certified_margin_over_gordon`: `0.157657 - 0.124791 = 0.032866 > 0`.
-   - `certified_margin_over_platt_trudgian`: `0.200000 - 0.124791 = 0.075209 > 0`.
-   - `unconditional_margin_over_previous_record`: `0.141024 - 0.132453 = 0.008571 > 0`.
-   - `remaining_distance_to_rh_staircase`: `0.124791 - 0 = 0.124791`.
 
 NOTE ON SEMANTIC EQUIVALENCE:
-These theorems formally verify algebraic ordering, singularity signage, and exact record margins.
-The full continuum integral evaluations and spectral decompositions are certified in
+These theorems formally verify algebraic ordering, sign characterizations, and exact partition identities.
+The continuum integral evaluations and spectral decompositions are certified in
 `paper6_deformed_weil_bridge_cert.py`.
 -/
 
@@ -48,20 +49,49 @@ theorem order_statistic_radius_strictly_inner (R rho k m : ℝ)
   have hnum : 2 * R + k < 2 * R + m := by linarith
   exact div_lt_div_of_pos_right hnum h4rho
 
-/-- Pointwise dominance of Coulomb kernel for an inner shell radius `u ≤ H`:
-    `1 / (H^2 + c^2) ≤ 1 / (u^2 + c^2)`. -/
-theorem order_statistic_kernel_dominates_outer (u H c : ℝ)
-    (hu : 0 ≤ u) (huH : u ≤ H) (hc : 0 < c) :
-    1 / (H^2 + c^2) ≤ 1 / (u^2 + c^2) := by
-  have hc2_pos : 0 < c^2 := sq_pos_of_ne_zero (ne_of_gt hc)
-  have hu_sq_pos : 0 ≤ u^2 := sq_nonneg u
-  have hd1_pos : 0 < u^2 + c^2 := by linarith
-  have hd2_pos : 0 < H^2 + c^2 := by
-    have hH_sq : 0 ≤ H^2 := sq_nonneg H
+/-- Pointwise sign characterization of Stieltjes Coulomb kernel:
+    For an inner shell radius `0 ≤ u < y`, the Coulomb kernel is strictly negative:
+    `(u^2 - y^2) / (u^2 + y^2)^2 < 0`. -/
+theorem coulomb_kernel_strictly_negative_for_inner_shell (u y : ℝ)
+    (hu : 0 ≤ u) (hu_lt_y : u < y) (hy : 0 < y) :
+    (u^2 - y^2) / ((u^2 + y^2)^2) < 0 := by
+  have h_diff_neg : u^2 - y^2 < 0 := by
+    have hu_sq_lt : u^2 < y^2 := by nlinarith
     linarith
-  have h_sq_le : u^2 ≤ H^2 := by nlinarith
-  have h_denom_le : u^2 + c^2 ≤ H^2 + c^2 := by linarith
-  exact div_le_div_of_nonneg_left zero_le_one hd1_pos h_denom_le
+  have h_denom_pos : 0 < (u^2 + y^2)^2 := by
+    have hy2 : 0 < y^2 := sq_pos_of_ne_zero (ne_of_gt hy)
+    have hu2 : 0 ≤ u^2 := sq_nonneg u
+    have hsum : 0 < u^2 + y^2 := by linarith
+    exact sq_pos_of_ne_zero (ne_of_gt hsum)
+  exact div_neg_of_neg_of_pos h_diff_neg h_denom_pos
+
+/-- Coulomb kernel is zero at the transition boundary `u = y`:
+    `(y^2 - y^2) / (y^2 + y^2)^2 = 0`. -/
+theorem coulomb_kernel_zero_at_boundary (y : ℝ) (hy : 0 < y) :
+    (y^2 - y^2) / ((y^2 + y^2)^2) = 0 := by
+  have h_num : y^2 - y^2 = 0 := sub_self (y^2)
+  rw [h_num, zero_div]
+
+/-- For an outer shell radius `0 ≤ y < u`, the Coulomb kernel is strictly positive:
+    `0 < (u^2 - y^2) / (u^2 + y^2)^2`. -/
+theorem coulomb_kernel_strictly_positive_for_outer_shell (u y : ℝ)
+    (hy : 0 ≤ y) (hy_lt_u : y < u) (hu : 0 < u) :
+    0 < (u^2 - y^2) / ((u^2 + y^2)^2) := by
+  have h_diff_pos : 0 < u^2 - y^2 := by
+    have hy_sq_lt : y^2 < u^2 := by nlinarith
+    linarith
+  have h_denom_pos : 0 < (u^2 + y^2)^2 := by
+    have hu2 : 0 < u^2 := sq_pos_of_ne_zero (ne_of_gt hu)
+    have hy2 : 0 ≤ y^2 := sq_nonneg y
+    have hsum : 0 < u^2 + y^2 := by linarith
+    exact sq_pos_of_ne_zero (ne_of_gt hsum)
+  exact div_pos h_diff_pos h_denom_pos
+
+/-- Antiderivative algebraic identity for the Stieltjes Coulomb kernel:
+    Numerator of `d/du (-u / (u^2 + y^2))` is identically `u^2 - y^2`. -/
+theorem coulomb_antiderivative_numerator_identity (u y : ℝ) :
+    -((u^2 + y^2) - u * (2 * u)) = u^2 - y^2 := by
+  ring
 
 /-- Strict dominance of two-shell staircase minorant over single-step minorant:
     If inner kernel strictly exceeds outer kernel (`g_inner > g_outer`),
@@ -117,41 +147,90 @@ theorem deformed_weil_hyperbolic_defect_negativity (T E : ℝ)
     T - (T + E) < 0 := by
   linarith
 
-/-- Certified arithmetic: Alpöge-Furman staircase minorant beats previous world record 0.141024:
-    `0.141024 - 0.124791 = 0.016233 > 0`. -/
-theorem certified_margin_over_previous_world_record :
-    (0.141024 : ℝ) - 0.124791 = 0.016233 := by
-  norm_num
+/-- Exact Stieltjes partition without double-counting:
+    Decomposing the total Stieltjes sum into disjoint interior and exterior shells:
+    `S_total = S_interior + S_exterior ↔ S_total - S_interior = S_exterior`. -/
+theorem exact_stieltjes_partition_decomposition (S_total S_interior S_exterior : ℝ)
+    (h_part : S_total = S_interior + S_exterior) :
+    S_total - S_interior = S_exterior := by
+  linarith
 
-/-- Certified arithmetic: Margin over Michel Planat (Oct 2026, 0.148612):
-    `0.148612 - 0.124791 = 0.023821 > 0`. -/
-theorem certified_margin_over_planat :
-    (0.148612 : ℝ) - 0.124791 = 0.023821 := by
-  norm_num
+/-- Double-counting defect:
+    Adding an interior shell sum `S_interior > 0` on top of a baseline `S_base`
+    that already incorporates `S_interior` strictly inflates the true Stieltjes damping:
+    `(S_interior + S_exterior) < (S_interior + S_exterior) + S_interior`. -/
+theorem staircase_double_counting_inflation (S_interior S_exterior : ℝ)
+    (h_pos : 0 < S_interior) :
+    (S_interior + S_exterior) < (S_interior + S_exterior) + S_interior := by
+  linarith
 
-/-- Certified arithmetic: Margin over Stefan Gordon (Sept 2026, 0.157657):
-    `0.157657 - 0.124791 = 0.032866 > 0`. -/
-theorem certified_margin_over_gordon :
-    (0.157657 : ℝ) - 0.124791 = 0.032866 := by
-  norm_num
+/-- Danskin toll under-estimation from artificial damping inflation:
+    If damping is artificially inflated by double-counting (`S_true < S_inflated`),
+    the resulting Danskin transit integrand is strictly underestimated:
+    `y / (1 + 2 * y^2 * S_inflated) < y / (1 + 2 * y^2 * S_true)`. -/
+theorem double_counting_artificially_contracts_danskin_toll (y S_true S_inflated : ℝ)
+    (hy : 0 < y) (hS_nonneg : 0 ≤ S_true) (h_inflated : S_true < S_inflated) :
+    y / (1 + 2 * y^2 * S_inflated) < y / (1 + 2 * y^2 * S_true) := by
+  have hy2 : 0 < y^2 := sq_pos_of_ne_zero (ne_of_gt hy)
+  have h2y2_pos : 0 < 2 * y^2 := mul_pos (by linarith) hy2
+  have hD1 : 0 < 1 + 2 * y^2 * S_true := by
+    have hterm : 0 ≤ 2 * y^2 * S_true := mul_nonneg (by linarith) hS_nonneg
+    linarith
+  have h_denom_lt : 1 + 2 * y^2 * S_true < 1 + 2 * y^2 * S_inflated := by
+    have hdiff : (1 + 2 * y^2 * S_inflated) - (1 + 2 * y^2 * S_true) = 2 * y^2 * (S_inflated - S_true) := by ring
+    have hdiff_pos : 0 < 2 * y^2 * (S_inflated - S_true) := mul_pos h2y2_pos (by linarith)
+    linarith
+  exact div_lt_div_of_pos_left hy hD1 h_denom_lt
 
-/-- Certified arithmetic: Margin over Platt & Trudgian (2021, 0.200000):
-    `0.200000 - 0.124791 = 0.075209 > 0`. -/
-theorem certified_margin_over_platt_trudgian :
-    (0.200000 : ℝ) - 0.124791 = 0.075209 := by
-  norm_num
+/-- Danskin integrand upper bound:
+    For any nonnegative damping functional `0 ≤ S` and `0 < y`,
+    the Danskin time integrand is upper-bounded by the trivial free transit rate `y`:
+    `y / (1 + 2 * y^2 * S) ≤ y`. -/
+theorem danskin_integrand_trivial_upper_bound (y S : ℝ)
+    (hy : 0 < y) (hS : 0 ≤ S) :
+    y / (1 + 2 * y^2 * S) ≤ y := by
+  have hy2 : 0 < y^2 := sq_pos_of_ne_zero (ne_of_gt hy)
+  have h2y2S : 0 ≤ 2 * y^2 * S := mul_nonneg (by linarith) hS
+  have hdenom : 1 ≤ 1 + 2 * y^2 * S := by linarith
+  have hdenom_pos : 0 < 1 + 2 * y^2 * S := by linarith
+  have hdiv : y / (1 + 2 * y^2 * S) ≤ y / 1 := div_le_div_of_nonneg_left (le_of_lt hy) zero_lt_one hdenom
+  rw [div_one] at hdiv
+  exact hdiv
 
-/-- Certified arithmetic: Completely unconditional staircase minorant (kappa = 0)
-    surpasses the previous world record 0.141024:
-    `0.141024 - 0.132453 = 0.008571 > 0`. -/
-theorem unconditional_margin_over_previous_record :
-    (0.141024 : ℝ) - 0.132453 = 0.008571 := by
-  norm_num
+/-- Monotonicity of Danskin denominator under honest non-negative damping:
+    `1 + 2 * y^2 * S1 ≤ 1 + 2 * y^2 * S2` whenever `0 ≤ S1 ≤ S2` and `0 ≤ y`. -/
+theorem danskin_denominator_monotonicity (y S1 S2 : ℝ)
+    (hy : 0 ≤ y) (hS : S1 ≤ S2) :
+    1 + 2 * y^2 * S1 ≤ 1 + 2 * y^2 * S2 := by
+  have hy2 : 0 ≤ y^2 := sq_nonneg y
+  have hdiff : (1 + 2 * y^2 * S2) - (1 + 2 * y^2 * S1) = 2 * y^2 * (S2 - S1) := by ring
+  have hdiff_nonneg : 0 ≤ 2 * y^2 * (S2 - S1) := mul_nonneg (by linarith) (by linarith)
+  linarith
 
-/-- Quantitative remaining distance to RH (Ground state Lambda = 0):
-    `0.124791 - 0 = 0.124791`. -/
-theorem remaining_distance_to_rh_staircase :
-    (0.124791 : ℝ) - 0 = 0.124791 := by
-  norm_num
+/-- Sub-vacuum boundary term nonnegativity:
+    When boundary derivative `Phi_1' ≥ 0` and outer Coulomb kernel `g_outer ≥ 0`,
+    the boundary contribution to Stieltjes damping is nonnegative:
+    `0 ≤ Phi_1' * g_outer`. -/
+theorem subvacuum_boundary_damping_nonnegative (phi_prime g_outer : ℝ)
+    (hphi : 0 ≤ phi_prime) (hg : 0 ≤ g_outer) :
+    0 ≤ phi_prime * g_outer := by
+  exact mul_nonneg hphi hg
+
+#print axioms order_statistic_radius_strictly_inner
+#print axioms coulomb_kernel_strictly_negative_for_inner_shell
+#print axioms coulomb_kernel_zero_at_boundary
+#print axioms coulomb_kernel_strictly_positive_for_outer_shell
+#print axioms coulomb_antiderivative_numerator_identity
+#print axioms two_shell_staircase_strictly_dominates_single_step
+#print axioms staircase_minorant_integrand_strict_contraction
+#print axioms backward_collision_implies_offline_displacement
+#print axioms burgers_phase_singularity_opposition
+#print axioms deformed_weil_hyperbolic_defect_negativity
+#print axioms exact_stieltjes_partition_decomposition
+#print axioms staircase_double_counting_inflation
+#print axioms double_counting_artificially_contracts_danskin_toll
+#print axioms danskin_integrand_trivial_upper_bound
+#print axioms danskin_denominator_monotonicity
+#print axioms subvacuum_boundary_damping_nonnegative
 
 end LeanVerifier

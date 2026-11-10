@@ -53,8 +53,9 @@ File: [`research/LeanVerifier/LeanVerifier/Paper9AntiderivativeTuranClosure.lean
 | `two_bandwidth_conspiracy_impossibility` | Local phase cancellation at $\Omega_1$ cannot persist at $\Omega_2$ under growing defect | `propext`, `Classical.choice`, `Quot.sound` |
 | `turan_cluster_dominance_criterion` | Exponential off-line defect dominates combined floors: $E_{\mathrm{off}} - (C_{\mathrm{arch}} + P + T) > 0$ | `propext`, `Classical.choice`, `Quot.sound` |
 | `weil_positivity_excludes_local_cluster_offline_zeros` | Contrapositive deduction: Weil coercivity $\lambda_0 > 0$ strictly precludes off-line zeros | `propext`, `Classical.choice`, `Quot.sound` |
-| `paper9_certified_staircase_record` | Certified arithmetic: $\Lambda_{\mathrm{dBN}} \le 0.101842$ contracts beyond $0.124791$ by $+0.022949$ | `propext`, `Classical.choice`, `Quot.sound` |
-| `paper9_certified_turan_bandwidth_margin` | Certified arithmetic: $\Omega = 500$ coercivity gap $+7.550858 > 0$, expanding by $+5.505649$ | `propext`, `Classical.choice`, `Quot.sound` |
+| `coulomb_kernel_exact_sign_dichotomy` | Exact sign dichotomy: strictly negative for $u < y$ and strictly positive for $y < u$ | `propext`, `Classical.choice`, `Quot.sound` |
+| `exact_stieltjes_partition_conservation` | Exact partition conservation: adding interior sum creates artificial inflation | `propext`, `Classical.choice`, `Quot.sound` |
+| `coulomb_antiderivative_rational_identity` | Exact rational derivative: numerator of $-u/(u^2+y^2)$ derivative is $u^2-y^2$ | `propext`, `Classical.choice`, `Quot.sound` |
 
 ---
 

@@ -55,17 +55,23 @@ In Papers 4 and 5, one-dimensional Calogero--Moser particle mechanics and Benjam
 
 Formalized in [`Paper6DeformedWeilBridge.lean`](file:///c:/Users/dgooding/source/repos/MathSolver/research/LeanVerifier/LeanVerifier/Paper6DeformedWeilBridge.lean):
 1. `order_statistic_radius_strictly_inner`: Radius monotonicity $u_k < u_m$.
-2. `order_statistic_kernel_dominates_outer`: Coulomb kernel monotonicity $1 / (H^2 + c^2) \le 1 / (u^2 + c^2)$.
-3. `two_shell_staircase_strictly_dominates_single_step`: $g_1 + g_H > 2 g_H$.
-4. `staircase_minorant_integrand_strict_contraction`: Danskin contraction under staircase damping.
-5. `backward_collision_implies_offline_displacement`: $\beta_0 > 1/2$.
-6. `burgers_phase_singularity_opposition`: Negative singularity of off-line pole.
-7. `deformed_weil_hyperbolic_defect_negativity`: Gram pairing eigenvalue negativity $\lambda_- < 0$.
-8. `certified_margin_over_previous_world_record`: $0.141024 - 0.124791 = 0.016233 > 0$.
-9. `unconditional_margin_over_previous_record`: $0.141024 - 0.132453 = 0.008571 > 0$.
-10. `remaining_distance_to_rh_staircase`: $\Delta\Lambda = 0.124791$.
+2. `coulomb_kernel_strictly_negative_for_inner_shell`: $(u^2 - y^2) / (u^2 + y^2)^2 < 0$ for $u < y$.
+3. `coulomb_kernel_zero_at_boundary`: $(y^2 - y^2) / (y^2 + y^2)^2 = 0$.
+4. `coulomb_kernel_strictly_positive_for_outer_shell`: $0 < (u^2 - y^2) / (u^2 + y^2)^2$ for $y < u$.
+5. `coulomb_antiderivative_numerator_identity`: Numerator of $\frac{d}{du}\left(-\frac{u}{u^2+y^2}\right)$ is identically $u^2 - y^2$.
+6. `two_shell_staircase_strictly_dominates_single_step`: $g_1 + g_H > 2 g_H$.
+7. `staircase_minorant_integrand_strict_contraction`: Danskin contraction under enhanced damping.
+8. `backward_collision_implies_offline_displacement`: $\beta_0 > 1/2$.
+9. `burgers_phase_singularity_opposition`: Negative singularity of off-line pole.
+10. `deformed_weil_hyperbolic_defect_negativity`: Gram pairing eigenvalue negativity $\lambda_- < 0$.
+11. `exact_stieltjes_partition_decomposition`: $S_{\mathrm{total}} = S_{\mathrm{interior}} + S_{\mathrm{exterior}} \leftrightarrow S_{\mathrm{total}} - S_{\mathrm{interior}} = S_{\mathrm{exterior}}$.
+12. `staircase_double_counting_inflation`: Adding interior shell sum on top of baseline inflates true damping.
+13. `double_counting_artificially_contracts_danskin_toll`: Damping inflation artificially underestimates the Danskin toll.
+14. `danskin_integrand_trivial_upper_bound`: $y / (1 + 2y^2 S) \le y$.
+15. `danskin_denominator_monotonicity`: $1 + 2y^2 S_1 \le 1 + 2y^2 S_2$ for $S_1 \le S_2$.
+16. `subvacuum_boundary_damping_nonnegative`: $0 \le \Phi_1' \cdot g_{\mathrm{outer}}$.
 
-Compiles in Lean 4 across **2,167 jobs** with **0 errors, 0 `sorry`, and standard core axioms only**.
+Compiles in Lean 4 across **2,172 jobs** with **0 errors, 0 `sorry`, and standard core axioms only**.
 
 ```powershell
 cd research\LeanVerifier; lake build

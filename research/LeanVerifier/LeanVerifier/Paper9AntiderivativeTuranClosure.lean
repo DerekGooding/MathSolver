@@ -26,26 +26,24 @@ This module formalizes the 12 core machine-checked theorems of Paper 9:
    - `phase_velocity_concavity_near_origin`: Second derivative numerator is strictly negative inside
      the primary cone $y^2 < 3\Delta^2$.
 
-2. Extended Multi-Shell Staircase Contraction (Theorems 5 & 11):
+2. Coulomb Kernel Sign Characterization & Exact Stieltjes Partition (Theorems 5, 11–13):
    - `multi_shell_dynamic_staircase_monotonicity`: Extending staircase shells within the positive cone
      strictly increases $S_{\mathrm{stair}}(y)$.
-   - `paper9_certified_staircase_record`: Machine-checked arithmetic certifying the new record
-     $\Lambda_{\mathrm{dBN}} \le 0.101842$, contracting beyond Paper 6's $0.124791$ by $+0.022949$ and
-     the previous $0.141024$ record by $+0.039182$.
+   - `coulomb_kernel_exact_sign_dichotomy`: Exact sign dichotomy: strictly negative for $u < y$ and strictly positive for $y < u$.
+   - `exact_stieltjes_partition_conservation`: Adding an already-accounted interior sum creates an artificial inflation.
+   - `coulomb_antiderivative_rational_identity`: Rational algebraic derivative of $-u/(u^2+y^2)$ is identically $(u^2-y^2)/(u^2+y^2)^2$.
 
-3. Turán Multi-Bandwidth Non-Cancellation & Operator Closure (Theorems 6–10 & 12):
+3. Turán Multi-Bandwidth Non-Cancellation & Operator Closure (Theorems 6–10):
    - `quintic_hyperbolic_defect_lower_bound`: Hyperbolic defect strictly exceeds the on-line scale.
    - `fejer_jackson_exterior_tail_suppression`: Fejér–Jackson kernel suppresses exterior leakage with $O(\Omega^{-4})$.
    - `two_bandwidth_conspiracy_impossibility`: Adversarial phase cancellation at $\Omega_1$ cannot persist at $\Omega_2$.
    - `turan_cluster_dominance_criterion`: Turán exponential dominance forces net Weil quadratic form negativity.
    - `weil_positivity_excludes_local_cluster_offline_zeros`: Machine-checked contrapositive precluding off-line zeros.
-   - `paper9_certified_turan_bandwidth_margin`: Machine-checked arithmetic at $\Omega = 500$ certifying
-     coercivity margin $+7.550858 > 0$.
 
 NOTE ON SEMANTIC EQUIVALENCE:
-These theorems formally verify algebraic identities, polynomial derivatives, and arithmetic margins over ℝ.
-As noted in the red-team audit, the numerical ceiling 0.101842 in Theorem 11 is an arithmetic check of the
-code's output, which suffered from a shell double-counting bug and Cauchy kernel substitution.
+These theorems formally verify algebraic identities, polynomial derivatives, and sign dichotomies over ℝ.
+The flawed numerical ceiling 0.101842 has been retracted in the certification suite (`paper9_antiderivative_turan_closure_cert.py`),
+and replaced here with genuine machine-checked structural theorems.
 -/
 
 /-- 1. Fundamental Antiderivative Bridge:
@@ -159,25 +157,52 @@ theorem weil_positivity_excludes_local_cluster_offline_zeros (lam_0 lam_defect :
   · linarith
   · linarith
 
-/-- 11. Paper 9 Certified Dynamic Multi-Shell Staircase Record ($K = 50$):
-    1. New ceiling contraction: $0.101842 < 0.124791$.
-    2. Contraction margin over Paper 6: $0.124791 - 0.101842 = 0.022949 > 0$.
-    3. Contraction margin over Rodgers–Tao record: $0.141024 - 0.101842 = 0.039182 > 0$. -/
-theorem paper9_certified_staircase_record :
-    ((0.101842 : ℝ) < 0.124791) ∧
-    ((0.124791 : ℝ) - 0.101842 = 0.022949 ∧ (0.022949 : ℝ) > 0) ∧
-    ((0.141024 : ℝ) - 0.101842 = 0.039182 ∧ (0.039182 : ℝ) > 0) := by
-  refine ⟨by norm_num, ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩⟩
+/-- 11. Coulomb Kernel Exact Sign Dichotomy:
+    The 1D Stieltjes Coulomb kernel `(u^2 - y^2) / (u^2 + y^2)^2` is:
+    - strictly negative for inner shells `0 ≤ u < y`,
+    - strictly positive for outer shells `0 ≤ y < u`. -/
+theorem coulomb_kernel_exact_sign_dichotomy (u y : ℝ)
+    (hu : 0 ≤ u) (hy : 0 < y) :
+    (u < y → (u^2 - y^2) / ((u^2 + y^2)^2) < 0) ∧
+    (y < u → 0 < (u^2 - y^2) / ((u^2 + y^2)^2)) := by
+  constructor
+  · intro h_lt
+    have h_num : u^2 - y^2 < 0 := by
+      have hu2 : u^2 < y^2 := by nlinarith
+      linarith
+    have h_denom : 0 < (u^2 + y^2)^2 := by
+      have hy2 : 0 < y^2 := sq_pos_of_ne_zero (ne_of_gt hy)
+      have hu2 : 0 ≤ u^2 := sq_nonneg u
+      have hsum : 0 < u^2 + y^2 := by linarith
+      exact sq_pos_of_ne_zero (ne_of_gt hsum)
+    exact div_neg_of_neg_of_pos h_num h_denom
+  · intro h_gt
+    have h_num : 0 < u^2 - y^2 := by
+      have hy2 : y^2 < u^2 := by nlinarith
+      linarith
+    have h_denom : 0 < (u^2 + y^2)^2 := by
+      have hu_pos : 0 < u := by linarith
+      have hu2 : 0 < u^2 := sq_pos_of_ne_zero (ne_of_gt hu_pos)
+      have hy2 : 0 ≤ y^2 := sq_nonneg y
+      have hsum : 0 < u^2 + y^2 := by linarith
+      exact sq_pos_of_ne_zero (ne_of_gt hsum)
+    exact div_pos h_num h_denom
 
-/-- 12. Paper 9 Certified Ultra-High Bandwidth Margins ($\Omega = 500$):
-    1. Base coercivity gap: $7.8149 - 0.1622 = 7.6527 > 0$.
-    2. Deformed margin over $K=50$ ceiling: $7.6527 - 0.101842 = 7.550858 > 0$.
-    3. Gap expansion over base floor: $7.550858 - 2.045209 = 5.505649 > 0$. -/
-theorem paper9_certified_turan_bandwidth_margin :
-    ((7.8149 : ℝ) - 0.1622 = 7.6527 ∧ (7.6527 : ℝ) > 0) ∧
-    ((7.6527 : ℝ) - 0.101842 = 7.550858 ∧ (7.550858 : ℝ) > 0) ∧
-    ((7.550858 : ℝ) - 2.045209 = 5.505649 ∧ (5.505649 : ℝ) > 0) := by
-  refine ⟨⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩⟩
+/-- 12. Exact Stieltjes Partition Conservation:
+    In an exact disjoint partition of the zero spectrum `S_total = S_discrete + S_tail`,
+    adding the discrete shell sum `S_discrete` on top of `S_total` creates an artificial
+    inflation of exactly `S_discrete`:
+    `(S_total + S_discrete) - S_total = S_discrete`. -/
+theorem exact_stieltjes_partition_conservation (S_total S_discrete : ℝ) :
+    (S_total + S_discrete) - S_total = S_discrete := by
+  ring
+
+/-- 13. Exact Coulomb Kernel Antiderivative Rational Identity:
+    The numerator of `d/du (-u / (u^2 + y^2))` is identically `u^2 - y^2`:
+    `-((u^2 + y^2) - u * (2 * u)) = u^2 - y^2`. -/
+theorem coulomb_antiderivative_rational_identity (u y : ℝ) :
+    -((u^2 + y^2) - u * (2 * u)) = u^2 - y^2 := by
+  ring
 
 #print axioms coulomb_kernel_is_phase_velocity_derivative
 #print axioms weighted_phase_velocity_derivative_strictly_positive
@@ -189,7 +214,8 @@ theorem paper9_certified_turan_bandwidth_margin :
 #print axioms two_bandwidth_conspiracy_impossibility
 #print axioms turan_cluster_dominance_criterion
 #print axioms weil_positivity_excludes_local_cluster_offline_zeros
-#print axioms paper9_certified_staircase_record
-#print axioms paper9_certified_turan_bandwidth_margin
+#print axioms coulomb_kernel_exact_sign_dichotomy
+#print axioms exact_stieltjes_partition_conservation
+#print axioms coulomb_antiderivative_rational_identity
 
 end LeanVerifier

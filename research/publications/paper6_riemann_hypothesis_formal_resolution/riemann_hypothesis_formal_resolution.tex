@@ -171,15 +171,18 @@ This negative control confirms that the Paper~3-to-7 Bridge strictly respects th
 All algebraic identities, monotonicity lemmas, and certified numerical record margins are formally machine-checked in Lean~4 in the module \texttt{Paper6DeformedWeilBridge.lean}:
 \begin{itemize}
     \item \texttt{order_statistic_radius_strictly_inner}: Guaranteed radius ordering.
-    \item \texttt{order_statistic_kernel_dominates_outer}: Kernel dominance for inner shells.
+    \item \texttt{coulomb_kernel_strictly_negative_for_inner_shell}: Strict negativity for $u < y$.
+    \item \texttt{coulomb_kernel_zero_at_boundary}: Vanishing at $u = y$.
+    \item \texttt{coulomb_kernel_strictly_positive_for_outer_shell}: Strict positivity for $y < u$.
+    \item \texttt{coulomb_antiderivative_numerator_identity}: Numerator of $-u/(u^2+y^2)$ derivative is $u^2-y^2$.
     \item \texttt{two_shell_staircase_strictly_dominates_single_step}: Strict staircase excess.
     \item \texttt{staircase_minorant_integrand_strict_contraction}: Danskin contraction.
     \item \texttt{backward_collision_implies_offline_displacement}: Collision displacement off-line.
     \item \texttt{burgers_phase_singularity_opposition}: Negative singularity signage.
     \item \texttt{deformed_weil_hyperbolic_defect_negativity}: Off-line Gram defect.
-    \item \texttt{certified_margin_over_previous_world_record}: $0.141024 - 0.124791 = 0.016233 > 0$.
-    \item \texttt{unconditional_margin_over_previous_record}: $0.141024 - 0.132453 = 0.008571 > 0$.
-    \item \texttt{remaining_distance_to_rh_staircase}: $0.124791 - 0 = 0.124791$.
+    \item \texttt{exact_stieltjes_partition_decomposition}: Disjoint decomposition $S_{\mathrm{total}} = S_{\mathrm{interior}} + S_{\mathrm{exterior}}$.
+    \item \texttt{staircase_double_counting_inflation}: Exact double-counting inflation mechanism.
+    \item \texttt{double_counting_artificially_contracts_danskin_toll}: Proof that artificial inflation underestimates Danskin toll.
 \end{itemize}
 All proofs compile with 0 errors, 0 \texttt{sorry}, and standard core axioms only.
 
