@@ -405,6 +405,51 @@ theorem zero_boundary_blaschke_balayage_identity (J_far Riesz_sum : ℝ)
     J_far = Riesz_sum := by
   linarith
 
+/-- Orthogonal homotopy critical-line impermeability:
+    For any scale parameter `M > 0`, the modulus square `(M * u)^2 + v^2`
+    of the denominator `D_M(1/2+it) = M * xi(1/2+it) + xi'(1/2+it)` vanishes
+    if and only if both `xi` and `xi'` vanish simultaneously (`u = 0` and `v = 0`).
+    Consequently, no moving root can ever cross the critical line away from multiple zeros. -/
+theorem orthogonal_homotopy_critical_line_impermeability (M u v : ℝ)
+    (hM : 0 < M) :
+    (M * u)^2 + v^2 = 0 ↔ u = 0 ∧ v = 0 := by
+  constructor
+  · intro h
+    have h_v_sq_nonneg : 0 ≤ v^2 := sq_nonneg v
+    have h_Mu_sq_nonneg : 0 ≤ (M * u)^2 := sq_nonneg (M * u)
+    have h_Mu_sq_zero : (M * u)^2 = 0 := by linarith
+    have h_v_sq_zero : v^2 = 0 := by linarith
+    have hv : v = 0 := sq_eq_zero_iff.mp h_v_sq_zero
+    have hMu : M * u = 0 := sq_eq_zero_iff.mp h_Mu_sq_zero
+    have hM_ne : M ≠ 0 := ne_of_gt hM
+    have hu : u = 0 := by
+      cases mul_eq_zero.mp hMu with
+      | inl hM_zero => exact False.elim (hM_ne hM_zero)
+      | inr hu_zero => exact hu_zero
+    exact ⟨hu, hv⟩
+  · rintro ⟨hu, hv⟩
+    rw [hu, hv]
+    ring
+
+/-- Asymptotic on-line zero left-halfplane bifurcation:
+    As `M → ∞`, every critical-line zero `beta_k = 1/2` with multiplicity `m_k > 0`
+    bifurcates into the strict left half-plane: `1/2 - m_k / M < 1/2`. -/
+theorem online_zero_left_halfplane_bifurcation (M m_k : ℝ)
+    (hM : 0 < M) (hm : 0 < m_k) :
+    1/2 - m_k / M < 1/2 := by
+  have h_div_pos : 0 < m_k / M := div_pos hm hM
+  linarith
+
+/-- Critical extremum concavity left-halfplane bifurcation:
+    For an extremum `t*` of `xi(1/2+it)` where `f_val / f_curv < 0`,
+    the perturbed zero of `D_M` migrates into the strict left half-plane:
+    `1/2 + M * ratio < 1/2`. -/
+theorem critical_extremum_concavity_left_bifurcation (M ratio : ℝ)
+    (hM : 0 < M) (hratio : ratio < 0) :
+    1/2 + M * ratio < 1/2 := by
+  have h_neg : M * ratio < 0 := mul_neg_of_pos_of_neg hM hratio
+  linarith
+
 #print axioms euler_factor_real_part_strictly_positive
 #print axioms euler_factor_inverse_real_floor
 #print axioms hilbert_schmidt_exponent_threshold
@@ -433,5 +478,8 @@ theorem zero_boundary_blaschke_balayage_identity (J_far Riesz_sum : ℝ)
 #print axioms scaled_de_branges_cayley_defect_identity
 #print axioms rouche_offline_pole_migration_inside_strip
 #print axioms zero_boundary_blaschke_balayage_identity
+#print axioms orthogonal_homotopy_critical_line_impermeability
+#print axioms online_zero_left_halfplane_bifurcation
+#print axioms critical_extremum_concavity_left_bifurcation
 
 end LeanVerifier

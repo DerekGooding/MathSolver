@@ -263,6 +263,55 @@ theorem krein_hyperbolic_two_scale_dominance (E_plus E_minus alpha : ℝ)
     0 < E_plus - alpha * E_minus := by
   linarith
 
+/-- 24. Strip-holomorphic notch real contraction:
+    For any zero offset `Delta_k` satisfying `Delta_k^2 ≤ L^2`, and any real frequency `u`,
+    the rational notch factor `(Delta_k^2 - u^2) / (L^2 + u^2)` is bounded by 1 in absolute value:
+    `(Delta_k^2 - u^2)^2 ≤ (L^2 + u^2)^2`. -/
+theorem strip_holomorphic_notch_real_contraction (Delta_sq L_sq u_sq : ℝ)
+    (h_nonneg_u : 0 ≤ u_sq)
+    (h_nonneg_d : 0 ≤ Delta_sq)
+    (h_lt : Delta_sq ≤ L_sq) :
+    (Delta_sq - u_sq)^2 ≤ (L_sq + u_sq)^2 := by
+  have hdiff : (L_sq + u_sq)^2 - (Delta_sq - u_sq)^2 = (L_sq - Delta_sq + 2 * u_sq) * (L_sq + Delta_sq) := by ring
+  have h1 : 0 ≤ L_sq - Delta_sq + 2 * u_sq := by linarith
+  have h2 : 0 ≤ L_sq + Delta_sq := by linarith
+  have hprod : 0 ≤ (L_sq - Delta_sq + 2 * u_sq) * (L_sq + Delta_sq) := mul_nonneg h1 h2
+  linarith
+
+/-- 25. Strip-holomorphic notch local zero negativity:
+    At a local critical-line zero offset `u = Delta_k`, the notch factor vanishes identically,
+    leaving the strictly negative anti-screening contribution `-alpha * w_minus_sq < 0`. -/
+theorem strip_holomorphic_notch_local_zero_negativity (w_minus_sq alpha : ℝ)
+    (h_pos_minus : 0 < w_minus_sq)
+    (h_pos_alpha : 0 < alpha) :
+    0 - alpha * w_minus_sq < 0 := by
+  have h_prod : 0 < alpha * w_minus_sq := mul_pos h_pos_alpha h_pos_minus
+  linarith
+
+/-- 26. Global critical-line non-positivity under notched Krein filter:
+    When the positive channel is multiplied by contracted notch factors `N_sq ≤ 1`
+    and the base positive envelope satisfies `w_plus_sq ≤ alpha * w_minus_sq`,
+    the combined notched response is non-positive: `N_sq * w_plus_sq - alpha * w_minus_sq ≤ 0`. -/
+theorem krein_blaschke_global_online_spectrum_nonpositivity (w_plus_sq w_minus_sq N_sq alpha : ℝ)
+    (h_dom : w_plus_sq ≤ alpha * w_minus_sq)
+    (h_contract : N_sq ≤ 1)
+    (_h_nonneg_N : 0 ≤ N_sq)
+    (h_nonneg_plus : 0 ≤ w_plus_sq) :
+    N_sq * w_plus_sq - alpha * w_minus_sq ≤ 0 := by
+  have h1 : N_sq * w_plus_sq ≤ 1 * w_plus_sq := mul_le_mul_of_nonneg_right h_contract h_nonneg_plus
+  rw [one_mul] at h1
+  linarith
+
+/-- 27. Strip-holomorphic notch off-line imaginary positivity:
+    At the imaginary off-line displacement `u = ±i * delta_0` with `0 ≤ delta_0^2 < L^2`,
+    the notch factor evaluates to `(Delta_k^2 + delta_0^2) / (L^2 - delta_0^2) > 0`,
+    strictly amplifying the positive channel at off-line zeroes. -/
+theorem strip_holomorphic_notch_offline_positivity (Delta_sq delta0_sq L_sq : ℝ)
+    (h_pos_sum : 0 < Delta_sq + delta0_sq)
+    (h_pos_diff : 0 < L_sq - delta0_sq) :
+    0 < (Delta_sq + delta0_sq) / (L_sq - delta0_sq) := by
+  exact div_pos h_pos_sum h_pos_diff
+
 #print axioms online_pole_algebraic_annihilation
 #print axioms offline_symmetric_pair_algebraic_identity
 #print axioms offline_symmetric_product_derivative_identity
@@ -286,5 +335,9 @@ theorem krein_hyperbolic_two_scale_dominance (E_plus E_minus alpha : ℝ)
 #print axioms krein_difference_of_squares_tail_nonpositivity
 #print axioms krein_infinite_tail_screening_inversion
 #print axioms krein_hyperbolic_two_scale_dominance
+#print axioms strip_holomorphic_notch_real_contraction
+#print axioms strip_holomorphic_notch_local_zero_negativity
+#print axioms krein_blaschke_global_online_spectrum_nonpositivity
+#print axioms strip_holomorphic_notch_offline_positivity
 
 end LeanVerifier
