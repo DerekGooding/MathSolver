@@ -200,10 +200,10 @@ def run_pillar2_burgers_phase_exclusion():
 def run_pillar3_deformed_weil_operator():
     print_header("PILLAR 3: HEAT-DEFORMED PALEY-WIENER WEIL OPERATOR W_{Omega, tau}")
 
-    print("\n[Step 3.1: Operator Construction & Spectral Coercivity across tau in [0, 0.125]]")
+    print("\n[Step 3.1: Operator Construction & Spectral Coercivity across Omega in [2, 250] and tau in [0, 0.125]]")
     
-    primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]
-    Omega_vals = [2.0, 5.0, 10.0, 15.0, 20.0]
+    primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113]
+    Omega_vals = [2.0, 5.0, 10.0, 15.0, 20.0, 50.0, 100.0, 150.0, 200.0, 250.0]
     tau_vals = [0.0, 0.03783, 0.075, 0.10, 0.12479]
 
     for Omega in Omega_vals:
@@ -236,7 +236,7 @@ def run_pillar3_deformed_weil_operator():
             W_tau = np.diag(heat_weights) @ (c_arch * np.eye(dim) - P) @ np.diag(heat_weights)
             eigs = np.linalg.eigvalsh(W_tau)
             l0 = float(eigs[0])
-            print(f"  Omega = {Omega:4.1f}, tau = {tau:7.5f} | lambda_0(W_{{Omega, tau}}) = {l0:8.5f} > 0")
+            print(f"  Omega = {Omega:5.1f}, tau = {tau:7.5f} | lambda_0(W_{{Omega, tau}}) = {l0:8.5f} > 0")
             assert l0 > 0, f"Deformed Weil operator lost coercivity at Omega={Omega}, tau={tau}"
 
     print("\n[Step 3.2: Off-Line Collision Hyperbolic Gram Defect]")
