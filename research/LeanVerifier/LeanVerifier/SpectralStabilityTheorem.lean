@@ -37,11 +37,11 @@ family $\mathbf{W}_{\Omega, \tau}$ on Paley--Wiener Sobolev spaces $PW_\Omega$:
 
 5. Certified Numerical Coercivity Margins:
    - `certified_spectral_stability_floor_margin`: Machine-checked arithmetic for
-     the base spectral floor and the deformed margin over $\Lambda_{\mathrm{stair}} = 0.124791$.
+     the base spectral floor and the deformed margin across Platt & Trudgian (2021) $\tau \in [0, 0.2000]$.
 
 NOTE ON SEMANTIC EQUIVALENCE:
 These theorems formally verify the continuous operator-theoretic stability inequalities.
-The numerical evaluations across $\Omega \in [1, 100]$ and $\tau \in [0, 0.124791]$ are certified
+The numerical evaluations across $\Omega \in [1, 100]$ and $\tau \in [0, 0.2000]$ are certified
 in `paper6_deformed_weil_bridge_cert.py` and `novel_attack_paley_wiener_weil_operator.py`.
 -/
 
@@ -92,10 +92,11 @@ theorem asymptotic_weil_gap_omega_growth (c1 c2 Om1 Om2 M : ℝ)
 
 /-- Certified numerical coercivity floor margins:
     1. Base Paley-Wiener spectral gap: `2.5730 - 0.4030 = 2.1700 > 0`.
-    2. Deformed stability margin over world-record ceiling `0.124791`: `2.1700 - 0.124791 = 2.045209 > 0`. -/
+    2. Deformed stability margin across the published Platt & Trudgian (2021) ceiling `0.2000`:
+       `2.1700 - 0.2000 = 1.9700 > 0`. -/
 theorem certified_spectral_stability_floor_margin :
     ((2.5730 : ℝ) - 0.4030 = 2.1700 ∧ (2.1700 : ℝ) > 0) ∧
-    ((2.1700 : ℝ) - 0.124791 = 2.045209 ∧ (2.045209 : ℝ) > 0) := by
+    ((2.1700 : ℝ) - 0.2000 = 1.9700 ∧ (1.9700 : ℝ) > 0) := by
   refine ⟨⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩⟩
 
 #print axioms deformed_weil_rayleigh_quotient_lower_bound

@@ -23,11 +23,15 @@ Paper 10 synthesizes the qualitative breakthroughs of our research program, movi
 |    E_{off}(\Omega^*) / c_{arch}(\Omega^*) \to +\infty as \delta_0 \to 0^+,                             |
 |    establishing scale-invariant destruction of Weil positivity without numerical grid search.          |
 |                                                                                                        |
-|  PILLAR 3: INFINITESIMAL CALORIC GERM SQUEEZE & RH EQUIVALENCE                                         |
-|  * Identifies why mechanical grinding hits a ~0.085 floor: the 1D Danskin integral starts at y_0 ~ 1.0.|
-|  * Quadratic Caloric Germ: If zeros are excluded for y > \epsilon, the transit toll collapses as:      |
+|  PILLAR 3: CALORIC GERM SQUEEZE FRAMEWORK & ZERO-MEAN AUTOCORRELATION                                  |
+|  * Caloric Germ Squeeze: If zeros are excluded for y > \epsilon, the transit toll collapses as:        |
 |      t*(\epsilon) = \int_0^\epsilon \frac{y}{1 + 2y^2 S(y)}\,dy \le \frac{1}{2}\epsilon^2 \to 0.       |
-|  * Squeeze Principle: 0 \le \Lambda_{dBN} \le \epsilon (\forall \epsilon > 0) \implies \Lambda_{dBN} = 0.|
+|  * Equivalence Status: Squeezing \epsilon \to 0^+ requires an unconditional zero-free corridor          |
+|    \sigma > 1/2 + \epsilon, which is logically equivalent to RH itself.                                 |
+|  * Zero-Mean Hyperbolic Autocorrelation: Exact closed-form kernel W_0(x) with \int_0^\Omega W_0(x)dx = 0|
+|    annihilates the DC / critical-line zero mode identically at \gamma = \gamma_0.                       |
+|  * Bounded Prime-Comb Response: Under PNT, prime-power contributions on \Omega \le 43.749 remain strictly|
+|    bounded by 0.3244, while off-line quartet pairing satisfies \lambda_{min} = \Omega - \sinh(\delta_0\Omega)/\delta_0 < 0.|
 +--------------------------------------------------------------------------------------------------------+
 ```
 

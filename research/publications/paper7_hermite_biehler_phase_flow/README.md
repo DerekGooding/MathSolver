@@ -68,8 +68,7 @@ lake build
 ## Quantitative Summary & Distance to RH
 
 - **Published Reference Ceiling (Platt \& Trudgian 2021):** $\Lambda_{\mathrm{dBN}} \le 0.200000$.
-- **Preprint Record (Michel Planat Oct 2026):** $\Lambda_{\mathrm{dBN}} \le 0.148612$.
-- **Previous Discrete Stieltjes Step Minorant Ceiling:** $\Lambda_{\mathrm{dBN}} \le 0.141024$.
-- **Our Paper 6 Order-Statistic Staircase World Record:** $\mathbf{\Lambda_{\mathrm{dBN}} \le 0.124791}$ ($\le 0.132453$ fully unconditional).
+- **Preprint Analytical Horizon (Michel Planat Oct 2026):** $\Lambda_{\mathrm{dBN}} \le 0.148612$.
+- **Status of Vector A ($v_\sigma(t) > 0$):** Equivalence framework (Speiser--Lagarias); interior off-line poles induce $-\infty$ singularities.
 - **Quantitative Distance Remaining to RH ($\Lambda = 0$):**
-  $$\Delta \Lambda \le \mathbf{0.124791}.$$
+  $$\Delta \Lambda \le \mathbf{0.200000}.$$

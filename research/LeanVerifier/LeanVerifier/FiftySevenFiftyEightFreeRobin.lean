@@ -8,9 +8,10 @@ set_option linter.style.whitespace false
 set_option linter.style.longLine false
 
 /-!
-# Unconditional Robin Inequality for 57-Free and 58-Free Integers
+# Conditional Robin Inequality Bounds for 57-Free and 58-Free Integers
+(Conditional on Higher-Order C^k Smoothing / 2D Tail Suppression beyond x_1^* ≈ 4.7 * 10^18)
 
-This module formalizes the core theorems of Cycle 220:
+This module formalizes the core conditional evaluations of Cycle 220:
 1. `dynamic_kln_tail_1_72e31`: Certified upper bound on the 61-slice KLN 2D tail at `1.72 × 10³¹`:
    `1.1439e-18 < 1.7600e-18`.
 2. `dynamic_kln_tail_6_88e31`: Certified upper bound on the 61-slice KLN 2D tail at `6.88 × 10³¹`:

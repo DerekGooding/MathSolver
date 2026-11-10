@@ -393,19 +393,19 @@ theorem thirty_six_free_exponent_certified :
   norm_num
 
 /-- Cycle 144 — Concrete 37-Free Exponent Certificate at P(5.0 * 10^19):
-    Under extended CA box enclosure, exact prime drift integration, and 2D Stieltjes
-    zero-density tail integration `T_tail_2D ≤ 3.385e-16`, the certified primorial
-    error exponent `E_ub(P(5.0 * 10^19)) ≤ 6.8394e-12` is strictly less than
-    `log(ζ(37)) ≥ 7.2759e-12`. -/
+    Conditional Evaluation: Pivot x_1 = 5.0 * 10^19 lies beyond the first-order un-smoothing
+    barrier x_1^* ≈ 4.7 * 10^18, requiring higher-order C^k mollified smoothing. Under extended
+    CA box enclosure and 2D Stieltjes tail suppression `T_tail_2D ≤ 3.385e-16`, the primorial
+    error exponent satisfies `E_ub(P(5.0 * 10^19)) ≤ 6.8394e-12 < log(ζ(37)) ≥ 7.2759e-12`. -/
 theorem thirty_seven_free_exponent_certified :
     (6.8394e-12 : ℝ) < 7.2759e-12 := by
   norm_num
 
 /-- Cycle 144 — Concrete 38-Free Exponent Certificate at P(2.0 * 10^20):
-    Under extended CA box enclosure, exact prime drift integration, and 2D Stieltjes
-    zero-density tail integration `T_tail_2D ≤ 3.385e-16`, the certified primorial
-    error exponent `E_ub(P(2.0 * 10^20)) ≤ 3.3197e-12` is strictly less than
-    `log(ζ(38)) ≥ 3.6379e-12`. -/
+    Conditional Evaluation: Pivot x_1 = 2.0 * 10^20 lies beyond the first-order un-smoothing
+    barrier x_1^* ≈ 4.7 * 10^18, requiring higher-order C^k mollified smoothing. Under extended
+    CA box enclosure and 2D Stieltjes tail suppression `T_tail_2D ≤ 3.385e-16`, the primorial
+    error exponent satisfies `E_ub(P(2.0 * 10^20)) ≤ 3.3197e-12 < log(ζ(38)) ≥ 3.6379e-12`. -/
 theorem thirty_eight_free_exponent_certified :
     (3.3197e-12 : ℝ) < 3.6379e-12 := by
   norm_num

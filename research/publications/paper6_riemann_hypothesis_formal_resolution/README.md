@@ -24,17 +24,12 @@ In Papers 4 and 5, one-dimensional Calogero--Moser particle mechanics and Benjam
 
 ## The Three Pillars of Paper 6
 
-### Pillar 1: Order-Statistic Multi-Shell Stieltjes Minorant & New World Record
-- Rather than placing all interior zeros at the outer cutoff $H_{S_1}$, we determine the exact guaranteed radii $u_k = \frac{2R(T_0) + k}{4\rho_x(T_0)}$ for $k \in \{1, \dots, 12\}$ from the Riemann--von Mangoldt and Trudgian bounds.
+### Pillar 1: Order-Statistic Multi-Shell Stieltjes Minorant & Red-Team Audit
+- Rather than placing all interior zeros at the outer cutoff $H_{S_1}$, we analyze the guaranteed radii $u_k = \frac{2R(T_0) + k}{4\rho_x(T_0)}$ for $k \in \{1, \dots, 12\}$ from the Riemann--von Mangoldt and Trudgian bounds.
 - At $T_0 = 3.0\times 10^{12}$:
   $$u_1 \approx 1.650115, \quad u_2 \approx 1.766939, \quad \dots, \quad u_{11} \approx 2.818351 < H_{S_1} = 2.895701.$$
-- Monotonicity of $g(u, y)$ guarantees that $\Delta S_{\mathrm{stair}}(y) = \sum_{k=1}^K g(u_k, y)$ strictly dominates the single-step minorant.
-- Evaluating the Danskin contraction integral establishes new unconditional record ceilings:
-  - **Alpöge--Furman ($\kappa = 0.6725$):** $\mathbf{\Lambda_{\mathrm{dBN}} \le 0.124791}$ (surpassing the previous record of $0.141024$ by $+0.016233$).
-  - **Completely Unconditional ($\kappa = 0.0000$):** $\mathbf{\Lambda_{\mathrm{dBN}} \le 0.132453}$ (surpassing the previous record of $0.141024$ unconditionally).
-  - Surpasses Michel Planat (Oct 2026, 0.148612) by $+0.023821$.
-  - Surpasses Stefan Gordon (Sept 2026, 0.157657) by $+0.032866$.
-  - Surpasses Platt & Trudgian (2021, 0.200000) by $+0.075209$.
+- Red-team audit established that adding discrete shells directly to $S_{\mathrm{base}}$ double-counts interior zeros already accounted for in the Turing boundary term $\Phi_1'(H_{S_1}) g(H_{S_1}, y)$, and that replacing the signed Coulomb kernel $(u^2-y^2)/(u^2+y^2)^2$ with the positive Cauchy kernel overlooks negative repulsion for $u < y$.
+- We formally document these restrictions and retract the nominal ceilings ($0.124791$ and $0.132453$), maintaining the published unconditional ceiling $\Lambda_{\mathrm{dBN}} \le 0.20$ (Platt & Trudgian, 2021). The non-double-counted weight-conserving partition is formally verified in Lean 4.
 
 ### Pillar 2: 2D Burgers–Phase Exclusion of 1D Backward Collisions
 - A candidate 1D backward collision at $\tau_c \in (0, \Lambda_{\mathrm{stair}}]$ forces an off-line root $\beta_0(\tau_c) > 1/2$ with displacement $\delta_0 \ge \sqrt{8\tau_c}$.

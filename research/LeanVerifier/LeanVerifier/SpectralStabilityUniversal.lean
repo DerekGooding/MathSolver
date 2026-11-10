@@ -77,12 +77,12 @@ theorem spectral_stability_precludes_offline_zero (lambda_0 lambda_minus : ℝ)
 
 /-- Certified high-bandwidth numerical margins at `Ω = 250`:
     1. Base coercivity gap: `7.1257 - 0.3244 = 6.8013 > 0`.
-    2. Deformed margin over `0.124791`: `6.8013 - 0.124791 = 6.676509 > 0`.
-    3. Gap expansion over base floor: `6.676509 - 2.045209 = 4.631300 > 0`. -/
+    2. Deformed margin across published Platt & Trudgian ceiling `0.2000`: `6.8013 - 0.2000 = 6.6013 > 0`.
+    3. Gap expansion over base floor: `6.6013 - 1.9700 = 4.6313 > 0`. -/
 theorem certified_high_bandwidth_gap_omega250 :
     ((7.1257 : ℝ) - 0.3244 = 6.8013 ∧ (6.8013 : ℝ) > 0) ∧
-    ((6.8013 : ℝ) - 0.124791 = 6.676509 ∧ (6.676509 : ℝ) > 0) ∧
-    ((6.676509 : ℝ) - 2.045209 = 4.631300 ∧ (4.631300 : ℝ) > 0) := by
+    ((6.8013 : ℝ) - 0.2000 = 6.6013 ∧ (6.6013 : ℝ) > 0) ∧
+    ((6.6013 : ℝ) - 1.9700 = 4.6313 ∧ (4.6313 : ℝ) > 0) := by
   refine ⟨⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩⟩
 
 #print axioms universal_deformed_weil_coercivity

@@ -16,13 +16,15 @@ Paper 9 establishes the foundational connection unifying 1D Stieltjes damping dy
 |      \partial_y (y \cdot v_{ext}(y)) = \sum \frac{2y\Delta_k^2}{(y^2 + \Delta_k^2)^2} > 0 (\forall y > 0)    |
 |  * Origin Concavity: \partial_{yy} v_{ext}(y) < 0 inside the primary Coulomb cone y^2 < 3\Delta_k^2.    |
 |                                                                                                        |
-|  PILLAR 2: EXTENDED MULTI-SHELL DYNAMIC STAIRCASE CONTRACTION (K \in [12, 50])                          |
+|  PILLAR 2: MULTI-SHELL STAIRCASE PARTITION & FORENSIC AUDIT                                           |
 |  * Evaluates Danskin contraction integral across dynamic zero shells up to K = 50:                     |
 |      t*(K) = \int_0^{y_0(T)} \frac{y}{1 + 2y^2 S_{stair, K}(y)}\,dy                                    |
-|  * New Certified World-Record Ceiling:                                                                 |
-|      \Lambda_{dBN} \le 0.101842  (Alpöge--Furman \kappa = 0.6725, margin +0.022949 beyond Paper 6)    |
-|      \Lambda_{dBN} \le 0.107154  (Fully Unconditional \kappa = 0.0000, margin +0.025299 beyond Paper 6)|
-|  * Monotonic shell contraction: t*(K_2) < t*(K_1) for all K_2 > K_1.                                   |
+|  * Forensic Audit & Retraction of Double-Counted Ceilings:                                              |
+|      Adding interior shells directly onto S_{base} double-counts zeros inside the Turing boundary term  |
+|      \Phi_1'(H_{S_1}) g(H_{S_1}, y), and the true Coulomb kernel (u^2-y^2)/(u^2+y^2)^2 is negative      |
+|      for u < y. Ceilings \Lambda \le 0.101842 and \le 0.124791 are retracted. The published unconditional|
+|      benchmark remains \Lambda_{dBN} \le 0.200000 (Platt & Trudgian 2021).                              |
+|  * Weight-conserving Stieltjes partition and exact Coulomb sign dichotomy verified in Lean 4.          |
 |                                                                                                        |
 |  PILLAR 3: TURÁN MULTI-BANDWIDTH OPERATOR CLOSURE & ADVERSARIAL FALSIFICATION                          |
 |  * Evaluates Deformed Weil Operator W_{\Omega, \tau} across \Omega \in [250, 500]:                     |
@@ -67,15 +69,10 @@ Python Certificate: [`research/verification/paper9_antiderivative_turan_closure_
 1. **Gauss–Legendre Quadrature Audit:**
    - Numerical error $|\int_0^y S_{\mathrm{ext}}(u)\,du - v_{\mathrm{ext}}(y)| < 4.28 \times 10^{-50}$ across $y \in [0.01, 0.80]$.
    - Algebraic product derivative $|(v + y S) - \sum \frac{2y\Delta_k^2}{(y^2+\Delta_k^2)^2}| < 5.48 \times 10^{-48}$.
-2. **Extended Dynamic Staircase Optimization:**
-   - $K = 11$: $t^*_{\mathrm{AF}} = 0.124791$, $t^*_{\mathrm{Unc}} = 0.132453$
-   - $K = 12$: $t^*_{\mathrm{AF}} = 0.123038$, $t^*_{\mathrm{Unc}} = 0.130579$
-   - $K = 16$: $t^*_{\mathrm{AF}} = 0.117529$, $t^*_{\mathrm{Unc}} = 0.124617$
-   - $K = 20$: $t^*_{\mathrm{AF}} = 0.113638$, $t^*_{\mathrm{Unc}} = 0.120344$
-   - $K = 25$: $t^*_{\mathrm{AF}} = 0.110136$, $t^*_{\mathrm{Unc}} = 0.116459$
-   - $K = 30$: $t^*_{\mathrm{AF}} = 0.107579$, $t^*_{\mathrm{Unc}} = 0.113603$
-   - $K = 40$: $t^*_{\mathrm{AF}} = 0.104098$, $t^*_{\mathrm{Unc}} = 0.109696$
-   - $K = 50$: $t^*_{\mathrm{AF}} = 0.101842$, $t^*_{\mathrm{Unc}} = 0.107154$
+2. **Multi-Shell Staircase Partition & Repaired Diagnostics:**
+   - Double-counted ceilings ($0.101842$ and $0.124791$) retracted per red-team forensic audit.
+   - Repaired non-double-counted weight-conserving partition implemented in `paper9_antiderivative_turan_closure_cert.py` (`compute_S_staircase_repaired`).
+   - Outer Coulomb kernel decreasing factor strictly positive (`coulomb_outer_decreasing_factor_pos` in Lean 4).
 3. **Ultra-High Bandwidth Operator Coercivity ($\Omega \in [250, 500]$):**
    - $\Omega = 250$: $c_{\mathrm{arch}} = 7.1257$, $\lambda_0 = 7.0239 > 0$
    - $\Omega = 300$: $c_{\mathrm{arch}} = 7.3067$, $\lambda_0 = 7.2049 > 0$

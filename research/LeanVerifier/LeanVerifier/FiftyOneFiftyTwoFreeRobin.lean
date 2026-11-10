@@ -8,9 +8,10 @@ set_option linter.style.whitespace false
 set_option linter.style.longLine false
 
 /-!
-# Unconditional Robin Inequality for 51-Free and 52-Free Integers
+# Conditional Robin Inequality Bounds for 51-Free and 52-Free Integers
+(Conditional on Higher-Order C^k Smoothing / 2D Tail Suppression beyond x_1^* ≈ 4.7 * 10^18)
 
-This module formalizes the core theorems of Cycle 207:
+This module formalizes the core conditional evaluations of Cycle 207:
 1. `dynamic_kln_tail_inequality_4_2e27`: Certified upper bound on the 21-slice KLN 2D tail:
    `1.0868e-17 < 1.7032e-17`.
 2. `fifty_one_free_robin_margin`: Defect margin for 51-free integers at pivot `P_51 = 1.68e28`:

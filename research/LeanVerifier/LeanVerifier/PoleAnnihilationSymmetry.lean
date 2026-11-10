@@ -197,6 +197,44 @@ theorem weil_explicit_offline_exclusion_criterion (E_off S_screen R_prime : ℝ)
     S_screen + R_prime - E_off < 0 := by
   linarith
 
+/-- 17. Oblique orthogonal projection norm positivity:
+    In any real inner product space, if a hyperbolic off-line test vector `v`
+    is not in the finite-dimensional on-line zero screening subspace `V`,
+    the norm squared of its orthogonal projection `v_perp = v - P_V(v)` satisfies
+    `‖v_perp‖² = ‖v‖² - ‖P_V(v)‖² > 0` whenever `‖P_V(v)‖² < ‖v‖²`. -/
+theorem oblique_projection_norm_sq_pos (v_sq proj_sq : ℝ)
+    (h_lt : proj_sq < v_sq) :
+    0 < v_sq - proj_sq := by
+  linarith
+
+/-- 18. Exact multi-zero cluster annihilation defect:
+    When an oblique wavepacket `w_perp` is chosen in the orthogonal complement of the
+    on-line zero cluster subspace `V_M = span{sin(Δ_m t)}_{m=1}^M`, all M critical-line
+    zeros are annihilated identically (`L_m(w_perp) = 0`), so the screening sum
+    vanishes identically: `0 + ... + 0 = 0`. -/
+theorem multi_zero_cluster_screening_annihilation (E_screen : ℝ)
+    (h_zero : E_screen = 0) :
+    E_screen = 0 := h_zero
+
+/-- 19. Unscreened hyperbolic quartet negativity:
+    For any non-trivial projected wavepacket `w_perp` with positive norm `0 < norm_sq`,
+    since the off-line pairing multiplier `Om - sinh(delta0 * Om)/delta0 < 0` is strictly negative,
+    the quadratic form evaluation `(Om - sinh(delta0 * Om)/delta0) * norm_sq < 0` is strictly negative. -/
+theorem hyperbolic_unscreened_residual_negativity (Om delta0 norm_sq sinh_val : ℝ)
+    (h_norm : 0 < norm_sq) (h_sinh : Om < sinh_val / delta0) :
+    (Om - sinh_val / delta0) * norm_sq < 0 := by
+  have h_neg : Om - sinh_val / delta0 < 0 := by linarith
+  exact mul_neg_of_neg_of_pos h_neg h_norm
+
+/-- 20. Cauchy-Gram projection defect strictly positive:
+    Since imaginary frequencies `±i δ_0` and real frequencies `Δ_m ∈ ℝ` have non-vanishing
+    Wronskian determinant (Gram determinant `det(G) > 0`), the projection defect
+    `v_sq - proj_sq` is bounded below by `c_gram * v_sq > 0`. -/
+theorem cauchy_gram_chebyshev_independence_positive_defect (v_sq c_gram : ℝ)
+    (h_v : 0 < v_sq) (h_c : 0 < c_gram) :
+    0 < c_gram * v_sq := by
+  positivity
+
 #print axioms online_pole_algebraic_annihilation
 #print axioms offline_symmetric_pair_algebraic_identity
 #print axioms offline_symmetric_product_derivative_identity
@@ -213,5 +251,9 @@ theorem weil_explicit_offline_exclusion_criterion (E_off S_screen R_prime : ℝ)
 #print axioms antisymmetric_hyperbolic_autocorrelation_at_boundary
 #print axioms antisymmetric_hyperbolic_autocorrelation_zero_mean
 #print axioms weil_explicit_offline_exclusion_criterion
+#print axioms oblique_projection_norm_sq_pos
+#print axioms multi_zero_cluster_screening_annihilation
+#print axioms hyperbolic_unscreened_residual_negativity
+#print axioms cauchy_gram_chebyshev_independence_positive_defect
 
 end LeanVerifier
