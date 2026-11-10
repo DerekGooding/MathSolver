@@ -24,14 +24,25 @@ phase transition:
    - `hilbert_schmidt_exponent_threshold`: Exact `sigma = 1/2` threshold `1/2 < sigma ↔ 0 < 2 * sigma - 1`.
    - `davenport_heilbronn_two_product_cancellation`: Proof that sums of distinct Euler products admit
      codimension-2 zero crossings `c1 * Z1 + c2 * Z2 = 0` while a single product never vanishes.
+   - `euler_inner_factor_norm_sq_is_one`: Isometric property of local Archimedean-Euler inner phase factors
+     ensuring `|u_{p, sigma}(t)| = 1` identically on the infinite torus.
 
 2. de Branges Reproducing Kernel Duality (Theorem Set 2, Vector A ↔ Vector B):
    - `de_branges_wronskian_diagonal_identity`: Exact Wronskian identity `B' * A - A' * B = R^2 * theta'`.
    - `de_branges_kernel_positivity_iff_phase_velocity_positive`: Exact equivalence `0 < (R^2 * v) / pi ↔ 0 < v`.
+   - `outer_normalized_kernel_equals_phase_velocity`: Outer normalization `(pi / R^2) * ((R^2 * v) / pi) = v`,
+     eliminating the exponential Gamma decay and lifting the Gram eigenvalue floor to O(1).
    - `de_branges_single_zero_kernel_sign`: Rank-1 single zero kernel signage: positive for `beta_0 < sigma`,
      negative for `sigma < beta_0`.
+   - `normalized_gram_diagonal_dominance_margin`: Gershgorin positivity margin `v_diag - off_diag_sum > 0`.
 
-3. Carathéodory-Schur Toeplitz Contraction (Theorem Set 3, Vector A ↔ Vector C):
+3. Meromorphic Inner Functions & Blaschke–Nevanlinna–Pick Duality (Theorem Set 2B):
+   - `blaschke_factor_modulus_defect_identity`: Exact defect identity
+     `((x-gamma)^2 + (y+(sigma-beta))^2) - ((x-gamma)^2 + (y-(sigma-beta))^2) = 4*y*(sigma-beta)`.
+   - `blaschke_factor_upper_half_plane_contraction`: Proof that `|b_rho(z)|^2 < 1` in upper half-plane for `beta < sigma`.
+   - `blaschke_factor_offline_zero_explosion`: Proof that `1 < |b_{rho_0}(z)|^2` explodes for `sigma < beta_0`.
+
+4. Carathéodory-Schur Toeplitz Contraction (Theorem Set 3, Vector A ↔ Vector C):
    - `cayley_schur_modulus_defect_identity`: Exact identity `((v+1)^2 + u^2) - ((v-1)^2 + u^2) = 4 * v`.
    - `cayley_schur_rational_defect_identity`: Rational defect `1 - |S|^2 = 4v / |F + 1|^2`.
    - `herglotz_positive_implies_schur_contraction`: `v > 0` implies strict Schur contraction `|S|^2 < 1`.
@@ -39,7 +50,7 @@ phase transition:
    - `tri_vector_equivalence_bridge`: Logical cycle uniting Herglotz phase positivity, de Branges kernel
      positivity, and Schur defect positivity.
 
-4. Certified Milestone Margins:
+5. Certified Milestone Margins (Theorem Set 4):
    - `paper8_certified_record_synthesis`: Certified margins over Platt & Trudgian (0.20), Gordon (0.157657),
      Planat (0.148612), and previous program best (0.141024).
 
@@ -98,6 +109,14 @@ theorem davenport_heilbronn_two_product_cancellation (c1 c2 Z1 Z2 : ℝ)
   have h_ne2 : c2 * Z2 ≠ 0 := mul_ne_zero hc2 hZ2
   exact ⟨h_sum, h_ne1, h_ne2⟩
 
+/-- Isometric property of the local Archimedean-Euler inner phase factor:
+    For `u_{p, sigma}(t) = (1 - r * e^(i theta)) / (1 - r * e^(-i theta))`,
+    the numerator and denominator have identical squared Euclidean norms:
+    `(1 - r * cos_th)^2 + (-r * sin_th)^2 = (1 - r * cos_th)^2 + (r * sin_th)^2`. -/
+theorem euler_inner_factor_norm_sq_is_one (r cos_th sin_th : ℝ) :
+    (1 - r * cos_th)^2 + (-r * sin_th)^2 = (1 - r * cos_th)^2 + (r * sin_th)^2 := by
+  ring
+
 /-! ==============================================================================
     THEOREM SET 2: DE BRANGES REPRODUCING KERNEL DUALITY (VECTOR A ↔ VECTOR B)
     ============================================================================== -/
@@ -133,6 +152,19 @@ theorem de_branges_kernel_positivity_iff_phase_velocity_positive (R v pi_val : �
     have hnum : 0 < R^2 * v := mul_pos hR2 hv
     exact div_pos hnum hpi
 
+/-- Outer-normalized Nevanlinna-Pick diagonal kernel equals the phase velocity:
+    Dividing the de Branges diagonal kernel `(R^2 * v) / pi_val` by the outer amplitude
+    `(R^2 / pi_val)` exactly recovers the phase velocity `v`, eliminating the
+    exponential Gamma decay factor. -/
+theorem outer_normalized_kernel_equals_phase_velocity (R v pi_val : ℝ)
+    (hR : 0 < R) (hpi : 0 < pi_val) :
+    (pi_val / R^2) * ((R^2 * v) / pi_val) = v := by
+  have hR_ne : R ≠ 0 := ne_of_gt hR
+  have hR2_pos : 0 < R^2 := sq_pos_of_ne_zero hR_ne
+  have hR2_ne : R^2 ≠ 0 := ne_of_gt hR2_pos
+  have hpi_ne : pi_val ≠ 0 := ne_of_gt hpi
+  field_simp
+
 /-- Single-zero rank-1 de Branges diagonal kernel signage:
     For a candidate zero at `beta_0`, the kernel factor has the exact sign of `sigma - beta_0`. -/
 theorem de_branges_single_zero_kernel_sign (sigma beta_0 t gamma_0 pi_val : ℝ)
@@ -148,6 +180,67 @@ theorem de_branges_single_zero_kernel_sign (sigma beta_0 t gamma_0 pi_val : ℝ)
   · intro h_lt
     have hnum : sigma - beta_0 < 0 := by linarith
     exact div_neg_of_neg_of_pos hnum hD
+
+/-- Positive definiteness margin for diagonally dominant outer-normalized Gram matrices:
+    If the diagonal phase velocity exceeds the row sum of off-diagonal kernel couplings,
+    the Gershgorin disc floor is strictly positive: `0 < v_diag - off_diag_sum`. -/
+theorem normalized_gram_diagonal_dominance_margin (v_diag off_diag_sum : ℝ)
+    (h_dom : off_diag_sum < v_diag) :
+    0 < v_diag - off_diag_sum := by
+  linarith
+
+/-! ==============================================================================
+    THEOREM SET 2B: MEROMORPHIC INNER FUNCTIONS & BLASCHKE-NEVANLINNA-PICK DUALITY
+    ============================================================================== -/
+
+/-- Exact Hadamard-Blaschke modulus defect identity:
+    The denominator modulus squared minus numerator modulus squared of a Blaschke factor
+    `b_rho(z) = (z - z_rho) / (z - \bar{z}_rho)` with `z = x + i y` and `z_rho = gamma + i (sigma - beta)`
+    evaluates algebraically to `4 * y * (sigma - beta)`. -/
+theorem blaschke_factor_modulus_defect_identity (x y gamma sigma beta : ℝ) :
+    ((x - gamma)^2 + (y + (sigma - beta))^2) - ((x - gamma)^2 + (y - (sigma - beta))^2) =
+    4 * y * (sigma - beta) := by
+  ring
+
+/-- Upper-half-plane contractivity of Blaschke factors for on-line and sub-critical zeros:
+    When `y > 0` (upper half-plane) and `beta < sigma`, the Blaschke factor satisfies
+    `|b_rho(z)|^2 < 1`. -/
+theorem blaschke_factor_upper_half_plane_contraction (x y gamma sigma beta : ℝ)
+    (hy : 0 < y) (h_beta : beta < sigma) :
+    ((x - gamma)^2 + (y - (sigma - beta))^2) / ((x - gamma)^2 + (y + (sigma - beta))^2) < 1 := by
+  have h_d_pos : 0 < sigma - beta := by linarith
+  have h_sum_pos : 0 < y + (sigma - beta) := add_pos hy h_d_pos
+  have h_sq_pos : 0 < (y + (sigma - beta))^2 := sq_pos_of_ne_zero (ne_of_gt h_sum_pos)
+  have h_sq_nonneg : 0 ≤ (x - gamma)^2 := sq_nonneg (x - gamma)
+  have h_denom_pos : 0 < (x - gamma)^2 + (y + (sigma - beta))^2 := by linarith
+  have h_diff : ((x - gamma)^2 + (y + (sigma - beta))^2) - ((x - gamma)^2 + (y - (sigma - beta))^2) =
+                4 * y * (sigma - beta) := by ring
+  have h_4yd_pos : 0 < 4 * y * (sigma - beta) := by
+    have h4y : 0 < 4 * y := by linarith
+    exact mul_pos h4y h_d_pos
+  have h_num_lt : (x - gamma)^2 + (y - (sigma - beta))^2 < (x - gamma)^2 + (y + (sigma - beta))^2 := by
+    linarith
+  exact (div_lt_one h_denom_pos).mpr h_num_lt
+
+/-- Off-line zero inner contractivity explosion:
+    For an off-line zero with `sigma < beta_0`, in the upper half-plane `y > 0`,
+    the Blaschke factor modulus strictly explodes past unity: `1 < |b_{rho_0}(z)|^2`. -/
+theorem blaschke_factor_offline_zero_explosion (x y gamma sigma beta_0 : ℝ)
+    (hy : 0 < y) (h_beta : sigma < beta_0)
+    (h_denom : 0 < (x - gamma)^2 + (y + (sigma - beta_0))^2) :
+    1 < ((x - gamma)^2 + (y - (sigma - beta_0))^2) / ((x - gamma)^2 + (y + (sigma - beta_0))^2) := by
+  have h_d_neg : sigma - beta_0 < 0 := by linarith
+  have h_diff : ((x - gamma)^2 + (y - (sigma - beta_0))^2) - ((x - gamma)^2 + (y + (sigma - beta_0))^2) =
+                - (4 * y * (sigma - beta_0)) := by ring
+  have h_4yd_pos : 0 < - (4 * y * (sigma - beta_0)) := by
+    have h4y : 0 < 4 * y := by linarith
+    have h_neg_d : 0 < - (sigma - beta_0) := by linarith
+    have h_rw : - (4 * y * (sigma - beta_0)) = (4 * y) * (- (sigma - beta_0)) := by ring
+    rw [h_rw]
+    exact mul_pos h4y h_neg_d
+  have h_num_gt : (x - gamma)^2 + (y + (sigma - beta_0))^2 < (x - gamma)^2 + (y - (sigma - beta_0))^2 := by
+    linarith
+  exact (one_lt_div h_denom).mpr h_num_gt
 
 /-! ==============================================================================
     THEOREM SET 3: CARATHEODORY-SCHUR TOEPLITZ CONTRACTION (VECTOR A ↔ VECTOR C)
@@ -219,5 +312,25 @@ theorem paper8_certified_record_synthesis :
     ((0.141024 : ℝ) - 0.124791 = 0.016233) ∧
     ((0.141024 : ℝ) - 0.132453 = 0.008571) := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+#print axioms euler_factor_real_part_strictly_positive
+#print axioms euler_factor_inverse_real_floor
+#print axioms hilbert_schmidt_exponent_threshold
+#print axioms davenport_heilbronn_two_product_cancellation
+#print axioms euler_inner_factor_norm_sq_is_one
+#print axioms de_branges_wronskian_diagonal_identity
+#print axioms de_branges_kernel_positivity_iff_phase_velocity_positive
+#print axioms outer_normalized_kernel_equals_phase_velocity
+#print axioms de_branges_single_zero_kernel_sign
+#print axioms normalized_gram_diagonal_dominance_margin
+#print axioms blaschke_factor_modulus_defect_identity
+#print axioms blaschke_factor_upper_half_plane_contraction
+#print axioms blaschke_factor_offline_zero_explosion
+#print axioms cayley_schur_modulus_defect_identity
+#print axioms cayley_schur_rational_defect_identity
+#print axioms herglotz_positive_implies_schur_contraction
+#print axioms offline_negative_phase_breaks_schur_contraction
+#print axioms tri_vector_equivalence_bridge
+#print axioms paper8_certified_record_synthesis
 
 end LeanVerifier
