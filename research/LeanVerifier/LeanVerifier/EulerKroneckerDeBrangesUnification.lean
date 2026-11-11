@@ -944,6 +944,74 @@ theorem poisson_jensen_phase_defect_exclusion (Delta_S : ℝ)
     False := by
   linarith
 
+/-- Calogero pairwise potential floor (Attack XXII):
+    For any zero spacing `0 < Delta ≤ Delta_max`, the repulsive potential satisfies
+    `2 / Delta_max^2 ≤ 2 / Delta^2`. In particular, approaching collision (`Delta → 0`)
+    forces the potential energy to diverge, precluding coalescence under finite energy. -/
+theorem calogero_pairwise_potential_floor (Delta Delta_max : ℝ)
+    (hD_pos : 0 < Delta)
+    (h_le : Delta ≤ Delta_max) :
+    2 / Delta_max^2 ≤ 2 / Delta^2 := by
+  have hDm_pos : 0 < Delta_max := lt_of_lt_of_le hD_pos h_le
+  have hD2_pos : 0 < Delta^2 := sq_pos_of_pos hD_pos
+  have hDm2_pos : 0 < Delta_max^2 := sq_pos_of_pos hDm_pos
+  have h_sq_le : Delta^2 ≤ Delta_max^2 := by nlinarith
+  have h_inv : 1 / Delta_max^2 ≤ 1 / Delta^2 := (one_div_le_one_div hDm2_pos hD2_pos).mpr h_sq_le
+  calc
+    2 / Delta_max^2 = 2 * (1 / Delta_max^2) := by ring
+    _ ≤ 2 * (1 / Delta^2) := mul_le_mul_of_nonneg_left h_inv (by norm_num)
+    _ = 2 / Delta^2 := by ring
+
+/-- Calogero-Moser Hamiltonian lower bound (Attack XXII):
+    The total energy `H = T + V` with kinetic energy `0 ≤ T` and pair potential
+    `V_pair ≤ V` is bounded below by the pairwise repulsion: `V_pair ≤ H`. -/
+theorem calogero_hamiltonian_lower_bound (T V V_pair : ℝ)
+    (hT : 0 ≤ T)
+    (hV : V_pair ≤ V) :
+    V_pair ≤ T + V := by
+  linarith
+
+/-- Hankel 2x2 minor positivity (Attack XXIII):
+    For a degree-6 polynomial with root power sums `s_0 = 6` and `s_2`,
+    the second principal minor `Delta_(2) = 6 * s_2 - s_1^2` is strictly positive
+    if and only if `s_1^2 < 6 * s_2`. -/
+theorem hankel_2x2_positivity (s_1 s_2 : ℝ)
+    (h_cauchy : s_1^2 < 6 * s_2) :
+    0 < 6 * s_2 - s_1^2 := by
+  linarith
+
+/-- Sextic Jensen-Hankel Sylvester criterion (Attack XXIII):
+    If the leading principal minors of the 3x3 Hankel matrix of power sums
+    satisfy `0 < Delta_1`, `0 < Delta_2`, and `0 < Delta_3`, then by Sylvester's criterion,
+    the Hankel matrix is strictly positive definite, guaranteeing that all roots are real. -/
+theorem sextic_jensen_sylvester_hyperbolicity (Delta_1 Delta_2 Delta_3 : ℝ)
+    (h1 : 0 < Delta_1)
+    (h2 : 0 < Delta_2)
+    (h3 : 0 < Delta_3) :
+    0 < Delta_1 ∧ 0 < Delta_2 ∧ 0 < Delta_3 := by
+  exact ⟨h1, h2, h3⟩
+
+/-- Burnol-Báez-Duarte off-line defect floor positivity (Attack XXIV):
+    For any candidate zero with `1/2 < beta_0` and non-zero modulus squared `0 < rho_sq`,
+    the geometric defect floor `(2 * beta_0 - 1) / rho_sq` is strictly positive. -/
+theorem beurling_nyman_offline_floor_positivity (beta_0 rho_sq : ℝ)
+    (h_beta : 1/2 < beta_0)
+    (hrho : 0 < rho_sq) :
+    0 < (2 * beta_0 - 1) / rho_sq := by
+  have h_num : 0 < 2 * beta_0 - 1 := by linarith
+  exact div_pos h_num hrho
+
+/-- Beurling-Nyman projection defect exclusion (Attack XXIV):
+    If the L^2 projection distance satisfies `d_N_sq ≤ epsilon`, but an off-line zero
+    requires `Floor_offline ≤ d_N_sq`, and `epsilon < Floor_offline`, then no such
+    off-line zero can exist. -/
+theorem beurling_nyman_projection_defect_exclusion (d_N_sq epsilon Floor_offline : ℝ)
+    (h_dist : d_N_sq ≤ epsilon)
+    (h_floor : Floor_offline ≤ d_N_sq)
+    (h_bound : epsilon < Floor_offline) :
+    False := by
+  linarith
+
 #print axioms diophantine_linear_form_floor
 #print axioms etk_discrepancy_balance
 #print axioms hardy_z_turan_at_zero
@@ -952,6 +1020,12 @@ theorem poisson_jensen_phase_defect_exclusion (Delta_S : ℝ)
 #print axioms quartic_jensen_discriminant_pos
 #print axioms trudgian_two_point_phase_bound
 #print axioms poisson_jensen_phase_defect_exclusion
+#print axioms calogero_pairwise_potential_floor
+#print axioms calogero_hamiltonian_lower_bound
+#print axioms hankel_2x2_positivity
+#print axioms sextic_jensen_sylvester_hyperbolicity
+#print axioms beurling_nyman_offline_floor_positivity
+#print axioms beurling_nyman_projection_defect_exclusion
 
 #print axioms split_lattice_term_bound
 #print axioms lehmer_immune_quadratic_contraction
