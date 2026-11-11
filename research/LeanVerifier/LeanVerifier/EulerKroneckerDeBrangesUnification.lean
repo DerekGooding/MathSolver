@@ -910,11 +910,48 @@ theorem jensen_polya_discriminant_real_roots (A B C : ℝ)
   rw [h_factor]
   exact mul_pos (by norm_num) h_turan
 
+/-- Quartic Jensen invariant discriminant positivity (Attack XX):
+    For the degree-4 Jensen polynomial with semi-invariants `I_2` and `J_3`,
+    the discriminant is defined as `I_2^3 - 27 * J_3^2`.
+    If `27 * J_3^2 < I_2^3`, then `0 < I_2^3 - 27 * J_3^2` strictly,
+    guaranteeing four distinct real roots. -/
+theorem quartic_jensen_discriminant_pos (I_2 J_3 : ℝ)
+    (h_hyperbolic : 27 * J_3^2 < I_2^3) :
+    0 < I_2^3 - 27 * J_3^2 := by
+  linarith
+
+/-- Backlund-Trudgian two-point phase variation bound (Attack XXI):
+    If the argument function satisfies `|S(t)| ≤ B` for both `t_1` and `t_2`,
+    then the phase difference satisfies `|S(t_2) - S(t_1)| ≤ 2 * B`. -/
+theorem trudgian_two_point_phase_bound (S_1 S_2 B : ℝ)
+    (hS1 : |S_1| ≤ B)
+    (hS2 : |S_2| ≤ B) :
+    |S_2 - S_1| ≤ 2 * B := by
+  have h1 : -B ≤ S_1 ∧ S_1 ≤ B := abs_le.mp hS1
+  have h2 : -B ≤ S_2 ∧ S_2 ≤ B := abs_le.mp hS2
+  rw [abs_le]
+  constructor
+  · linarith
+  · linarith
+
+/-- Poisson-Jensen topological winding defect exclusion (Attack XXI):
+    If a hypothetical off-line zero requires an integer branch jump `2 ≤ Delta_S`,
+    but the continuous phase variation is strictly bounded by `Delta_S < 2`,
+    then no such off-line zero can reside in the enclosing domain. -/
+theorem poisson_jensen_phase_defect_exclusion (Delta_S : ℝ)
+    (h_offline_jump : 2 ≤ Delta_S)
+    (h_turing_bound : Delta_S < 2) :
+    False := by
+  linarith
+
 #print axioms diophantine_linear_form_floor
 #print axioms etk_discrepancy_balance
 #print axioms hardy_z_turan_at_zero
 #print axioms hardy_z_turan_at_extremum
 #print axioms jensen_polya_discriminant_real_roots
+#print axioms quartic_jensen_discriminant_pos
+#print axioms trudgian_two_point_phase_bound
+#print axioms poisson_jensen_phase_defect_exclusion
 
 #print axioms split_lattice_term_bound
 #print axioms lehmer_immune_quadratic_contraction

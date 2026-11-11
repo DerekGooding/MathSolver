@@ -421,12 +421,48 @@ theorem krein_energy_defect_contradiction (S_online S_offline RHS : ℝ)
     False := by
   linarith
 
+/-- 38. Frequency-shifted filter real-line non-positivity (Attack XIX):
+    If the base filter satisfies `h_u ≤ 0` everywhere on `ℝ`, then for any shift `gamma_0`,
+    the symmetrized resonant transform `h(u - gamma_0) + h(u + gamma_0) ≤ 0` is non-positive. -/
+theorem frequency_shifted_real_nonpositivity (h_minus h_plus : ℝ)
+    (h_m_nonpos : h_minus ≤ 0)
+    (h_p_nonpos : h_plus ≤ 0) :
+    h_minus + h_plus ≤ 0 := by
+  linarith
+
+/-- 39. Resonant Weil upper-bound defect contradiction (Attack XIX):
+    In Weil's explicit formula `S_online + S_spike = M_prime`, if all on-line zeros
+    satisfy `S_online ≤ 0`, so that `M_prime ≤ S_spike`, but the prime ceiling
+    strictly exceeds the target spike (`S_spike < M_prime`), then a contradiction ensues:
+    `M_prime ≤ S_spike < M_prime`. -/
+theorem resonant_weil_upper_defect_contradiction (S_online S_spike M_prime : ℝ)
+    (h_explicit : S_online + S_spike = M_prime)
+    (h_online : S_online ≤ 0)
+    (h_prime_exceeds : S_spike < M_prime) :
+    False := by
+  linarith
+
+/-- 40. Resonant Weil energy defect contradiction (Attack XIX):
+    In Weil's positivity framework `S_online + S_spike = M_prime`, if all on-line zeros
+    satisfy `0 ≤ S_online`, so that `S_spike ≤ M_prime`, but the resonant off-line spike
+    exceeds the prime bound (`M_prime < S_spike`), then an exact mathematical contradiction
+    ensues: `S_spike ≤ M_prime < S_spike`. -/
+theorem resonant_weil_energy_contradiction (S_online S_spike M_prime : ℝ)
+    (h_explicit : S_online + S_spike = M_prime)
+    (h_online_nonneg : 0 ≤ S_online)
+    (h_spike_exceeds : M_prime < S_spike) :
+    False := by
+  linarith
+
 #print axioms compact_paley_wiener_krein_sign_opposition
 #print axioms compact_krein_origin_cancellation
 #print axioms weil_online_nonpositivity_two_zeros
 #print axioms weil_offline_positive_spike
 #print axioms krein_upper_bound_defect_contradiction
 #print axioms krein_energy_defect_contradiction
+#print axioms frequency_shifted_real_nonpositivity
+#print axioms resonant_weil_upper_defect_contradiction
+#print axioms resonant_weil_energy_contradiction
 
 #print axioms online_pole_algebraic_annihilation
 #print axioms offline_symmetric_pair_algebraic_identity
