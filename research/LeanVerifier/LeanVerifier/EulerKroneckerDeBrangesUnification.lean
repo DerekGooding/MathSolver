@@ -622,6 +622,77 @@ theorem poisson_linear_step_drop_bound (delta_0 delta_1 c : ℝ)
     c * delta_1 / delta_0 ≤ delta_0 - delta_1 := by
   exact (div_le_iff₀ hd0).mpr h_mul
 
+/-- Finite backward homotopy induction chain:
+    If the zero deficit sequence satisfies the recurrence `N k = N (k + 1) + L k` for all `k < K`,
+    where `L k = 0` (no anomalous Lehmer concavity), and the chain anchors at `N K = 0`
+    (Ki's theorem or finite-step Regime II extinction), then `N 0 = 0`. -/
+theorem backward_homotopy_induction_chain (K : ℕ) (N L : ℕ → ℝ)
+    (h_rec : ∀ k < K, N k = N (k + 1) + L k)
+    (h_lehmer : ∀ k < K, L k = 0)
+    (h_anchor : N K = 0) :
+    N 0 = 0 := by
+  induction K generalizing N L with
+  | zero =>
+    exact h_anchor
+  | succ K ih =>
+    have h_rec_0 : N 0 = N 1 + L 0 := h_rec 0 (Nat.zero_lt_succ K)
+    have h_L0 : L 0 = 0 := h_lehmer 0 (Nat.zero_lt_succ K)
+    rw [h_L0, add_zero] at h_rec_0
+    have ih_applied : N 1 = 0 := by
+      apply ih (fun k => N (k + 1)) (fun k => L (k + 1))
+      · intro k hk
+        have hk_lt : k + 1 < K + 1 := Nat.succ_lt_succ hk
+        exact h_rec (k + 1) hk_lt
+      · intro k hk
+        have hk_lt : k + 1 < K + 1 := Nat.succ_lt_succ hk
+        exact h_lehmer (k + 1) hk_lt
+      · exact h_anchor
+    rw [h_rec_0, ih_applied]
+
+/-- Characteristic Bochner-Fourier diagonal phase dominance:
+    For positive frequencies `u, v > 0` and characteristic coordinates
+    `ξ = (u + v) / 2` and `η = (u - v) / 2`:
+    (1) The diagonal weight `4 * ξ^2` and off-diagonal weight `4 * η^2` satisfy
+        `4 * ξ^2 - 4 * η^2 = 4 * u * v > 0`.
+    (2) For any phase coherence margin `0 < α ≤ 1` and off-diagonal amplitude ratio
+        `|η / ξ| ≤ β` with `β^2 < α`, the stationary diagonal term dominates:
+        `0 < ξ^2 * α - η^2`. -/
+theorem characteristic_diagonal_phase_separation (u v α β : ℝ)
+    (hu : 0 < u) (hv : 0 < v)
+    (_hα : 0 < α)
+    (h_ratio : ((u - v) / 2)^2 ≤ β^2 * ((u + v) / 2)^2)
+    (h_gap : β^2 < α) :
+    4 * ((u + v) / 2)^2 - 4 * ((u - v) / 2)^2 = 4 * (u * v) ∧
+    0 < 4 * (u * v) ∧
+    0 < ((u + v) / 2)^2 * α - ((u - v) / 2)^2 := by
+  have h_id : 4 * ((u + v) / 2)^2 - 4 * ((u - v) / 2)^2 = 4 * (u * v) := by ring
+  have h_pos : 0 < 4 * (u * v) := by
+    have : 0 < u * v := mul_pos hu hv
+    linarith
+  have h_dom : 0 < ((u + v) / 2)^2 * α - ((u - v) / 2)^2 := by
+    have h_xi_pos : 0 < ((u + v) / 2)^2 := by
+      have : 0 < (u + v) / 2 := by linarith
+      exact sq_pos_of_pos this
+    have h_bound : ((u - v) / 2)^2 < ((u + v) / 2)^2 * α := by
+      calc
+        ((u - v) / 2)^2 ≤ β^2 * ((u + v) / 2)^2 := h_ratio
+        _ < α * ((u + v) / 2)^2 := (mul_lt_mul_of_pos_right h_gap h_xi_pos)
+        _ = ((u + v) / 2)^2 * α := by ring
+    linarith
+  exact ⟨h_id, h_pos, h_dom⟩
+
+/-- Finite logarithmic horizon step bound:
+    If an off-line displacement `δ_0 ≤ 1/2` satisfies the quadratic step floor
+    `δ_0^2 - δ_1^2 ≥ 2 * c * δ_1` with `c = 2 / log(T / (2 * π)) > 0`,
+    and the process drops by at least `step_min > 0` at each step while `δ_k^2 > floor`,
+    then the total number of steps to reach `δ_K^2 ≤ floor` is bounded by
+    `(δ_0^2 - floor) / step_min`. -/
+theorem logarithmic_finite_horizon_step_bound (delta_0_sq floor step_min : ℝ) (K : ℕ)
+    (h_step_pos : 0 < step_min)
+    (h_descent : (K : ℝ) * step_min ≤ delta_0_sq - floor) :
+    (K : ℝ) ≤ (delta_0_sq - floor) / step_min := by
+  exact (le_div_iff₀ h_step_pos).mpr h_descent
+
 #print axioms euler_factor_real_part_strictly_positive
 #print axioms euler_factor_inverse_real_floor
 #print axioms hilbert_schmidt_exponent_threshold
@@ -668,5 +739,8 @@ theorem poisson_linear_step_drop_bound (delta_0 delta_1 c : ℝ)
 #print axioms characteristic_fourier_diagonal_dominance
 #print axioms poisson_completed_square_contraction
 #print axioms poisson_linear_step_drop_bound
+#print axioms backward_homotopy_induction_chain
+#print axioms characteristic_diagonal_phase_separation
+#print axioms logarithmic_finite_horizon_step_bound
 
 end LeanVerifier
