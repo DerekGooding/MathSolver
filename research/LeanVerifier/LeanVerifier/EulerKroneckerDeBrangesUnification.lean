@@ -481,6 +481,47 @@ theorem rectangle_homotopy_zero_conservation (N_off N_speiser N_lehmer : ℤ)
   rw [h_speiser, h_lehmer] at h_cons
   linarith
 
+/-- Turán determinant algebraic reduction at a critical point:
+    When `f' = 0`, `(f')^2 - f * f'' = - (f * f'')`. -/
+theorem turan_determinant_at_extremum (f_val f_p_val f_pp_val : ℝ)
+    (h_crit : f_p_val = 0) :
+    f_p_val^2 - f_val * f_pp_val = - (f_val * f_pp_val) := by
+  rw [h_crit]
+  ring
+
+/-- Turán determinant positivity precludes Lehmer concavity anomalies:
+    If the Turán determinant `Delta_1 = (f')^2 - f * f''` is strictly positive
+    at a critical point `f' = 0`, then the concavity product `f * f''` is strictly negative,
+    meaning anomalous extrema (`f * f'' ≥ 0`) are impossible. -/
+theorem turan_determinant_positivity_precludes_lehmer_anomaly (f_val f_pp_val Delta_val : ℝ)
+    (h_turan : Delta_val = - (f_val * f_pp_val))
+    (h_pos : 0 < Delta_val) :
+    f_val * f_pp_val < 0 := by
+  subst h_turan
+  linarith
+
+/-- Iterated homotopy backward descent:
+    For any order `k`, if `N_off(xi^(k)) = N_off(xi^(k+1)) + N_lehmer(f_k)`,
+    then if `N_off(xi^(k+1)) = 0` (e.g. from Ki's theorem for large `k`) and
+    no concavity anomalies exist (`N_lehmer(f_k) = 0`), then `N_off(xi^(k)) = 0`. -/
+theorem iterated_homotopy_backward_descent (N_k N_kp1 N_lehmer_k : ℤ)
+    (h_cons : N_k = N_kp1 + N_lehmer_k)
+    (h_target : N_kp1 = 0)
+    (h_lehmer : N_lehmer_k = 0) :
+    N_k = 0 := by
+  rw [h_target, h_lehmer] at h_cons
+  linarith
+
+/-- Gauss-Lucas strict displacement contraction:
+    If `0 < delta_xi` and differentiation pulls zeros strictly inward
+    (`delta_xip < delta_xi`), the off-line displacement of the derivative
+    cannot match the function's off-line displacement. -/
+theorem gauss_lucas_strict_displacement_contraction (delta_xi delta_xip : ℝ)
+    (_h_pos : 0 < delta_xi)
+    (h_contract : delta_xip < delta_xi) :
+    delta_xip ≠ delta_xi := by
+  linarith
+
 #print axioms euler_factor_real_part_strictly_positive
 #print axioms euler_factor_inverse_real_floor
 #print axioms hilbert_schmidt_exponent_threshold
@@ -515,5 +556,9 @@ theorem rectangle_homotopy_zero_conservation (N_off N_speiser N_lehmer : ℤ)
 #print axioms real_axis_xi_positivity_impermeability
 #print axioms horizontal_barrier_re_positivity_impermeability
 #print axioms rectangle_homotopy_zero_conservation
+#print axioms turan_determinant_at_extremum
+#print axioms turan_determinant_positivity_precludes_lehmer_anomaly
+#print axioms iterated_homotopy_backward_descent
+#print axioms gauss_lucas_strict_displacement_contraction
 
 end LeanVerifier
