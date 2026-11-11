@@ -312,6 +312,49 @@ theorem strip_holomorphic_notch_offline_positivity (Delta_sq delta0_sq L_sq : �
     0 < (Delta_sq + delta0_sq) / (L_sq - delta0_sq) := by
   exact div_pos h_pos_sum h_pos_diff
 
+/-- 28. Coincident-pole Krein rational algebraic identity:
+    For `1 + X ≠ 0`, `1 / (1 + X)^4 - 1 / (1 + X)^2 = -(X * (2 + X)) / (1 + X)^4`. -/
+theorem coincident_krein_rational_algebraic_identity (X : ℝ)
+    (hX : 1 + X ≠ 0) :
+    1 / (1 + X)^4 - 1 / (1 + X)^2 = -(X * (2 + X)) / (1 + X)^4 := by
+  field_simp
+  ring
+
+/-- 29. Coincident-pole Krein real-axis strict negativity:
+    For any non-zero real frequency `X = u^2 / Omega^2 > 0`, the coincident-pole
+    kernel evaluates to strictly negative values: `-(X * (2 + X)) / (1 + X)^4 < 0`. -/
+theorem coincident_krein_real_axis_strict_negativity (X : ℝ)
+    (hX : 0 < X) :
+    -(X * (2 + X)) / (1 + X)^4 < 0 := by
+  have h_num : 0 < X * (2 + X) := by nlinarith
+  have h_one_plus : 0 < 1 + X := by linarith
+  have h_den : 0 < (1 + X)^4 := by positivity
+  have h_pos : 0 < (X * (2 + X)) / (1 + X)^4 := div_pos h_num h_den
+  rw [neg_div]
+  exact neg_lt_zero.mpr h_pos
+
+/-- 30. Coincident-pole Krein imaginary off-line strict positivity:
+    At an off-line displacement `u = ±i * delta_0` with `Y = delta_0^2 / Omega^2 ∈ (0, 1)`,
+    the kernel evaluates to strictly positive values: `(Y * (2 - Y)) / (1 - Y)^4 > 0`. -/
+theorem coincident_krein_imaginary_offline_strict_positivity (Y : ℝ)
+    (hY0 : 0 < Y) (hY1 : Y < 1) :
+    0 < (Y * (2 - Y)) / (1 - Y)^4 := by
+  have h_num : 0 < Y * (2 - Y) := by nlinarith
+  have h_one_minus : 0 < 1 - Y := by linarith
+  have h_den : 0 < (1 - Y)^4 := by positivity
+  exact div_pos h_num h_den
+
+/-- 31. Coincident-pole Krein exact real/imaginary sign opposition:
+    The single rational function `W_hat(u)` evaluates to strictly negative values
+    on all non-zero real frequencies (critical-line zeros) and strictly positive values
+    on all admissible imaginary frequencies (off-line zeros). -/
+theorem coincident_krein_exact_sign_opposition (X Y : ℝ)
+    (hX : 0 < X) (hY0 : 0 < Y) (hY1 : Y < 1) :
+    (-(X * (2 + X)) / (1 + X)^4 < 0) ∧ (0 < (Y * (2 - Y)) / (1 - Y)^4) := by
+  constructor
+  · exact coincident_krein_real_axis_strict_negativity X hX
+  · exact coincident_krein_imaginary_offline_strict_positivity Y hY0 hY1
+
 #print axioms online_pole_algebraic_annihilation
 #print axioms offline_symmetric_pair_algebraic_identity
 #print axioms offline_symmetric_product_derivative_identity
@@ -339,5 +382,9 @@ theorem strip_holomorphic_notch_offline_positivity (Delta_sq delta0_sq L_sq : �
 #print axioms strip_holomorphic_notch_local_zero_negativity
 #print axioms krein_blaschke_global_online_spectrum_nonpositivity
 #print axioms strip_holomorphic_notch_offline_positivity
+#print axioms coincident_krein_rational_algebraic_identity
+#print axioms coincident_krein_real_axis_strict_negativity
+#print axioms coincident_krein_imaginary_offline_strict_positivity
+#print axioms coincident_krein_exact_sign_opposition
 
 end LeanVerifier

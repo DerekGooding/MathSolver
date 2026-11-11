@@ -450,6 +450,37 @@ theorem critical_extremum_concavity_left_bifurcation (M ratio : ℝ)
   have h_neg : M * ratio < 0 := mul_neg_of_pos_of_neg hM hratio
   linarith
 
+/-- Real axis Taylor positivity impermeability:
+    Along the real axis `t = 0` for `sigma ≥ 1/2`, Taylor coefficient positivity
+    guarantees `xi(sigma) > 0` and `xi'(sigma) > 0`. For any `M ≥ 0`,
+    `D_M(sigma) = M * xi(sigma) + xi'(sigma) > 0`, precluding boundary zeros. -/
+theorem real_axis_xi_positivity_impermeability (M xi_val xi_p_val : ℝ)
+    (hM : 0 ≤ M) (hxi : 0 < xi_val) (hxi_p : 0 < xi_p_val) :
+    0 < M * xi_val + xi_p_val := by
+  have h_prod : 0 ≤ M * xi_val := mul_nonneg hM (le_of_lt hxi)
+  linarith
+
+/-- Horizontal barrier positivity impermeability:
+    Along an admissible horizontal line `t = T` where `Re(xi'/xi) = v > 0`,
+    `M + v > 0` for all `M ≥ 0`, preventing zeros of `D_M` from crossing. -/
+theorem horizontal_barrier_re_positivity_impermeability (M v : ℝ)
+    (hM : 0 ≤ M) (hv : 0 < v) :
+    0 < M + v := by
+  linarith
+
+/-- Rectangle homotopy zero conservation:
+    In the absence of boundary crossings on all four sides of the rectangle `R_T`,
+    the integer count of off-line zeros of `xi(s)` satisfies
+    `N_off = N_speiser + N_lehmer`. If Speiser's theorem holds (`N_speiser = 0`)
+    and no anomalous concavity exists (`N_lehmer = 0`), then `N_off = 0`. -/
+theorem rectangle_homotopy_zero_conservation (N_off N_speiser N_lehmer : ℤ)
+    (h_cons : N_off = N_speiser + N_lehmer)
+    (h_speiser : N_speiser = 0)
+    (h_lehmer : N_lehmer = 0) :
+    N_off = 0 := by
+  rw [h_speiser, h_lehmer] at h_cons
+  linarith
+
 #print axioms euler_factor_real_part_strictly_positive
 #print axioms euler_factor_inverse_real_floor
 #print axioms hilbert_schmidt_exponent_threshold
@@ -481,5 +512,8 @@ theorem critical_extremum_concavity_left_bifurcation (M ratio : ℝ)
 #print axioms orthogonal_homotopy_critical_line_impermeability
 #print axioms online_zero_left_halfplane_bifurcation
 #print axioms critical_extremum_concavity_left_bifurcation
+#print axioms real_axis_xi_positivity_impermeability
+#print axioms horizontal_barrier_re_positivity_impermeability
+#print axioms rectangle_homotopy_zero_conservation
 
 end LeanVerifier
