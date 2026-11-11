@@ -578,6 +578,50 @@ theorem finite_step_regime_annihilation (delta_0_sq delta_k_sq step : ℝ) (k : 
     delta_k_sq ≤ step := by
   linarith
 
+/-- Multiplicative Turán factorization identity:
+    For any differentiable product `f = A * Z`, expanding `(f')^2 - f * f''`
+    where `f' = A' * Z + A * Z'` and `f'' = A'' * Z + 2 * A' * Z' + A * Z''`
+    causes all mixed cross-terms `+ 2 * A * A' * Z * Z'` and `- 2 * A * A' * Z * Z'`
+    to cancel identically, leaving `A^2 * ((Z')^2 - Z * Z'') + Z^2 * ((A')^2 - A * A'')`. -/
+theorem multiplicative_turan_factorization_identity (A Ap App Z Zp Zpp : ℝ) :
+    (Ap * Z + A * Zp)^2 - (A * Z) * (App * Z + 2 * Ap * Zp + A * Zpp) =
+    A^2 * (Zp^2 - Z * Zpp) + Z^2 * (Ap^2 - A * App) := by
+  ring
+
+/-- Characteristic Fourier diagonal dominance:
+    In characteristic coordinates `xi = (u + v) / 2` and `eta = (u - v) / 2`,
+    the algebraic difference `xi^2 - eta^2` equals `u * v` identically.
+    For positive frequencies `0 < u` and `0 < v`, `0 < xi^2 - eta^2`,
+    proving that the stationary diagonal amplitude `(u + v)^2 = 4 * xi^2`
+    strictly dominates the oscillatory sum amplitude `(u - v)^2 = 4 * eta^2`. -/
+theorem characteristic_fourier_diagonal_dominance (u v : ℝ)
+    (hu : 0 < u) (hv : 0 < v) :
+    ((u + v) / 2)^2 - ((u - v) / 2)^2 = u * v ∧
+    0 < ((u + v) / 2)^2 - ((u - v) / 2)^2 := by
+  have h_id : ((u + v) / 2)^2 - ((u - v) / 2)^2 = u * v := by ring
+  have h_pos : 0 < u * v := mul_pos hu hv
+  constructor
+  · exact h_id
+  · rw [h_id]
+    exact h_pos
+
+/-- Poisson completed-square contraction:
+    If `delta_0^2 - delta_1^2 ≥ 2 * c * delta_1` where `0 < c`,
+    adding `c^2` to both sides yields `(delta_1 + c)^2 ≤ delta_0^2 + c^2`. -/
+theorem poisson_completed_square_contraction (delta_0 delta_1 c : ℝ)
+    (h_step : 2 * c * delta_1 ≤ delta_0^2 - delta_1^2) :
+    (delta_1 + c)^2 ≤ delta_0^2 + c^2 := by
+  linarith
+
+/-- Poisson linear step drop bound:
+    If `c * delta_1 ≤ (delta_0 - delta_1) * delta_0` with `0 < delta_0`,
+    then `c * delta_1 / delta_0 ≤ delta_0 - delta_1`. -/
+theorem poisson_linear_step_drop_bound (delta_0 delta_1 c : ℝ)
+    (hd0 : 0 < delta_0)
+    (h_mul : c * delta_1 ≤ (delta_0 - delta_1) * delta_0) :
+    c * delta_1 / delta_0 ≤ delta_0 - delta_1 := by
+  exact (div_le_iff₀ hd0).mpr h_mul
+
 #print axioms euler_factor_real_part_strictly_positive
 #print axioms euler_factor_inverse_real_floor
 #print axioms hilbert_schmidt_exponent_threshold
@@ -620,5 +664,9 @@ theorem finite_step_regime_annihilation (delta_0_sq delta_k_sq step : ℝ) (k : 
 #print axioms lattice_sum_monotonicity_term
 #print axioms uniform_quadratic_derivative_contraction
 #print axioms finite_step_regime_annihilation
+#print axioms multiplicative_turan_factorization_identity
+#print axioms characteristic_fourier_diagonal_dominance
+#print axioms poisson_completed_square_contraction
+#print axioms poisson_linear_step_drop_bound
 
 end LeanVerifier
