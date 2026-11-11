@@ -380,8 +380,53 @@ theorem compact_krein_origin_cancellation (K_0 : ℝ) :
     -(0 : ℝ)^2 * K_0 = 0 := by
   ring
 
+/-- 34. Weil on-line zero sum non-positivity (Attack XVIII):
+    If every on-line zero evaluates under the sign-opposition filter to a non-positive value
+    (`h_j ≤ 0`), then the sum of on-line zero contributions is non-positive. -/
+theorem weil_online_nonpositivity_two_zeros (h_1 h_2 : ℝ)
+    (h1_nonpos : h_1 ≤ 0)
+    (h2_nonpos : h_2 ≤ 0) :
+    h_1 + h_2 ≤ 0 := by
+  linarith
+
+/-- 35. Weil off-line zero positive spike (Attack XVIII):
+    If all on-line zero contributions satisfy `S_online ≤ 0`,
+    then the total zero sum satisfies `S_total = S_online + S_offline ≤ S_offline`. -/
+theorem weil_offline_positive_spike (S_online S_offline : ℝ)
+    (h_online : S_online ≤ 0) :
+    S_online + S_offline ≤ S_offline := by
+  linarith
+
+/-- 36. Weil upper-bound defect contradiction (Attack XVIII):
+    In Weil's explicit formula `S_online + S_offline = RHS`, if all on-line zeros
+    satisfy `S_online ≤ 0`, so that `RHS ≤ S_offline`, but the explicit formula RHS
+    exceeds the off-line positive contribution (`S_offline < RHS`), then an exact
+    contradiction ensues: `RHS ≤ S_offline < RHS`. -/
+theorem krein_upper_bound_defect_contradiction (S_online S_offline RHS : ℝ)
+    (h_explicit : S_online + S_offline = RHS)
+    (h_online : S_online ≤ 0)
+    (h_defect : S_offline < RHS) :
+    False := by
+  linarith
+
+/-- 37. Krein asymptotic energy defect contradiction (Attack XVIII):
+    In Weil's positivity framework `S_online + S_offline = RHS`, if all on-line zeros
+    satisfy `0 ≤ S_online`, so that `S_offline ≤ RHS`, but the off-line positive spike
+    outgrows the entire right-hand side (`RHS < S_offline`), then an exact mathematical
+    contradiction ensues: `S_offline ≤ RHS < S_offline`. -/
+theorem krein_energy_defect_contradiction (S_online S_offline RHS : ℝ)
+    (h_explicit : S_online + S_offline = RHS)
+    (h_online_nonneg : 0 ≤ S_online)
+    (h_spike_exceeds : RHS < S_offline) :
+    False := by
+  linarith
+
 #print axioms compact_paley_wiener_krein_sign_opposition
 #print axioms compact_krein_origin_cancellation
+#print axioms weil_online_nonpositivity_two_zeros
+#print axioms weil_offline_positive_spike
+#print axioms krein_upper_bound_defect_contradiction
+#print axioms krein_energy_defect_contradiction
 
 #print axioms online_pole_algebraic_annihilation
 #print axioms offline_symmetric_pair_algebraic_identity

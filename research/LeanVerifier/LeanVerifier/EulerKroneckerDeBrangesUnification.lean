@@ -836,6 +836,86 @@ theorem factored_turan_strict_positivity_transfer (Delta_Z Z_val curv_A A_sq : �
   have h_total_pos : 0 < A_sq * (Delta_Z + Z_val^2 * curv_A) := mul_pos hA_pos h_sum_pos
   exact ⟨h_sum_pos, h_total_pos⟩
 
+/-- Diophantine linear form floor (Attack XVI):
+    If a linear form in prime logarithms satisfies Baker's effective lower bound
+    `c_0 / m_norm_pow ≤ Lambda_m` with `0 < c_0`, `0 < Lambda_m`, and `0 < m_norm_pow`,
+    then the inverse small denominator satisfies `1 / Lambda_m ≤ m_norm_pow / c_0`. -/
+theorem diophantine_linear_form_floor (Lambda_m c_0 m_norm_pow : ℝ)
+    (hc0 : 0 < c_0)
+    (hLam : 0 < Lambda_m)
+    (hm : 0 < m_norm_pow)
+    (h_baker : c_0 / m_norm_pow ≤ Lambda_m) :
+    1 / Lambda_m ≤ m_norm_pow / c_0 := by
+  have h_pos : 0 < c_0 / m_norm_pow := div_pos hc0 hm
+  have h_inv := (one_div_le_one_div hLam h_pos).mpr h_baker
+  rw [one_div_div] at h_inv
+  exact h_inv
+
+/-- Erdős–Turán–Koksma discrepancy balance (Attack XVI):
+    If the discrepancy satisfies `D_T ≤ C_1 / H + C_2 * H / T` for all `H > 0` and `T > 0`,
+    then for any specific choice `H > 0`, `D_T` is bounded by the convex combination. -/
+theorem etk_discrepancy_balance (D_T C_1 C_2 H T : ℝ)
+    (hH : 0 < H)
+    (hT : 0 < T)
+    (h_etk : D_T ≤ C_1 / H + C_2 * H / T) :
+    D_T ≤ (C_1 * T + C_2 * H^2) / (H * T) := by
+  have hH_ne : H ≠ 0 := ne_of_gt hH
+  have hT_ne : T ≠ 0 := ne_of_gt hT
+  have h_split : C_1 / H + C_2 * H / T = (C_1 * T + C_2 * H^2) / (H * T) := by
+    field_simp
+  linarith
+
+/-- Hardy-Z Turán curvature at zeros (Attack XVII):
+    At any zero where `Z = 0`, the Turán determinant satisfies
+    `(Z')^2 - Z * Z'' = (Z')^2`. If the zero is simple (`Z' ≠ 0`),
+    then `0 < (Z')^2 - Z * Z''` strictly. -/
+theorem hardy_z_turan_at_zero (Z_val Z_p Z_pp : ℝ)
+    (hZ : Z_val = 0)
+    (hZ_p : Z_p ≠ 0) :
+    Z_p^2 - Z_val * Z_pp = Z_p^2 ∧ 0 < Z_p^2 - Z_val * Z_pp := by
+  have h_eq : Z_p^2 - Z_val * Z_pp = Z_p^2 := by
+    rw [hZ]
+    ring
+  have h_pos : 0 < Z_p^2 := sq_pos_of_ne_zero hZ_p
+  constructor
+  · exact h_eq
+  · rw [h_eq]
+    exact h_pos
+
+/-- Hardy-Z Turán curvature at local extrema (Attack XVII):
+    At any local extremum where `Z' = 0` and alternating concavity holds
+    (`Z * Z'' < 0`), the Turán determinant satisfies `0 < (Z')^2 - Z * Z''`. -/
+theorem hardy_z_turan_at_extremum (Z_val Z_p Z_pp : ℝ)
+    (hZ_p : Z_p = 0)
+    (h_concave : Z_val * Z_pp < 0) :
+    Z_p^2 - Z_val * Z_pp = - (Z_val * Z_pp) ∧ 0 < Z_p^2 - Z_val * Z_pp := by
+  have h_eq : Z_p^2 - Z_val * Z_pp = - (Z_val * Z_pp) := by
+    rw [hZ_p]
+    ring
+  have h_pos : 0 < - (Z_val * Z_pp) := neg_pos.mpr h_concave
+  constructor
+  · exact h_eq
+  · rw [h_eq]
+    exact h_pos
+
+/-- Jensen-Pólya degree-2 discriminant positivity (Attack XVII):
+    The quadratic polynomial `A * X^2 + 2 * B * X + C` has discriminant
+    `(2 * B)^2 - 4 * A * C = 4 * (B^2 - A * C)`. If the Turán curvature
+    satisfies `0 < B^2 - A * C`, then the discriminant is strictly positive,
+    guaranteeing two distinct real roots. -/
+theorem jensen_polya_discriminant_real_roots (A B C : ℝ)
+    (h_turan : 0 < B^2 - A * C) :
+    0 < (2 * B)^2 - 4 * A * C := by
+  have h_factor : (2 * B)^2 - 4 * A * C = 4 * (B^2 - A * C) := by ring
+  rw [h_factor]
+  exact mul_pos (by norm_num) h_turan
+
+#print axioms diophantine_linear_form_floor
+#print axioms etk_discrepancy_balance
+#print axioms hardy_z_turan_at_zero
+#print axioms hardy_z_turan_at_extremum
+#print axioms jensen_polya_discriminant_real_roots
+
 #print axioms split_lattice_term_bound
 #print axioms lehmer_immune_quadratic_contraction
 #print axioms archimedean_rational_log_concavity
