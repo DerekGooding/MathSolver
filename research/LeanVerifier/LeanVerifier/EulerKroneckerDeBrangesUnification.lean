@@ -693,6 +693,74 @@ theorem logarithmic_finite_horizon_step_bound (delta_0_sq floor step_min : ℝ) 
     (K : ℝ) ≤ (delta_0_sq - floor) / step_min := by
   exact (le_div_iff₀ h_step_pos).mpr h_descent
 
+/-- Stationary phase dominance inequality:
+    If the diagonal stationary integral satisfies `I_diag ≥ M / t > 0`
+    and the oscillatory off-diagonal integral is bounded by `|I_osc| ≤ C / t^2`
+    where `M, C, t > 0` and `C / M < t`, then the diagonal strictly dominates:
+    `0 < I_diag - |I_osc|`. -/
+theorem stationary_phase_dominance_inequality (I_diag I_osc M C t : ℝ)
+    (hM : 0 < M) (ht : 0 < t)
+    (h_diag : M / t ≤ I_diag)
+    (h_osc : |I_osc| ≤ C / t^2)
+    (h_thresh : C / M < t) :
+    0 < I_diag - |I_osc| := by
+  have h_gap : C / t^2 < M / t := by
+    have ht2 : 0 < t^2 := sq_pos_of_pos ht
+    rw [div_lt_div_iff₀ ht2 ht]
+    have h1 : C < t * M := (div_lt_iff₀ hM).mp h_thresh
+    have h1' : C < M * t := by linarith
+    calc
+      C * t < (M * t) * t := mul_lt_mul_of_pos_right h1' ht
+      _ = M * t^2 := by ring
+  linarith
+
+/-- Small-t phase coherence floor:
+    In characteristic coordinates `ξ, η`, if `ξ^2 - η^2 > 0`,
+    and the Taylor-expanded diagonal phase satisfies `cos_diag ≥ 1 - 2 * η^2 * t^2`,
+    while `|cos_osc| ≤ 1`, then whenever `2 * ξ^2 * η^2 * t^2 < ξ^2 - η^2`,
+    the point-wise integrand is strictly positive:
+    `0 < ξ^2 * cos_diag - η^2 * |cos_osc|`. -/
+theorem small_t_phase_coherence_floor (xi eta t cos_diag cos_osc : ℝ)
+    (h_cos_diag : 1 - 2 * eta^2 * t^2 ≤ cos_diag)
+    (h_cos_osc : |cos_osc| ≤ 1)
+    (h_t_small : 2 * xi^2 * eta^2 * t^2 < xi^2 - eta^2) :
+    0 < xi^2 * cos_diag - eta^2 * |cos_osc| := by
+  have h_xi2_nonneg : 0 ≤ xi^2 := sq_nonneg xi
+  have h_term1 : xi^2 * (1 - 2 * eta^2 * t^2) ≤ xi^2 * cos_diag :=
+    mul_le_mul_of_nonneg_left h_cos_diag h_xi2_nonneg
+  have h_term2 : eta^2 * |cos_osc| ≤ eta^2 * 1 := by
+    have : 0 ≤ eta^2 := sq_nonneg eta
+    exact mul_le_mul_of_nonneg_left h_cos_osc this
+  rw [mul_one] at h_term2
+  have h_bound : xi^2 * (1 - 2 * eta^2 * t^2) - eta^2 = (xi^2 - eta^2) - 2 * xi^2 * eta^2 * t^2 := by ring
+  linarith
+
+/-- Global Turán positivity dichotomy on ℝ:
+    If a Turán determinant `Δ(t)` is strictly positive on the compact small-t interval
+    `[0, t_0]` (`∀ t ≤ t_0, 0 < Δ(t)`), and strictly positive on the non-stationary
+    large-t regime `(t_0, ∞)` (`∀ t > t_0, 0 < Δ(t)`), and is symmetric under `t ↦ -t`
+    (`Δ(-t) = Δ(t)`), then `Δ(t) > 0` holds globally for all `t ∈ ℝ`. -/
+theorem global_turan_positivity_dichotomy (Δ : ℝ → ℝ) (t_0 : ℝ)
+    (h_symm : ∀ t, Δ (-t) = Δ t)
+    (h_small : ∀ t, 0 ≤ t ∧ t ≤ t_0 → 0 < Δ t)
+    (h_large : ∀ t, t_0 < t → 0 < Δ t) :
+    ∀ t : ℝ, 0 < Δ t := by
+  intro t
+  cases le_or_gt 0 t with
+  | inl ht_nonneg =>
+    cases le_or_gt t t_0 with
+    | inl ht_le => exact h_small t ⟨ht_nonneg, ht_le⟩
+    | inr ht_gt => exact h_large t ht_gt
+  | inr ht_neg =>
+    have h_pos_neg_t : 0 < -t := by linarith
+    have h_nonneg_neg_t : 0 ≤ -t := le_of_lt h_pos_neg_t
+    have h_val : 0 < Δ (-t) := by
+      cases le_or_gt (-t) t_0 with
+      | inl ht_le => exact h_small (-t) ⟨h_nonneg_neg_t, ht_le⟩
+      | inr ht_gt => exact h_large (-t) ht_gt
+    rw [h_symm t] at h_val
+    exact h_val
+
 #print axioms euler_factor_real_part_strictly_positive
 #print axioms euler_factor_inverse_real_floor
 #print axioms hilbert_schmidt_exponent_threshold
@@ -742,5 +810,8 @@ theorem logarithmic_finite_horizon_step_bound (delta_0_sq floor step_min : ℝ) 
 #print axioms backward_homotopy_induction_chain
 #print axioms characteristic_diagonal_phase_separation
 #print axioms logarithmic_finite_horizon_step_bound
+#print axioms stationary_phase_dominance_inequality
+#print axioms small_t_phase_coherence_floor
+#print axioms global_turan_positivity_dichotomy
 
 end LeanVerifier

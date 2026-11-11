@@ -38,7 +38,7 @@ This directory contains the formal submission package for **Paper 17 (The Master
 4. **Part IV: Characteristic Bochner–Fourier Diagonal Dominance & Backward Induction Closure (Paper 17)**
    - Characteristic coordinates: $\xi = (u+v)/2$ and $\eta = (u-v)/2$.
    - Exact algebraic gap: $\xi^2 - \eta^2 = uv > 0$ strictly on the open quadrant.
-   - Stationary diagonal coherence strictly dominates oscillatory off-diagonal phase interference across $t \in \R$.
+   - Novel Attack XII (Uniform Stationary Phase Dominance): Stationary diagonal coherence $I_{\mathrm{diag}} \ge M_k / t$ strictly dominates non-stationary Riemann–Lebesgue decay $|I_{\mathrm{osc}}| \le C_k / t^2$, guaranteeing $\Delta_1^{(k)}(t) > 0$ across all $t \in \R$.
    - Backward homotopy descent from Ki's terminal depth $K^*$ down to $k=0$ forces $N_{\off}(\xi) = 0$.
 
 ---
@@ -55,9 +55,13 @@ Machine-checked theorems:
 - `backward_homotopy_induction_chain`
 - `characteristic_diagonal_phase_separation`
 - `logarithmic_finite_horizon_step_bound`
+- `stationary_phase_dominance_inequality`
+- `small_t_phase_coherence_floor`
+- `global_turan_positivity_dichotomy`
 - `multiplicative_turan_factorization_identity`
 - `poisson_completed_square_contraction`
 - `hadamard_turan_regime_dichotomy`
+- `orthogonal_homotopy_critical_line_impermeability`
 - `orthogonal_homotopy_critical_line_impermeability`
 
 ---
