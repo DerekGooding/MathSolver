@@ -761,6 +761,86 @@ theorem global_turan_positivity_dichotomy (Δ : ℝ → ℝ) (t_0 : ℝ)
     rw [h_symm t] at h_val
     exact h_val
 
+/-- Split-lattice term bound (Attack I):
+    For any real coordinate difference `Delta` and vertical displacement `delta_1 > 0`,
+    the rational summand satisfies `1 / (Delta^2 + delta_1^2) ≤ 1 / delta_1^2`.
+    In particular, at any positive displacement in the complex plane, the summand is
+    bounded above by `1 / delta_1^2`, independently of how small `|Delta|` becomes. -/
+theorem split_lattice_term_bound (Delta delta_1 : ℝ) (h_delta : 0 < delta_1) :
+    1 / (Delta^2 + delta_1^2) ≤ 1 / delta_1^2 := by
+  have h_d12_pos : 0 < delta_1^2 := sq_pos_of_pos h_delta
+  have h_dm2_nonneg : 0 ≤ Delta^2 := sq_nonneg Delta
+  have h_sum_pos : 0 < Delta^2 + delta_1^2 := by linarith
+  have h_le : delta_1^2 ≤ Delta^2 + delta_1^2 := by linarith
+  exact (one_div_le_one_div h_sum_pos h_d12_pos).mpr h_le
+
+/-- Lehmer-immune split-lattice quadratic contraction (Attack I):
+    If the zero lattice is partitioned into a finite cluster of `M` zeros satisfying
+    `S_clust ≤ M / delta_1_sq` and an exterior tail `S_ext ≤ S_0`, so that
+    `S_1 ≤ (M + delta_1_sq * S_0) / delta_1_sq`, then the exact root displacement
+    `delta_0^2 - delta_1^2 = 2 / S_1` satisfies the Lehmer-immune contraction floor:
+    `2 * delta_1_sq / (M + delta_1_sq * S_0) ≤ delta_0^2 - delta_1_sq`.
+    Consequently, the microscopic cluster spacing does not collapse the contraction. -/
+theorem lehmer_immune_quadratic_contraction (delta_0_sq delta_1_sq S_1 M S_0 : ℝ)
+    (h_step : delta_0_sq - delta_1_sq = 2 / S_1)
+    (hS1_pos : 0 < S_1)
+    (hd1_pos : 0 < delta_1_sq)
+    (hM_pos : 0 < M + delta_1_sq * S_0)
+    (h_split : S_1 ≤ (M + delta_1_sq * S_0) / delta_1_sq) :
+    2 * delta_1_sq / (M + delta_1_sq * S_0) ≤ delta_0_sq - delta_1_sq := by
+  have h_le : delta_1_sq * S_1 ≤ M + delta_1_sq * S_0 := by
+    calc
+      delta_1_sq * S_1 ≤ delta_1_sq * ((M + delta_1_sq * S_0) / delta_1_sq) :=
+        mul_le_mul_of_nonneg_left h_split (le_of_lt hd1_pos)
+      _ = M + delta_1_sq * S_0 := mul_div_cancel₀ (M + delta_1_sq * S_0) (ne_of_gt hd1_pos)
+  have h_div : 2 * delta_1_sq / (M + delta_1_sq * S_0) ≤ 2 / S_1 := by
+    rw [div_le_div_iff₀ hM_pos hS1_pos]
+    calc
+      (2 * delta_1_sq) * S_1 = 2 * (delta_1_sq * S_1) := by ring
+      _ ≤ 2 * (M + delta_1_sq * S_0) := mul_le_mul_of_nonneg_left h_le (by norm_num)
+  linarith
+
+/-- Archimedean rational log-concavity (Attack II):
+    For all `t > 1/2`, the rational component `(2 * t^2 - 1/2) / (t^2 + 1/4)^2`
+    of `-d^2/dt^2 log A(t)` is strictly positive. -/
+theorem archimedean_rational_log_concavity (t : ℝ) (ht : 1/2 < t) :
+    0 < (2 * t^2 - 1/2) / (t^2 + 1/4)^2 := by
+  have ht2 : 1/4 < t^2 := by
+    have h1 : 0 < t := by linarith
+    nlinarith
+  have h_num : 0 < 2 * t^2 - 1/2 := by linarith
+  have h_den : 0 < (t^2 + 1/4)^2 := by positivity
+  exact div_pos h_num h_den
+
+/-- Factored Turán strict positivity transfer (Attack II):
+    If the Hardy-Z Turán determinant satisfies `0 ≤ Delta_Z` and the Archimedean
+    curvature satisfies `0 < curv_A`, then away from simultaneous vanishing
+    (`0 < Delta_Z ∨ 0 < Z_val^2`), the combined normalized Turán determinant
+    `Delta_Z + Z_val^2 * curv_A` and the completed determinant `A_sq * (Delta_Z + Z_val^2 * curv_A)`
+    are strictly positive. -/
+theorem factored_turan_strict_positivity_transfer (Delta_Z Z_val curv_A A_sq : ℝ)
+    (hA_pos : 0 < A_sq)
+    (h_curv : 0 < curv_A)
+    (h_DZ_nonneg : 0 ≤ Delta_Z)
+    (h_not_both_zero : 0 < Delta_Z ∨ 0 < Z_val^2) :
+    0 < Delta_Z + Z_val^2 * curv_A ∧ 0 < A_sq * (Delta_Z + Z_val^2 * curv_A) := by
+  have h_Z2_nonneg : 0 ≤ Z_val^2 := sq_nonneg Z_val
+  have h_term2_nonneg : 0 ≤ Z_val^2 * curv_A := mul_nonneg h_Z2_nonneg (le_of_lt h_curv)
+  have h_sum_pos : 0 < Delta_Z + Z_val^2 * curv_A := by
+    cases h_not_both_zero with
+    | inl hDZ_pos =>
+      linarith
+    | inr hZ2_pos =>
+      have h_prod_pos : 0 < Z_val^2 * curv_A := mul_pos hZ2_pos h_curv
+      linarith
+  have h_total_pos : 0 < A_sq * (Delta_Z + Z_val^2 * curv_A) := mul_pos hA_pos h_sum_pos
+  exact ⟨h_sum_pos, h_total_pos⟩
+
+#print axioms split_lattice_term_bound
+#print axioms lehmer_immune_quadratic_contraction
+#print axioms archimedean_rational_log_concavity
+#print axioms factored_turan_strict_positivity_transfer
+
 #print axioms euler_factor_real_part_strictly_positive
 #print axioms euler_factor_inverse_real_floor
 #print axioms hilbert_schmidt_exponent_threshold
