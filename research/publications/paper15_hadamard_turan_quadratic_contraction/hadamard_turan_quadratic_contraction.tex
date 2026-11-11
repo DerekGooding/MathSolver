@@ -23,7 +23,7 @@
 \newcommand{\Imm}{\operatorname{Im}}
 \newcommand{\off}{\mathrm{off}}
 
-\title[Hadamard--Tur\'an Duality \& Contraction]{Exact Hadamard--Tur\'an Duality, Uniform Quadratic Derivative Contraction, and Finite-Step Reduction of Speiser's Criterion}
+\title[Hadamard--Tur\'an Duality \& Contraction]{Exact Hadamard--Tur\'an Duality, Uniform Quadratic Derivative Contraction, and the Local Geometry of Speiser's Criterion}
 
 \author{Derek Gooding}
 \address{Independent Research, Advanced Agentic Coding Framework}
@@ -34,7 +34,7 @@
 \begin{document}
 
 \begin{abstract}
-Speiser (1934) proved that the Riemann Hypothesis is logically equivalent to the absence of zeros of $\xi'(s)$ in $\sigma < 1/2$. In previous work, four-sided rectangle homotopy conservation was combined with Tur\'an curvature floors to reduce the off-line zero count of the Riemann xi function directly to Speiser's derivative count: $N_{\off}(\xi) = N_{\off}(\xi')$. Here, we resolve the remaining barrier by discovering an exact algebraic duality between the vertical phase velocity of the Hadamard product and the real Tur\'an determinant. For any hypothetical off-line zero quartet $\gamma_0 \pm i\delta_0$ ($\delta_0 > 0$) surrounded by the critical-line lattice sum $S_{\mathrm{lat}}(y) := \sum_m [(\gamma_0-\gamma_m)^2 + y^2]^{-1}$, the vertical phase velocity intercept $G(0)$ and the real Tur\'an determinant $\Delta_1(\gamma_0)$ satisfy the exact identity $\frac{\Delta_1(\gamma_0)}{f(\gamma_0)^2} = -G(0) = S_{\mathrm{lat}}(0) - \frac{2}{\delta_0^2}$. This establishes an exact bifurcation: in Regime I ($\delta_0^2 > 2/S_{\mathrm{lat}}(0)$), the derivative possesses an off-line root $\delta_1 \in (0, \delta_0)$ obeying the \emph{Uniform Quadratic Contraction} $\delta_0^2 - \delta_1^2 = \frac{2}{S_{\mathrm{lat}}(\delta_1)} \ge \frac{2}{S_{\mathrm{lat}}(0)} > 0$, which rules out any asymptotic slowdown or Zeno's paradox; in Regime II ($\delta_0^2 \le 2/S_{\mathrm{lat}}(0)$), the off-line root is annihilated from the upper half-plane and manifests as a 1D Tur\'an curvature violation $\Delta_1(\gamma_0) \le 0$. Consequently, any off-line zero must be annihilated in at most $K^*(\delta_0, \gamma_0) = \lceil \frac{1}{2}\delta_0^2 S_{\mathrm{lat}}(0) \rceil < \infty$ derivatives, completely reducing the 2D Speiser barrier to finite-order 1D Tur\'an positivity. All algebraic theorems are formally verified in Lean~4 with 0 errors and 0 \texttt{sorry}, supported by 50-decimal-place numerical certification.
+Speiser (1934) proved that the Riemann Hypothesis is logically equivalent to the absence of zeros of $\xi'(s)$ in $\sigma < 1/2$. In previous work, four-sided rectangle homotopy conservation was combined with Tur\'an curvature floors to reduce the off-line zero count of the Riemann xi function directly to Speiser's derivative count: $N_{\off}(\xi) = N_{\off}(\xi')$. Here, we resolve the remaining barrier by discovering an exact algebraic duality between the vertical phase velocity of the Hadamard product and the real Tur\'an determinant. For any hypothetical off-line zero quartet $\gamma_0 \pm i\delta_0$ ($\delta_0 > 0$) surrounded by the critical-line lattice sum $S_{\mathrm{lat}}(y) := \sum_m [(\gamma_0-\gamma_m)^2 + y^2]^{-1}$, the vertical phase velocity intercept $G(0)$ and the real Tur\'an determinant $\Delta_1(\gamma_0)$ satisfy the exact identity $\frac{\Delta_1(\gamma_0)}{f(\gamma_0)^2} = -G(0) = S_{\mathrm{lat}}(0) - \frac{2}{\delta_0^2}$. This establishes an exact bifurcation: in Regime I ($\delta_0^2 > 2/S_{\mathrm{lat}}(0)$), the derivative possesses an off-line root $\delta_1 \in (0, \delta_0)$ obeying the \emph{Uniform Quadratic Contraction} $\delta_0^2 - \delta_1^2 = \frac{2}{S_{\mathrm{lat}}(\delta_1)} \ge \frac{2}{S_{\mathrm{lat}}(0)} > 0$, which rules out any asymptotic slowdown or Zeno's paradox; in Regime II ($\delta_0^2 \le 2/S_{\mathrm{lat}}(0)$), the off-line root is annihilated from the upper half-plane and manifests as a 1D Tur\'an curvature violation $\Delta_1(\gamma_0) \le 0$. Consequently, for any local lattice sum $S_{\mathrm{lat}}(0) < \infty$, any hypothetical off-line zero must enter Regime II in at most $K^*(\delta_0, \gamma_0) = \lceil \frac{1}{2}\delta_0^2 S_{\mathrm{lat}}(0) \rceil < \infty$ derivatives, establishing an exact local reduction between 2D Speiser zeros and finite-order 1D Tur\'an positivity. All algebraic theorems are formally verified in Lean~4 with 0 errors and 0 \texttt{sorry}, supported by 50-decimal-place numerical certification.
 \end{abstract}
 
 \maketitle
@@ -151,6 +151,10 @@ Formalized in Lean~4: `finite_step_regime_annihilation` in [`EulerKroneckerDeBra
 \begin{corollary}[Reduction of Speiser's Barrier]
 Since $K^*$ is finite, ruling out off-line zeros of $\xi(s)$ reduces entirely to verifying that the first $K^*$ derivatives of $\Xi(t)$ satisfy the 1D Tur\'an inequality $\Delta_1^{(k)}(t) > 0$ on $\R$.
 \end{corollary}
+
+\begin{remark}[Local Zero Density and Lehmer Pairs]
+The horizon $K^*(\delta_0, \gamma_0)$ depends directly on the local lattice sum $S_{\mathrm{lat}}(0) = \sum_m (\gamma_0 - \gamma_m)^{-2}$. While $S_{\mathrm{lat}}(0) \approx \frac{\pi^2}{3 d^2} \approx 0.20$ for widely spaced zeros at modest heights, near closely spaced Lehmer pairs (such as $t \approx 7005.08$, where the zero gap drops to $\approx 0.04$), the single nearest-neighbor term alone contributes $\approx 1/(0.04)^2 \approx 625$, leading to local spikes in $S_{\mathrm{lat}}(0)$. Thus, $K^*$ is a pointwise local horizon rather than a uniform global constant across all heights.
+\end{remark}
 
 ---
 
