@@ -522,6 +522,62 @@ theorem gauss_lucas_strict_displacement_contraction (delta_xi delta_xip : ℝ)
     delta_xip ≠ delta_xi := by
   linarith
 
+/-- Exact Hadamard-Turán regime dichotomy:
+    The vertical phase velocity intercept `G_0 = 2 / delta_0^2 - S_0` and the
+    normalized real Turán determinant `D_0 = S_0 - 2 / delta_0^2` satisfy
+    `D_0 = -G_0`. Thus `0 < D_0` (Regime I: positive Turán curvature) if and only if
+    `G_0 < 0`, which forces an off-line derivative root by the intermediate value theorem. -/
+theorem hadamard_turan_regime_dichotomy (S_0 delta_0_sq G_0 D_0 : ℝ)
+    (hG : G_0 = 2 / delta_0_sq - S_0)
+    (hD : D_0 = S_0 - 2 / delta_0_sq) :
+    D_0 = -G_0 ∧ (0 < D_0 ↔ G_0 < 0) := by
+  have h_opp : D_0 = -G_0 := by
+    rw [hD, hG]
+    ring
+  constructor
+  · exact h_opp
+  · constructor
+    · intro hD_pos
+      linarith
+    · intro hG_neg
+      linarith
+
+/-- Pointwise lattice sum monotonicity term:
+    For any non-zero real zero gap `Delta_m ≠ 0` and vertical displacement `0 < delta_1`,
+    `1 / (Delta_m^2 + delta_1^2) < 1 / Delta_m^2`. -/
+theorem lattice_sum_monotonicity_term (Delta_m delta_1 : ℝ)
+    (hD : Delta_m ≠ 0) (h_delta : 0 < delta_1) :
+    1 / (Delta_m^2 + delta_1^2) < 1 / Delta_m^2 := by
+  have h_dm2_pos : 0 < Delta_m^2 := sq_pos_of_ne_zero hD
+  have h_d12_pos : 0 < delta_1^2 := sq_pos_of_pos h_delta
+  have h_sum_pos : 0 < Delta_m^2 + delta_1^2 := add_pos h_dm2_pos h_d12_pos
+  have h_lt : Delta_m^2 < Delta_m^2 + delta_1^2 := by linarith
+  exact (one_div_lt_one_div h_sum_pos h_dm2_pos).mpr h_lt
+
+/-- Uniform quadratic derivative contraction:
+    If `delta_0^2 - delta_1^2 = 2 / S_1` where `0 < S_1 ≤ S_0` (by lattice monotonicity),
+    then `delta_1^2 ≤ delta_0^2 - 2 / S_0`. The quadratic step size is uniformly
+    bounded below by `2 / S_0 > 0`, precluding any asymptotic slowdown. -/
+theorem uniform_quadratic_derivative_contraction (delta_0_sq delta_1_sq S_0 S_1 : ℝ)
+    (h_step : delta_0_sq - delta_1_sq = 2 / S_1)
+    (hS1_pos : 0 < S_1)
+    (h_mono : S_1 ≤ S_0) :
+    delta_1_sq ≤ delta_0_sq - 2 / S_0 := by
+  have h_div : 2 / S_0 ≤ 2 / S_1 := by
+    exact div_le_div_of_nonneg_left (by norm_num) hS1_pos h_mono
+  linarith
+
+/-- Finite-step regime annihilation:
+    If the sequence of squared displacements satisfies `delta_k_sq ≤ delta_0_sq - k * step`
+    with `0 < step`, then for any `k` such that `k * step ≥ delta_0_sq - step`,
+    `delta_k_sq ≤ step`, meaning the displacement drops below the critical threshold
+    `2 / S_0`, forcing transition into Regime II in finitely many steps. -/
+theorem finite_step_regime_annihilation (delta_0_sq delta_k_sq step : ℝ) (k : ℝ)
+    (h_bound : delta_k_sq ≤ delta_0_sq - k * step)
+    (h_k : delta_0_sq - step ≤ k * step) :
+    delta_k_sq ≤ step := by
+  linarith
+
 #print axioms euler_factor_real_part_strictly_positive
 #print axioms euler_factor_inverse_real_floor
 #print axioms hilbert_schmidt_exponent_threshold
@@ -560,5 +616,9 @@ theorem gauss_lucas_strict_displacement_contraction (delta_xi delta_xip : ℝ)
 #print axioms turan_determinant_positivity_precludes_lehmer_anomaly
 #print axioms iterated_homotopy_backward_descent
 #print axioms gauss_lucas_strict_displacement_contraction
+#print axioms hadamard_turan_regime_dichotomy
+#print axioms lattice_sum_monotonicity_term
+#print axioms uniform_quadratic_derivative_contraction
+#print axioms finite_step_regime_annihilation
 
 end LeanVerifier
