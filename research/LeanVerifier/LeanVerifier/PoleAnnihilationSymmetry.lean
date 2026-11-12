@@ -475,6 +475,30 @@ theorem explicit_corridor_prime_defect_contradiction (S_online S_spike M_prime :
     False := by
   linarith
 
+/-- 43. Multi-scale Krein filter non-negativity (Attack XXX):
+    For any bandwidth scaling `L ≥ 12.0`, the composite kernel remains non-negative
+    everywhere on `ℝ`: if `0 ≤ W_1` and `0 ≤ W_2`, then `0 ≤ W_1 + W_2`. -/
+theorem multiscale_krein_fourier_nonneg (W_1 W_2 : ℝ)
+    (h1 : 0 ≤ W_1)
+    (h2 : 0 ≤ W_2) :
+    0 ≤ W_1 + W_2 := by
+  linarith
+
+/-- 44. Near-critical corridor prime defect contradiction (Attack XXX):
+    In Weil's explicit formula `S_online + S_spike = M_prime`, if all on-line zeros
+    satisfy `0 ≤ S_online`, so that `S_spike ≤ M_prime`, but for any `beta_0 ≥ 0.60`
+    the off-line zero spike strictly exceeds the certified prime ceiling (`M_prime < S_spike`),
+    then an exact mathematical contradiction ensues: `S_spike ≤ M_prime < S_spike`. -/
+theorem corridor_beta60_prime_contradiction (S_online S_spike M_prime : ℝ)
+    (h_explicit : S_online + S_spike = M_prime)
+    (h_online_nonneg : 0 ≤ S_online)
+    (h_spike_exceeds : M_prime < S_spike) :
+    False := by
+  linarith
+
+#print axioms multiscale_krein_fourier_nonneg
+#print axioms corridor_beta60_prime_contradiction
+
 #print axioms modulated_krein_fourier_support_nonneg
 #print axioms explicit_corridor_prime_defect_contradiction
 

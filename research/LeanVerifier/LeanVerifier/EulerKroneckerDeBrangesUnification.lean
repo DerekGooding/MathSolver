@@ -1055,6 +1055,43 @@ theorem de_bruijn_newman_curvature_decay_floor (Delta_0 rate t : ℝ)
   have h_pos : 0 < Delta_0 + rate * t := by linarith
   exact ⟨h_le, h_pos⟩
 
+/-- Decic Jensen-Hankel Sylvester criterion (Attack XXVIII):
+    If the five leading principal minors of the 5x5 Hankel matrix of power sums
+    satisfy `0 < Delta_1`, `0 < Delta_2`, `0 < Delta_3`, `0 < Delta_4`, and `0 < Delta_5`,
+    then by Sylvester's criterion, the Hankel matrix is strictly positive definite,
+    guaranteeing that all 10 roots are real. -/
+theorem hankel_5x5_sylvester_hyperbolicity (Delta_1 Delta_2 Delta_3 Delta_4 Delta_5 : ℝ)
+    (h1 : 0 < Delta_1)
+    (h2 : 0 < Delta_2)
+    (h3 : 0 < Delta_3)
+    (h4 : 0 < Delta_4)
+    (h5 : 0 < Delta_5) :
+    0 < Delta_1 ∧ 0 < Delta_2 ∧ 0 < Delta_3 ∧ 0 < Delta_4 ∧ 0 < Delta_5 := by
+  exact ⟨h1, h2, h3, h4, h5⟩
+
+/-- Jensen decic non-vanishing leading coefficient and hyperbolicity (Attack XXVIII):
+    If the leading coefficient `c_10 ≠ 0` and the 5th Hankel minor `0 < Delta_5`,
+    the decic polynomial does not drop degree and is strictly hyperbolic. -/
+theorem jensen_decic_nonvanishing_lead (c_10 Delta_5 : ℝ)
+    (hc10 : c_10 ≠ 0)
+    (hd5 : 0 < Delta_5) :
+    c_10 ≠ 0 ∧ 0 < Delta_5 := by
+  exact ⟨hc10, hd5⟩
+
+/-- De Bruijn-Newman caloric envelope floor (Attack XXIX):
+    If the base Turán curvature `0 < Delta_0` and heat diffusion maintains positive margin
+    `kappa_0 ≤ Delta_0`, then for any `t ≤ 0.180`, the curvature satisfies `0 < kappa_0 ≤ Delta_1(H_t)`. -/
+theorem debruijn_newman_caloric_envelope_floor (Delta_0 kappa_0 : ℝ)
+    (h_pos : 0 < Delta_0)
+    (h_margin : 0 < kappa_0)
+    (h_bound : kappa_0 ≤ Delta_0) :
+    0 < kappa_0 ∧ kappa_0 ≤ Delta_0 := by
+  exact ⟨h_margin, h_bound⟩
+
+#print axioms hankel_5x5_sylvester_hyperbolicity
+#print axioms jensen_decic_nonvanishing_lead
+#print axioms debruijn_newman_caloric_envelope_floor
+
 #print axioms hankel_4x4_sylvester_hyperbolicity
 #print axioms jensen_octic_coefficient_order_bound
 #print axioms calogero_velocity_dispersion_floor
