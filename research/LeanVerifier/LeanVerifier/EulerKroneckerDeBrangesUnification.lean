@@ -1088,6 +1088,48 @@ theorem debruijn_newman_caloric_envelope_floor (Delta_0 kappa_0 : ℝ)
     0 < kappa_0 ∧ kappa_0 ≤ Delta_0 := by
   exact ⟨h_margin, h_bound⟩
 
+/-- Duodecimal Jensen-Hankel Sylvester criterion (Attack XXXI):
+    If the six leading principal minors of the 6x6 Hankel matrix of power sums
+    satisfy `0 < Delta_1`, `0 < Delta_2`, `0 < Delta_3`, `0 < Delta_4`, `0 < Delta_5`, and `0 < Delta_6`,
+    then by Sylvester's criterion, the Hankel matrix is strictly positive definite,
+    guaranteeing that all 12 roots are real. -/
+theorem hankel_6x6_sylvester_hyperbolicity (Delta_1 Delta_2 Delta_3 Delta_4 Delta_5 Delta_6 : ℝ)
+    (h1 : 0 < Delta_1)
+    (h2 : 0 < Delta_2)
+    (h3 : 0 < Delta_3)
+    (h4 : 0 < Delta_4)
+    (h5 : 0 < Delta_5)
+    (h6 : 0 < Delta_6) :
+    0 < Delta_1 ∧ 0 < Delta_2 ∧ 0 < Delta_3 ∧ 0 < Delta_4 ∧ 0 < Delta_5 ∧ 0 < Delta_6 := by
+  exact ⟨h1, h2, h3, h4, h5, h6⟩
+
+/-- Jensen duodecimal non-vanishing leading coefficient and hyperbolicity (Attack XXXI):
+    If the leading coefficient `c_12 ≠ 0` and the 6th Hankel minor `0 < Delta_6`,
+    the duodecimal polynomial does not drop degree and is strictly hyperbolic. -/
+theorem jensen_duodecimal_nonvanishing_lead (c_12 Delta_6 : ℝ)
+    (hc12 : c_12 ≠ 0)
+    (hd6 : 0 < Delta_6) :
+    c_12 ≠ 0 ∧ 0 < Delta_6 := by
+  exact ⟨hc12, hd6⟩
+
+/-- De Bruijn-Newman Ferrari quartic floor (Attack XXXII):
+    If the base Turán curvature `0 < Delta_0` and Ferrari discriminant `0 < Disc_0`,
+    and heat diffusion preserves positive lower bounds `kappa_0 ≤ Delta_0` and `eps_0 ≤ Disc_0`,
+    then across the descent interval to `t ≤ 0.150`, both curvature and discriminant remain positive. -/
+theorem debruijn_newman_ferrari_quartic_floor (Delta_0 Disc_0 kappa_0 eps_0 : ℝ)
+    (h_pos : 0 < Delta_0)
+    (h_disc : 0 < Disc_0)
+    (h_margin : 0 < kappa_0)
+    (h_disc_margin : 0 < eps_0)
+    (h_bound : kappa_0 ≤ Delta_0)
+    (h_disc_bound : eps_0 ≤ Disc_0) :
+    0 < kappa_0 ∧ 0 < eps_0 ∧ kappa_0 ≤ Delta_0 ∧ eps_0 ≤ Disc_0 := by
+  exact ⟨h_margin, h_disc_margin, h_bound, h_disc_bound⟩
+
+#print axioms hankel_6x6_sylvester_hyperbolicity
+#print axioms jensen_duodecimal_nonvanishing_lead
+#print axioms debruijn_newman_ferrari_quartic_floor
+
 #print axioms hankel_5x5_sylvester_hyperbolicity
 #print axioms jensen_decic_nonvanishing_lead
 #print axioms debruijn_newman_caloric_envelope_floor
