@@ -454,6 +454,30 @@ theorem resonant_weil_energy_contradiction (S_online S_spike M_prime : ℝ)
     False := by
   linarith
 
+/-- 41. Modulated Krein filter non-negativity (Attack XXVII):
+    If the base sinc-4 kernel satisfies `0 ≤ W_base` and `0 ≤ cos_sq`,
+    then their modulated product `0 ≤ W_base * cos_sq` is non-negative everywhere on `ℝ`. -/
+theorem modulated_krein_fourier_support_nonneg (W_base cos_sq : ℝ)
+    (hW : 0 ≤ W_base)
+    (hcos : 0 ≤ cos_sq) :
+    0 ≤ W_base * cos_sq := by
+  exact mul_nonneg hW hcos
+
+/-- 42. Explicit corridor prime defect contradiction (Attack XXVII):
+    In Weil's explicit formula `S_online + S_spike = M_prime`, if all on-line zeros
+    satisfy `0 ≤ S_online`, so that `S_spike ≤ M_prime`, but the off-line zero spike
+    strictly exceeds the certified prime ceiling (`M_prime < S_spike`), then an exact
+    mathematical contradiction ensues: `S_spike ≤ M_prime < S_spike`. -/
+theorem explicit_corridor_prime_defect_contradiction (S_online S_spike M_prime : ℝ)
+    (h_explicit : S_online + S_spike = M_prime)
+    (h_online_nonneg : 0 ≤ S_online)
+    (h_spike_exceeds : M_prime < S_spike) :
+    False := by
+  linarith
+
+#print axioms modulated_krein_fourier_support_nonneg
+#print axioms explicit_corridor_prime_defect_contradiction
+
 #print axioms compact_paley_wiener_krein_sign_opposition
 #print axioms compact_krein_origin_cancellation
 #print axioms weil_online_nonpositivity_two_zeros
