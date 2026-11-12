@@ -122,3 +122,40 @@ This catalog documents every failed vector, false lead, and structural obstructi
   - Therefore $N(\sigma, T) = O(T^{A(1-\sigma)}) \to +\infty$ as $T \to \infty$.
   - Zero-density methods can prove almost all zeros are close to $\sigma = 1/2$, but structurally cannot prove the non-existence of a single off-line zero.
 - **Additional Input Required:** An unconditional zero-free region method independent of $L^2$ large-sieve mean values.
+
+---
+
+## Group V: Round 9 Unification Proposals (Attacks XXXVII–XXXIX, November 2026)
+
+The Round 9 plan proposed unifying the Round 8 mechanisms through a trace formula, GUE statistics, and the Berry–Keating operator. Each was re-scoped to a test that can fail honestly; all three fail as RH strategies. Certificates exit non-zero only on computational-integrity failures.
+
+### 12. Attack XXXVII: "Adelic Defect" in the Trace / Explicit Formula
+- **Claim Attempted:** A defect $D = \|\mathrm{Spectral} - \mathrm{Arithmetic}\|$ in the SL$_2(\mathbb{Z})$ trace formula satisfies $D = 0 \iff$ RH.
+- **Test Failed:** **T4 (Circularity)**.
+- **Nature of Failure:** **STRUCTURAL / CATEGORY ERROR**.
+  - The Selberg trace formula for SL$_2(\mathbb{Z})$ pairs Maass eigenvalues with closed geodesics, not zeta zeros with primes; the formula written in the plan is Weil's explicit formula.
+  - The explicit formula is proved without RH, so $D = 0$ holds unconditionally; $D = 0 \iff$ RH would prove RH outright.
+  - Numerically: balance within $10^{-29}$ for four Gaussian test functions (79 zeros, $n \le 10^4$); moving one ordinate by $10^{-6}$ breaks it at $\sim 10^{-15}$; an off-line quartet enters through the finite value $h(\gamma \pm i\delta)$ and is not excluded.
+- **Certificate:** `research/verification/explicit_formula_balance_cert.py`.
+- **Additional Input Required:** Positivity of the Weil functional (Weil's criterion), not balance.
+
+### 13. Attack XXXVIII: GUE Spectral Rigidity Excluding Off-Line Zeros
+- **Claim Attempted:** An off-line zero is a "spectral impurity" making it "too improbable" under GUE statistics.
+- **Test Failed:** **T4 / proof-theoretic**: statistical evidence cannot exclude an individual zero of a deterministic function.
+- **Nature of Failure:** **STRUCTURAL**.
+  - An off-line pair $1/2 \pm \delta + i\gamma$ duplicates one ordinate: one extra zero spacing among $N$, changing any spacing statistic by $O(1/N)$.
+  - First 1000 zeros vs exact sine-kernel spacing CDF: KS distance 4.36% (CUE null of the same size: median 1.89%, 95th pct 2.72%); spacing variance 0.144 vs GUE 0.180 (known low-height rigidity). The plan's "< 1% deviation" criterion is not met, and a 5% GUE-rejection threshold already rejects the true zeros.
+  - Inserting a hypothetical off-line pair moves the KS distance by 0.0008 (< 1/N) and the impurity energy by 0.39 sigma of natural fluctuation: statistically invisible.
+- **Certificate:** `research/verification/gue_spacing_diagnostic.py` (diagnostic only).
+
+### 14. Attack XXXIX: Berry–Keating $xp$ Operator Unification
+- **Claim Attempted:** The symmetrised $xp$ operator, truncated to 100 oscillator states, reproduces 100 zeros to 50 digits; the Calogero–Moser Lax flow is its adiabatic evolution.
+- **Test Failed:** **T3 (no convergence) and T4**; confirms vector N5.
+- **Nature of Failure:** **STRUCTURAL**.
+  - $(xp+px)/2$ on $L^2(\mathbb{R})$ has continuous spectrum $\mathbb{R}$; truncations $H = \tfrac{i}{2}(a^{\dagger 2} - a^2)$ have eigenvalue counts in $(0, 50]$ of 38, 49, 60, 71, 82 for $N = 100 \ldots 1600$ (zeta has 10), with no convergence.
+  - Mean distance from the first 20 zeros to the nearest eigenvalue is no smaller than for decoy or random points; worst error over the first 100 zeros is 148.5 at $N = 100$ and 0.85 at $N = 1600$ (plan required $10^{-50}$).
+  - With no discrete spectrum to evolve, the "adiabatic Lax flow" unification cannot be formulated.
+- **Certificate:** `research/verification/xp_truncation_experiment.py`.
+
+### Formal companion (Lean 4)
+`research/LeanVerifier/LeanVerifier/Round9CriticalStripReduction.lean` proves, against Mathlib's own `riemannZeta` and `RiemannHypothesis`, that every non-trivial zero has $\operatorname{Re} s > 0$ and that `RiemannHypothesis` $\iff$ (every zero with $0 < \operatorname{Re} s < 1$ has $\operatorname{Re} s = 1/2$). Standard axioms only. This is a faithful reduction of the statement, not progress on RH.
