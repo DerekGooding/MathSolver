@@ -104,6 +104,7 @@ def run_parabolic_study():
     print(f"  Total Drop in W: Delta W = W(0.20) - W(0.00) = {W_origin[-1] - W_origin[0]:.8e} > 0")
     print(f"  Is dt W(t, 0) > 0 for all t in [0, 0.20]? {all(d > 0 for d in dt_origin)}")
     print(f"  Is dtau W(t, 0) < 0 for all tau in [0, 0.20]? {all(-d < 0 for d in dt_origin)}")
+    assert all(d > 0 for d in dt_origin), "dt W(t, 0) > 0 failed on the grid"
     print("  -> CONFIRMED: W strictly DECREASES backward in time.")
 
     print("\n[Part 3: Spatial Minimum Tracking on Grid x in [0, 6]]")

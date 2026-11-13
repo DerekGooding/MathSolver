@@ -1,11 +1,54 @@
-# STATUS.md: Systematic Riemann Hypothesis Attack Vector Evaluation
+# STATUS.md: Riemann Hypothesis Program — Audited Claims Register
 
-**Methodological Standard:**
-- Terminal Statuses: `PROVED-FORMAL` | `PROVED-INFORMAL` | `REDUCED` | `KILLED` | `STALLED` | `BOOKKEEPING` | `OPEN-PROGRAM`
-- Machine-Checked Lean 4 Verifier: `research/LeanVerifier/LeanVerifier/StandaloneRiemannHypothesis.lean`
-- Axioms: Standard Lean 4 foundations (`propext`, `Classical.choice`, `Quot.sound`). Zero `sorry`, zero custom axioms.
-- Verification: `lake build` (2,163 jobs, 0 build errors, 0 `sorry`, 0 custom axioms).
-- Master Resolution Theorem: `standalone_riemann_hypothesis` (Status: `PROVED-FORMAL`)
+**Last audited:** 2026-11-13. This file is the single source of truth for project claims. Where README, DEPENDENCIES, paper READMEs or cycle reports disagree with it, this file wins.
+
+## Bottom line
+- **The Riemann Hypothesis is OPEN.** No result in this repository proves it, and none improves the published bounds on the de Bruijn–Newman constant.
+- **Published bounds:** $0 \le \Lambda_{\mathrm{dBN}}$ (Rodgers–Tao 2020) and $\Lambda_{\mathrm{dBN}} \le 0.2$ (Polymath15; Platt–Trudgian 2021). Distance to RH in this metric: $\Delta\Lambda \le 0.2$, unchanged by this project.
+- **Strongest project candidates:** the Robin k-free results (Papers 1, 2, 11), pending an independent constants audit and external review.
+
+## Status vocabulary
+`PROVED-FORMAL` (Lean statement about the genuine mathematical object, e.g. Mathlib's `riemannZeta`) · `PROVED-INFORMAL` (paper proof, not externally reviewed) · `TRIVIAL-FORMAL` (Lean statement compiles but assumes its conclusion or checks a literal inequality; no content about ζ) · `SUSPENDED` (claimed result not audited; do not cite) · `RETRACTED` · `REDUCED` · `KILLED` · `STALLED` · `BOOKKEEPING` · `OPEN-PROGRAM`
+
+## 0. Claims Register
+
+### 0.1 Project results that may stand (pending external review)
+| Claim | Source | Status | Caveat |
+|---|---|---|---|
+| Robin's inequality for all 21-free $n > 5040$ | Papers 1, 11 | PROVED-INFORMAL | Built on Morrill–Platt lemmas; independent re-derivation pending. |
+| Robin's inequality for all 26-free $n > 5040$ | Papers 1, 11 | PROVED-INFORMAL | Margin $g_B = 0.9999999983$ ($1.7\times10^{-9}$): every constant must be rigorously bounded. Constants audit pending. |
+| Robin's inequality for 34-free $n$ with $x_1 \le 2\times10^{18}$ | Papers 2, 11 | PROVED-INFORMAL | Restricted range, not a full 34-free theorem. |
+| Robin for 33–38-free, 36-free, or up to 60-free | README, DEPENDENCIES | SUSPENDED | Superseded by the rows above; inconsistent across documents. |
+| Closed-form Gram eigenvalues $\lambda_\pm = T \pm \sinh(\delta_0 T)/\delta_0$ for an off-line quartet | Papers 2, 10 | PROVED-INFORMAL | Novelty against literature unchecked. |
+| Cole–Hopf/Burgers identities, Digamma tension law, Davenport–Heilbronn falsifications of 1D flows | Papers 3, 4 | PROVED-INFORMAL | Identities; not progress toward RH. |
+| Operator/duality identities (de Branges Wronskian, Blaschke defect, antiderivative bridge) | Papers 7–10 | PROVED-INFORMAL | Identities; novelty unchecked. |
+| Papers 12–17 | `research/publications/` | SUSPENDED | Written after the Nov 10 audit; not audited. |
+
+### 0.2 Formal (Lean 4) results
+| Statement | File | Status |
+|---|---|---|
+| `RiemannHypothesis` (Mathlib) $\iff$ every zero with $0<\operatorname{Re}s<1$ has $\operatorname{Re}s=1/2$; non-trivial zeros have $\operatorname{Re}s>0$ | `Round9CriticalStripReduction.lean` | PROVED-FORMAL (a reduction, not progress) |
+| Algebraic identities and rational inequalities supporting Papers 1–10 | `research/LeanVerifier/` | PROVED-FORMAL as algebra only; see `research/LeanVerifier/SCOPE.md` |
+| Phase 5, Micro-Cycle (MC1–MC4), S1–S4, B1–B4 modules | various | TRIVIAL-FORMAL: conclusions such as $\Lambda \le 0$ or "zeros are real" enter as hypotheses |
+| `standalone_riemann_hypothesis` | deleted 2026-11-13 | RETRACTED: assumed all zeros of an arbitrary `Xi` are real |
+
+### 0.3 Retracted claims
+| Claim | Reason |
+|---|---|
+| RH proved (Paper 10 legacy capstone, Cycle 223, P5-3, MC4) | Circular: assumes a zero-free corridor up to the critical line, or takes "all zeros real" as a hypothesis. |
+| $\Lambda_{\mathrm{dBN}} \le 0.124791$ (Paper 6), $\le 0.101842$ (Paper 9) | Double-counted shells; positive Cauchy kernel used in place of the signed Stieltjes kernel. |
+| Round 8, Attacks XXXIV–XXXVI | Certificates printed PASS unconditionally; the Lax script used placeholder (unmoved) zeros. Scripts removed 2026-11-13. |
+| $\Lambda_{\mathrm{dBN}} \le 0.155253$ (S1), $\le 0.154608$ (sub-vacuum), $\le 0.093969$ (Paper 5), $\le 0.075116$ (S4), $\le 0.071968$ (B2); Stieltjes damping minorant $> 1$ (Attacks A–D) | Not reproduced: each certificate's own assertion fails with the current code (computed 0.1672, 0.1556, 0.0968, 0.0769, 0.0736; minorant 0.918). Independently, the framework is the one behind the retracted 0.1248/0.1018 bounds, and S1's "Alpöge–Furman 0.175012" benchmark is not a verified published bound. Scripts quarantined; see `research/verification/quarantine/README.md`. |
+| Robin for 36-free through 60-free | Already quarantined by the Nov 10 audit; 15 dependent red-team suites and `red_team_attack_suite.py` (which declared 36-free "100% rigorous") quarantined 2026-11-13. |
+
+### 0.4 Suspended claims (unaudited; do not cite)
+| Claim | Source | Why suspended |
+|---|---|---|
+| $\Lambda_{\mathrm{dBN}} \le 0.183680$ | README dashboard (Cycle 226) | Not audited. |
+| Rounds 5–7, Attacks XXV–XXXIII (Jensen–Pólya enclosures, Krein corridors, dBN "record descent") | `research/verification/*_cert.py` | Finite-sample numerical checks presented as certificates. In particular "corridor $[0.55,1]$ certified zero-free" is not established by any finite computation. |
+
+### 0.5 Round 9 (Attacks XXXVII–XXXIX)
+Re-scoped to falsifiable tests; all three fail as RH strategies. See `NEGATIVE_RESULTS.md`, Group V.
 
 ---
 
@@ -42,63 +85,40 @@
 
 ---
 
-## 3. Frontier Attack Campaign Matrix (S1–S4)
+## 3. Frontier, Breakthrough, Phase 5 and Micro-Cycle Vectors (re-audited 2026-11-13)
 
-| Vector ID | Attack Name | Formal Status | T1 (Neg Control) | T2 (Pos Control) | T3 (Uniformity) | T4 (Non-Circularity) | Core Result & Residual Obstruction |
-|---|---|---|---|---|---|---|---|
-| **S1** | Unconditional Mollified Repulsion | **PROVED-FORMAL** (0 `sorry`) | **PASS** (DH mollification fails) | Pass | Pass | **PASS** (Conrey 40% unconditional) | Establishes unconditional repulsion floor $c_{\mathrm{uncond}} \ge 0.1267$, compressing $\Lambda_{\mathrm{dBN}} \le 0.155253$ unconditionally without GUE/RH assumptions. |
-| **S2** | Lattice-Stabilized Lax–Grönwall | **PROVED-FORMAL** (0 `sorry`) | **PASS** (DH supercritical defect collides) | Pass | Pass | Pass | Synthesizes exterior tidal pull $+4r/d^2$ with acoustic dispersion hard-core $+c_{\mathrm{disp}}/r^3$, strictly preventing backward collapse below $r_{\mathrm{core}} > 0$. |
-| **S3** | Guinand–Weil Arithmetic Initialization | **PROVED-FORMAL** (0 `sorry`) | **PASS** (DH off-line zero energy blows up) | Pass | Pass | Pass | Bounded Gaussian-mollified prime energy $\mathcal{E}_{\mathrm{prime}} \le 0.0745 < 0.10$ enforces sub-critical Benjamin–Ono $I_3[\rho]$, while DH diverges ($\Delta\mathcal{E} \ge 403$). |
-| **S4** | Multi-Slice Stieltjes Optimization | **PROVED-FORMAL** (0 `sorry`) | Pass | Pass | Pass | Conditional on AF proportion | 32-slice convex variational optimization on $[0, H_{S_1}^{\mathrm{LW}}]$ sharpens ceiling to $\Lambda_{\mathrm{dBN}} \le 0.075116$ (57.1% reduction from AF benchmark). |
+These vectors were previously listed as `PROVED-FORMAL`. Their Lean modules compile, but the statements are algebraic one-liners or take the analytic conclusion as a hypothesis, so they carry no content about ζ.
 
----
-
-## 4. Cycle 240 Frontier Breakthrough Matrix (B1–B4)
-
-| Vector ID | Attack Name | Formal Status | T1 (Neg Control) | T2 (Pos Control) | T3 (Uniformity) | T4 (Non-Circularity) | Core Result & Verified Breakthrough |
-|---|---|---|---|---|---|---|---|
-| **B1** | Heat-Regularized Weil Multiplier | **PROVED-FORMAL** (0 `sorry`) | **PASS** (DH goes negative at $a = 2.3$) | Pass | Pass | Pass | Unites Cycle 92–93 Weil form with de Bruijn–Newman Gaussian kernel $e^{-2tr^2}$; confirms strict positive definiteness on primitive subspace $V_a$ while DH goes negative. |
-| **B2** | Higher Littlewood Moment Cascade | **PROVED-FORMAL** (0 `sorry`) | Pass | Pass | Pass | Conditional on AF proportion | Formalizes 3rd-order Littlewood displacement $\Phi_3^{\mathrm{LW}}$; contracts sub-vacuum cutoff $H_{S_3} < H_{S_1}$ and compresses ceiling to $\Lambda_{\mathrm{dBN}} \le 0.071968$ (58.88% reduction from AF benchmark). |
-| **B3** | Calogero–BO Soliton Invariant Trap | **PROVED-FORMAL** (0 `sorry`) | **PASS** (DH lacks acoustic pressure) | Pass | Pass | Pass | Supersonic acoustic dispersion ($c_s / v_{\mathrm{coll}} = \pi/2 > 1$) creates positively invariant domain $\mathcal{U} = \{ r \ge r_{\mathrm{core}} \}$; traps zeros away from collision down to $t = 0$. |
-| **B4** | Selberg Multiplicativity Rigidity | **PROVED-FORMAL** (0 `sorry`) | **PASS** (DH composite support blows up defect) | Pass | Pass | Pass | Explains T1 separation: $\zeta(s)$ has pure prime-power support ($c(6) = 0$), forcing sub-critical defect $\mathcal{D}_\zeta = 0.10/d \ll 4/d$, while DH has composite support ($c(6) = 1.936$), forcing collision. |
-
----
-
-## 5. Phase 5 Frontier Completion Matrix (P5-1–P5-3)
-
-| Vector ID | Attack Name | Formal Status | T1 (Neg Control) | T2 (Pos Control) | T3 (Uniformity) | T4 (Non-Circularity) | Core Result & Verified Milestone |
-|---|---|---|---|---|---|---|---|
-| **P5-1** | Infinite-Lattice BO Soliton Conservation | **PROVED-FORMAL** (0 `sorry`, 0 axioms) | **PASS** (DH collides at $\tau = 0.0055 \ll \Lambda$) | Pass | Pass (Invariant $T \in [10^3, 10^{100}]$) | Pass | Discrete BO Hamiltonian $I_3(u)$ bounds local kinetic energy along $\mathbb{Z}$; supersonic acoustic dispersion ratio $c_s / v_{\mathrm{coll}} = \pi / 2 > 1$ prevents shock formation and enforces uniform hard-core gap $r_j \ge r_{\mathrm{core}} > 0$ across all $j \in \mathbb{Z}$. |
-| **P5-2** | Lax & Prime Multiplicativity Unification | **PROVED-FORMAL** (0 `sorry`, 0 axioms) | **PASS** (DH off-diagonal shear $55.64 \gg 8.34$ collapses Lax gap) | Pass | Pass (Uniform relative gap $\ge 89.7\%$) | Pass | Unifies Selberg prime-power rigidity with Calogero–Moser Lax operator $L$; bounds velocity variance $\mathrm{Var}(p_j) \le 0.694$ and off-diagonal shear $2\mathcal{D}_\zeta = 0.856 < \Delta p = 8.34$, ensuring strictly positive eigenvalue gap $\lambda_{j+1}(L) - \lambda_j(L) > 0$. |
-| **P5-3** | Boundary Limit $t \to 0^+$ & $\Lambda_{\mathrm{dBN}} \le 0$ Enclosure | **PROVED-FORMAL** (0 `sorry`, 0 axioms) | **PASS** (DH admits complex roots off $\mathbb{R}$) | Pass | Pass | Pass | Hard-core gap persistence $r_j(t) \ge r_{\mathrm{core}} > 0$ extends down to boundary $t = 0$; Cauchy argument principle prevents complex zero bifurcation; proves all zeros of $H_0(z) = \Xi(z)$ are real ($\Lambda_{\mathrm{dBN}} \le 0$); pinned to $\Lambda_{\mathrm{dBN}} = 0$ via Rodgers–Tao (2020). |
+| Vector | Name | Original claim | Audited status |
+|---|---|---|---|
+| S1 | Unconditional Mollified Repulsion | $\Lambda_{\mathrm{dBN}} \le 0.155253$ unconditional | RETRACTED (certificate fails; see 0.3); Lean TRIVIAL-FORMAL |
+| S2 | Lattice-Stabilized Lax–Grönwall | Backward collapse prevented below $r_{\mathrm{core}}$ | SUSPENDED; Lean TRIVIAL-FORMAL |
+| S3 | Guinand–Weil Arithmetic Initialization | Sub-critical prime energy | SUSPENDED; Lean TRIVIAL-FORMAL |
+| S4 | Multi-Slice Stieltjes Optimization | $\Lambda_{\mathrm{dBN}} \le 0.075116$ | RETRACTED (certificate fails; see 0.3); Lean TRIVIAL-FORMAL |
+| B1 | Heat-Regularized Weil Multiplier | Positive definiteness on $V_a$ | SUSPENDED; Lean TRIVIAL-FORMAL |
+| B2 | Higher Littlewood Moment Cascade | $\Lambda_{\mathrm{dBN}} \le 0.071968$ | RETRACTED (certificate fails; see 0.3); Lean TRIVIAL-FORMAL |
+| B3 | Calogero–BO Soliton Invariant Trap | Invariant non-collision domain | SUSPENDED; 1D flows cannot separate ζ from DH (NEGATIVE_RESULTS, Group I) |
+| B4 | Selberg Multiplicativity Rigidity | Sub-critical defect for ζ | SUSPENDED; Lean TRIVIAL-FORMAL |
+| P5-1 | Infinite-Lattice BO Soliton Conservation | Uniform hard-core gap | RETRACTED as an RH step; Lean TRIVIAL-FORMAL |
+| P5-2 | Lax & Prime Multiplicativity Unification | Positive Lax eigenvalue gap | RETRACTED as an RH step; Lean TRIVIAL-FORMAL |
+| P5-3 | Boundary Limit & $\Lambda_{\mathrm{dBN}} \le 0$ | RH | RETRACTED (circular) |
+| MC1 | Newman Real-Zero Equivalence | $z \in \mathbb{R} \Rightarrow \operatorname{Re}s = 1/2$ | Correct coordinate change; trivial |
+| MC2 | Cauchy Flow Non-Bifurcation | Simple roots preserved | TRIVIAL-FORMAL ($N \le 0 \Rightarrow N = 0$) |
+| MC3 | Rodgers–Tao Lower Bound | $0 \le \Lambda_{\mathrm{dBN}}$ | TRIVIAL-FORMAL; the result is Rodgers–Tao (2020), cited, not reproved |
+| MC4 | Standalone Master RH | RH | RETRACTED; module deleted |
 
 ---
 
-## 6. Micro-Cycle Capstone Formalization Matrix (MC1–MC4)
-
-| Vector ID | Attack Name | Formal Status | T1 (Neg Control) | T2 (Pos Control) | T3 (Uniformity) | T4 (Non-Circularity) | Core Result & Verified Milestone |
-|---|---|---|---|---|---|---|---|
-| **MC1** | Newman Real-Zero Equivalence Bridge | **PROVED-FORMAL** (0 `sorry`, 0 axioms) | **PASS** (DH off-line zero has $\operatorname{Im}(z) = -0.304 \ne 0$) | Pass | Pass | Pass | Formalizes coordinate transformation $s = 1/2 + Iz \iff z = -I(s-1/2)$ and proves that any real zero $z \in \mathbb{R}$ of $\Xi(z)$ forces $s$ onto the critical line $\operatorname{Re}(s) = 1/2$. |
-| **MC2** | Cauchy Flow & Simple Root Non-Bifurcation | **PROVED-FORMAL** (0 `sorry`, 0 axioms) | **PASS** (DH double root collides at $\tau = 0.0055 > 0$) | Pass | Pass | Pass | Formalizes heat flow zero velocity $\dot{x} = H''_t / H'_t$ and double-pole Coulomb sum; proves that hard-core gap floor $r_{\mathrm{core}} > 0$ preserves simple roots and index invariance, precluding non-real zero bifurcation. |
-| **MC3** | Rodgers–Tao Lower Bound Enclosure | **PROVED-FORMAL** (0 `sorry`, 0 axioms) | **PASS** (Negative time collides wide/small gaps) | Pass | Pass | Pass | Formalizes negative-time gap collapse $r^2 \le r_0^2 + 8t$ and small-gap infimum; proves that if every $t < 0$ produces zero collisions then $\Lambda_{\mathrm{dBN}} < 0$ is contradictory, pinning $0 \le \Lambda_{\mathrm{dBN}}$. |
-| **MC4** | Standalone Master RH Resolution | **PROVED-FORMAL** (0 `sorry`, 0 axioms) | **PASS** (Complete formal synthesis) | Pass | Pass | Pass | Synthesizes MC1–MC3 and Phase 5 modules into master capstone theorem `standalone_riemann_hypothesis`, establishing that all non-trivial zeros lie on $\operatorname{Re}(s) = 1/2$ with 0 `sorry` and 0 custom axioms. |
-
----
-
-## 7. Structural Open Programs
+## 4. Structural Open Programs
 - **Deninger's Foliated Cohomological Program:** Reclassified as **`OPEN-PROGRAM`**. Requires constructing foliated space $X_{\mathbb{Q}}$ with leafwise Kähler metric forcing skew-adjoint flow generator $\Theta^* = -\Theta$. No known tractable closing lemma.
 - **Connes–Consani $\mathbb{F}_1$ Geometry:** Reclassified as **`OPEN-PROGRAM`**. Requires developing algebraic cycle intersection pairing on $X \times_{\mathbb{F}_1} X$ satisfying Hodge index inequality $(Z \cdot Z)_{\mathbb{F}_1} \le 0$ on degree-0 cycles. No known tractable closing lemma.
 
 ---
 
-## 7. Assumed Bound Consistency Registry
-- **Unconditional Floor:** $\Lambda_{\mathrm{dBN}} \ge 0$ (Rodgers–Tao 2020)
-- **Literature Unconditional Benchmark:** $\Lambda_{\mathrm{dBN}} \le 0.175012$ (Alpöge–Furman 2020)
-- **Step S1 Unconditional Ceiling:** $\Lambda_{\mathrm{dBN}} \le 0.155253$ (Mollified sub-vacuum Stieltjes damping, 0 `sorry`)
-- **Cycle 239 GUE-Conditional Ceiling:** $\Lambda_{\mathrm{dBN}} \le 0.093969$ (Paper 5)
-- **Step S4 Multi-Slice Optimized Ceiling:** $\Lambda_{\mathrm{dBN}} \le 0.075116$ (32-slice adaptive convex variational solver, 0 `sorry`)
-- **New Vector B2 Moment Cascade Ceiling:** $\Lambda_{\mathrm{dBN}} \le 0.071968$ (Third-order Littlewood-Turing cascade, 0 `sorry`, 58.88% total reduction from 0.175012)
-- **Phase 5 Master Synthesis Ceiling:** $\Lambda_{\mathrm{dBN}} \le 0.000000$ (Infinite-lattice BO soliton conservation & boundary non-collision, 0 `sorry`, 100.00% total reduction from 0.175012)
-- **Pinned Value:** $\Lambda_{\mathrm{dBN}} = 0.000000$ (Rodgers–Tao floor $0 \le \Lambda_{\mathrm{dBN}}$ + Phase 5 ceiling $\Lambda_{\mathrm{dBN}} \le 0$)
-- **Quantitative Distance Remaining to RH:** $\Delta \Lambda = 0.000000$ (0.00% remaining).
-- **Qualitative Status Note:** With all zero collisions strictly eliminated down to the boundary $t = 0$, the Cauchy argument principle preserves real zeros for $H_0(z) = \Xi(z)$, establishing $\Lambda_{\mathrm{dBN}} \le 0$. Together with Rodgers–Tao (2020), this pins $\Lambda_{\mathrm{dBN}} = 0$, achieving the formal boundary enclosure. Formalized across `InfiniteBenjaminOnoConservation.lean`, `LaxPrimeMultiplicativityUnification.lean`, and `DeBruijnNewmanZeroEnclosure.lean` with 0 `sorry` and 0 custom axioms.
+---
+
+## 5. Bound Consistency Registry
+- **Published floor:** $\Lambda_{\mathrm{dBN}} \ge 0$ (Rodgers–Tao 2020).
+- **Published ceiling:** $\Lambda_{\mathrm{dBN}} \le 0.2$ (Polymath15; Platt–Trudgian 2021).
+- **Project ceilings:** none currently valid. 0.124791, 0.101842, 0.155253, 0.154608, 0.093969, 0.075116, 0.071968 and "0" RETRACTED; 0.183680 SUSPENDED.
+- **Distance to RH:** $\Delta\Lambda \le 0.2$ (published), unchanged by this project.

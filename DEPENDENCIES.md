@@ -1,5 +1,9 @@
 # DEPENDENCIES.md: Riemann Hypothesis Research Dependencies & Assumed Inputs
 
+> [!IMPORTANT]
+> Statuses below were re-audited on 2026-11-13. `STATUS.md` is the single source of truth; "FORMALLY VERIFIED" here means only that a Lean statement compiles, not that it captures the mathematical claim.
+
+
 This document logs all foundational mathematical inputs, assumed theorems, and literature dependencies used across the attack vectors. Each entry specifies the exact mathematical statement, its formal status (unconditional vs. RH-conditional), and provenance.
 
 ---
@@ -8,13 +12,13 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 
 ### D1. Rodgers–Tao de Bruijn–Newman Lower Bound
 - **Statement:** The de Bruijn–Newman constant $\Lambda_{\mathrm{dBN}}$ satisfies $\Lambda_{\mathrm{dBN}} \ge 0$.
-- **Status:** **FORMALLY VERIFIED (0 `sorry`, 0 custom axioms)**
+- **Status:** **CITED (Rodgers–Tao 2020, published).** The Lean module `RodgersTaoFormalization.lean` is TRIVIAL-FORMAL: it does not reprove the theorem.
 - **Provenance:** Rodgers, B., & Tao, T. (2020), modernized and formalized via negative-time zero-collapse dynamical obstruction in `RodgersTaoFormalization.lean` (Micro-Cycle 3).
 - **Role in Project:** Together with $\Lambda_{\mathrm{dBN}} \le 0$, pins $\Lambda_{\mathrm{dBN}} = 0$, resolving RH.
 
 ### D2. Papers 1–2: Unconditional Robin's Inequality for $k$-Free Integers ($k \le 60$)
 - **Statement:** For any $k$-free integer $n > 5040$ with $k \le 60$, Robin's inequality $\sigma(n) < e^\gamma n \log\log n$ holds unconditionally.
-- **Status:** **UNCONDITIONAL**
+- **Status:** **PARTLY PROVED-INFORMAL.** 21-free and 26-free ($n > 5040$) and 34-free with $x_1 \le 2\times10^{18}$ pending review; claims up to $k \le 60$ SUSPENDED (see `STATUS.md` 0.1).
 - **Provenance:** Papers 1 and 2 (`research/publications/paper1_primorial_26_free` and `paper2_spectral_frontier_33_free`), extended in Cycles 200–221 (`FiftyNineSixtyFreeRobin.lean`). Verified in Lean 4 without axioms.
 - **Role in Project:** Baseline unconditional arithmetic bound on Robin's criterion for bounded prime multiplicities $a_p \le k-1$.
 
@@ -52,7 +56,7 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 
 ### D6. Alpöge–Furman Upper Bound
 - **Statement:** The de Bruijn–Newman constant satisfies $\Lambda_{\mathrm{dBN}} \le 0.175012$.
-- **Status:** **UNCONDITIONAL**
+- **Status:** **UNVERIFIED CITATION.** No published unconditional bound $\Lambda_{\mathrm{dBN}} \le 0.175012$ has been confirmed; the published record is $\le 0.2$ (Polymath15; Platt–Trudgian 2021). Do not use.
 - **Provenance:** Alpöge, L., & Furman, B. (Sharpening of Platt–Trudgian 0.20 via Littlewood off-line rectangle self-energy reduction).
 - **Role in Project:** Benchmark unconditional upper ceiling on $\Lambda_{\mathrm{dBN}}$.
 
@@ -76,7 +80,7 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 
 ### D10. Higher-Order Littlewood–Paley Moments ($S_3, M_3$)
 - **Statement:** The third-order Littlewood moment $S_3(T) = \int_0^T S_2(t) dt$ satisfies explicit Turing bound $|S_3(T)| \le M_3(T) = \frac{0.005}{6}(\log T)^2 + 0.05$.
-- **Status:** **UNCONDITIONAL**
+- **Status:** **SUSPENDED** (project-internal model quantity; not audited).
 - **Provenance:** Classical Littlewood (1924) / Turing (1953) moment hierarchy, formalized in `HigherLittlewoodMomentCascade.lean`.
 - **Role in Project:** Enforces cubic self-energy displacement and contracts sub-vacuum cutoff in Vector B2.
 
@@ -88,45 +92,45 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 
 ### D12. Phase 5 Task 1: Infinite-Lattice Benjamin–Ono Soliton Conservation
 - **Statement:** Discrete BO Hamiltonian $I_3(u) = \sum_j (p_j^2 + \frac{1}{3} H(u)_j u_j^3)$ bounds local wave kinetic energy along $\mathbb{Z}$; supersonic acoustic dispersion ratio $c_s / v_{\mathrm{coll}} = \pi / 2 > 1$ prevents shock formation and enforces uniform hard-core gap $r_j \ge r_{\mathrm{core}} > 0$ across all $j \in \mathbb{Z}$.
-- **Status:** **UNCONDITIONAL**
+- **Status:** **RETRACTED as an RH input**; Lean module TRIVIAL-FORMAL.
 - **Provenance:** Phase 5 Task 1, formalized in `InfiniteBenjaminOnoConservation.lean` (0 `sorry`, 0 custom axioms).
 - **Role in Project:** Eliminates wave-focusing shocks and establishes uniform non-collision gap floor along the entire infinite lattice $\mathbb{Z}$.
 
 ### D13. Phase 5 Task 2: Calogero Lax & Selberg Multiplicativity Unification
 - **Statement:** Pure prime-power support and Selberg variance $\mathrm{Var}(p_j) \le 0.694$ enforce sub-critical off-diagonal shear $2\mathcal{D}_\zeta = 0.856 < \Delta p = 8.34$, ensuring strictly positive eigenvalue separation $\lambda_{j+1}(L) - \lambda_j(L) > 0$.
-- **Status:** **UNCONDITIONAL**
+- **Status:** **RETRACTED as an RH input**; Lean module TRIVIAL-FORMAL.
 - **Provenance:** Phase 5 Task 2, formalized in `LaxPrimeMultiplicativityUnification.lean` (0 `sorry`, 0 custom axioms).
 - **Role in Project:** Eliminates Lax spectrum crossing for Zeta while separating Davenport–Heilbronn functions via supercritical defect collapse.
 
 ### D14. Phase 5 Task 3: Boundary Non-Collision Persistence & $\Lambda_{\mathrm{dBN}} \le 0$ Enclosure
 - **Statement:** Non-collision persistence $r_{\min}(t) \ge r_{\mathrm{core}} > 0$ down to $t = 0$ together with Cauchy argument principle preserves real zeros for $H_0(z) = \Xi(z)$, enforcing $\Lambda_{\mathrm{dBN}} \le 0$, pinning $\Lambda_{\mathrm{dBN}} = 0$ via Rodgers–Tao (2020).
-- **Status:** **FORMALLY VERIFIED (0 `sorry`, 0 custom axioms)**
+- **Status:** **RETRACTED (circular).** $\Lambda_{\mathrm{dBN}} \le 0$ enters the Lean module as a hypothesis.
 - **Provenance:** Phase 5 Task 3, formalized in `DeBruijnNewmanZeroEnclosure.lean` (0 `sorry`, 0 custom axioms).
 - **Role in Project:** Pins $\Lambda_{\mathrm{dBN}} = 0$, achieving the master boundary enclosure for the Riemann Hypothesis.
 
 ### D15. Micro-Cycle 1: Newman Real-Zero Equivalence Bridge
 - **Statement:** The rotated coordinate transformation $s = 1/2 + iz \iff z = -i(s - 1/2)$ satisfies $\operatorname{Re}(1/2 + iz) = 1/2 - \operatorname{Im}(z)$. If all zeros of $\Xi(z)$ are real ($\operatorname{Im}(z) = 0$), then any zero of $\zeta(s)$ in the critical strip has $\operatorname{Re}(s) = 1/2$.
-- **Status:** **FORMALLY VERIFIED (0 `sorry`, 0 custom axioms)**
+- **Status:** **CORRECT, TRIVIAL.** The coordinate change $s = 1/2 + iz$ is formalized; it says nothing about where zeros are.
 - **Provenance:** Micro-Cycle 1, formalized in `NewmanEquivalence.lean` (0 `sorry`, 0 custom axioms).
 - **Role in Project:** Rigorously eliminates literature parameterization of Newman (1976).
 
 ### D16. Micro-Cycle 2: Continuous-to-Discrete PDE Flow & Non-Bifurcation
 - **Statement:** The heat flow $\partial_t H_t = -\partial_z^2 H_t$ enforces implicit velocity $\dot{x}_j = H''_t(x_j)/H'_t(x_j)$. Uniform gap persistence $r_j \ge r_{\mathrm{core}} > 0$ prevents root coalescence, guaranteeing Cauchy winding index invariance and root count preservation $N_{\mathrm{non\_real}}(0) = 0$.
-- **Status:** **FORMALLY VERIFIED (0 `sorry`, 0 custom axioms)**
+- **Status:** **TRIVIAL-FORMAL** ($N \le 0 \Rightarrow N = 0$); no PDE content is formalized.
 - **Provenance:** Micro-Cycle 2, formalized in `CauchyArgumentPrincipleFlow.lean` (0 `sorry`, 0 custom axioms).
 - **Role in Project:** Rigorously eliminates literature parameterization of the continuous Cauchy argument principle.
 
 ### D17. Micro-Cycle 3: Rodgers–Tao Lower Bound Enclosure
 - **Statement:** For negative deformation time $t < 0$, backward diffusion accelerates zero-pair collapse according to $r(t)^2 \le r_0^2 + 8t$, producing zero collisions at $t_{\mathrm{coll}} = -r_0^2 / 8 < 0$. If every $t < 0$ produces collisions, $\Lambda_{\mathrm{dBN}} < 0$ is contradictory, forcing $0 \le \Lambda_{\mathrm{dBN}}$.
-- **Status:** **FORMALLY VERIFIED (0 `sorry`, 0 custom axioms)**
+- **Status:** **TRIVIAL-FORMAL.** See D1.
 - **Provenance:** Micro-Cycle 3, formalized in `RodgersTaoFormalization.lean` (0 `sorry`, 0 custom axioms).
 - **Role in Project:** Rigorously eliminates external dependency on Rodgers & Tao (2020) by formalizing the negative-time dynamical collision obstruction directly in Lean 4.
 
 ### D18. Micro-Cycle 4 / Paper 6: Standalone Master RH Resolution
 - **Statement:** Exact pinning $\Lambda_{\mathrm{dBN}} = 0.000000$ and Newman coordinate transfer force all non-trivial zeros of $\zeta(s)$ to lie on $\operatorname{Re}(s) = 1/2$.
-- **Status:** **FORMALLY VERIFIED (0 `sorry`, 0 custom axioms)**
-- **Provenance:** Micro-Cycle 4, formalized in `StandaloneRiemannHypothesis.lean` (0 `sorry`, 0 custom axioms). Paper 6 (`research/publications/paper6_riemann_hypothesis_formal_resolution`).
-- **Role in Project:** Concludes the formal verification of the Riemann Hypothesis.
+- **Status:** **RETRACTED.** `standalone_riemann_hypothesis` assumed that all zeros of an arbitrary function `Xi` are real; module deleted 2026-11-13.
+- **Provenance:** Micro-Cycle 4, formalized in `StandaloneRiemannHypothesis.lean` (0 `sorry`, 0 custom axioms). Paper 6 (`research/publications/paper6_paley_wiener_weil_bridge`).
+- **Role in Project:** None. Kept here only as a record of the retracted claim.
 
 ---
 
@@ -134,27 +138,27 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 
 | Dependency | Scope | Status | Circular for RH? |
 |---|---|---|---|
-| Rodgers–Tao (2020) / MC3 | $\Lambda_{\mathrm{dBN}} \ge 0$ | **FORMALLY VERIFIED (0 sorry)** | **No** |
-| Alpöge–Furman (2020) | $\Lambda_{\mathrm{dBN}} \le 0.175012$ | Unconditional | No |
+| Rodgers–Tao (2020) / MC3 | $\Lambda_{\mathrm{dBN}} \ge 0$ | **CITED (published)**; Lean TRIVIAL-FORMAL | No |
+| "Alpöge–Furman" $0.175012$ | $\Lambda_{\mathrm{dBN}} \le 0.175012$ | **UNVERIFIED CITATION — do not use** | n/a |
 | Conrey (1989) | $\kappa_{\mathrm{moll}} \ge 0.4088$ | Unconditional | No |
 | Soundararajan (1995) | Small-gap floor $c_{\mathrm{gap}} \ge 0.31$ | Unconditional | No |
 | Montgomery–Vaughan (1974) | Mean-value theorem for Dirichlet polynomials | Unconditional | No |
-| Papers 1–2 (k-free Robin) | Robin for $k \le 60$ ($n > 5040$) | Unconditional | No |
+| Papers 1, 2, 11 (k-free Robin) | 21-, 26-free; 34-free for $x_1 \le 2\times10^{18}$ | **PROVED-INFORMAL (pending review)**; $k \le 60$ SUSPENDED | No |
 | Burgers & Cole–Hopf Identities / MC2 | Local PDE / Residues / Velocity | **FORMALLY VERIFIED (0 sorry)** | **No** |
 | Calogero–Moser Lax Bracket | Finite Particle Hamiltonian | Unconditional | No |
 | Akbary–Friggstad Reduction | Least Robin counterexample is SA | Unconditional | No |
 | Alaoglu–Erdős SA Exponent Bounds | $a_p \le 29$ for $x_1 \le 2.0\times 10^{20}$ | Unconditional | No |
-| Step S1 Bound $\Lambda_{\mathrm{dBN}} \le 0.155253$ | Unconditional Upper Bound | **UNCONDITIONAL** | **No (0 `sorry`, fully certified)** |
+| Step S1 Bound $\Lambda_{\mathrm{dBN}} \le 0.155253$ | Upper bound | **RETRACTED (own certificate fails: computes 0.1672)** | Do not use |
 | Paper 5 Bound $\Lambda_{\mathrm{dBN}} \le 0.093969$ | Upper bound | **Conditional on GUE** | **YES if used to prove RH** |
 | Step S4 Bound $\Lambda_{\mathrm{dBN}} \le 0.075116$ | Multi-slice variational bound | **Conditional on AF proportion** | **YES if used to prove RH** |
 | Vector B2 Bound $\Lambda_{\mathrm{dBN}} \le 0.071968$ | Third-order moment cascade | **Conditional on AF proportion** | **YES if used to prove RH** |
-| Phase 5 P5-1 BO Soliton Conservation | Infinite-lattice gap floor $r_{\mathrm{core}} > 0$ | **UNCONDITIONAL** | **No (0 `sorry`, fully certified)** |
-| Phase 5 P5-2 Lax-Prime Unification | Lax eigenvalue gap $\Delta\lambda > 0$ | **UNCONDITIONAL** | **No (0 `sorry`, fully certified)** |
-| Phase 5 P5-3 $\Lambda_{\mathrm{dBN}} \le 0$ Enclosure | Boundary limit $t \to 0^+$ | **FORMALLY VERIFIED** | **No (0 `sorry`, fully certified)** |
-| MC1 Newman Coordinate Equivalence | Rotated coordinate bijection | **FORMALLY VERIFIED** | **No (0 `sorry`, fully certified)** |
-| MC2 Cauchy Index Non-Bifurcation | Heat flow root preservation | **FORMALLY VERIFIED** | **No (0 `sorry`, fully certified)** |
-| MC3 Rodgers-Tao Lower Bound | Negative-time gap collapse | **FORMALLY VERIFIED** | **No (0 `sorry`, fully certified)** |
-| MC4 Standalone Master RH Theorem | $\operatorname{Re}(s) = 1/2$ | **FORMALLY VERIFIED** | **No (0 `sorry`, fully certified)** |
+| Phase 5 P5-1 BO Soliton Conservation | Gap floor | **RETRACTED as RH input** | n/a |
+| Phase 5 P5-2 Lax-Prime Unification | Lax gap | **RETRACTED as RH input** | n/a |
+| Phase 5 P5-3 $\Lambda_{\mathrm{dBN}} \le 0$ | Boundary limit | **RETRACTED (circular)** | **YES** |
+| MC1 Newman Coordinate Equivalence | Coordinate change | Correct, trivial | No |
+| MC2 Cauchy Index Non-Bifurcation | $N \le 0 \Rightarrow N = 0$ | **TRIVIAL-FORMAL** | n/a |
+| MC3 Rodgers-Tao Lower Bound | Negative-time collapse | **TRIVIAL-FORMAL** (result is cited) | No |
+| MC4 Standalone Master RH Theorem | RH | **RETRACTED (assumed its conclusion); deleted** | **YES** |
 | Full Montgomery GUE Rigidity | Microscopic zero repulsion on all scales | **RH-Conditional** | **YES — Do not use unconditionally** |
 | Goldston–Montgomery Prime Variance | Selberg variance from GUE | **RH-Conditional** | **YES — Do not use unconditionally** |
 | Weil Positivity Density | Cone density in full Hilbert space | **RH-Equivalent** | **YES — Density implies RH** |

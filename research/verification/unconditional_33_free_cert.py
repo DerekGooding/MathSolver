@@ -25,6 +25,7 @@ Structure of the Unconditional Proof for t-Free Integers (n > 5040):
      monotonically decreasing on [P_K, B] and bounded on [B, infty), G(n) < 1.
 """
 
+import sys
 import mpmath as mp
 
 mp.mp.dps = 60
@@ -232,6 +233,11 @@ def main():
     all_neg_2, min_margin_2 = certify_boxes_1e18_to_2e18(500)
     print(f"  [10^17, 10^18] All 1,000 boxes strictly negative: {all_neg_1} (min margin: {float(mp.mpf(min_margin_1.a)):.6e})")
     print(f"  [10^18, 2e18]  All 500 boxes strictly negative:   {all_neg_2} (min margin: {float(mp.mpf(min_margin_2.a)):.6e})")
+    failures = []
+    if not all_neg_1:
+        failures.append("box certificate [10^17, 10^18]")
+    if not all_neg_2:
+        failures.append("box certificate [10^18, 2e18]")
     print("  Combined with the 5,000-box certificate on [p_N, 10^17] and Morrill-Platt (2021) up to p_N:")
     print("  -> ALL Colossally Abundant numbers with x1 <= 2*10^18 satisfy log G(n_eps) < 0 UNCONDITIONALLY.")
     print("  -> By Robin (1984, Prop. 1), ALL integers 5040 < n <= P(2*10^18)# satisfy G(n) < 1 UNCONDITIONALLY.")
@@ -300,12 +306,20 @@ def main():
         ginf = iv.exp(exp_inf_B) / zt
         passed = bool((g20.b < 1) and (ginf.b < 1))
         status = "CERTIFIED" if passed else "FAILS"
+        # Claimed range is t <= 34; t = 35 is printed to document the method's limit and is expected to fail.
+        if t <= 34 and not passed:
+            failures.append(f"t = {t}")
         print(
             f"{t:3d} | {float(mp.mpf(lzt.a)):18.10e} | {float(mp.mpf(g18.b)):18.14f} | "
             f"{float(mp.mpf(g20.b)):18.14f} | {float(mp.mpf(ginf.b)):16.14f} | {status:>10}"
         )
     print("=" * 105)
+    if failures:
+        print(f"RESULT: FAILED claimed checks: {', '.join(failures)}")
+        return 1
+    print("RESULT: all claimed checks (boxes, t <= 34) certified; t = 35 is the documented limit.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

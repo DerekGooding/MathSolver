@@ -14,6 +14,8 @@ This directory contains the formal submission packages, replication guides, inte
 > - **Formal Machine Verification Scope (Lean 4):** All 2,172 machine-checked Lean 4 jobs verify isolated algebraic identities and rational inequalities over $\mathbb{R}$. Analytic number theory conclusions (such as $\forall \epsilon > 0, \Lambda \le \epsilon$) are hypotheses, not machine-verified consequences of $\zeta(s)$.
 > 
 > For complete technical details, see the [`RED_TEAM_FORENSIC_AUDIT_2026.md`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/RED_TEAM_FORENSIC_AUDIT_2026.md) report.
+>
+> **Update (2026-11-13):** [`STATUS.md`](../../STATUS.md) is now the single source of truth. Papers 12–17 were written after this audit and are **SUSPENDED** (unaudited) despite the classifications below. Paper 2's headline is restricted to 34-free with $x_1 \le 2\times10^{18}$. Paper 6's package was renamed to `paper6_paley_wiener_weil_bridge/`.
 
 ---
 
@@ -52,7 +54,7 @@ research/publications/
 ├── paper3_debruijn_newman_annihilation/            # Paper 3 submission package
 ├── paper4_rh_contenders/                           # Paper 4 submission package
 ├── paper5_euler_calogero_gue_regularity/           # Paper 5 submission package
-├── paper6_riemann_hypothesis_formal_resolution/    # Paper 6 submission package
+├── paper6_paley_wiener_weil_bridge/    # Paper 6 submission package
 ├── paper7_hermite_biehler_phase_flow/              # Paper 7 submission package
 ├── paper8_euler_kronecker_de_branges_unification/  # Paper 8 submission package
 ├── paper9_fundamental_antiderivative_turan_closure/# Paper 9 submission package
@@ -153,7 +155,7 @@ research/publications/
 
 ### Paper 6: The Paper 3-to-7 Bridge: Deformed Paley–Wiener Weil Operator Family
 - **Title:** *The Paper 3-to-7 Bridge: Deformed Paley--Wiener Weil Operator $\mathbf{W}_{\Omega, \tau}$ and the 2D Hermite--Biehler Singularity*
-- **Directory:** [`research/publications/paper6_riemann_hypothesis_formal_resolution/`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper6_riemann_hypothesis_formal_resolution/)
+- **Directory:** [`research/publications/paper6_paley_wiener_weil_bridge/`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper6_paley_wiener_weil_bridge/)
 - **Scientific Status:** **PROVEN (Operator Structure) / RETRACTED ($\Lambda_{\mathrm{dBN}} \le 0.124791$ Ceiling).**
 - **Main Breakthroughs:**
   1. **2D Phase Singularity:** Proves that a candidate 1D backward collision forces an off-line root $\beta_0 > 1/2$, inducing a negative singularity $-\frac{1}{\beta_0 - \sigma} \to -\infty$ in the 2D Hermite--Biehler phase flow.

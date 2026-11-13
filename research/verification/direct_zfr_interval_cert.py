@@ -7,6 +7,7 @@ at x1 = 10^17 and 10^18 using T0 = 3e12 and R = 5.56663.
 Replaces Broadbent et al. (2021) Table 8 / Table 14 C1 constants with a self-contained bound.
 """
 
+import sys
 import mpmath as mp
 
 mp.dps = 35
@@ -95,6 +96,7 @@ def interval_double_tail(x1_val, T0_val, R_val):
     return total_u
 
 def main():
+    failures = []
     print("=" * 80)
     print("CYCLE 103: INTERVAL-ARITHMETIC ZERO-FREE REGION TAIL CERTIFICATE")
     print("=" * 80)
@@ -123,6 +125,13 @@ def main():
             print(f"  -> CERTIFIED: Margin strictly positive (> {float(margin_iv.a):.4e})!")
         else:
             print("  -> FAILED: Margin not strictly positive.")
+            failures.append(x_str)
+
+    if failures:
+        print(f"RESULT: FAILED at x1 = {', '.join(failures)}")
+        return 1
+    print("RESULT: margin strictly positive at every tested x1.")
+    return 0
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

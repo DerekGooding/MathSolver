@@ -3,11 +3,11 @@
 ## Manuscript Information
 - **Title:** *The Paper 3-to-7 Bridge: Deformed Paley--Wiener Weil Operator $\mathbf{W}_{\Omega, \tau}$ and Order-Statistic Stieltjes Damping*
 - **Authors:** MathSolver Collaborative Research Program
-- **Directory:** `research/publications/paper6_riemann_hypothesis_formal_resolution/`
-- **Manuscript Source:** [`riemann_hypothesis_formal_resolution.tex`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper6_riemann_hypothesis_formal_resolution/riemann_hypothesis_formal_resolution.tex)
-- **Bibliography:** [`references.bib`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper6_riemann_hypothesis_formal_resolution/references.bib)
-- **Target Journal:** *Annals of Mathematics* / *Journal of the American Mathematical Society* / *Acta Mathematica*
-- **Classification:** `PROVED-FORMAL` (0 `sorry`, 0 custom axioms)
+- **Directory:** `research/publications/paper6_paley_wiener_weil_bridge/`
+- **Manuscript Source:** [`paley_wiener_weil_bridge.tex`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper6_paley_wiener_weil_bridge/paley_wiener_weil_bridge.tex)
+- **Bibliography:** [`references.bib`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/paper6_paley_wiener_weil_bridge/references.bib)
+- **Target Journal:** None until re-audited.
+- **Classification:** Headline bound $\Lambda_{\mathrm{dBN}} \le 0.124791$ **RETRACTED** (Nov 2026 audit); surviving identities PROVED-INFORMAL. See `STATUS.md`. Not ready for submission.
 
 ---
 
