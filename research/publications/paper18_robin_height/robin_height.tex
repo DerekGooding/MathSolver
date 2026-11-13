@@ -51,6 +51,13 @@ Nicolas' inequality $N_k/\varphi(N_k) > e^\gamma\log\log N_k$ holds for every pr
 \end{theorem}
 (Nicolas proved that its validity for all $k$ is equivalent to RH. We found no published verification range to compare with. The proof bounds the primorial bracket of Proposition~\ref{prop:primorial} from below. Since $f\ge0$, $P(x) \ge (1-\eps_0)\int_x^\infty\vartheta(\sqrt t)\,w\,dt - |J(x)| - 1/(x-1)$; this is certified analytically from $4\cdot10^5$ and checked exactly at every prime $\le10^8$, in \texttt{robin\_nicolas\_cert.py}.)
 
+\begin{corollary}\label{cor:lagarias}
+Lagarias' inequality $\sigma(n)\le H_n+e^{H_n}\log H_n$ holds for every $1\le n\le10^{1.151\times10^{22}}$, and the Kaneko--Lagarias inequality $\sigma(n)<e^{H_n}\log H_n$ for every $60<n\le10^{1.151\times10^{22}}$.
+\end{corollary}
+\begin{proof}
+Since $H_n-\log n$ decreases to $\gamma$, $e^{H_n}>e^\gamma n$; and $\log H_n>\log(\log n+\gamma)>\log\log n$ for $n\ge2$. Hence Robin's inequality at $n$ implies both inequalities at $n$, and Theorem~\ref{thm:height} gives them for $5040<n\le10^{1.151\times10^{22}}$. The remaining $n\le5040$ are checked directly (\texttt{robin\_lagarias\_corollary.py}). This is the implication Lagarias used to derive the equivalence with RH from Robin's theorem.
+\end{proof}
+
 For comparison, Axler~\cite[Thm.~1.3]{axler2023} proved $\sigma(n)/n < e^\gamma\log\log n\,(1 + 0.0094243/(\log\log n)^3)$ for $n\notin A$, where $A$ is a finite exceptional set. Theorem~\ref{thm:near} is sharper while $\log\log n < 4.48\times10^4$.
 
 The improvement in height comes from not computing CA numbers at all above $10^{9}$ (below that, all $5\cdot10^7$ of them are checked exactly): every term of $\log G(N_\eps)$ is bounded analytically. Two features make this work. First, the Chebyshev error $(\vartheta(x)-x)/(x\log x)$ appears in the Mertens product and in $\log\log\vartheta(x)$ with opposite signs and cancels to first order (Proposition~\ref{prop:primorial}); this cancellation was observed earlier in an unreviewed pull request (\texttt{teal-sea/zeta-lab} PR~\#270) and in our Paper~1. Second, the remaining oscillatory integral is handled through Ingham's explicit formula for $\psi_1$, where every zero contributes $O(x^{\beta-1}/|\rho(\rho-1)|)$; zeros below $T_0$ are on the line and give $O(x^{-1/2})$, while zeros above $T_0$, bounded only by $\beta<1$, contribute at most $5.92\times10^{-12}/\log x$ in total. The favourable drift $-2(\sqrt2-1)/(\sqrt{x_1}\log x_1)$ of CA numbers dominates until $x_1 \approx 1.4\times10^{22}$, which is where Theorem~\ref{thm:height} stops.

@@ -16,6 +16,7 @@ All results use RH verified to height $3\cdot10^{12}$ (Platt–Trudgian 2021) to
 | The same for every 41-free $n > 5040$ | 21-free (Axler 2023) |
 | $\sigma(n) < e^\gamma n\log\log n\cdot\exp(\min(8.1\cdot10^{-14},\,4.7\cdot10^{-12}/\log\log n))$ for every $n>5040$ | Axler 2023 Thm 1.3, $1+0.0094243/(\log\log n)^3$; ours is sharper while $\log\log n<4.48\cdot10^4$ |
 | Nicolas' inequality for every primorial with $p_k \le 1.89\cdot10^{23}$ | none found |
+| Lagarias' and the Kaneko–Lagarias inequality over the same range (corollary of Robin) | follows from any Robin height |
 | Horizon: RH to height $T$ ⇒ the above up to $x_1 \approx 2.4\,(T/\log T)^2$ | conditional table, not a claim |
 
 ## Method in one paragraph
@@ -54,6 +55,7 @@ python reproduce.py                 # about 1.5 minutes; exits non-zero if any c
 | `robin_nicolas_cert.py` | Theorem 4 |
 | `robin_ca_exact_control.py` | exact CA numbers at $x_1\approx10^8,10^9,10^{10}$ against every bound piece |
 | `robin_arb_crosscheck.py` | the main inequalities re-evaluated in Arb (a second interval library) |
+| `robin_lagarias_corollary.py` | Corollary: Lagarias / Kaneko–Lagarias (small $n$ directly) |
 
 ## Points a reviewer should check first
 

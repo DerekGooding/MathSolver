@@ -201,3 +201,9 @@ The Robin height results (R1, `STATUS.md` §0.1 and §6) are finite-height theor
 - **Pre-registration record:** the tracking criterion fixed before the run (max error over 8 zeros grows ×1000) was **not met** (0.024 → 0.3), because zeros 7–8 are already poorly tracked at $x=13$. The first-zero degradation ($1.4\cdot10^{-9}\to0.053$) is reported as a post hoc observation.
 - **Additional input required:** a proof of Weil positivity with one prime (the semilocal case beyond Connes–Consani's archimedean theorem), obtained without the zeros, e.g. via the Sonin-space trace formula. The authors of the programme are working on exactly this.
 - **What survives:** an independent, exact replication of Connes' table; quantitative data ($\log\epsilon\approx-4\pi x$, error $\approx10^{3.7}\epsilon$, monotone decrease of $D_x$); and a validated DH/$\chi_{-4}$ control suite. All are NUMERICAL.
+
+### 18. Explaining the linear-in-ε approximant error by the eigen-identity main term (cycle 4)
+- **Hypothesis (pre-registered):** in the exact identity $\hat\eta(\gamma_k)=\tfrac\epsilon2\langle\eta,g_k\rangle-\sum_{j>K}\hat\eta(\gamma_j)\hat g_k(\gamma_j)$ (`research/cycle3/RATE_LEMMA.md`), the first term dominates. That would explain why the cycle-3 approximant error scales like $\epsilon$ rather than $\sqrt\epsilon$.
+- **Result:** **REFUTED.** At $x=13$, $N=100$ the main term is $10^{-37}$ to $10^{-40}$ of $\hat\eta(\gamma_k)$ for $k=1..3$, both computed exactly (`weil_form_rate_identity.py`). $\hat\eta(\gamma_k)$ is carried by the high-zero remainder.
+- **Process failure recorded:** an earlier version "verified" the identities with zero sums truncated at 250 zeros. Its tolerance was the truncation tail ($\sim10^{-32}$), so it could not fail. The check was removed as vacuous.
+- **Additional input required:** a leakage estimate for the trigonometric truncation. This is not relevant to RH.
