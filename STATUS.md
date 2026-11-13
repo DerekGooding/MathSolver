@@ -5,7 +5,8 @@
 ## Bottom line
 - **The Riemann Hypothesis is OPEN.** No result in this repository proves it, and none improves the published bounds on the de Bruijn–Newman constant.
 - **Published bounds:** $0 \le \Lambda_{\mathrm{dBN}}$ (Rodgers–Tao 2020) and $\Lambda_{\mathrm{dBN}} \le 0.2$ (Polymath15; Platt–Trudgian 2021). Distance to RH in this metric: $\Delta\Lambda \le 0.2$, unchanged by this project.
-- **Strongest project candidates:** the Robin k-free results (Papers 1, 2, 11), pending an independent constants audit and external review.
+- **Strongest project candidate:** Robin's inequality for 26-free $n > 5040$ (Paper 1), independently re-derived on 2026-11-13 (`research/verification/robin_tfree_independent_audit.py`); pending external review. The published benchmark is 21-free (Axler 2023).
+- **Active frontier:** the unconditional height range of Robin's inequality (Section 6). It controls the k-free range directly.
 
 ## Status vocabulary
 `PROVED-FORMAL` (Lean statement about the genuine mathematical object, e.g. Mathlib's `riemannZeta`) · `PROVED-INFORMAL` (paper proof, not externally reviewed) · `TRIVIAL-FORMAL` (Lean statement compiles but assumes its conclusion or checks a literal inequality; no content about ζ) · `SUSPENDED` (claimed result not audited; do not cite) · `RETRACTED` · `REDUCED` · `KILLED` · `STALLED` · `BOOKKEEPING` · `OPEN-PROGRAM`
@@ -15,9 +16,9 @@
 ### 0.1 Project results that may stand (pending external review)
 | Claim | Source | Status | Caveat |
 |---|---|---|---|
-| Robin's inequality for all 21-free $n > 5040$ | Papers 1, 11 | PROVED-INFORMAL | Built on Morrill–Platt lemmas; independent re-derivation pending. |
-| Robin's inequality for all 26-free $n > 5040$ | Papers 1, 11 | PROVED-INFORMAL | Margin $g_B = 0.9999999983$ ($1.7\times10^{-9}$): every constant must be rigorously bounded. Constants audit pending. |
-| Robin's inequality for 34-free $n$ with $x_1 \le 2\times10^{18}$ | Papers 2, 11 | PROVED-INFORMAL | Restricted range, not a full 34-free theorem. |
+| Robin's inequality for all 21-free $n > 5040$ | Papers 1, 11 | PROVED-INFORMAL (known result) | **Not new:** published by Axler (Ramanujan J. 61 (2023) 909–919) and reproved by Assani–Chester–Paschal (Integers 26 (2026) #A86). The project's proof is a re-derivation. |
+| Robin's inequality for all 26-free $n > 5040$ | Papers 1, 11 | PROVED-INFORMAL | Independent re-derivation 2026-11-13 (`robin_tfree_independent_audit.py`): margin $2.90\times10^{-9}$ against $\log\zeta(26)$, every input cited (Platt–Trudgian RH to $3\cdot10^{12}$; Büthe and Morrill–Platt Lemmas 5–6; Morrill–Platt Thm 13/Cor 14), with controls that can fail (the exact sieved chain to $10^7$; reproduction of Morrill–Platt's $g_B(\cdot;20)<1<g_B(\cdot;21)$). It does not use Paper 1's $C_1$ or $B$ split. **Priority:** the cancellation identity appeared earlier in an unreviewed pull request (`teal-sea/zeta-lab` PR #270); Paper 1 credits it. External review pending. |
+| Robin's inequality for every colossally abundant $n$ with largest prime $x_1 \le 2\times10^{18}$ (Paper 2), and for $x_1 \le 10^{17}$ (Paper 1, Thm 5) | Papers 1, 2, 11 | SUSPENDED (under audit) | This is a **height** claim. If correct it would exceed Morrill–Platt's published range $n \le 10^{10^{13.11485}}$, and with the reduction in `robin_tfree_independent_audit.py` it would give 32-free ($10^{17}$) or 34-free ($2\times10^{18}$). The CA certification has not been independently audited (Section 6, R1). |
 | Robin for 33–38-free, 36-free, or up to 60-free | README, DEPENDENCIES | SUSPENDED | Superseded by the rows above; inconsistent across documents. |
 | Closed-form Gram eigenvalues $\lambda_\pm = T \pm \sinh(\delta_0 T)/\delta_0$ for an off-line quartet | Papers 2, 10 | PROVED-INFORMAL | Novelty against literature unchecked. |
 | Cole–Hopf/Burgers identities, Digamma tension law, Davenport–Heilbronn falsifications of 1D flows | Papers 3, 4 | PROVED-INFORMAL | Identities; not progress toward RH. |
@@ -80,7 +81,7 @@ Re-scoped to falsifiable tests; all three fail as RH strategies. See `NEGATIVE_R
 | **N3** | Harper Random Multiplicative | **REDUCED** | Pass | Pass | Pass | **FAIL** (Circular bilinear bound) | **T4**: Pseudo-random square-root cancellation for deterministic $\mu(n)$ requires bounding correlations with all frequencies, equivalent to RH. |
 | **N4** | Bombieri–Hejhal Spacing | **KILLED** | Pass | Pass | **FAIL** ($r_{\min}(t) \to 0$ as $t \to 0$) | **FAIL** (GRH assumed) | **T3**: Flow-derived minimal gap $r_{\min}(t) \sim \sqrt{8t}$ degrades at rate $O(t^{1/2})$ and vanishes at $t = 0$; cannot supply spacing floor at $t = 0$. |
 | **N5** | Berry–Keating $xp$ Operator | **KILLED / STALLED** | **FAIL** (BBM circularity trap) | Pass | Fail (Continuous spectrum) | **FAIL** (Circular domain) | **T1/T4**: Self-adjoint $xp$ on $L^2(0, \infty)$ has continuous spectrum $\mathbb{R}$; prime boundary conditions force $\zeta'/\zeta = -1$, not $\zeta = 0$. |
-| **N6** | Proof-Theoretic Probe | **DIAGNOSTIC (100% Validated)** | Pass | Pass | Pass | Pass | Calibrates logical strength: finitary box certificates ($\Pi_1^0$) cannot bridge asymptotic infinite horizons without arithmetic positivity. |
+| **N6** | Proof-Theoretic Probe | **DIAGNOSTIC** | Pass | Pass | Pass | Pass | Calibrates logical strength: finitary box certificates ($\Pi_1^0$) cannot bridge asymptotic infinite horizons without arithmetic positivity. |
 | **N7** | Lee–Yang / Total Positivity | **KILLED / REDUCED** | **FAIL** (DH is $\mathcal{PF}_2$) | Pass | Pass | **FAIL** ($\mathcal{PF}_\infty$ is RH) | **T1/T4**: Log-concavity $\Phi \in \mathcal{PF}_2$ holds for $\zeta$ and DH, but does not force real zeros; full $\mathcal{PF}_\infty$ is equivalent to RH (Schoenberg). |
 
 ---
@@ -122,3 +123,23 @@ These vectors were previously listed as `PROVED-FORMAL`. Their Lean modules comp
 - **Published ceiling:** $\Lambda_{\mathrm{dBN}} \le 0.2$ (Polymath15; Platt–Trudgian 2021).
 - **Project ceilings:** none currently valid. 0.124791, 0.101842, 0.155253, 0.154608, 0.093969, 0.075116, 0.071968 and "0" RETRACTED; 0.183680 SUSPENDED.
 - **Distance to RH:** $\Delta\Lambda \le 0.2$ (published), unchanged by this project.
+
+---
+
+## 6. Active Frontier: Robin's Inequality (opened 2026-11-13)
+
+**Published benchmarks (checked 2026-11-13 against the papers):**
+- Height: Robin's inequality (RI) holds for $5040 < n \le 10^{10^{13.11485}}$ (Morrill–Platt, *Integers* 21 (2021) A28, Thm 13; arXiv:1809.10813v4). Corollary 14: RI for $13\# \le n \le 29\,996\,208\,012\,611\#$.
+- k-free: 21-free (Axler 2023). No later extension was found in a literature search of 2024–2026.
+- RH verified to height $3.000175\times10^{12}$ (Platt–Trudgian, *Bull. LMS* 2021). No higher published verification was found.
+
+**Key structural fact (from `robin_tfree_independent_audit.py`).** If RI is known for all $n \le X\#$, the t-free range is set by the error budget at the pivot $X$, which is dominated by the prime-square drift $2/(\sqrt{X}\log X)$. The conditional values are $t^*(X) = 26, 29, 32, 34, 37, 40$ for $X = 3\cdot10^{13}, 10^{15}, 10^{17}, 2\cdot10^{18}, 10^{20}, 10^{22}$. **The k-free frontier is therefore the height frontier.**
+
+| Attack | Goal | Status |
+|---|---|---|
+| R1 | Analytic certification of RI for all CA $n$ with $x_1 \le X_0(T_0)$, using the absolutely convergent smoothed explicit formula (no un-smoothing). Heuristic budget: drift $\approx 0.78/(\sqrt{x}\log x)$ against a zero tail above $T_0$ of $\le 2.96\cdot10^{-12}/\log x$ (with only $\beta<1$) puts the wall near $10^{22}$, not the $4.7\cdot10^{18}$ reported in Paper 2. | OPEN (next) |
+| R2 | t-free extremal structure: the least t-free counterexample is a t-truncated CA number | OPEN |
+| R3 | k ceiling with the pivot moved to $X_0$ | OPEN (follows from R1 mechanically) |
+| R4 | Horizon theorem: RH to height $T$ implies RI for $n \le \exp(\vartheta(X_0(T)))$ | OPEN |
+
+None of these is an RH strategy: they stay at finite height (vector A3 is REDUCED) and fixed low smoothing order (vector A2 is KILLED).

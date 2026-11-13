@@ -31,7 +31,7 @@ However, the mathematical scope of what is formalized is **algebraic and symboli
 To ensure scientific integrity, the following components are **NOT formalized in Lean 4** and rely on verified external mathematics or computational certificates:
 
 1. **The Riemann Zeta Function $\zeta(s)$ and Xi-Function $\Xi(z)$:**
-   Neither $\zeta(s)$ nor $\Xi(z)$ is defined or reasoned about in Lean 4.
+   The project defines neither $\zeta(s)$ nor $\Xi(z)$ itself. Exactly one module (`Round9CriticalStripReduction.lean`) reasons about Mathlib's `riemannZeta`, and only to restate RH; no analytic property of $\zeta$ used by Papers 1–17 is formalized.
 2. **The Partial Differential Heat Equation:**
    The heat flow $\partial_t H_t = -\partial_z^2 H_t$ and its smooth existence/uniqueness are classical PDE results not encoded in the Lean library.
 3. **The de Bruijn–Newman Constant $\Lambda_{\mathrm{dBN}}$:**
@@ -43,7 +43,7 @@ To ensure scientific integrity, the following components are **NOT formalized in
 
 ## 3. Honest Scientific Value of the Lean 4 Proofs
 
-The Lean 4 proofs provide **absolute certainty** that:
+The Lean 4 proofs establish, at the level of kernel-checked algebra only (they say nothing about whether the papers' analytic inputs are correct or correctly applied), that:
 - Every symbolic polynomial and rational identity used in the papers is algebraically exact (zero sign errors, zero missed terms).
 - The boundary-jump cancellation $(M_0 + \Delta/L - I) - (M_0 + u) = (\Delta/L - u) - I$ is an exact algebraic theorem.
 - The double-pole cancellation $m^2 + \partial_z m = H''/H$ is an exact algebraic theorem in differential fields.

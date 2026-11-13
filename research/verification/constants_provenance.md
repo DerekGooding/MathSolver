@@ -2,6 +2,16 @@
 
 This document traces every external mathematical constant used in the computational certificates for **Paper 1** (26-free integers) and **Paper 2** (33- to 36-free integers).
 
+
+> [!NOTE]
+> **Checked 2026-11-13** (each confirmed against source text, not quoted from memory):
+> - Morrill–Platt, *Robin's inequality for 20-free integers*, arXiv:1809.10813v4. Lemma 5: $|\vartheta(x)-x| \le \sqrt{x}\log^2 x/(8\pi)$ for $599 \le x \le B = 2.169\cdot10^{25}$. Lemma 6: $|\vartheta(x)-x| \le 1.405\cdot10^{-10}x$ for $\log x \ge 55$. Lemma 7: $C_1 \le 2.645\cdot10^{-9}$. Lemma 10 ($g_B$). Thm 13: RI for $5040 < n \le 10^{10^{13.11485}}$. Cor 14: RI for $13\# \le n \le 29\,996\,208\,012\,611\#$. §5: $g_B(p_N;21) > 1$ and $g_\infty(B;21) > 1$.
+> - Axler, *On Robin's inequality*, Ramanujan J. (2023), arXiv:2110.13478: 21-free.
+> - Assani–Chester–Paschal, *Integers* 26 (2026) #A86: elementary reproof of 21-free; no extension.
+> - Platt–Trudgian, *Bull. LMS* (2021), arXiv:2004.09765: RH to height $3\,000\,175\,332\,800$.
+> - **Not yet checked in the source:** Trudgian (2014) $N(T)$ remainder $0.112\log T + 0.278\log\log T + 2.510 (+0.2/T)$, and Rosser–Schoenfeld Thm 9 ($\vartheta(x) < 1.01624x$). The new audit does not use RS Thm 9, and the $N(T)$ term contributes about $2\cdot10^{-13}$, so a tenfold error there changes no conclusion.
+> - **Project-derived constant still to be re-derived or dropped:** $T_{\mathrm{TAIL},2D}$ (Cycles 113–116, row below). `robin_tfree_independent_audit.py` does not use it.
+
 ---
 
 ## 1. Primary Constants and Published Sources

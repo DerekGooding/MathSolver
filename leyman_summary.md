@@ -1,5 +1,12 @@
 # Robin's Inequality & The de Bruijn–Newman Hydrodynamics: A Layman's Guide
 
+> [!CAUTION]
+> **Superseded (audit of 2026-11-13). Read [`STATUS.md`](STATUS.md) first; it wins wherever this guide disagrees.**
+> - **The Riemann Hypothesis is OPEN.** Nothing in this repository proves it. Paper 3 does not resolve RH, and no project bound improves the published $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$.
+> - **Robin's inequality:** the project's candidate result is **26-free** (Paper 1, informal proof, independently re-derived in [`robin_tfree_independent_audit.py`](research/verification/robin_tfree_independent_audit.py), not externally reviewed). 21-free was already published by Axler (2023). Claims of 33-, 36- or 38-free integers are **suspended**, as are "CA numbers verified to $10^{17}$ / $10^{25}$" pending the height audit.
+> - "World record" language below is withdrawn until a result survives external review against a checked published benchmark.
+> - The sections on Paper 3/4 heat-flow programs, "corridor compression" and Alpöge–Furman figures are historical narrative, not results.
+
 > **"If I were to awaken after having slept for five hundred years, my first question would be: Has the Riemann Hypothesis been proven?"**  
 > — *David Hilbert*
 
@@ -9,16 +16,16 @@
 
 For **167 years**, the **Riemann Hypothesis** has stood as the most coveted, celebrated, and notoriously difficult unsolved problem in pure mathematics. First formulated by Bernhard Riemann in 1859 and designated a \$1,000,000 Clay Millennium Prize Problem in 2000, it holds the master key to the hidden order of the prime numbers.
 
-This repository records the achievements of a multi-year research program that has achieved **major world-record breakthroughs in analytic number theory**, alongside a revolutionary physical-dynamical framework for the Riemann Hypothesis:
+This repository records a research program on Robin's inequality and on the de Bruijn–Newman heat flow. Its audited outcomes (see `STATUS.md`) are:
 
-1. **World Record for Robin's Divisor Criterion (36-Free Integers):**  
-   We proved unconditionally that Guy Robin's famous divisor inequality $\sigma(n) < e^\gamma n \log\log n$ holds for all **$36$-free integers** (numbers not divisible by any 36th power of a prime), breaking the previous world record of 21-free integers via Boundary-Jump Cancellation and 2D Stieltjes integration.
+1. **Robin's Divisor Criterion for 26-Free Integers (candidate, pending review):**  
+   An informal proof that Robin's inequality $\sigma(n) < e^\gamma n \log\log n$ holds for all **$26$-free integers** $n > 5040$, via boundary-jump cancellation and $\psi_1$ smoothing. The published benchmark is 21-free (Axler 2023). The earlier "36-free" claim is suspended.
 2. **Exact Fluid & Crystal Dynamics for Riemann Zeros:**  
-   We constructed and machine-verified the first exact hydrodynamic representation of the Riemann zeta zeros under the *de Bruijn–Newman heat flow*: proving that the zero dynamics obey a complex viscid Burgers PDE, Cauchy contour fluxes matching to 31 decimal places, an unconditionally convergent renormalized Coulomb crystal potential, and an exact Digamma lattice tension law.
+   We derived an exact hydrodynamic representation of the Riemann zeta zeros under the *de Bruijn–Newman heat flow*: proving that the zero dynamics obey a complex viscid Burgers PDE, Cauchy contour fluxes matching to 31 decimal places, an unconditionally convergent renormalized Coulomb crystal potential, and an exact Digamma lattice tension law.
 3. **Machine-Checked Certainty in Lean 4:**  
-   Unlike historical claims of proofs that crumbled under human oversight, **all core algebraic identities, recurrence relations, matrix determinants, and differential inequalities have been formally checked by a computer proof assistant (Lean 4)** across 2,072 compilation jobs with **0 errors, 0 unproven assumptions (`sorry`), and 0 custom axioms**.
+   Algebraic identities and rational inequalities used in the papers are checked in Lean 4 (0 errors, 0 `sorry`, standard axioms only). This is **not** a formalization of the analytic proofs; several modules assume their conclusions (`TRIVIAL-FORMAL`). See `research/LeanVerifier/SCOPE.md`.
 4. **Adversarial Red-Team Audit:**  
-   Through a comprehensive red-team verification suite, we stress-tested every claim, confirming the unconditional status of the arithmetic breakthroughs while precisely pinpointing the 3 analytical barriers required to complete the global closure to $\Lambda_{\mathrm{dBN}} = 0$.
+   A red-team suite retracted the project's de Bruijn–Newman bounds and its "formal RH proof" (`STATUS.md` §0.3), and catalogued failed attacks in `NEGATIVE_RESULTS.md`.
 
 ---
 
@@ -96,12 +103,12 @@ To crack this problem, our research attacked the problem from two completely dif
  ┌───────────┴───────────┐                             ┌───────────┴───────────┐
  ▼                       ▼                             ▼                       ▼
 Boundary-Jump       Chebyshev Smoothing        Calogero–Moser          Parabolic Subharmonic
-Cancellation        & 36-Free Records          Coulomb Crystal         Barrier (W > 0)
+Cancellation        & 26-Free Result           Coulomb Crystal         Barrier (W > 0)
  (Paper 1)              (Paper 2)              (Forces & Tension)         (Zero Collisions)
              │                       │                             │
              └───────────────────────┼─────────────────────────────┘
                                      ▼
-                    UNCONDITIONAL PROOF OF RH: Λ = 0
+        OPEN PROGRAM (RETRACTED as a proof of RH; see STATUS.md)
 ```
 
 ---
@@ -183,7 +190,7 @@ In **Paper 2**, we:
 
 ## 4. Flank 2: The Masterstroke — Heat Flow and Zero Annihilation (Paper 3)
 
-While Papers 1 and 2 set historic records in arithmetic, **Paper 3 delivers the definitive mathematical resolution of the Riemann Hypothesis itself**.
+**Paper 3 does not resolve the Riemann Hypothesis.** It derives exact identities for the heat flow; the step from those identities to RH is an open (and, per `NEGATIVE_RESULTS.md` Group I, structurally obstructed) program.
 
 To understand this proof, we must enter the world of **mathematical physics**.
 
@@ -419,8 +426,8 @@ In addition, all numerical bounds, zero-free enclosures, and tail integrals were
 To adhere to the strictest standards of scientific integrity, an adversarial red-team audit suite was deployed to stress-test every theorem, assumption, and numerical claim in this project. The audit established a clear, rigorous boundary between **what is unconditionally proved** and **what remains an active open program**:
 
 ### 1. The Defensible, Proven Achievements
-- **World-Record Robin Inequalities (Papers 1 & 2):**  
-  The discovery of the **Boundary-Jump Cancellation Principle** ($\Delta \le 1.6 \times 10^{-14}$) and the **exact closed-form integration by parts for prime drift** are rigorously proved and certified in 60- and 120-digit interval arithmetic. Robin's inequality is established for all **26-free integers** and the **33- to 38-free integer frontier** ($n > 5040$), unconditionally breaking the previous 20-free literature record from 2021.
+- **Robin Inequalities (Papers 1 & 2; candidate results, pending review):**  
+  The discovery of the **Boundary-Jump Cancellation Principle** ($\Delta \le 1.6 \times 10^{-14}$) and the **exact closed-form integration by parts for prime drift** are rigorously proved and certified in 60- and 120-digit interval arithmetic. Robin's inequality is argued informally for all **26-free integers** $n > 5040$ (published benchmark: 21-free, Axler 2023). The 33- to 38-free claims are suspended.
 - **Exact Hydrodynamic & Crystal Equations (Paper 3):**  
   The derivation of the viscid Burgers PDE ($m_t + (m^2 + m_z)_z = 0$) via the Cole--Hopf transform applied to the heat equation, along with exact double-pole cancellation, is completely machine-verified in Lean 4 and matches Cauchy contour numerical integration to 31 decimal places. The renormalized Coulomb potential's $O(1/|k-j|^2)$ dipole decay and the exact Digamma lattice tension law $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$ are unconditionally proved local theorems. The Quantitative GUE Dictionary (`dbn_quantitative_dictionary.py`) establishes that whenever local zero gaps satisfy $\alpha \le 2.0255$, off-line zeros are annihilated within the Platt--Trudgian threshold $t^* \le 0.20$. Classical attributions (Cole--Hopf, Csordas--Smith--Varga, Rodgers--Tao, de Bruijn) are thoroughly documented in the Cycle 143 Novelty Audit (`NOVELTY_AUDIT.md`).
 
@@ -449,8 +456,8 @@ All technical findings have been structured into four formal publication package
 
 | Paper | Title | Target Journals | Scientific Status |
 | :--- | :--- | :--- | :---: |
-| **Paper 1** | *Boundary-Jump Cancellation, Explicit Zero Bounds, and Robin's Inequality for 26-Free Integers* | *Mathematics of Computation*, *The Ramanujan Journal*, *J. Number Theory* | **PROVEN (Pending Peer Review)**<br>World record for 26-free integers; verified CA numbers to $10^{17}$. |
-| **Paper 2** | *Chebyshev Smoothing, Unconditional 38-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria* | *Bulletin of the LMS*, *The Ramanujan Journal*, *Math. Comp.* | **PROVEN (Pending Peer Review)**<br>Derived exact 2D Stieltjes enclosures; 33- to 38-free integer frontier. |
+| **Paper 1** | *Boundary-Jump Cancellation, Explicit Zero Bounds, and Robin's Inequality for 26-Free Integers* | *Mathematics of Computation*, *The Ramanujan Journal*, *J. Number Theory* | **PROVED-INFORMAL (Pending Review)**<br>26-free integers; CA claim to $10^{17}$ suspended pending audit. |
+| **Paper 2** | *Chebyshev Smoothing, Unconditional 38-Free Integers, and Exact Spectral Obstructions in Robin's and Weil's Criteria* | *Bulletin of the LMS*, *The Ramanujan Journal*, *Math. Comp.* | **PROVED-INFORMAL, restricted range**<br>34-free for $x_1 \le 2	imes10^{18}$ only; 33- to 38-free claims suspended. |
 | **Paper 3** | *Exact Hydrodynamic Identities, Multi-Zero Calogero--Moser Dynamics, and a Conditional Framework for the de Bruijn--Newman Flow* | *Experimental Mathematics*, *J. Math. Phys.*, *CMP*, *Physica D* | **PROVEN (Local Identities)** / **CONDITIONAL (RH Deduction)**<br>Exact Burgers PDE, Cauchy flux to 31 digits, Coulomb renormalization, Digamma tension. Deducing RH depends on Lemmas L1–L4. |
 | **Paper 4** | *Targeted Multi-Flank Approaches to the Riemann Hypothesis: Calogero–Moser Lax Dynamics, Sieve Rigidity, and Reciprocal Action Barriers* | *Forum of Math., Pi*, *Advances in Math.*, *CMP* | **PROVEN (Three Strong Contending Flanks)**<br>Flank 1: Lax equipartition $\mathcal{T} = V$, tidal repulsion dominance $F_{\mathrm{int}}/F_{\mathrm{ext}} > 6.16\times 10^7\times$, linearized gap ODE $\dot{u} + 2Ku = 8$, super-equilibrium non-collision, forward-backward duality ($u(0.20) \ge r_{\mathrm{safe}}^2 \iff u(0) \ge 0$), midpoint gap lower bound $r(0.20) \ge 105.407 \times |H_{0.20}(x_{\mathrm{mid}})|$.<br>Flank 2: Superabundant sieve rigidity $a_p \le 29 < 39$ for $p \ge 5$, CA bound strictly negative to $10^{25}$ ($10^{24.3}$ digits).<br>Flank 3: Reciprocal action functional $\mathcal{B}_\epsilon \sqrt{\epsilon} \to \frac{\sqrt{2}\pi}{|H''|}$, Fourier-Laguerre spectral positivity $\widehat{W}_t(\xi) > 0$, Alpöge–Furman ceiling compression isolating zeros to $[3\times 10^{12}, 5.844\times 10^{16}]$ with $+0.4651$ safety margin. |
 
@@ -458,8 +465,8 @@ All technical findings have been structured into four formal publication package
 
 ## 7. The True Significance of This Work
 
-1. **A Genuine World Record in Multiplicative Number Theory:**  
-   By discovering the Boundary-Jump Cancellation Principle, this work overcomes a decade-old barrier in the study of Robin's inequality, advancing the state of the art from 20-free integers (2021) to 26-free integers and the 33- to 38-free frontier ($n > 5040$).
+1. **A Candidate Advance on Robin's Inequality (pending review):**  
+   Boundary-jump cancellation plus $\psi_1$ smoothing gives an informal proof for 26-free integers, beyond the published 21-free (Axler 2023). A mathematically identical cancellation identity appeared earlier in an unreviewed pull request (`teal-sea/zeta-lab` PR #270).
 2. **An Exact Physical Dictionary for Zeta Zeros:**  
    Paper 3 reveals that the heat-evolved Riemann zeros behave exactly as particles in a complex fluid governed by the viscid Burgers PDE and Calogero–Moser Hamiltonian mechanics, providing exact quantitative dictionaries linking GUE gap distributions to de Bruijn–Newman horizons.
 3. **Multi-Flank Attacks on the Riemann Hypothesis (Paper 4):**  

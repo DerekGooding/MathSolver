@@ -54,8 +54,8 @@ flowchart TD
         L4 --> RH
     end
 
-    PartA --> Defensible["PROVEN (Pending External Peer Review)"]
-    PartB --> VerifiedLocal["PROVEN (Machine-Checked Local Identities)"]
+    PartA --> Defensible["PROVED-INFORMAL (26-free; pending external review)"]
+    PartB --> VerifiedLocal["PROVED-INFORMAL identities (algebraic steps Lean-checked)"]
     PartC --> OpenProgram["CONDITIONAL / OPEN PROGRAM"]
 ```
 
@@ -65,9 +65,9 @@ flowchart TD
 
 | Manuscript | Headline Claim | Mathematical Status | External Review Package |
 | :--- | :--- | :---: | :---: |
-| **Paper 1** | Robin's inequality for **26-free integers** ($n > 5040$) | **PROVED-INFORMAL (pending constants audit & review)** | [`REVIEW_PACKAGE.md`](research/publications/REVIEW_PACKAGE.md) |
+| **Paper 1** | Robin's inequality for **26-free integers** ($n > 5040$) | **PROVED-INFORMAL (independent re-derivation 2026-11-13; pending external review)** | [`REVIEW_PACKAGE.md`](research/publications/REVIEW_PACKAGE.md) |
 | **Paper 2** | Robin's inequality for **34-free integers** with $x_1 \le 2\times10^{18}$ (33- to 38-free claims SUSPENDED) | **PROVED-INFORMAL (restricted range)** | [`constants_provenance.md`](research/verification/constants_provenance.md) |
-| **Paper 3 (Local)** | Burgers PDE, Cauchy flux, Coulomb renormalization, Digamma tension | **PROVEN (Machine-Checked)** | 887 Lean 4 jobs, 0 errors |
+| **Paper 3 (Local)** | Burgers PDE, Cauchy flux, Coulomb renormalization, Digamma tension | **PROVED-INFORMAL (identities; algebraic steps Lean-checked)** | Lean checks algebra only; see `SCOPE.md` |
 | **Paper 3 (Global)** | Preclusion of double roots, $\Lambda_{\mathrm{dBN}} = 0$ (Riemann Hypothesis) | **CONDITIONAL / OPEN PROGRAM** | [`OPEN_LEMMAS.md`](research/publications/paper3_debruijn_newman_annihilation/OPEN_LEMMAS.md) |
 
 ---
@@ -76,17 +76,17 @@ flowchart TD
 
 | Component | Status | Mechanism / Evidence | Formalization Status |
 | :--- | :---: | :--- | :---: |
-| **Paper 1: 26-Free Robin Theorem** | **PROVEN (Pending Review)** | Boundary-jump cancellation $\Delta \le 1.6\times 10^{-14}$; interval arithmetic certified ($\text{margin } 1.67\times 10^{-9}$) | Lean 4 checked (`RobinCriterion.lean`) |
+| **Paper 1: 26-Free Robin Theorem** | **PROVED-INFORMAL (Pending Review)** | Boundary-jump cancellation $\Delta \le 1.6\times 10^{-14}$; interval arithmetic certified ($\text{margin } 1.67\times 10^{-9}$) | Algebraic steps only (`RobinCriterion.lean`); independent audit `robin_tfree_independent_audit.py` |
 | **Paper 2: 33- to 38-Free Frontier** | **SUSPENDED (see STATUS.md 0.1)** | Exact IBP + 2D Stieltjes; 33-free ($10^{-10}$), 36-free ($7\times 10^{-14}$), 37-free ($4.37\times 10^{-13}$), 38-free ($3.18\times 10^{-13}$) | Lean 4 checked (`HigherOrderSmoothing.lean`) |
-| **Paper 3: Burgers PDE & Cauchy Flux** | **PROVEN** | Cole--Hopf derivation; double-pole cancellation in Lean 4; contour flux matches to 31 digits | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
-| **Paper 3: Renormalized Coulomb Potential** | **PROVEN** | Dipole cancellation proved in Lean 4; $O(1/k^2)$ series converges unconditionally | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
-| **Paper 3: Digamma Tension Law** | **PROVEN (Lattice Model)** | $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$; equilibrium stationary drift $K(1) = 2$; GUE empirical deviations isolated | Lean 4 checked (`CalogeroMoserLaguerre.lean`) |
-| **Paper 3: Hybrid GUE-Pratt Dictionary** | **PROVEN (Explicit Model)** | Pratt density + nearest-neighbor: $t^* \le 0.20 \iff \alpha \le 2.0255$; altitude scaling expands $\alpha_{\mathrm{crit}} \to 3.72$ at $10^{20}$ | Lean 4 checked (`pratt_hybrid_tension_reaches_target_threshold`) |
-| **Paper 3: Parabolic PDE Diffusion Identity** | **PROVEN (Algebra)** | $\partial_t W + \partial_x^2 W = 2(H'')^2 - 2H'H'''$; ground state positivity exceeds backward dissipation by $> 114\times$ | Lean 4 checked (`laguerre_parabolic_diffusion_and_source_identity`) |
-| **Paper 3: Multi-Zero Symmetrization** | **PROVEN** | Envelope descent + conjugate attraction: $d(y_{\max}^2)/dt \le -2 - 4 S_{\min} y_{\max}^2$ | Lean 4 checked (`max_offline_zero_vertical_contraction`) |
-| **Paper 3: MTY Zero-Free Ceiling** | **PROVEN** | MTY (2024) zero-free region ($R = 5.558691$) sets $y_{\mathrm{dBN}}(0) \le 0.9875 < 1.0$ | Lean 4 checked (`mty_zero_free_ceiling_strictly_below_one`) |
-| **Paper 3: Continuous Lipschitz Enclosure** | **PROVEN (100% Covering on $[0, 10]$)** | Continuous interval covering with proven derivative bound $M_{\mathrm{deriv}} = 1.81\times 10^{-4}$; minimum margin $2.19\times 10^{-4} > 0$ | Evaluated in `unconditional_closure_barrier_cert.py` |
-| **Paper 3: Global Plancherel Barrier** | **PROVEN ($L^1$ only)** | Parseval dissipation $R_{\mathrm{global}} \le 0.0354$ ($L^1$ positivity does not imply pointwise $W > 0$) | Lean 4 checked (`plancherel_integrated_dissipation_bound`) |
+| **Paper 3: Burgers PDE & Cauchy Flux** | **PROVED-INFORMAL** | Cole--Hopf derivation; double-pole cancellation in Lean 4; contour flux matches to 31 digits | Algebraic step Lean-checked (`CalogeroMoserLaguerre.lean`) |
+| **Paper 3: Renormalized Coulomb Potential** | **PROVED-INFORMAL** | Dipole cancellation proved in Lean 4; $O(1/k^2)$ series converges unconditionally | Algebraic step Lean-checked (`CalogeroMoserLaguerre.lean`) |
+| **Paper 3: Digamma Tension Law** | **PROVED-INFORMAL (Lattice Model)** | $K(\alpha) = 2\alpha(\psi(1+\alpha)+\gamma)$; equilibrium stationary drift $K(1) = 2$; GUE empirical deviations isolated | Algebraic step Lean-checked (`CalogeroMoserLaguerre.lean`) |
+| **Paper 3: Hybrid GUE-Pratt Dictionary** | **PROVED-INFORMAL (Explicit Model)** | Pratt density + nearest-neighbor: $t^* \le 0.20 \iff \alpha \le 2.0255$; altitude scaling expands $\alpha_{\mathrm{crit}} \to 3.72$ at $10^{20}$ | Algebraic step Lean-checked (`pratt_hybrid_tension_reaches_target_threshold`) |
+| **Paper 3: Parabolic PDE Diffusion Identity** | **PROVED-INFORMAL (Algebra)** | $\partial_t W + \partial_x^2 W = 2(H'')^2 - 2H'H'''$; ground state positivity exceeds backward dissipation by $> 114\times$ | Algebraic step Lean-checked (`laguerre_parabolic_diffusion_and_source_identity`) |
+| **Paper 3: Multi-Zero Symmetrization** | **PROVED-INFORMAL** | Envelope descent + conjugate attraction: $d(y_{\max}^2)/dt \le -2 - 4 S_{\min} y_{\max}^2$ | Algebraic step Lean-checked (`max_offline_zero_vertical_contraction`) |
+| **Paper 3: MTY Zero-Free Ceiling** | **PROVED-INFORMAL** | MTY (2024) zero-free region ($R = 5.558691$) sets $y_{\mathrm{dBN}}(0) \le 0.9875 < 1.0$ | Algebraic step Lean-checked (`mty_zero_free_ceiling_strictly_below_one`) |
+| **Paper 3: Continuous Lipschitz Enclosure** | **NUMERICAL (finite covering of $[0, 10]$; evidence, not proof)** | Continuous interval covering with proven derivative bound $M_{\mathrm{deriv}} = 1.81\times 10^{-4}$; minimum margin $2.19\times 10^{-4} > 0$ | Evaluated in `unconditional_closure_barrier_cert.py` |
+| **Paper 3: Global Plancherel Barrier** | **PROVED-INFORMAL ($L^1$ only)** | Parseval dissipation $R_{\mathrm{global}} \le 0.0354$ ($L^1$ positivity does not imply pointwise $W > 0$) | Algebraic step Lean-checked (`plancherel_integrated_dissipation_bound`) |
 | **Paper 3: Full Deduction $\Lambda_{\mathrm{dBN}} = 0$** | **OPEN / CONDITIONAL** | Forward flow bounds $\Lambda_{\mathrm{dBN}} \le t^*$ from above; backward preclusion conditioned on Lemmas L1–L4 | Hardened tests passing (`paper3_hardened_cert.py`) |
 
 ---
