@@ -5,7 +5,12 @@
 ## Bottom line
 - **The Riemann Hypothesis is OPEN.** No result in this repository proves it, and none improves the published bounds on the de Bruijn–Newman constant.
 - **Published bounds:** $0 \le \Lambda_{\mathrm{dBN}}$ (Rodgers–Tao 2020) and $\Lambda_{\mathrm{dBN}} \le 0.2$ (Polymath15; Platt–Trudgian 2021). Distance to RH in this metric: $\Delta\Lambda \le 0.2$, unchanged by this project.
-- **Strongest project candidate:** Robin's inequality for 26-free $n > 5040$ (Paper 1), independently re-derived on 2026-11-13 (`research/verification/robin_tfree_independent_audit.py`); pending external review. The published benchmark is 21-free (Axler 2023).
+- **Strongest project candidates (PROVED-INFORMAL, not externally reviewed):**
+  - **R1 (new, 2026-11-13):** Robin's inequality for all $5040 < n \le 10^{6.23\times10^{21}}$. The published range is $n \le 10^{10^{13.11485}}$ (Morrill–Platt 2021, Thm 13).
+  - **Consequence:** Robin's inequality for all 41-free $n > 5040$ (thin margin) and 40-free (wide margin). The published result is 21-free (Axler 2023).
+  - **Paper 1:** 26-free, independently re-derived.
+  
+  See Section 6. These are candidates until an expert reviews them; the novelty search was not exhaustive.
 - **Active frontier:** the unconditional height range of Robin's inequality (Section 6). It controls the k-free range directly.
 
 ## Status vocabulary
@@ -18,7 +23,9 @@
 |---|---|---|---|
 | Robin's inequality for all 21-free $n > 5040$ | Papers 1, 11 | PROVED-INFORMAL (known result) | **Not new:** published by Axler (Ramanujan J. 61 (2023) 909–919) and reproved by Assani–Chester–Paschal (Integers 26 (2026) #A86). The project's proof is a re-derivation. |
 | Robin's inequality for all 26-free $n > 5040$ | Papers 1, 11 | PROVED-INFORMAL | Independent re-derivation 2026-11-13 (`robin_tfree_independent_audit.py`): margin $2.90\times10^{-9}$ against $\log\zeta(26)$, every input cited (Platt–Trudgian RH to $3\cdot10^{12}$; Büthe and Morrill–Platt Lemmas 5–6; Morrill–Platt Thm 13/Cor 14), with controls that can fail (the exact sieved chain to $10^7$; reproduction of Morrill–Platt's $g_B(\cdot;20)<1<g_B(\cdot;21)$). It does not use Paper 1's $C_1$ or $B$ split. **Priority:** the cancellation identity appeared earlier in an unreviewed pull request (`teal-sea/zeta-lab` PR #270); Paper 1 credits it. External review pending. |
-| Robin's inequality for every colossally abundant $n$ with largest prime $x_1 \le 2\times10^{18}$ (Paper 2), and for $x_1 \le 10^{17}$ (Paper 1, Thm 5) | Papers 1, 2, 11 | SUSPENDED (under audit) | This is a **height** claim. If correct it would exceed Morrill–Platt's published range $n \le 10^{10^{13.11485}}$, and with the reduction in `robin_tfree_independent_audit.py` it would give 32-free ($10^{17}$) or 34-free ($2\times10^{18}$). The CA certification has not been independently audited (Section 6, R1). |
+| **R1:** Robin's inequality for every colossally abundant $N_\varepsilon$ with $x_1(\varepsilon) \le 1.4354\times10^{22}$, hence for all $5040 < n \le 10^{6.23\times10^{21}}$ | `research/verification/robin_ca_height_cert.py` | PROVED-INFORMAL (new, candidate) | Exact decomposition of $\log G(N_\varepsilon)$ into the primorial bracket (bounded as in the t-free audit) minus the prime-square layer minus the $\log\log$ shift. 2119 interval boxes of ratio 1.01 over $[10^{13}, 1.435\cdot10^{22}]$, overlapping Morrill–Platt Thm 13. Inputs: Platt–Trudgian RH to $3\cdot10^{12}$, $\beta<1$, Büthe/M–P Lemmas 5–6, Robin 1984 Prop. 1 (interpolation between consecutive CA numbers; confirmed via citing sources, original not yet read). Controls: each piece checked against exact CA numbers up to $x_1 \approx 10^7$ (tightness 0.6–0.9), and the leading constant converges toward the RH-optimal $-2(\sqrt2-1)+0.046$. The wall at $1.435\cdot10^{22}$ is where the trivial high-zero tail ($|\gamma|>T_0$, only $\beta<1$ used) overtakes the drift. Novelty: no overlap found (Vega, arXiv:2610.00702, compares $\Delta(N)$ with Nicolas's $c(q)$ but gives no height range); search not exhaustive. External review required. |
+| **R1+R3:** Robin's inequality for all 41-free $n > 5040$ (40-free with wide margin) | `robin_tfree_independent_audit.py` at pivot $X = 1.43546\times10^{22}$ | PROVED-INFORMAL (new, candidate; depends on R1) | Margin $7.0\times10^{-15}$ against $\log\zeta(41)$ (1.5% of the budget) and $4.6\times10^{-13}$ against $\log\zeta(40)$. Dominant terms: the drift $3.2\cdot10^{-13}$ and the high-zero tail $1.2\cdot10^{-13}$. |
+| CA height claims of Paper 1 ($x_1 \le 10^{17}$) and Paper 2 ($x_1 \le 2\times10^{18}$) | Papers 1, 2, 11 | Superseded by R1 | Their ranges lie inside R1's range, which is certified by a different, independent method. Paper 2's "wall at $4.7\cdot10^{18}$" is an artefact of pointwise un-smoothing, not an obstruction. |
 | Robin for 33–38-free, 36-free, or up to 60-free | README, DEPENDENCIES | SUSPENDED | Superseded by the rows above; inconsistent across documents. |
 | Closed-form Gram eigenvalues $\lambda_\pm = T \pm \sinh(\delta_0 T)/\delta_0$ for an off-line quartet | Papers 2, 10 | PROVED-INFORMAL | Novelty against literature unchecked. |
 | Cole–Hopf/Burgers identities, Digamma tension law, Davenport–Heilbronn falsifications of 1D flows | Papers 3, 4 | PROVED-INFORMAL | Identities; not progress toward RH. |
@@ -137,9 +144,10 @@ These vectors were previously listed as `PROVED-FORMAL`. Their Lean modules comp
 
 | Attack | Goal | Status |
 |---|---|---|
-| R1 | Analytic certification of RI for all CA $n$ with $x_1 \le X_0(T_0)$, using the absolutely convergent smoothed explicit formula (no un-smoothing). Heuristic budget: drift $\approx 0.78/(\sqrt{x}\log x)$ against a zero tail above $T_0$ of $\le 2.96\cdot10^{-12}/\log x$ (with only $\beta<1$) puts the wall near $10^{22}$, not the $4.7\cdot10^{18}$ reported in Paper 2. | OPEN (next) |
+| R1 | Analytic certification of RI for all CA $n$ with $x_1 \le X_0(T_0)$, using the absolutely convergent smoothed explicit formula (no un-smoothing) | **PROVED-INFORMAL candidate:** $X_0 = 1.4354\cdot10^{22}$ (`robin_ca_height_cert.py`); see §0.1 |
+| R1b | Push the wall with a sharper high-zero tail: a zero-free region ($x^{\beta-1}$ decay), then explicit zero-density estimates (zeros with $\beta \le \sigma_0$ contribute $x^{\sigma_0-1}$) | OPEN (next) |
 | R2 | t-free extremal structure: the least t-free counterexample is a t-truncated CA number | OPEN |
-| R3 | k ceiling with the pivot moved to $X_0$ | OPEN (follows from R1 mechanically) |
+| R3 | k ceiling with the pivot moved to $X_0$ | **Done mechanically:** 41-free (thin margin), 40-free (wide margin), conditional on R1 |
 | R4 | Horizon theorem: RH to height $T$ implies RI for $n \le \exp(\vartheta(X_0(T)))$ | OPEN |
 
 None of these is an RH strategy: they stay at finite height (vector A3 is REDUCED) and fixed low smoothing order (vector A2 is KILLED).

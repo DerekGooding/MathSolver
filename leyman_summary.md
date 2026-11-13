@@ -3,7 +3,7 @@
 > [!CAUTION]
 > **Superseded (audit of 2026-11-13). Read [`STATUS.md`](STATUS.md) first; it wins wherever this guide disagrees.**
 > - **The Riemann Hypothesis is OPEN.** Nothing in this repository proves it. Paper 3 does not resolve RH, and no project bound improves the published $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$.
-> - **Robin's inequality:** the project's candidate result is **26-free** (Paper 1, informal proof, independently re-derived in [`robin_tfree_independent_audit.py`](research/verification/robin_tfree_independent_audit.py), not externally reviewed). 21-free was already published by Axler (2023). Claims of 33-, 36- or 38-free integers are **suspended**, as are "CA numbers verified to $10^{17}$ / $10^{25}$" pending the height audit.
+> - **Robin's inequality:** the project's candidate result is **26-free** (Paper 1, informal proof, independently re-derived in [`robin_tfree_independent_audit.py`](research/verification/robin_tfree_independent_audit.py), not externally reviewed). 21-free was already published by Axler (2023). Claims of 33-, 36- or 38-free integers are **suspended** as stated. A newer candidate (attack R1, informal, not externally reviewed) certifies Robin's inequality for every $n \le 10^{6.23\times10^{21}}$ and hence for 41-free integers. "CA numbers verified to $10^{25}$" lies beyond that range and is unsupported.
 > - "World record" language below is withdrawn until a result survives external review against a checked published benchmark.
 > - The sections on Paper 3/4 heat-flow programs, "corridor compression" and Alpöge–Furman figures are historical narrative, not results.
 
