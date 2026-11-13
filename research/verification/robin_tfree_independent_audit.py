@@ -183,6 +183,47 @@ def s_high():
 
 SHIGH = s_high()
 
+# Optional hook (used by robin_height_extensions.py, never by this audit): a function
+# x -> interval upper bound for the contribution of zeros with |gamma| > T. Default None
+# keeps the beta < 1 bound 2 g(x) SHIGH used for every result certified in this file.
+HIGH_TAIL = None
+
+MTY_R = I("5.558691")  # no zeros with beta >= 1 - 1/(R log|t|), |t| >= 2 [Mossinghoff-Trudgian-Yang 2024]
+
+
+def zfr_high_tail(T, R=MTY_R, ratio="1.2", span=10**10):
+    """Return x -> upper bound for sum_{|gamma|>T} |c_rho| using |c_rho| <= 2 g(x) x^{beta-1}/gamma^2
+    and x^{beta-1} <= exp(-log x/(R log|gamma|)) (zero-free region). Partial summation with
+    N(T) = (T/2pi) log(T/2pi e) + 7/8 + Q(T) [Trudgian 2014]; h(u) = exp(-L/(R log u))/u^2 is
+    decreasing for u >= T (L < 2 R log^2 T), so
+      sum_{gamma>T} h(gamma) <= int_T^oo h(u) log(u/2pi)/(2pi) du + Q(T)/T^2 + q(2 log T + 1)/(2 T^2),
+    and the integral is bounded on geometric shells [u_j, u_{j+1}] by evaluating the increasing
+    factors exp(-L/(R log u)) log(u/2pi) at u_{j+1}."""
+    Tq = I(T)
+    lT = iv.log(Tq)
+    Q = 0.112 * lT + 0.278 * iv.log(lT) + 2.510 + 0.2 / Tq
+    err = Q / Tq**2 + (Q / lT) * (2 * lT + 1) / (2 * Tq**2)
+    rho = I(ratio)
+    us = [Tq]
+    while up(us[-1]) < up(Tq) * span:
+        us.append(us[-1] * rho)
+    two_pi = 2 * iv.pi
+    lus = [iv.log(u) for u in us]
+    weights = [iv.log(us[j + 1] / two_pi) / two_pi * (1 / us[j] - 1 / us[j + 1]) for j in range(len(us) - 1)]
+    remainder = (iv.log(us[-1] / two_pi) + 1) / (two_pi * us[-1])
+
+    def tail(x):
+        L = iv.log(x)
+        if not up(L) < lo(2 * R * lT**2):
+            raise ValueError("h(u) monotonicity condition L < 2 R log^2 T fails")
+        s = remainder + err
+        for j, wgt in enumerate(weights):
+            s = s + iv.exp(-L / (R * lus[j + 1])) * wgt
+        g = 1 / L + 1 / L**2
+        return 2 * g * 2 * s
+
+    return tail
+
 
 # --------------------------------------------------------------------------- bound pieces
 def delta_star(x):
@@ -204,7 +245,7 @@ def pieces(xv):
     drift_rest = CSTAR / iv.log(2) * (1 + 1 / L) * x ** I(-0.75) / I(0.75)
     g = 1 / L + 1 / L**2
     osc_low = SIGMA0 * x ** I(-0.5) * (1 / L + 3 / L**2 + 4 / L**3)
-    osc_high = 2 * g * SHIGH
+    osc_high = HIGH_TAIL(x) if HIGH_TAIL is not None else 2 * g * SHIGH
     rest = (iv.log(2 * iv.pi) + 1 / x**2) / (x * L)
     return {
         "prime_tail(4/x)": 4 / x,

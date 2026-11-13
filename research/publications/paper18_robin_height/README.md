@@ -1,4 +1,12 @@
-# Paper 18 (draft): Robin's inequality up to 10^(6.2·10²¹) and for 40-free integers
+# Paper 18 (draft): Robin's inequality up to 10^(1.155·10²²) and for 41-free integers
+
+Main results, all from RH verified to 3·10¹²:
+- **Height:** Robin's inequality up to 10^(1.155·10²²) with the Mossinghoff–Trudgian–Yang zero-free region, or 10^(6.23·10²¹) with β < 1 alone.
+- **41-free integers.**
+- **Near-Robin for all n > 5040:** σ(n) < e^γ n log log n·exp(min(8.1·10⁻¹⁴, 4.7·10⁻¹²/log log n)).
+- **Horizon:** X₀(T) ≈ 2.4(T/log T)² for a future verification height T.
+
+Extensions certificate: [`robin_height_extensions.py`](../../verification/robin_height_extensions.py).
 
 - **Status:** PROVED-INFORMAL candidate, not externally reviewed, not submitted. See `STATUS.md` §0.1 and §6.
 - **Manuscript:** [`robin_height.tex`](robin_height.tex)

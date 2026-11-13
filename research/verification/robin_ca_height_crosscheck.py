@@ -125,6 +125,35 @@ def shigh():
 
 SH = shigh()
 
+# Optional hook for robin_height_extensions.py (default None = beta < 1 only, as certified here).
+TAIL = None
+
+
+def zfr_tail(T, R="5.558691"):
+    """Independent implementation of the zero-free-region tail (Mossinghoff-Trudgian-Yang 2024):
+    sum over |gamma| > T of 2 g(x) exp(-log x/(R log|gamma|))/gamma^2, bounded via the
+    Riemann-von Mangoldt density on shells [T 1.1^j, T 1.1^(j+1)] up to T 10^12, plus the trivial tail
+    beyond and Trudgian's remainder terms."""
+    Tv, Rv = V(T), V(R)
+    lT = iv.log(Tv)
+    Q = 0.112 * lT + 0.278 * iv.log(lT) + 2.510 + 0.2 / Tv
+    rem_terms = Q / Tv**2 + (Q / lT) * (2 * lT + 1) / (2 * Tv**2)
+    edges = [Tv * V("1.1") ** j for j in range(0, 291)]          # 1.1^290 > 1e12
+    tp = 2 * iv.pi
+    w = [(iv.log(edges[j + 1] / tp) / tp) * (1 / edges[j] - 1 / edges[j + 1]) for j in range(290)]
+    le = [iv.log(e) for e in edges]
+    beyond = (iv.log(edges[-1] / tp) + 1) / (tp * edges[-1])
+
+    def tail(x):
+        L = iv.log(x)
+        assert hi(L) < lw(2 * Rv * lT**2)
+        s = beyond + rem_terms
+        for j in range(290):
+            s = s + iv.exp(-L / (Rv * le[j + 1])) * w[j]
+        return 4 * (1 / L + 1 / L**2) * s
+
+    return tail
+
 
 def psi_minus_theta_hi(x):
     """psi(x) - theta(x) = sum_{k>=2} theta(x^{1/k}) <= theta(sqrt x) + c*(x^{1/3} + log2(x) x^{1/4})."""
@@ -142,7 +171,8 @@ def Pprime_hi(x1v):
     dpsi = (ebut(x) + psi_minus_theta_hi(x)) / x
     f = vmax(fcan(dpsi, L), fcan(-dpsi, L))
     g = 1 / L + 1 / L**2
-    Jabs = SIG0 * x ** V(-0.5) * (1 / L + 3 / L**2 + 4 / L**3) + 2 * g * SH + (iv.log(2 * iv.pi) + 1 / x**2) / (x * L)
+    high = TAIL(x) if TAIL is not None else 2 * g * SH
+    Jabs = SIG0 * x ** V(-0.5) * (1 / L + 3 / L**2 + 4 / L**3) + high + (iv.log(2 * iv.pi) + 1 / x**2) / (x * L)
     # C(x): p in (sqrt x, x], k >= 2: <= (1/2)(1 + 2/sqrt x) p^-2 ; p <= sqrt x: <= (4/3) x^{-2/3}(1 + log L)
     r = iv.sqrt(x)
     phi = lambda t: 1 / (t**2 * iv.log(t))
