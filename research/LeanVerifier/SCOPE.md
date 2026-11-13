@@ -5,6 +5,7 @@ This document provides an honest, comprehensive audit of what is formalized in L
 > [!IMPORTANT]
 > **Update 2026-11-13.** The library has grown well beyond the 887 jobs described below, but its character is unchanged:
 > - **Exactly one module reasons about the genuine zeta function:** `Round9CriticalStripReduction.lean` proves, against Mathlib's `riemannZeta` and `RiemannHypothesis`, that non-trivial zeros have $\operatorname{Re}s > 0$ and that RH is equivalent to the critical-strip statement. This is a reduction, not progress on RH.
+> - **`RobinKFree.lean`** (cycle 2) is stated against Mathlib's `ArithmeticFunction.sigma` and `Real.eulerMascheroniConstant`. It proves the elementary t-free step $\sigma(n)/n \le \prod_{p\mid n}\sum_{i<t}p^{-i}$, and that Robin's inequality for a t-free $n$ follows from one explicit analytic bound. That bound, the content of Paper 18, is **not** formalized. This is a formal reduction step, not a formal proof of any k-free theorem.
 > - **TRIVIAL-FORMAL modules** compile but assume their conclusion or check a literal inequality, e.g. `DeBruijnNewmanZeroEnclosure`, `CauchyArgumentPrincipleFlow`, `RodgersTaoFormalization`, `InfiniteBenjaminOnoConservation`, `LaxPrimeMultiplicativityUnification`, and the S/B/P5/MC-series modules. They must not be cited as verification of any analytic claim.
 > - **Deleted:** `StandaloneRiemannHypothesis.lean` (its RH theorem assumed all zeros of an arbitrary `Xi` are real) and `KreinKernel.lean` (an unimported file containing `sorry` for a lemma that is false without a symmetry hypothesis).
 

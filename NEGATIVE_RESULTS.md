@@ -159,3 +159,30 @@ The Round 9 plan proposed unifying the Round 8 mechanisms through a trace formul
 
 ### Formal companion (Lean 4)
 `research/LeanVerifier/LeanVerifier/Round9CriticalStripReduction.lean` proves, against Mathlib's own `riemannZeta` and `RiemannHypothesis`, that every non-trivial zero has $\operatorname{Re} s > 0$ and that `RiemannHypothesis` $\iff$ (every zero with $0 < \operatorname{Re} s < 1$ has $\operatorname{Re} s = 1/2$). Standard axioms only. This is a faithful reduction of the statement, not progress on RH.
+
+---
+
+## Group VI: RH-facing probes of the Robin height frontier (Cycle 2, November 2026)
+
+The Robin height results (R1, `STATUS.md` §0.1 and §6) are finite-height theorems. These two probes asked whether the same machinery says anything about RH itself. Both answers are negative, and the reasons are quantitative.
+
+### 15. Probe C1: Robin height as a zero detector
+- **Question:** if Robin's inequality (RI) is known for all colossally abundant (CA) $N_\varepsilon$ with $x_1(\varepsilon) \le X$, which hypothetical zeros $\beta_0 + i\gamma_0$ ($\beta_0 > 1/2$) does that exclude?
+- **Test failed:** **T4 (circularity) and T3 (scale).**
+- **Nature of failure:** **STRUCTURAL.**
+  - In the exact decomposition $\log G(N_\varepsilon) = P + S - D$, a single zero contributes at most $|c_\rho| \le 2g(x)x^{\beta_0-1}/\gamma_0^2$ to $J$. Its conjugate pair therefore contributes at most about $4x^{\beta_0-1}/(\gamma_0^2\log x)$, against the favourable drift $\approx 0.78/(\sqrt{x}\log x)$.
+  - So a single off-line zero cannot cause an RI failure before $x^{\beta_0-1/2} \gtrsim 0.19\,\gamma_0^2$, i.e. $x_1 \gtrsim (0.19\gamma_0^2)^{1/(\beta_0-1/2)} \ge 0.036\,\gamma_0^4$. For $\gamma_0 > T_0 = 3\cdot10^{12}$ this is $\gtrsim 3\cdot10^{48}$.
+  - Conversely, RI known to height $X$ excludes only zeros with $\gamma_0 \lesssim (X/0.036)^{1/4}$. For any $X$ reachable by computation or by R1 ($\le 10^{23}$), that is $\gamma_0 \lesssim 10^{6}$, far below the zeros already verified to $3\cdot10^{12}$.
+  - The R1 wall at $\sim 10^{22}$ is a **zero-density** effect: it arises because all $\sim T_0\log T_0$ zeros above $T_0$ are allowed $\beta$ up to the zero-free region simultaneously. It is not the signature of any single zero.
+- **Caveat:** leading-order heuristic. At $x \gg B(\gamma_0)$ the pointwise Büthe inputs are unavailable in the hypothetical scenario, so the second-order term $f(\Delta,L) \sim x^{2\beta_0-2}/(\gamma_0^2\log x)$ enters at the same order. The constants are indicative; the exponents are not in doubt.
+- **Additional input required:** none from this direction. RH-to-height $T$ always buys more than RI-to-height $\ll T^4$.
+
+### 16. Probe C2: zero-density beyond the R1 wall
+- **Question:** with an explicit zero-density estimate $N(\sigma, T)$, only zeros with $\beta > \sigma_0$ keep the $x^{\beta-1}$ tail large. Does that move the wall, or give RI outside a small exceptional set?
+- **Status:** **STALLED (not run).**
+- **Reason:** known explicit estimates (Kadiri–Lumley–Ng type, $N(\sigma,T) \le C\,T^{\frac83(1-\sigma)}(\log T)^{5-2\sigma}+\dots$) carry log powers and constants that make $\sum_{\gamma>T_0,\ \beta>\sigma_0}\gamma^{-2}$ heuristically *larger* than the trivial $\sum_{\gamma>T_0}\gamma^{-2} \approx 1.5\cdot10^{-12}$ at $T_0 = 3\cdot10^{12}$, e.g. $(\log T_0)^{3.8} \approx 4\cdot10^5$.
+- An exceptional-set version (mean square over $\log x$, Montgomery–Vaughan) needs an explicit lower bound on zero gaps above $T_0$, which is not available.
+- **Additional input required:** explicit zero-density constants read in the source (and checked to beat the trivial count at $T_0$), or a higher verification height $T_0$. Per the horizon table, $X_0(T) \approx 2.4\,(T/\log T)^2$.
+
+### Formal companion (Lean 4)
+`research/LeanVerifier/LeanVerifier/RobinKFree.lean` proves, against Mathlib's `ArithmeticFunction.sigma`, the elementary t-free step $\sigma(n)/n \le \prod_{p\mid n}\sum_{i<t}p^{-i}$ for $t$-free $n$. It also proves that Robin's inequality for such $n$ follows from the single analytic bound $\prod_{p\mid n}\sum_{i<t}p^{-i} < e^\gamma\log\log n$. Standard axioms only. That analytic bound is the informal part and is not formalized.
