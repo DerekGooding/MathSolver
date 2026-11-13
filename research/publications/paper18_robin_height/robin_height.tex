@@ -5,6 +5,8 @@
 \usepackage{hyperref}
 \usepackage{booktabs}
 \usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\usepackage[htt]{hyphenat}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -24,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-Robin's inequality $\sigma(n) < e^\gamma n\log\log n$ is known for $5040 < n \le 10^{10^{13.11485}}$ (Morrill--Platt, by direct computation of colossally abundant numbers) and for all $21$-free $n>5040$ (Axler). We show that the Riemann hypothesis verified to height $T_0 = 3\cdot 10^{12}$ (Platt--Trudgian), together with only the trivial bound $\beta<1$ above $T_0$, implies Robin's inequality for every colossally abundant number whose first critical point satisfies $x_1 \le 1.435\times10^{22}$. Adding the Mossinghoff--Trudgian--Yang zero-free region raises this to $x_1 \le 2.66\times10^{22}$, hence to all $5040 < n \le 10^{1.155\times10^{22}}$. Feeding this height into the Sol\'e--Planat reduction gives Robin's inequality for all $41$-free integers $n > 5040$. The same bounds give $\sigma(n) < e^\gamma n\log\log n\cdot\exp(\min(8.1\cdot10^{-14},\,4.7\cdot10^{-12}/\log\log n))$ for every $n>5040$, and an explicit horizon $X_0(T)\approx 2.4(T/\log T)^2$ for any future verification height $T$. The method is an exact decomposition of $\log G(N_\eps)$ in which the first-order Chebyshev error cancels, followed by a smoothed explicit formula whose zero sum converges absolutely. All numerical inequalities are certified in interval arithmetic by two independently coded derivations.
+Robin's inequality $\sigma(n) < e^\gamma n\log\log n$ is known for $5040 < n \le 10^{10^{13.11485}}$ (Morrill--Platt, by direct computation of colossally abundant numbers) and for all $21$-free $n>5040$ (Axler). We show that the Riemann hypothesis verified to height $T_0 = 3\cdot 10^{12}$ (Platt--Trudgian), together with only the trivial bound $\beta<1$ above $T_0$, implies Robin's inequality for every colossally abundant number whose first critical point satisfies $x_1 \le 1.430\times10^{22}$. Adding the Mossinghoff--Trudgian--Yang zero-free region raises this to $x_1 \le 2.65\times10^{22}$, hence to all $5040 < n \le 10^{1.151\times10^{22}}$. Feeding this height into the Sol\'e--Planat reduction gives Robin's inequality for all $41$-free integers $n > 5040$. The same bounds give $\sigma(n) < e^\gamma n\log\log n\cdot\exp(\min(8.1\cdot10^{-14},\,4.7\cdot10^{-12}/\log\log n))$ for every $n>5040$, and an explicit horizon $X_0(T)\approx 2.4(T/\log T)^2$ for any future verification height $T$. The method is an exact decomposition of $\log G(N_\eps)$ in which the first-order Chebyshev error cancels, followed by a smoothed explicit formula whose zero sum converges absolutely. All numerical inequalities are certified in interval arithmetic by two independently coded derivations.
 \end{abstract}
 
 \section{Introduction}
@@ -33,10 +35,10 @@ Let $G(n) = \sigma(n)/(e^\gamma n\log\log n)$. Robin~\cite{robin1984} proved tha
 
 \paragraph{Results.}
 \begin{theorem}\label{thm:height}
-Let $X_{\rm hi} = 2.6602\times 10^{22}$. For every $\eps>0$ with $x_1(\eps) \le X_{\rm hi}$, the CA number $N_\eps$ satisfies $G(N_\eps) < 1$. Consequently $G(n) < 1$ for all $5040 < n$ with $\log n \le \vartheta(X_{\rm hi})$; in particular for all $5040 < n \le 10^{1.155\times10^{22}}$. Using only $\beta<1$ above $T_0$ (no zero-free region), the same holds with $X_{\rm hi} = 1.4354\times10^{22}$.
+Let $X_{\rm hi} = 2.6502\times 10^{22}$. For every $\eps>0$ with $x_1(\eps) \le X_{\rm hi}$, the CA number $N_\eps$ satisfies $G(N_\eps) < 1$. Consequently $G(n) < 1$ for all $5040 < n$ with $\log n \le \vartheta(X_{\rm hi})$; in particular for all $5040 < n \le 10^{1.151\times10^{22}}$. Using only $\beta<1$ above $T_0$ (no zero-free region), the same holds with $X_{\rm hi} = 1.4300\times10^{22}$.
 \end{theorem}
 \begin{theorem}\label{thm:tfree}
-Robin's inequality holds for every $41$-free $n > 5040$ (margin $29\%$ of the error budget; see Table~\ref{tab:budget}). Without the zero-free region, it holds for every $40$-free $n>5040$.
+Robin's inequality holds for every $41$-free $n > 5040$ (margin $28\%$ of the error budget; see Table~\ref{tab:budget}). Without the zero-free region, it holds for every $40$-free $n>5040$.
 \end{theorem}
 \begin{theorem}\label{thm:near}
 For every integer $n > 5040$,
@@ -51,7 +53,7 @@ Nicolas' inequality $N_k/\varphi(N_k) > e^\gamma\log\log N_k$ holds for every pr
 
 For comparison, Axler~\cite[Thm.~1.3]{axler2023} proved $\sigma(n)/n < e^\gamma\log\log n\,(1 + 0.0094243/(\log\log n)^3)$ for $n\notin A$, where $A$ is a finite exceptional set. Theorem~\ref{thm:near} is sharper while $\log\log n < 4.48\times10^4$.
 
-The improvement in height comes from not computing CA numbers at all above $10^{13}$: every term of $\log G(N_\eps)$ is bounded analytically. Two features make this work. First, the Chebyshev error $(\vartheta(x)-x)/(x\log x)$ appears in the Mertens product and in $\log\log\vartheta(x)$ with opposite signs and cancels to first order (Proposition~\ref{prop:primorial}); this cancellation was observed earlier in an unreviewed pull request (\texttt{teal-sea/zeta-lab} PR~\#270) and in our Paper~1. Second, the remaining oscillatory integral is handled through Ingham's explicit formula for $\psi_1$, where every zero contributes $O(x^{\beta-1}/|\rho(\rho-1)|)$; zeros below $T_0$ are on the line and give $O(x^{-1/2})$, while zeros above $T_0$, bounded only by $\beta<1$, contribute at most $5.92\times10^{-12}/\log x$ in total. The favourable drift $-2(\sqrt2-1)/(\sqrt{x_1}\log x_1)$ of CA numbers dominates until $x_1 \approx 1.4\times10^{22}$, which is where Theorem~\ref{thm:height} stops.
+The improvement in height comes from not computing CA numbers at all above $10^{9}$ (below that, all $5\cdot10^7$ of them are checked exactly): every term of $\log G(N_\eps)$ is bounded analytically. Two features make this work. First, the Chebyshev error $(\vartheta(x)-x)/(x\log x)$ appears in the Mertens product and in $\log\log\vartheta(x)$ with opposite signs and cancels to first order (Proposition~\ref{prop:primorial}); this cancellation was observed earlier in an unreviewed pull request (\texttt{teal-sea/zeta-lab} PR~\#270) and in our Paper~1. Second, the remaining oscillatory integral is handled through Ingham's explicit formula for $\psi_1$, where every zero contributes $O(x^{\beta-1}/|\rho(\rho-1)|)$; zeros below $T_0$ are on the line and give $O(x^{-1/2})$, while zeros above $T_0$, bounded only by $\beta<1$, contribute at most $5.92\times10^{-12}/\log x$ in total. The favourable drift $-2(\sqrt2-1)/(\sqrt{x_1}\log x_1)$ of CA numbers dominates until $x_1 \approx 1.4\times10^{22}$, which is where Theorem~\ref{thm:height} stops.
 
 \section{Inputs}
 
@@ -120,12 +122,24 @@ D &\ge \log\Big(1 + \frac{\log(1+r)}{\log(x_1+e(x_1))}\Big),\qquad r = \frac{x_2
 \end{align*}
 \end{proposition}
 \begin{proof}
-$\log G(N_\eps) = P(x_1) + S - D$ exactly, with $S = \sum_{p\le x_1}\log(1-p^{-a_p-1}) \le -\sum_{x_2<p\le x_1}p^{-2}$ (all other terms are negative) and $D = \log\log\log N_\eps - \log\log\vartheta(x_1) = \log(1+\log(1+s/\vartheta(x_1))/\log\vartheta(x_1))$, $s = \sum_{k\ge2}\vartheta(x_k)\ge\vartheta(x_2)$. The bound for $S_2 = \sum_{x_2<p\le x_1}p^{-2} = \int\varphi\,d\vartheta$ follows by Stieltjes integration with $\vartheta = t + E$, $|E|\le e$ (I2), and $|\varphi'(t)|\le(2+1/\log x_2)/(t^3\log t)$.
+$\log G(N_\eps) = P(x_1) + S - D$ exactly, with $S = \sum_{p\le x_1}\log(1-p^{-a_p-1}) \le -\sum_{x_2<p\le x_1}p^{-2}$ (all other terms are negative) and
+\[
+D = \log\log\log N_\eps - \log\log\vartheta(x_1) = \log\Big(1+\frac{\log(1+s/\vartheta(x_1))}{\log\vartheta(x_1)}\Big),\qquad s = \sum_{k\ge2}\vartheta(x_k)\ge\vartheta(x_2).
+\] The bound for $S_2 = \sum_{x_2<p\le x_1}p^{-2} = \int\varphi\,d\vartheta$ follows by Stieltjes integration with $\vartheta = t + E$, $|E|\le e$ (I2), and $|\varphi'(t)|\le(2+1/\log x_2)/(t^3\log t)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:height}]
-Cover $[10^{13}, X_{\rm hi}]$ by $2119$ intervals $[a,b]$ with $b/a\le1.01$. For $x_1(\eps)\in[a,b]$: the primorial bound is at most its value at $a$ (Lemma~\ref{lem:mono}); $S_2 \ge \sum_{x_2(b)<p\le a}p^{-2}$ since $x_2(\eps)\le x_2(b)$; and $r \ge \vartheta(x_2(a))/\vartheta(b)$. The resulting upper bound for $\log G$ is negative on every interval (certificate \texttt{robin\_ca\_height\_cert.py}, outward-rounded interval arithmetic, 40 digits; $x_2$ enclosed by verified bisection). For $x_1(\eps) < 10^{13}$ the CA numbers lie below $p_N\#$ and are covered by~\cite[Thm.~13]{mp2021}. Robin's Proposition~1 extends $G<1$ to all $n$ between successive certified CA numbers. Finally $\log N_\eps\ge\vartheta(x_1)$ and $\vartheta(X_{\rm hi}) \ge X_{\rm hi}(1-10^{-9})$ by (I2).
+Cover $[2\cdot10^{8}, 1.43006\cdot10^{22}]$ by $3206$ intervals $[a,b]$ with $b/a=1.01$, starting at $a_0=2\cdot10^8$ (the bound below is negative without interruption from $x_1=1.52\cdot10^8$). For $x_1(\eps)\in[a,b]$: the primorial bound is at most its value at $a$ (Lemma~\ref{lem:mono}); $S_2 \ge \sum_{x_2(b)<p\le a}p^{-2}$ since $x_2(\eps)\le x_2(b)$; and $r \ge \vartheta(x_2(a))/\vartheta(b)$. The resulting upper bound for $\log G$ is negative on every interval (certificate \texttt{robin\_ca\_height\_cert.py}, outward-rounded interval arithmetic, 40 digits; $x_2$ enclosed by verified bisection). For $x_1(\eps)\le10^9$ every CA number is checked exactly: the $50\,852\,490$ prefixes of the breakpoint list $(p,k)$ ordered by $F(p,k)$, in floating point with a proven error bound $1.2\cdot10^{-10}$ against a minimum margin $1.2\cdot10^{-6}$, together with every $n\in(5040,55440]$ directly (\texttt{robin\_ca\_exact\_enumeration.py}; the first fifteen CA numbers reproduce OEIS A004490). No external computation of CA numbers is used; the range of~\cite[Thm.~13]{mp2021} serves only as a cross-check. Robin's Proposition~1 extends $G<1$ to all $n$ between successive certified CA numbers. Finally $\log N_\eps\ge\vartheta(x_1)$ and $\vartheta(X_{\rm hi}) \ge X_{\rm hi}(1-10^{-9})$ by (I2).
 \end{proof}
+
+\subsection*{Details of the proof}
+\emph{(a) Tie parameters.} If some $x_k(\eps)$ is prime there are two or four CA numbers of parameter $\eps$ (choosing $p<x_k$ or $p\le x_k$) \cite[eq.~(20)]{ny2014}. Each equals $N_{\eps'}$ for every $\eps'$ sufficiently close to $\eps$ on one side, so it is covered by the interval containing $x_1(\eps')$. In the exact range no ties occur: no prime lies within relative distance $10^{-12}$ of a threshold, and distinct breakpoints with exponent $\ge2$ differ by at least $10^{-30}$ in relative terms.
+
+\emph{(b) Endpoints.} The cover with $\beta<1$ stops at the left end $1.43006\cdot10^{22}$ of its first failing interval. With (I8) the high-zero term is pointwise smaller, so those intervals stay certified. The cover is continued from $1.43006\cdot10^{22}$ with the same ratio, and its first failing interval starts at $X_{\rm hi}=2.6502\cdot10^{22}$. Every $\eps$ with $x_1(\eps)\in[2\cdot10^8,X_{\rm hi}]$ lies in a certified interval. The independent derivation of \S7 covers the same range; its walls are $1.44436\cdot10^{22}$ and $2.70347\cdot10^{22}$.
+
+\emph{(c) Monotonicity beyond $B$ (used in Theorem~\ref{thm:near}).} For $x\ge B$, $\delta_*$ is constant, and $\partial_L\big(L f(D,L)\big) = -\log(1+u/L) + \tfrac{u/L}{1+u/L}\le0$ with $u=\log(1+D)$. The drift terms times $L$ equal $e^{-L/2}(1-2L^{-1}+8L^{-2})$ plus decreasing powers of $x$. The low-zero term times $L$ is $\Sigma_0x^{-1/2}(1+3/L+4/L^2)$. The high-zero term times $L$ is $4(1+1/L)\sum_{\gamma>T_0}e^{-L/(R\log\gamma)}\gamma^{-2}$, decreasing termwise. So the primorial bound and its product with $L$ are non-increasing for $x\ge B$.
+
+\emph{(d) From CA numbers to all $n$ (Theorem~\ref{thm:near}).} Successive CA numbers satisfy $N'=Np$ for a single prime $p\le 2x_1$. For $x_1\ge10^{22}$, $\log N_\eps=\sum_k\vartheta(x_k)\le c_*(x_1+2\sqrt{x_1}\log_2x_1)\le1.07x_1$, since $x_k\le x_2\le2\sqrt{x_1}$ for $k\ge2$. Hence $\log\log N\le\log x_1+0.068$ and $1/\log x_1\le1.0014/\log\log N$. For $N<n<N'$, $\log\log n\le\log\log N+\log(1+\log(2x_1)/\log N)\le\log\log N+10^{-20}$. With Robin's Proposition~1 this gives the factor $1.0015$ used in the certificate.
 
 \section{$t$-free integers}
 
@@ -137,12 +151,12 @@ which by Lemma~\ref{lem:mono} reduces to $x = X$.
 
 \begin{table}[h]\centering
 \begin{tabular}{lr}\toprule
-Term at $x = 2.66021\times10^{22}$ (with (I8)) & upper bound\\\midrule
-drift $\vartheta(\sqrt t)$ & $2.3325\times10^{-13}$\\
-high zeros $|\gamma|>T_0$ & $8.587\times10^{-14}$\\
-low zeros $|\gamma|\le T_0$ & $5.812\times10^{-15}$\\
+Term at $x = 2.6502\times10^{22}$ (with (I8)) & upper bound\\\midrule
+drift $\vartheta(\sqrt t)$ & $2.3371\times10^{-13}$\\
+high zeros $|\gamma|>T_0$ & $8.588\times10^{-14}$\\
+low zeros $|\gamma|\le T_0$ & $5.823\times10^{-15}$\\
 all other terms & $<10^{-16}$\\\midrule
-total & $3.250\times10^{-13}$\\
+total & $3.255\times10^{-13}$\\
 $\log\zeta(41)$, $\log\zeta(42)$ & $4.547$, $2.274\ (\times10^{-13})$\\\bottomrule
 \end{tabular}
 \caption{Error budget for Theorem~\ref{thm:tfree} (certificate \texttt{robin\_tfree\_independent\_audit.py}).}\label{tab:budget}
@@ -152,13 +166,17 @@ $\log\zeta(41)$, $\log\zeta(42)$ & $4.547$, $2.274\ (\times10^{-13})$\\\bottomru
 
 \begin{itemize}
 \item \textbf{Exact CA numbers.} Each piece of Proposition~\ref{prop:ca} lies on the correct side of the exact value for CA numbers with $x_1 \approx 4\cdot10^5,\dots,10^{10}$ (segmented sieve). At $x_1\approx10^9$ and $10^{10}$, where the bound is negative, exact $\log G\cdot\sqrt{x_1}\log x_1 = -0.791, -0.771$ against bounds $-0.222,-0.393$.
-\item \textbf{Independent derivation.} \texttt{robin\_ca\_height\_crosscheck.py} shares no code with the main certificate and routes the drift through $\psi$: $\sum_{n\le x}\Lambda(n)/(n\log n) = \log\log x+\gamma+\frac{\psi(x)-x}{x\log x} - J(x)$, the prime-power tail $C(x)\sim 1/(\sqrt x\log x)$, and $\log N_\eps - \psi(x_1)\sim(\sqrt2-1)\sqrt{x_1}$. It certifies the same range, with its wall at $1.4498\times10^{22}$.
+\item \textbf{Independent derivation.} \texttt{robin\_ca\_height\_crosscheck.py} shares no code with the main certificate and routes the drift through $\psi$: $\sum_{n\le x}\Lambda(n)/(n\log n) = \log\log x+\gamma+\frac{\psi(x)-x}{x\log x} - J(x)$, the prime-power tail $C(x)\sim 1/(\sqrt x\log x)$, and $\log N_\eps - \psi(x_1)\sim(\sqrt2-1)\sqrt{x_1}$. It certifies the same range, with its wall at $1.4444\times10^{22}$.
 \item \textbf{Published facts reproduced.} Morrill--Platt's $g_B(p_N;20)<1<g_B(p_N;21)$.
 \end{itemize}
 
 \section{Zero-free region, all $n$, and the horizon}
 
-\emph{Zero-free region.} With (I8), the high-zero term of Proposition~\ref{prop:primorial} becomes $2g(x)\cdot2\sum_{\gamma>T_0}e^{-\log x/(R\log\gamma)}\gamma^{-2}$. Since $h(u) = e^{-L/(R\log u)}u^{-2}$ decreases for $u\ge T_0$ when $L<2R\log^2T_0$, partial summation against (I5) bounds the sum by $\int_{T_0}^\infty h(u)\frac{\log(u/2\pi)}{2\pi}du$ plus the remainder terms of (I5); the integral is bounded on geometric shells. This term is pointwise smaller than before, so the cover of Theorem~\ref{thm:height} only needs extending past $1.435\cdot10^{22}$; it fails first at $2.6602\cdot10^{22}$ (cross-check: $2.7137\cdot10^{22}$). Certificate: \texttt{robin\_height\_extensions.py}.
+\emph{Zero-free region.} With (I8), the high-zero term of Proposition~\ref{prop:primorial} becomes $2g(x)\cdot2\sum_{\gamma>T_0}e^{-\log x/(R\log\gamma)}\gamma^{-2}$. Since $h(u) = e^{-L/(R\log u)}u^{-2}$ decreases for $u\ge T_0$ when $L<2R\log^2T_0$, partial summation against (I5) bounds the sum by
+\[
+\int_{T_0}^\infty h(u)\,\frac{\log(u/2\pi)}{2\pi}\,du
+\]
+plus the remainder terms of (I5); the integral is bounded on geometric shells. This term is pointwise smaller than before, so the cover of Theorem~\ref{thm:height} only needs extending past $1.430\cdot10^{22}$; it fails first at $2.6502\cdot10^{22}$ (cross-check: $2.7035\cdot10^{22}$). Certificate: \texttt{robin\_height\_extensions.py}.
 
 \emph{Proof of Theorem~\ref{thm:near}.} By Robin's Proposition~1, $\sup_{n>5040}\log G(n)$ is attained at CA numbers. Those with $x_1\le X_{\rm hi}$ have $G<1$. For $x_1\in[X_{\rm hi},B]$ the box bound gives $\log G\le 8.03\cdot10^{-14}$ and $\log G\cdot\log x_1 \le 4.68\cdot10^{-12}$. For $x_1>B$ drop $-S_2-D\le0$; the primorial bound and its product with $L$ are non-increasing, so their values at $B$ apply. Finally $\log N_\eps\le 1.07x_1$ gives $1/\log x_1\le(1+0.07/\log x_1)/\log\log N_\eps$, and passing from successive CA numbers to $n$ costs a factor $1+o(10^{-20})$.
 
