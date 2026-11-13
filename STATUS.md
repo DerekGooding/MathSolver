@@ -168,3 +168,21 @@ These vectors were previously listed as `PROVED-FORMAL`. Their Lean modules comp
 None of these is an RH strategy: they stay at finite height (vector A3 is REDUCED) and fixed low smoothing order (vector A2 is KILLED).
 
 **C3, the structural limit of this line.** The certified height scales as $X_0(T)\approx2.4(T/\log T)^2$ in the verified zero height $T$. A single off-line zero at height $\gamma$ is invisible to Robin's inequality below $x_1\approx0.036\gamma^4$. So Robin-type criteria at finite height are strictly weaker than the zero verification that feeds them, and they cannot approach RH. Only new zero-free or zero-density input moves this frontier. No further RH-directed work is proposed on this line.
+
+---
+
+## 7. Vector W: Weil quadratic-form approximants (Connes–van Suijlekom line, cycle 3, 2026-11-13)
+
+**The idea (Connes, arXiv:2602.04022).** Restrict Weil's quadratic form to test functions supported on $[\lambda^{-1},\lambda]$, $x=\lambda^2$; only primes $\le x$ enter. The minimal eigenvector $\eta_x$ has a transform whose zeros are real (Connes–van Suijlekom, CMP 2025, assuming the minimum is simple). If $\hat\eta_x \to c\,\Xi$ on compacta, Hurwitz gives RH.
+
+**Relation to recorded vectors.** Vector C8 required positivity directly. Here, real zeros at each finite $x$ is a theorem, and the open step is a convergence statement. W4 below shows that this convergence step needs near-positivity anyway.
+
+| Item | Result | Status |
+|---|---|---|
+| W0 sources | `research/cycle3/SOURCES.md` | Read in full; [31] Connes–Consani–Moscovici, *Riemann Zeros via Weil Forms*, is in preparation and works on the same step |
+| W1 replication | `weil_form_approximants.py`: $x=13$, $N=100$, 110 digits. Approximant errors for the first 10 zeros match Connes' published table to 4 significant figures ($2.602\cdot10^{-55}$ … $4.249\cdot10^{-37}$). $\epsilon = 3.7\cdot10^{-59}$, simple (ratio to the next eigenvalue $3.9\cdot10^7$). The sign/normalisation control balances the prime side against 400 zeta zeros. | NUMERICAL (replication) |
+| W2 convergence data (ζ) | `weil_form_convergence_study.py`, $x = 7..23$. $\log\epsilon(x)$ has slope $-11.8$ to $-12.2$ per unit $x$ (≈ $-4\pi$, matching Connes' prolate comparison). The first-zero error is $\approx 10^{3.7}\epsilon$, linear in $\epsilon$, not $\sqrt\epsilon$. $D_x = \sup_K|\hat\eta_x/\Xi\,/\,c - 1|$ = 0.53, 0.31, 0.25, 0.19, 0.17, 0.13 decreases monotonically: consistent with convergence on compacta. | NUMERICAL EVIDENCE only |
+| W3 Davenport–Heilbronn control (T1) | `weil_form_lfunctions.py` validates the generalised form: ζ to $10^{-40}$; $\chi_{-4}$ against its zeros; DH against its zeros, including the four off-line zeros below height 200, which were recomputed: first $0.808517182+85.699348485i$. `weil_form_dh_control.py`: the $\chi_{-4}$ form stays $\ge0$ to $x=7500$. **The DH form turns negative between $x=31.47$ and $32.23$ ($L\delta_1\approx1.07$).** At $x=60$ the off-line quartets alone contribute $-1.068$ against $\lambda_{\min}=-0.943$. The approximants then stop tracking DH's zeros: the first zero's error goes from $1.4\cdot10^{-9}$ to $0.053$. A pre-registered max-error criterion (×1000 over 8 zeros) was **not met**, because zeros 7–8 are already poorly tracked at $x=13$. The gate used is post hoc (`NEGATIVE_RESULTS.md` #17). | NUMERICAL EVIDENCE |
+| W4 the convergence step | `research/cycle3/W4_REDUCTION.md`: by a two-sided spectral-perturbation lemma, "$\theta_x$ close to the prolate guess $k_\lambda$" (Connes §6.6) follows from, and in form norm implies, $\epsilon(\lambda)\ge QW_\lambda(k_\lambda)-o(\lambda_2-\epsilon)$, i.e. asymptotic Weil positivity. DH shows exactly this failing. | **REDUCED** to Weil positivity (vector C8). The genuinely open input is one-prime semilocal positivity, which Connes–Consani–Moscovici are actively pursuing. |
+
+**Net.** The approximant route is a striking and reproducible way to see the zeros from finitely many primes. It does not bypass Weil positivity, and the project has no new input for the one-prime positivity step. Vector W is recorded as **REDUCED** (to C8). The scripts remain as replication and controls.

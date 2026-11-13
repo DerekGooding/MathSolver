@@ -132,6 +132,16 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 - **Provenance:** Micro-Cycle 4, formalized in `StandaloneRiemannHypothesis.lean` (0 `sorry`, 0 custom axioms). Paper 6 (`research/publications/paper6_paley_wiener_weil_bridge`).
 - **Role in Project:** None. Kept here only as a record of the retracted claim.
 
+### D19. Connes–van Suijlekom real-zeros theorem (cycle 3)
+- **Statement:** For a real distribution on $[0,L]$ whose quadratic form defines a lower-bounded essentially self-adjoint operator whose spectral minimum is a simple, isolated eigenvalue with even eigenfunction $\xi$, all zeros of $\hat\xi$ are real. The finite trigonometric truncations satisfy the same conclusion.
+- **Status:** **CITED** (Connes–van Suijlekom, Commun. Math. Phys. 406 (2025) 312; arXiv:2511.23257, Thm 6.1 / Thm 5.6, read 2026-11-13). Not reproved here; used only to interpret `weil_form_*.py`.
+- **Role in Project:** Vector W (`STATUS.md` §7). The numerics check the conclusion (real zeros) for the computed truncations; they do not depend on it.
+
+### D20. Connes' explicit-formula normalisation and the Weil form $QW_\lambda$ (cycle 3)
+- **Statement:** Eqs. (9)–(10) of Connes, arXiv:2602.04022, with $QW(g) = \hat F(i/2)+\hat F(-i/2)-\sum_v W_v(F)$, $F = g*\tilde g$. Positivity for all $\lambda$ is equivalent to RH (Weil).
+- **Status:** **CITED and NUMERICALLY CHECKED.** `weil_form_approximants.py` [Q1] balances the prime side against the sum over 400 zeta zeros. `weil_form_lfunctions.py` [L1] matches the general formula to $10^{-40}$; [L2] checks $\chi_{-4}$; [L4] checks Davenport–Heilbronn including its four off-line zeros below height 200.
+- **Role in Project:** Vector W.
+
 ---
 
 ## 2. Circularity Log & Verification Registry

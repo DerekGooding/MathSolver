@@ -186,3 +186,18 @@ The Robin height results (R1, `STATUS.md` §0.1 and §6) are finite-height theor
 
 ### Formal companion (Lean 4)
 `research/LeanVerifier/LeanVerifier/RobinKFree.lean` proves, against Mathlib's `ArithmeticFunction.sigma`, the elementary t-free step $\sigma(n)/n \le \prod_{p\mid n}\sum_{i<t}p^{-i}$ for $t$-free $n$. It also proves that Robin's inequality for such $n$ follows from the single analytic bound $\prod_{p\mid n}\sum_{i<t}p^{-i} < e^\gamma\log\log n$. Standard axioms only. That analytic bound is the informal part and is not formalized.
+
+---
+
+## Group VII: Weil quadratic-form approximants (cycle 3, November 2026)
+
+### 17. Vector W: convergence of the Connes–van Suijlekom real-zero approximants
+- **Claim examined:** the minimal eigenvectors $\eta_x$ of Weil's form restricted to support $[x^{-1/2},x^{1/2}]$ (primes $\le x$) have real-zero transforms. If $\hat\eta_x\to c\,\Xi$ uniformly on compacta, RH follows by Hurwitz (Connes, arXiv:2602.04022, §6).
+- **Test failed:** **T1 (negative control) / T4 (reduction).**
+- **Nature of failure:** **STRUCTURAL / REDUCTION.**
+  - The same construction applies verbatim to the Davenport–Heilbronn function. It has the same functional-equation shape and no Euler product, and its form is validated against its own zeros, including the off-line ones. For DH it produces real-zero approximants for every $x$. These cannot converge to DH's zeros, since DH has zeros off the line.
+  - What separates ζ from DH in this framework is **positivity** of the restricted form. The DH form turns negative at $x\approx31.5$–$32.2$ ($L\delta_1\approx1.07$). Its negativity is fully accounted for by the off-line quartets, and the approximants then stop tracking DH's zeros.
+  - A two-sided spectral-perturbation lemma (`research/cycle3/W4_REDUCTION.md`) shows that the remaining step of the programme, the minimiser close to the explicit prolate guess, is equivalent in form norm to near-positivity $\epsilon(\lambda)\ge -o(\cdot)$. That is Weil positivity, vector C8.
+- **Pre-registration record:** the tracking criterion fixed before the run (max error over 8 zeros grows ×1000) was **not met** (0.024 → 0.3), because zeros 7–8 are already poorly tracked at $x=13$. The first-zero degradation ($1.4\cdot10^{-9}\to0.053$) is reported as a post hoc observation.
+- **Additional input required:** a proof of Weil positivity with one prime (the semilocal case beyond Connes–Consani's archimedean theorem), obtained without the zeros, e.g. via the Sonin-space trace formula. The authors of the programme are working on exactly this.
+- **What survives:** an independent, exact replication of Connes' table; quantitative data ($\log\epsilon\approx-4\pi x$, error $\approx10^{3.7}\epsilon$, monotone decrease of $D_x$); and a validated DH/$\chi_{-4}$ control suite. All are NUMERICAL.
