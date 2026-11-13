@@ -1,0 +1,165 @@
+\documentclass[11pt,reqno]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{letterpaper,margin=1.1in}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\eps}{\varepsilon}
+
+\title{\textbf{Robin's Inequality up to $10^{6.2\times 10^{21}}$ and for $40$-Free Integers\\ from Partial Verification of the Riemann Hypothesis}}
+\author{MathSolver project \\ \small DRAFT for expert review --- not submitted; authorship to be confirmed}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Robin's inequality $\sigma(n) < e^\gamma n\log\log n$ is known for $5040 < n \le 10^{10^{13.11485}}$ (Morrill--Platt, by direct computation of colossally abundant numbers) and for all $21$-free $n>5040$ (Axler). We show that the Riemann hypothesis verified to height $T_0 = 3\cdot 10^{12}$ (Platt--Trudgian), together with only the trivial bound $\beta<1$ above $T_0$, implies Robin's inequality for every colossally abundant number whose first critical point satisfies $x_1 \le 1.435\times10^{22}$, and hence for all $5040 < n \le 10^{6.23\times10^{21}}$. Feeding this height into the Sol\'e--Planat reduction gives Robin's inequality for all $40$-free integers $n > 5040$ (and $41$-free with a narrow margin). The method is an exact decomposition of $\log G(N_\eps)$ in which the first-order Chebyshev error cancels, followed by a smoothed explicit formula whose zero sum converges absolutely. All numerical inequalities are certified in interval arithmetic by two independently coded derivations.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G(n) = \sigma(n)/(e^\gamma n\log\log n)$. Robin~\cite{robin1984} proved that RH holds if and only if $G(n) < 1$ for all $n > 5040$, and that the maximum of $G$ between two successive colossally abundant (CA) numbers is attained at one of them~\cite[Prop.~1]{robin1984} (see also~\cite[Prop.~20]{ny2014}). Briggs~\cite{briggs2006} and Morrill--Platt~\cite[Thm.~13]{mp2021} verified $G(n)<1$ for $5040 < n \le 10^{10^{13.11485}}$ by computing CA numbers; the largest prime used is $p_N = 29\,996\,208\,012\,611$. For $t$-free integers the record is $t = 21$ (Axler~\cite{axler2023}; reproved in~\cite{acp2026}).
+
+\paragraph{Results.}
+\begin{theorem}\label{thm:height}
+Let $X_{\rm hi} = 1.4354\times 10^{22}$. For every $\eps>0$ with $x_1(\eps) \le X_{\rm hi}$, the CA number $N_\eps$ satisfies $G(N_\eps) < 1$. Consequently $G(n) < 1$ for all $5040 < n$ with $\log n \le \vartheta(X_{\rm hi})$; in particular for all $5040 < n \le 10^{6.23\times10^{21}}$.
+\end{theorem}
+\begin{theorem}\label{thm:tfree}
+Robin's inequality holds for every $40$-free $n > 5040$. With the margin of Table~\ref{tab:budget}, it also holds for every $41$-free $n > 5040$.
+\end{theorem}
+
+The improvement in height comes from not computing CA numbers at all above $10^{13}$: every term of $\log G(N_\eps)$ is bounded analytically. Two features make this work. First, the Chebyshev error $(\vartheta(x)-x)/(x\log x)$ appears in the Mertens product and in $\log\log\vartheta(x)$ with opposite signs and cancels to first order (Proposition~\ref{prop:primorial}); this cancellation was observed earlier in an unreviewed pull request (\texttt{teal-sea/zeta-lab} PR~\#270) and in our Paper~1. Second, the remaining oscillatory integral is handled through Ingham's explicit formula for $\psi_1$, where every zero contributes $O(x^{\beta-1}/|\rho(\rho-1)|)$; zeros below $T_0$ are on the line and give $O(x^{-1/2})$, while zeros above $T_0$, bounded only by $\beta<1$, contribute at most $5.92\times10^{-12}/\log x$ in total. The favourable drift $-2(\sqrt2-1)/(\sqrt{x_1}\log x_1)$ of CA numbers dominates until $x_1 \approx 1.4\times10^{22}$, which is where Theorem~\ref{thm:height} stops.
+
+\section{Inputs}
+
+Throughout, $L = \log x$, $w(t) = (1+\log t)/(t^2\log^2 t)$, $g(t) = t^2 w(t) = 1/\log t + 1/\log^2 t$, $B = 2.169\times10^{25}$, $T_0 = 3\times10^{12}$.
+\begin{enumerate}
+\item[(I1)] Zeros $\rho = \beta+i\gamma$ with $0<|\gamma|\le T_0$ have $\beta = 1/2$ \cite{pt2021}. All zeros have $0<\beta<1$.
+\item[(I2)] $|\vartheta(x)-x| \le \sqrt{x}\log^2 x/(8\pi)$ for $599 < x$ with $4.92\sqrt{x/\log x}\le T_0$, in particular for $599<x\le B$ \cite[Thm.~2]{buthe2016}.
+\item[(I3)] $|\vartheta(x)-x| \le 1.405\times10^{-10}x$ for $\log x\ge 55$ \cite[Lemma~6]{mp2021} (from Dusart and Rosser--Schoenfeld).
+\item[(I4)] $\sum_\rho 1/(\rho(1-\rho)) = 2+\gamma-\log 4\pi$, a sum of positive terms $2\beta/|\rho|^2$ \cite[Ch.~12]{davenport}.
+\item[(I5)] $N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + \frac78 + Q(T)$ with $|Q(T)| \le 0.112\log T + 0.278\log\log T + 2.510 + 0.2/T$ for $T\ge e$ \cite{trudgian2014}. (Only the main term matters numerically.)
+\item[(I6)] For $t\ge1$, $\psi_1(t) - t^2/2 = -\sum_\rho \frac{t^{\rho+1}}{\rho(\rho+1)} - t\log 2\pi + \frac{\zeta'(-1)}{\zeta(-1)} - \sum_{m\ge1}\frac{t^{1-2m}}{2m(2m-1)}$, absolutely convergent \cite[Thm.~28]{ingham}.
+\item[(I7)] Mertens' formula in Rosser--Schoenfeld form \cite[(4.20)]{rs1962}: $\sum_{p\le x}\frac1p = \log\log x + B_1 + \frac{\vartheta(x)-x}{x\log x} - \int_x^\infty(\vartheta(t)-t)w(t)\,dt$.
+\end{enumerate}
+From (I2)--(I3) and a direct computation for $y<599$ we get $\vartheta(y)\le c_* y$ for all $y>0$ with $c_* = 1.06650$.
+
+\section{The primorial bracket}
+
+\begin{proposition}\label{prop:primorial}
+For real $x \ge 599^2$, with $\Delta = (\vartheta(x)-x)/x$,
+\[
+P(x) := \sum_{p\le x} -\log(1-1/p) - \gamma - \log\log\vartheta(x) \;\le\; f(\Delta,L) + K(x) + |J(x)|,
+\]
+where $f(D,L) = D/L - \log(1 + \log(1+D)/L)$, $K(x) = \int_x^\infty(\psi-\vartheta)w$, $J(x) = \int_x^\infty(\psi(t)-t)w(t)\,dt$, and
+\begin{align*}
+f(\Delta,L) &\le \max_\pm f(\pm\delta_*(x),L),\quad \delta_*(x) = \max\Big(\tfrac{\log^2x}{8\pi\sqrt x},\,1.405\cdot10^{-10}\Big),\\
+K(x) &\le (1+\eps_0(x))\Big[\tfrac12 E_1(\tfrac L2) + \tfrac{x^{-1/2}}{L}\Big] + c_*\Big[\tfrac13E_1(\tfrac{2L}3)+\tfrac{x^{-2/3}}{L}\Big] + \tfrac{4c_*}{3\log 2}\Big(1+\tfrac1L\Big)x^{-3/4},\\
+|J(x)| &\le \Sigma_0\, x^{-1/2}\Big(\tfrac1L+\tfrac3{L^2}+\tfrac4{L^3}\Big) + 2g(x)\,S_{\rm high} + \frac{\log 2\pi + x^{-2}}{xL},
+\end{align*}
+with $\eps_0(x) = \max(\log^2\!\sqrt x/(8\pi x^{1/4}), 1.405\cdot10^{-10})$, $\Sigma_0 = 2+\gamma-\log4\pi$ and $S_{\rm high} = \sum_{|\gamma|>T_0}1/\gamma^2 \le 2.9595\times10^{-12}$.
+\end{proposition}
+\begin{proof}
+Write $h(p) = -\log(1-1/p)-1/p>0$ and $\gamma = B_1 + \sum_p h(p)$. By (I7), $\sum_{p\le x}-\log(1-1/p) \le \gamma + \log\log x + \Delta/L - I(x)$ with $I = \int_x^\infty(\vartheta-t)w$, and $\log\log\vartheta(x) = \log\log x + \log(1+\log(1+\Delta)/L)$; the terms $\Delta/L$ cancel exactly, leaving $f(\Delta,L) - I(x)$, and $-I = K - J$.
+
+\emph{The function $f$.} With $u = \log(1+D)$, $\partial f/\partial u = e^u/L - 1/(L+u)$ has the sign of $u$, so $f$ increases in $|D|$; and $\partial f/\partial L < 0$ for fixed $D\ne0$. By (I2)--(I3), $|\Delta|\le\delta_*(x)$.
+
+\emph{The drift $K$.} $\psi-\vartheta = \sum_{k\ge2}\vartheta(t^{1/k})$; $\vartheta(\sqrt t) \le (1+\eps_0(x))\sqrt t$ for $t\ge x$ by (I2)--(I3), and the remaining terms are bounded by $c_*$. The integrals are exact: $\int_x^\infty t^{-c}(1/L_t+1/L_t^2)\,dt = (2-c)E_1((c-1)L) + x^{1-c}/L$, and $E_1(z) \le e^{-z}z^{-1}(1-z^{-1}+2z^{-2})$ because the asymptotic series of $E_1$ is enveloping.
+
+\emph{The oscillation $J$.} Integrate by parts on $[x,X]$ using $\psi_1$, insert (I6) termwise (legitimate on a compact interval), and let $X\to\infty$; the bound below is uniform in $X$, so dominated convergence applies. Each zero contributes $c_\rho = -\rho^{-1}\int_x^\infty t^{\rho-2}g(t)\,dt$. Integrating by parts once more, since $g>0$ decreases to $0$ and $|g'(t)| = (L_t^{-2}+2L_t^{-3})/t$,
+\[
+|c_\rho| \le \frac{x^{\beta-1}}{|\rho||\rho-1|}\Big(g(x) + \frac{L^{-2}+2L^{-3}}{1-\beta}\Big)\quad\text{and}\quad |c_\rho| \le \frac{2g(x)x^{\beta-1}}{|\rho||\rho-1|}.
+\]
+Use the first with $\beta = 1/2$ for $|\gamma|\le T_0$ and $\sum_{|\gamma|\le T_0}|\rho|^{-2}\le\Sigma_0$ by (I4); use the second with $x^{\beta-1}\le1$ and $|\rho||\rho-1|\ge\gamma^2$ for $|\gamma|>T_0$. Partial summation with (I5) gives $\sum_{\gamma>T}\gamma^{-2} \le \frac{\log(T/2\pi)+1}{2\pi T} + \frac{Q(T)}{T^2} + \frac{q(2\log T+1)}{2T^2}$, $q = Q(T_0)/\log T_0$. The non-zero terms of (I6) contribute $\int_x^\infty(-\log2\pi - \tfrac12\log(1-t^{-2}))w\,dt$.
+\end{proof}
+
+\begin{lemma}[Monotonicity]\label{lem:mono}
+Each of the three bounds in Proposition~\ref{prop:primorial} is non-increasing in $x$ for $x\ge 599^2$.
+\end{lemma}
+\begin{proof}
+$\log^2x/\sqrt x$ decreases for $x>e^4$, so $\delta_*$ and $\eps_0$ are non-increasing; $f$ increases in $|D|$ and decreases in $L$. Each $E_1$-term is the integral over $[x,\infty)$ of a positive function, and its upper bound $e^{-z}z^{-1}(1-z^{-1}+2z^{-2})$ decreases for $z\ge 3$. The $J$-bound is a sum of products of positive decreasing functions.
+\end{proof}
+
+\section{Colossally abundant numbers}
+
+For $\eps>0$ and $k\ge1$ let $x_k = x_k(\eps)$ solve $F(x,k) = \eps$, $F(x,k) = \log(1 + 1/(x+\dots+x^k))/\log x$. Then $v_p(N_\eps)\ge k$ iff $p\le x_k$ (with both choices at ties; these are limits of $N_{\eps'}$, $\eps'\to\eps^\pm$, so they are covered below). Hence $\log N_\eps = \sum_k\vartheta(x_k)$, and $x_1,x_2$ increase as $\eps$ decreases.
+
+\begin{proposition}\label{prop:ca}
+With $x_1 = x_1(\eps)$, $x_2 = x_2(\eps)$, $e(t) = \sqrt t\log^2t/(8\pi)$, $\varphi(t) = 1/(t^2\log t)$,
+\[
+\log G(N_\eps) \le \underbrace{f + K + |J|}_{\text{at }x_1} - S_2 - D,
+\]
+where
+\begin{align*}
+S_2 &\ge E_1(\log x_2) - E_1(\log x_1) - e(x_1)\varphi(x_1) - e(x_2)\varphi(x_2) - \tfrac{2+1/\log x_2}{8\pi}\,x_2^{-3/2}\,\tfrac23\big(\log x_2+\tfrac23\big),\\
+D &\ge \log\Big(1 + \frac{\log(1+r)}{\log(x_1+e(x_1))}\Big),\qquad r = \frac{x_2 - e(x_2)}{x_1+e(x_1)}.
+\end{align*}
+\end{proposition}
+\begin{proof}
+$\log G(N_\eps) = P(x_1) + S - D$ exactly, with $S = \sum_{p\le x_1}\log(1-p^{-a_p-1}) \le -\sum_{x_2<p\le x_1}p^{-2}$ (all other terms are negative) and $D = \log\log\log N_\eps - \log\log\vartheta(x_1) = \log(1+\log(1+s/\vartheta(x_1))/\log\vartheta(x_1))$, $s = \sum_{k\ge2}\vartheta(x_k)\ge\vartheta(x_2)$. The bound for $S_2 = \sum_{x_2<p\le x_1}p^{-2} = \int\varphi\,d\vartheta$ follows by Stieltjes integration with $\vartheta = t + E$, $|E|\le e$ (I2), and $|\varphi'(t)|\le(2+1/\log x_2)/(t^3\log t)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:height}]
+Cover $[10^{13}, X_{\rm hi}]$ by $2119$ intervals $[a,b]$ with $b/a\le1.01$. For $x_1(\eps)\in[a,b]$: the primorial bound is at most its value at $a$ (Lemma~\ref{lem:mono}); $S_2 \ge \sum_{x_2(b)<p\le a}p^{-2}$ since $x_2(\eps)\le x_2(b)$; and $r \ge \vartheta(x_2(a))/\vartheta(b)$. The resulting upper bound for $\log G$ is negative on every interval (certificate \texttt{robin\_ca\_height\_cert.py}, outward-rounded interval arithmetic, 40 digits; $x_2$ enclosed by verified bisection). For $x_1(\eps) < 10^{13}$ the CA numbers lie below $p_N\#$ and are covered by~\cite[Thm.~13]{mp2021}. Robin's Proposition~1 extends $G<1$ to all $n$ between successive certified CA numbers. Finally $\log N_\eps\ge\vartheta(x_1)$ and $\vartheta(X_{\rm hi}) \ge X_{\rm hi}(1-10^{-9})$ by (I2).
+\end{proof}
+
+\section{$t$-free integers}
+
+For $t$-free $n$, $\sigma(n)\le\Psi_t(n) = n\prod_{p\mid n}(1-p^{-t})/(1-p^{-1})$, and with $m = \omega(n)$, $\Psi_t(n)/n\le\Psi_t(p_m\#)/p_m\#$ and $n\ge p_m\#$ \cite{sp2012,mp2021}. Let $X = X_{\rm hi}$. If $n\le X\#$, Theorem~\ref{thm:height} applies. Otherwise either $p_m<X$, and then $\sigma(n)/(n\log\log n) < \Psi_t(X\#)/(X\#\log\log X\#)$, or $p_m\ge X$. In both cases it suffices that
+\[
+\log\frac{\Psi_t(p\#)}{p\#\,e^\gamma\log\log p\#} \le \frac4p + P(p) - \log\zeta(t) < 0\quad\text{for every prime } p\ge X,
+\]
+which by Lemma~\ref{lem:mono} reduces to $x = X$.
+
+\begin{table}[h]\centering
+\begin{tabular}{lr}\toprule
+Term at $x = 1.43546\times10^{22}$ & upper bound\\\midrule
+drift $\vartheta(\sqrt t)$ & $3.2131\times10^{-13}$\\
+high zeros $|\gamma|>T_0$ & $1.1829\times10^{-13}$\\
+low zeros $|\gamma|\le T_0$ & $8.013\times10^{-15}$\\
+all other terms & $<2\times10^{-16}$\\\midrule
+total & $4.4771\times10^{-13}$\\
+$\log\zeta(40)$, $\log\zeta(41)$, $\log\zeta(42)$ & $9.095$, $4.547$, $2.274\ (\times10^{-13})$\\\bottomrule
+\end{tabular}
+\caption{Error budget for Theorem~\ref{thm:tfree} (certificate \texttt{robin\_tfree\_independent\_audit.py}).}\label{tab:budget}
+\end{table}
+
+\section{Verification and controls}
+
+\begin{itemize}
+\item \textbf{Exact CA numbers.} Each piece of Proposition~\ref{prop:ca} lies on the correct side of the exact value for CA numbers with $x_1 \approx 4\cdot10^5,\dots,10^{10}$ (segmented sieve). At $x_1\approx10^9$ and $10^{10}$, where the bound is negative, exact $\log G\cdot\sqrt{x_1}\log x_1 = -0.791, -0.771$ against bounds $-0.222,-0.393$.
+\item \textbf{Independent derivation.} \texttt{robin\_ca\_height\_crosscheck.py} shares no code with the main certificate and routes the drift through $\psi$: $\sum_{n\le x}\Lambda(n)/(n\log n) = \log\log x+\gamma+\frac{\psi(x)-x}{x\log x} - J(x)$, the prime-power tail $C(x)\sim 1/(\sqrt x\log x)$, and $\log N_\eps - \psi(x_1)\sim(\sqrt2-1)\sqrt{x_1}$. It certifies the same range, with its wall at $1.4498\times10^{22}$.
+\item \textbf{Published facts reproduced.} Morrill--Platt's $g_B(p_N;20)<1<g_B(p_N;21)$.
+\end{itemize}
+
+\section{Remarks and limits}
+
+The wall is set by the $\beta<1$ bound for zeros above $T_0$; the conditional height grows like $(T_0/\log T_0)^2$, so this method cannot approach RH. A zero-free region or a zero-density estimate for $|\gamma|>T_0$ will move the wall, as will any increase of $T_0$. Shared inputs (I1)--(I7) are not cross-checked by the second derivation.
+
+\begin{thebibliography}{99}
+\bibitem{acp2026} I.~Assani, A.~Chester, A.~Paschal, \emph{On Robin's inequality and the Kaneko--Lagarias inequality}, Integers \textbf{26} (2026), \#A86.
+\bibitem{axler2023} C.~Axler, \emph{On Robin's inequality}, Ramanujan J. \textbf{61} (2023), 909--919.
+\bibitem{briggs2006} K.~Briggs, \emph{Abundant numbers and the Riemann hypothesis}, Exp. Math. \textbf{15} (2006), 251--256.
+\bibitem{buthe2016} J.~B\"uthe, \emph{Estimating $\pi(x)$ and related functions under partial RH assumptions}, Math. Comp. \textbf{85} (2016), 2483--2498.
+\bibitem{davenport} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Springer, 2000.
+\bibitem{ingham} A.~E.~Ingham, \emph{The Distribution of Prime Numbers}, Cambridge, 1932.
+\bibitem{mp2021} T.~Morrill, D.~Platt, \emph{Robin's inequality for 20-free integers}, Integers \textbf{21} (2021), A28.
+\bibitem{ny2014} S.~Nazardonyavi, S.~Yakubovich, \emph{Extremely abundant numbers and the Riemann hypothesis}, J. Integer Seq. \textbf{17} (2014), 14.2.8.
+\bibitem{pt2021} D.~Platt, T.~Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}, Bull. LMS \textbf{53} (2021), 792--797.
+\bibitem{robin1984} G.~Robin, \emph{Grandes valeurs de la fonction somme des diviseurs et hypoth\`ese de Riemann}, J. Math. Pures Appl. \textbf{63} (1984), 187--213.
+\bibitem{rs1962} J.~B.~Rosser, L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94.
+\bibitem{sp2012} P.~Sol\'e, M.~Planat, \emph{The Robin inequality for 7-free integers}, Integers \textbf{12} (2012), 301--309.
+\bibitem{trudgian2014} T.~Trudgian, \emph{An improved upper bound for the argument of the Riemann zeta-function on the critical line II}, J. Number Theory \textbf{134} (2014), 280--292.
+\end{thebibliography}
+\end{document}

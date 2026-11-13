@@ -1,6 +1,15 @@
-# Peer Review & External Audit Package: Papers 1 & 2
+# Peer Review & External Audit Package: Papers 1, 2 and 18
 
 This package is prepared for independent external review by researchers in **analytic number theory**, **computational number theory**, and **explicit estimates for prime-counting functions**.
+
+> [!IMPORTANT]
+> **Start with Paper 18** ([`paper18_robin_height/`](paper18_robin_height/)). It is the strongest candidate and supersedes the height claims of Papers 1–2. It claims Robin's inequality for all $5040 < n \le 10^{6.23\times10^{21}}$, from RH verified to $3\cdot10^{12}$ plus $\beta<1$, and hence for 40-free integers. Its README lists the four points to check first. Reproduce with:
+> ```
+> python research/verification/robin_ca_height_cert.py        # main box cover (~20 s)
+> python research/verification/robin_ca_height_crosscheck.py  # independent derivation (~35 s)
+> python research/verification/robin_ca_exact_control.py      # exact CA numbers to 1e10 (~1 min)
+> python research/verification/robin_tfree_independent_audit.py
+> ```
 
 ---
 

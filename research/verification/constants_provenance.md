@@ -9,7 +9,9 @@ This document traces every external mathematical constant used in the computatio
 > - Axler, *On Robin's inequality*, Ramanujan J. (2023), arXiv:2110.13478: 21-free.
 > - Assani–Chester–Paschal, *Integers* 26 (2026) #A86: elementary reproof of 21-free; no extension.
 > - Platt–Trudgian, *Bull. LMS* (2021), arXiv:2004.09765: RH to height $3\,000\,175\,332\,800$.
-> - **Not yet checked in the source:** Trudgian (2014) $N(T)$ remainder $0.112\log T + 0.278\log\log T + 2.510 (+0.2/T)$, and Rosser–Schoenfeld Thm 9 ($\vartheta(x) < 1.01624x$). The new audit does not use RS Thm 9, and the $N(T)$ term contributes about $2\cdot10^{-13}$, so a tenfold error there changes no conclusion.
+> - Büthe, Math. Comp. 85 (2016), arXiv:1410.7015 Thm 2 (checked 2026-11-13, cycle 2): if RH holds for $0<\Im\rho\le T$ and $4.92\sqrt{x/\log x}\le T$, then $|\psi(x)-x| \le \sqrt x\log^2x/(8\pi)$ for $x>59$ and $|\vartheta(x)-x|\le\sqrt x\log^2x/(8\pi)$ for $x>599$.
+> - Robin 1984 Prop. 1 as quoted by Nazardonyavi–Yakubovich, J. Integer Seq. 17 (2014), §4 (checked 2026-11-13): for successive CA numbers $3\le N<n<N'$, $f(n)\le\max\{f(N),f(N')\}$ (strict in their Prop. 20). At tie parameters $\varepsilon$ there are 2 or 4 CA numbers ($p<x_k$ or $p\le x_k$).
+> - **Not yet checked in the source:** Robin 1984 itself (French original; quoted above via NY2014), Ingham Thm 28, Trudgian (2014) $N(T)$ remainder $0.112\log T + 0.278\log\log T + 2.510 (+0.2/T)$, and Rosser–Schoenfeld Thm 9 ($\vartheta(x) < 1.01624x$). The new audit does not use RS Thm 9, and the $N(T)$ term contributes about $2\cdot10^{-13}$, so a tenfold error there changes no conclusion.
 > - **Project-derived constant still to be re-derived or dropped:** $T_{\mathrm{TAIL},2D}$ (Cycles 113–116, row below). `robin_tfree_independent_audit.py` does not use it.
 
 ---
