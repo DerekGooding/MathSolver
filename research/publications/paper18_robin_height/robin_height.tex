@@ -38,7 +38,7 @@ Let $G(n) = \sigma(n)/(e^\gamma n\log\log n)$. Robin~\cite{robin1984} proved tha
 Let $X_{\rm hi} = 2.6502\times 10^{22}$. For every $\eps>0$ with $x_1(\eps) \le X_{\rm hi}$, the CA number $N_\eps$ satisfies $G(N_\eps) < 1$. Consequently $G(n) < 1$ for all $5040 < n$ with $\log n \le \vartheta(X_{\rm hi})$; in particular for all $5040 < n \le 10^{1.151\times10^{22}}$. Using only $\beta<1$ above $T_0$ (no zero-free region), the same holds with $X_{\rm hi} = 1.4300\times10^{22}$.
 \end{theorem}
 \begin{theorem}\label{thm:tfree}
-Robin's inequality holds for every $41$-free $n > 5040$ (margin $28\%$ of the error budget; see Table~\ref{tab:budget}). Without the zero-free region, it holds for every $40$-free $n>5040$.
+Robin's inequality holds for every $43$-free $n > 5040$ (via the $t$-truncated colossally abundant extremal reduction, margin $37.9\%$; \texttt{robin\_tca\_extremal\_cert.py}). Via the coarser Sol\'e--Planat primorial reduction, it holds for every $41$-free $n > 5040$ (margin $28\%$ of the error budget; see Table~\ref{tab:budget}), or $40$-free without the zero-free region.
 \end{theorem}
 \begin{theorem}\label{thm:near}
 For every integer $n > 5040$,
@@ -154,7 +154,13 @@ For $t$-free $n$, $\sigma(n)\le\Psi_t(n) = n\prod_{p\mid n}(1-p^{-t})/(1-p^{-1})
 \[
 \log\frac{\Psi_t(p\#)}{p\#\,e^\gamma\log\log p\#} \le \frac4p + P(p) - \log\zeta(t) < 0\quad\text{for every prime } p\ge X,
 \]
-which by Lemma~\ref{lem:mono} reduces to $x = X$.
+which by Lemma~\ref{lem:mono} reduces to $x = X$, giving $41$-free.
+
+To reach $43$-free, replace the primorial reduction by $t$-truncated colossally abundant ($t$-CA) numbers $N_\eps^{(t)}$ with exponents $a_p^{(t)}(\eps) = \min(a_p(\eps), t-1)$. By convexity of $-\log u$ (Robin~\cite[Prop.~1]{robin1984}, formalized in Lean~4 as \texttt{RobinKFree.robinHolds\_of\_chord\_bound}), $G(n)\le\max(G(N_1^{(t)}),G(N_2^{(t)}))$ between consecutive $t$-CA numbers. For $x_1(\eps)\le X_{\rm hi}$, $N_\eps^{(t)}\le N_\eps\le 10^{1.151\times10^{22}}$ is covered by Theorem~\ref{thm:height}. For $x_1(\eps)>X_{\rm hi}$ and $t\ge 3$, primes $x_2<p\le x_1$ retain exponent $1$ while primes $p\le x_2$ satisfy $\log(1-p^{-a_p^{(t)}-1})\le\log(1-p^{-t})$, giving
+\[
+\log G(N_\eps^{(t)}) \le U(x_1) - \log\zeta(t) + \frac{2}{(t-2)x_2^{t-2}},
+\]
+where $U(x_1) = P(x_1) - S_2(x_1) - D(x_1)$ retains both $-S_2$ and $-D$ (using (I2)--(I3)). Covering $[X_{\rm hi}, 10^{27}]$ and taking $P(10^{27})$ beyond gives $\sup_{x_1\ge X_{\rm hi}} U(x_1) \le 7.064\times10^{-14} < 1.136\times10^{-13} \le \log\zeta(43)$ (\texttt{robin\_tca\_extremal\_cert.py}).
 
 \begin{table}[h]\centering
 \begin{tabular}{lr}\toprule
@@ -187,7 +193,11 @@ plus the remainder terms of (I5); the integral is bounded on geometric shells. T
 
 \emph{Proof of Theorem~\ref{thm:near}.} By Robin's Proposition~1, $\sup_{n>5040}\log G(n)$ is attained at CA numbers. Those with $x_1\le X_{\rm hi}$ have $G<1$. For $x_1\in[X_{\rm hi},B]$ the box bound gives $\log G\le 8.03\cdot10^{-14}$ and $\log G\cdot\log x_1 \le 4.68\cdot10^{-12}$. For $x_1>B$ drop $-S_2-D\le0$; the primorial bound and its product with $L$ are non-increasing, so their values at $B$ apply. Finally $\log N_\eps\le 1.07x_1$ gives $1/\log x_1\le(1+0.07/\log x_1)/\log\log N_\eps$, and passing from successive CA numbers to $n$ costs a factor $1+o(10^{-20})$.
 
-\emph{Horizon.} If RH held up to height $T$, the same certificate with $T$ in place of $T_0$ gives RI for CA numbers with $x_1\le X_0(T)$, where $X_0(10^{13}) = 2.6\cdot10^{23}$, $X_0(10^{14}) = 2.3\cdot10^{25}$ and $X_0(10^{15}) = 2.0\cdot10^{27}$ (each inside B\"uthe's range $B(T)$), consistent with $X_0(T)\approx2.4(T/\log T)^2$. These values are conditional and are not claimed.
+\emph{Horizon.} If RH held up to height $T\ge 3\cdot10^{12}$, the same certificate with $T$ in place of $T_0$ gives RI for CA numbers with $x_1\le X_0(T)$, where $X_0(10^{13}) = 2.6\cdot10^{23}$, $X_0(10^{14}) = 2.3\cdot10^{25}$ and $X_0(10^{15}) = 2.0\cdot10^{27}$ (each inside B\"uthe's range $B(T)$), consistent with $X_0(T)\approx2.4(T/\log T)^2$. Without (I8), using the verified drift constant $c_{\rm drift}\ge 0.700$ for $x\ge 10^{22}$ and $2g(x)S_{\rm high}(T)$, the closed-form lower bound
+\[
+X_0^{\rm closed}(T) = \left(\frac{0.700}{2(1+1/\log 10^{22})\,S_{\rm high}(T)}\right)^2 \asymp \left(\frac{0.35\pi\,T}{\log(T/2\pi)+1}\right)^2
+\]
+holds analytically and agrees within $15\%$ with the box-certified $\beta<1$ wall across $T\in[3\cdot10^{12},10^{15}]$ (\texttt{robin\_zero\_density\_sliced\_cert.py}). These values beyond $T_0$ are conditional and are not claimed.
 
 \section{Remarks and limits}
 

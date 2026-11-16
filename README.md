@@ -9,7 +9,7 @@
 > [!IMPORTANT]
 > **Read [`STATUS.md`](STATUS.md) first.** It is the audited, single source of truth for what this project claims (last audited 2026-11-13).
 > - **The Riemann Hypothesis is open.** No result here proves it or improves the published bounds $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$.
-> - **Candidate results (PROVED-INFORMAL, pending external review):** Robin's inequality for all $5040 < n \le 10^{1.151\times10^{22}}$ (attack R1 plus the Mossinghoff–Trudgian–Yang zero-free region; the published range is $10^{10^{13.11}}$), and hence for 41-free $n > 5040$ (the published result is 21-free). Also $\sigma(n) < e^\gamma n\log\log n\,(1+O(10^{-13}))$ for every $n>5040$. Draft write-up: [`paper18_robin_height`](research/publications/paper18_robin_height/). Also 26-free (Paper 1, independently re-derived). 21-free is Axler's (2023). See [`STATUS.md`](STATUS.md) §0.1 and §6.
+> - **Candidate results (PROVED-INFORMAL, pending external review):** Robin's inequality for all $5040 < n \le 10^{1.151\times10^{22}}$ (attack R1 plus the Mossinghoff–Trudgian–Yang zero-free region; the published range is $10^{10^{13.11}}$), and hence for **43-free** $n > 5040$ (via Cycle 5 $t$-CA extremal reduction R2; 41-free via Solé–Planat; the published result is 21-free). Also $\sigma(n) < e^\gamma n\log\log n\,(1+O(10^{-13}))$ for every $n>5040$. Draft write-up: [`paper18_robin_height`](research/publications/paper18_robin_height/). Also 26-free (Paper 1, independently re-derived). 21-free is Axler's (2023). See [`STATUS.md`](STATUS.md) §0.1 and §6.
 > - **Retracted:** the "formal RH resolution", $\Lambda_{\mathrm{dBN}} \le 0.124791$ and $\le 0.101842$, all project $\Lambda_{\mathrm{dBN}}$ ceilings whose certificates no longer reproduce them (0.155, 0.094, 0.075, 0.072), Robin claims beyond 34-free, and Round 8 certificates. **Suspended (unaudited):** the remaining $\Lambda_{\mathrm{dBN}}$ ceiling (0.1837), Papers 12–17, and Rounds 5–7.
 > - **Lean 4 scope:** algebraic identities and rational inequalities, plus one genuine reduction about Mathlib's `riemannZeta` (`Round9CriticalStripReduction.lean`). Several modules are `TRIVIAL-FORMAL` (their conclusions enter as hypotheses).
 > - Failed approaches are catalogued in [`NEGATIVE_RESULTS.md`](NEGATIVE_RESULTS.md). Claims elsewhere in this README and in cycle reports are historical and superseded by `STATUS.md` where they disagree.
@@ -32,7 +32,7 @@ An open-source research log, Lean 4 verification library, and red-team audit sui
 
 From RH verified to $3\cdot10^{12}$ and published explicit estimates (Paper 18):
 - Robin's inequality $\sigma(n)<e^\gamma n\log\log n$ for all $5040<n\le10^{1.151\times10^{22}}$. The published range is $10^{10^{13.11485}}$.
-- Robin's inequality for every 41-free $n>5040$. The published result is 21-free.
+- Robin's inequality for every 43-free $n>5040$ (41-free via Solé–Planat). The published result is 21-free.
 - $\sigma(n)<e^\gamma n\log\log n\cdot\exp(\min(8.1\cdot10^{-14},4.7\cdot10^{-12}/\log\log n))$ for every $n>5040$.
 - Nicolas' inequality for every primorial with $p_k\le1.89\cdot10^{23}$.
 

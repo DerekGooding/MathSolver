@@ -179,10 +179,10 @@ The Robin height results (R1, `STATUS.md` §0.1 and §6) are finite-height theor
 
 ### 16. Probe C2: zero-density beyond the R1 wall
 - **Question:** with an explicit zero-density estimate $N(\sigma, T)$, only zeros with $\beta > \sigma_0$ keep the $x^{\beta-1}$ tail large. Does that move the wall, or give RI outside a small exceptional set?
-- **Status:** **STALLED (not run).**
-- **Reason:** known explicit estimates (Kadiri–Lumley–Ng type, $N(\sigma,T) \le C\,T^{\frac83(1-\sigma)}(\log T)^{5-2\sigma}+\dots$) carry log powers and constants that make $\sum_{\gamma>T_0,\ \beta>\sigma_0}\gamma^{-2}$ heuristically *larger* than the trivial $\sum_{\gamma>T_0}\gamma^{-2} \approx 1.5\cdot10^{-12}$ at $T_0 = 3\cdot10^{12}$, e.g. $(\log T_0)^{3.8} \approx 4\cdot10^5$.
-- An exceptional-set version (mean square over $\log x$, Montgomery–Vaughan) needs an explicit lower bound on zero gaps above $T_0$, which is not available.
-- **Additional input required:** explicit zero-density constants read in the source (and checked to beat the trivial count at $T_0$), or a higher verification height $T_0$. Per the horizon table, $X_0(T) \approx 2.4\,(T/\log T)^2$.
+- **Status:** **UNSTUCK via two-zone $\sigma$-slicing (Cycle 5, CONDITIONAL on primary-source verification of KLN Table 1).**
+- **Cycle 2 obstruction:** evaluating KLN near $\sigma = 1/2$ yields $T^{\frac83(1-\sigma)} (\log T)^{5-2\sigma} \gg N(T)$ at $T_0 = 3\cdot10^{12}$.
+- **Cycle 5 resolution (`robin_zero_density_sliced_cert.py`):** slicing at $\sigma_* \in [0.60, 0.99]$ uses the **trivial zero count** $N(T)$ for $\beta \le \sigma_*$ (weighted by $x^{\sigma_*-1}$) and KLN only for $\beta > \sigma_*$ (where $\frac83(1-\beta)$ is small). At $x = 2.65\cdot10^{22}$, this reduces the high-zero tail by $\sim 237\times$ ($8.59\times10^{-14} \to 3.62\times10^{-16}$), moving the wall to $8.80\cdot10^{27}$ (conditional on checking the KLN JMAA 2018 Table 1 constants in the primary PDF).
+- **Remaining RH limit:** Per Probe C1 (#15) and C3, even an improved finite-height wall remains strictly downstream of zero verification and cannot prove RH.
 
 ### Formal companion (Lean 4)
 `research/LeanVerifier/LeanVerifier/RobinKFree.lean` proves, against Mathlib's `ArithmeticFunction.sigma`, the elementary t-free step $\sigma(n)/n \le \prod_{p\mid n}\sum_{i<t}p^{-i}$ for $t$-free $n$. It also proves that Robin's inequality for such $n$ follows from the single analytic bound $\prod_{p\mid n}\sum_{i<t}p^{-i} < e^\gamma\log\log n$. Standard axioms only. That analytic bound is the informal part and is not formalized.
@@ -207,3 +207,8 @@ The Robin height results (R1, `STATUS.md` §0.1 and §6) are finite-height theor
 - **Result:** **REFUTED.** At $x=13$, $N=100$ the main term is $10^{-37}$ to $10^{-40}$ of $\hat\eta(\gamma_k)$ for $k=1..3$, both computed exactly (`weil_form_rate_identity.py`). $\hat\eta(\gamma_k)$ is carried by the high-zero remainder.
 - **Process failure recorded:** an earlier version "verified" the identities with zero sums truncated at 250 zeros. Its tolerance was the truncation tail ($\sim10^{-32}$), so it could not fail. The check was removed as vacuous.
 - **Additional input required:** a leakage estimate for the trigonometric truncation. This is not relevant to RH.
+
+### 19. Semilocal Weil form positivity when primes $p \le x$ are omitted (cycle 5)
+- **Hypothesis (pre-registered):** restricting Connes' pole-included Weil form $QW_x$ to a proper prime subset $S \subsetneq \{p \le x\}$ (e.g., $S = \emptyset$, $\{2\}$, $\{2,3\}$) might preserve $\lambda_{\min}(QW_{S,x}) \ge 0$ across $x \le 17$ with a larger spectral gap.
+- **Result:** **REFUTED (`weil_form_semilocal_study.py`).** At $x = 2 < 3$, all four forms are positive ($\lambda_{\min} \approx +0.001335$). As soon as $x$ exceeds the smallest omitted prime ($2$ for $\emptyset$, $3$ for $\{2\}$, $5$ for $\{2,3\}$), $\lambda_{\min}(QW_{S,x})$ plunges to $-O(1)$ ($-0.2396$, $-0.0869$, $-0.3300$) and the minimal eigenvector loses zero tracking ($|r_1 - \gamma_1| > 0.1$ at $x=13$, vs $1.46\times10^{-43}$ for `full`).
+- **Reason:** In Connes' pole-included form $QW_\lambda$, positivity depends on exact cancellation of the $2|\hat g(i/2)|^2$ pole contribution by *every* prime power $p^m \le x$ in the support $[-L/2, L/2]$. Missing even one prime $p \le x$ leaves an $O(1)$ negative defect.

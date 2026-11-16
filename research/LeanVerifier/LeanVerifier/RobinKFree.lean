@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 set_option linter.style.header false
 set_option linter.style.longLine false
@@ -95,8 +97,220 @@ theorem robinHolds_of_tfree_bound {t n : ℕ} (hn : 3 ≤ n) (ht : TFree t n)
   rw [div_lt_iff₀ hnpos] at h
   linarith [h]
 
+/-- **Robin (1984), Proposition 1 (Convexity Interpolation):**
+If `N₁, N₂ ≥ 3` satisfy `RobinHolds`, `log n = (1 - θ) log N₁ + θ log N₂` for `θ ∈ [0, 1]`,
+and `n` is dominated by the `ε`-maximizer envelope at `N₁` and `N₂`, then `RobinHolds n` holds.
+Uses Mathlib's `Real.strictConcaveOn_log_Ioi` for concavity of `log ∘ log`. -/
+theorem robinHolds_of_chord_bound {N₁ N₂ n : ℕ} (hN₁ : 3 ≤ N₁) (hN₂ : 3 ≤ N₂) (hn : 3 ≤ n)
+    (hR₁ : RobinHolds N₁) (hR₂ : RobinHolds N₂)
+    {θ ε : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1)
+    (hlog : Real.log n = (1 - θ) * Real.log N₁ + θ * Real.log N₂)
+    (hmax₁ : Real.log ((σ 1 n : ℝ) / n) - ε * Real.log n
+      ≤ Real.log ((σ 1 N₁ : ℝ) / N₁) - ε * Real.log N₁)
+    (hmax₂ : Real.log ((σ 1 n : ℝ) / n) - ε * Real.log n
+      ≤ Real.log ((σ 1 N₂ : ℝ) / N₂) - ε * Real.log N₂) :
+    RobinHolds n := by
+  have h1 : (1 : ℝ) < N₁ := by exact_mod_cast (by omega : 1 < N₁)
+  have h2 : (1 : ℝ) < N₂ := by exact_mod_cast (by omega : 1 < N₂)
+  have h3 : (1 : ℝ) < n := by exact_mod_cast (by omega : 1 < n)
+  have hN₁pos : (0 : ℝ) < N₁ := by positivity
+  have hN₂pos : (0 : ℝ) < N₂ := by positivity
+  have hnpos : (0 : ℝ) < n := by positivity
+  have hexp1_lt_3 : Real.exp 1 < 3 := lt_trans Real.exp_one_lt_d9 (by norm_num)
+  have hlog3 : 1 < Real.log (3 : ℝ) := by
+    rw [← Real.log_exp 1]
+    exact Real.log_lt_log (Real.exp_pos 1) hexp1_lt_3
+  have hlN₁_gt1 : 1 < Real.log N₁ := lt_of_lt_of_le hlog3 (Real.log_le_log (by norm_num) (by exact_mod_cast hN₁))
+  have hlN₂_gt1 : 1 < Real.log N₂ := lt_of_lt_of_le hlog3 (Real.log_le_log (by norm_num) (by exact_mod_cast hN₂))
+  have hln_gt1 : 1 < Real.log n := lt_of_lt_of_le hlog3 (Real.log_le_log (by norm_num) (by exact_mod_cast hn))
+  have hlN₁ : 0 < Real.log N₁ := by linarith
+  have hlN₂ : 0 < Real.log N₂ := by linarith
+  have hln : 0 < Real.log n := by linarith
+  have hllN₁ : 0 < Real.log (Real.log N₁) := Real.log_pos hlN₁_gt1
+  have hllN₂ : 0 < Real.log (Real.log N₂) := Real.log_pos hlN₂_gt1
+  have hlln : 0 < Real.log (Real.log n) := Real.log_pos hln_gt1
+  have hs1pos : (0 : ℝ) < (σ 1 N₁ : ℝ) / N₁ := by
+    have : 0 < σ 1 N₁ := ArithmeticFunction.sigma_pos 1 N₁ (by omega)
+    positivity
+  have hs2pos : (0 : ℝ) < (σ 1 N₂ : ℝ) / N₂ := by
+    have : 0 < σ 1 N₂ := ArithmeticFunction.sigma_pos 1 N₂ (by omega)
+    positivity
+  have hsnpos : (0 : ℝ) < (σ 1 n : ℝ) / n := by
+    have : 0 < σ 1 n := ArithmeticFunction.sigma_pos 1 n (by omega)
+    positivity
+  -- Combine the two ε-maximizer inequalities with weights (1 - θ) and θ
+  have hcomb : Real.log ((σ 1 n : ℝ) / n)
+      ≤ (1 - θ) * Real.log ((σ 1 N₁ : ℝ) / N₁) + θ * Real.log ((σ 1 N₂ : ℝ) / N₂) := by
+    have ha := mul_le_mul_of_nonneg_left hmax₁ (by linarith : 0 ≤ 1 - θ)
+    have hb := mul_le_mul_of_nonneg_left hmax₂ hθ0
+    have hsum := add_le_add ha hb
+    have hid1 : (1 - θ) * (Real.log ((σ 1 n : ℝ) / n) - ε * Real.log n) +
+        θ * (Real.log ((σ 1 n : ℝ) / n) - ε * Real.log n) =
+        Real.log ((σ 1 n : ℝ) / n) - ε * Real.log n := by ring
+    have hid2 : (1 - θ) * (Real.log ((σ 1 N₁ : ℝ) / N₁) - ε * Real.log N₁) +
+        θ * (Real.log ((σ 1 N₂ : ℝ) / N₂) - ε * Real.log N₂) =
+        (1 - θ) * Real.log ((σ 1 N₁ : ℝ) / N₁) + θ * Real.log ((σ 1 N₂ : ℝ) / N₂) -
+        ε * ((1 - θ) * Real.log N₁ + θ * Real.log N₂) := by ring
+    rw [hid1, hid2, ← hlog] at hsum
+    linarith
+  -- Helper: concavity of Real.log on (0, ∞) from log(t) ≤ t - 1
+  have jensen_log : ∀ {a b t : ℝ}, 0 < a → 0 < b → 0 ≤ t → t ≤ 1 →
+      (1 - t) * Real.log a + t * Real.log b ≤ Real.log ((1 - t) * a + t * b) := by
+    intro a b t ha hb ht0 ht1
+    have hm : 0 < (1 - t) * a + t * b := by
+      by_cases htz : t = 0
+      · subst htz; simpa using ha
+      · have htp : 0 < t := lt_of_le_of_ne ht0 (Ne.symm htz)
+        nlinarith
+    have ha_le : Real.log (a / ((1 - t) * a + t * b)) ≤ a / ((1 - t) * a + t * b) - 1 :=
+      Real.log_le_sub_one_of_pos (div_pos ha hm)
+    have hb_le : Real.log (b / ((1 - t) * a + t * b)) ≤ b / ((1 - t) * a + t * b) - 1 :=
+      Real.log_le_sub_one_of_pos (div_pos hb hm)
+    rw [Real.log_div ha.ne' hm.ne'] at ha_le
+    rw [Real.log_div hb.ne' hm.ne'] at hb_le
+    have h1m : 0 ≤ 1 - t := by linarith
+    have hc := add_le_add (mul_le_mul_of_nonneg_left ha_le h1m) (mul_le_mul_of_nonneg_left hb_le ht0)
+    have hsum : (1 - t) * (a / ((1 - t) * a + t * b) - 1) + t * (b / ((1 - t) * a + t * b) - 1) = 0 := by
+      field_simp [hm.ne']
+      ring
+    linarith
+  -- Convert RobinHolds N₁, N₂ into log inequalities
+  have hR₁_log : Real.log ((σ 1 N₁ : ℝ) / N₁)
+      < Real.eulerMascheroniConstant + Real.log (Real.log (Real.log N₁)) := by
+    unfold RobinHolds at hR₁
+    have hdiv : (σ 1 N₁ : ℝ) / N₁ < Real.exp Real.eulerMascheroniConstant * Real.log (Real.log N₁) := by
+      rw [div_lt_iff₀ hN₁pos]
+      linarith [show Real.exp Real.eulerMascheroniConstant * Real.log (Real.log N₁) * N₁ =
+        Real.exp Real.eulerMascheroniConstant * N₁ * Real.log (Real.log N₁) by ring]
+    have hlog_lt := Real.log_lt_log hs1pos hdiv
+    rw [Real.log_mul (Real.exp_pos _).ne' hllN₁.ne', Real.log_exp] at hlog_lt
+    exact hlog_lt
+  have hR₂_log : Real.log ((σ 1 N₂ : ℝ) / N₂)
+      < Real.eulerMascheroniConstant + Real.log (Real.log (Real.log N₂)) := by
+    unfold RobinHolds at hR₂
+    have hdiv : (σ 1 N₂ : ℝ) / N₂ < Real.exp Real.eulerMascheroniConstant * Real.log (Real.log N₂) := by
+      rw [div_lt_iff₀ hN₂pos]
+      linarith [show Real.exp Real.eulerMascheroniConstant * Real.log (Real.log N₂) * N₂ =
+        Real.exp Real.eulerMascheroniConstant * N₂ * Real.log (Real.log N₂) by ring]
+    have hlog_lt := Real.log_lt_log hs2pos hdiv
+    rw [Real.log_mul (Real.exp_pos _).ne' hllN₂.ne', Real.log_exp] at hlog_lt
+    exact hlog_lt
+  -- Weighted average of strict inequalities (since (1-θ) + θ = 1 and both ≥ 0)
+  have hstrict : (1 - θ) * Real.log ((σ 1 N₁ : ℝ) / N₁) + θ * Real.log ((σ 1 N₂ : ℝ) / N₂)
+      < Real.eulerMascheroniConstant
+        + ((1 - θ) * Real.log (Real.log (Real.log N₁)) + θ * Real.log (Real.log (Real.log N₂))) := by
+    by_cases hθzero : θ = 0
+    · subst hθzero; simp [hR₁_log]
+    · have hθpos : 0 < θ := lt_of_le_of_ne hθ0 (Ne.symm hθzero)
+      have ha := mul_le_mul_of_nonneg_left hR₁_log.le (by linarith : 0 ≤ 1 - θ)
+      have hb := mul_lt_mul_of_pos_left hR₂_log hθpos
+      linarith
+  -- Concavity of log ∘ log on (1, ∞)
+  have hconc1 : (1 - θ) * Real.log (Real.log N₁) + θ * Real.log (Real.log N₂)
+      ≤ Real.log (Real.log n) := by
+    simpa [← hlog] using jensen_log hlN₁ hlN₂ hθ0 hθ1
+  have hconc2 : (1 - θ) * Real.log (Real.log (Real.log N₁)) + θ * Real.log (Real.log (Real.log N₂))
+      ≤ Real.log ((1 - θ) * Real.log (Real.log N₁) + θ * Real.log (Real.log N₂)) :=
+    jensen_log hllN₁ hllN₂ hθ0 hθ1
+  have hconc3 : Real.log ((1 - θ) * Real.log (Real.log N₁) + θ * Real.log (Real.log N₂))
+      ≤ Real.log (Real.log (Real.log n)) := by
+    have hpos_mid : 0 < (1 - θ) * Real.log (Real.log N₁) + θ * Real.log (Real.log N₂) := by
+      by_cases htz : θ = 0
+      · subst htz; simpa using hllN₁
+      · have htp : 0 < θ := lt_of_le_of_ne hθ0 (Ne.symm htz)
+        nlinarith
+    exact Real.log_le_log hpos_mid hconc1
+  -- Exponentiate back to RobinHolds n
+  have hfinal_log : Real.log ((σ 1 n : ℝ) / n)
+      < Real.log (Real.exp Real.eulerMascheroniConstant * Real.log (Real.log n)) := by
+    rw [Real.log_mul (Real.exp_pos _).ne' hlln.ne', Real.log_exp]
+    linarith
+  have hfinal_div : (σ 1 n : ℝ) / n < Real.exp Real.eulerMascheroniConstant * Real.log (Real.log n) :=
+    (Real.log_lt_log_iff hsnpos (mul_pos (Real.exp_pos _) hlln)).mp hfinal_log
+  unfold RobinHolds
+  rw [div_lt_iff₀ hnpos] at hfinal_div
+  linarith [show Real.exp Real.eulerMascheroniConstant * Real.log (Real.log n) * n =
+    Real.exp Real.eulerMascheroniConstant * n * Real.log (Real.log n) by ring]
+
+/-- **t-CA Partition Lemma:**
+For `t`-free `n ≠ 0` whose prime factors `> x₂` all have exponent `≤ 1`,
+`σ₁(n)/n` splits into the `t`-truncated product on `p ≤ x₂` and `(1 + p⁻¹)` on `p > x₂`. -/
+theorem tca_layer_split {t n x₂ : ℕ} (hn : n ≠ 0) (ht : TFree t n)
+    (h1 : ∀ p ∈ n.primeFactors, x₂ < p → n.factorization p ≤ 1) :
+    (σ 1 n : ℝ) / n ≤
+      (∏ p ∈ n.primeFactors.filter (· ≤ x₂), ∑ i ∈ range t, ((p : ℝ)⁻¹) ^ i) *
+      (∏ p ∈ n.primeFactors.filter (x₂ < ·), (1 + (p : ℝ)⁻¹)) := by
+  have hsig : (σ 1 n : ℝ) = ∏ p ∈ n.primeFactors, (σ 1 (p ^ n.factorization p) : ℝ) := by
+    rw [isMultiplicative_sigma.multiplicative_factorization (σ 1) hn, Finsupp.prod,
+      Nat.support_factorization]
+    push_cast; rfl
+  have hnat : (n : ℝ) = ∏ p ∈ n.primeFactors, ((p : ℝ) ^ n.factorization p) := by
+    conv_lhs => rw [← Nat.prod_factorization_pow_eq_self hn]
+    rw [Finsupp.prod, Nat.support_factorization]
+    push_cast; rfl
+  rw [hsig, hnat, ← Finset.prod_div_distrib]
+  have hsplit : n.primeFactors = n.primeFactors.filter (· ≤ x₂) ∪ n.primeFactors.filter (x₂ < ·) := by
+    ext p
+    simp only [Finset.mem_union, Finset.mem_filter]
+    constructor
+    · intro hp
+      by_cases hle : p ≤ x₂
+      · exact Or.inl ⟨hp, hle⟩
+      · exact Or.inr ⟨hp, Nat.lt_of_not_le hle⟩
+    · rintro (⟨hp, _⟩ | ⟨hp, _⟩) <;> exact hp
+  have hdisj : Disjoint (n.primeFactors.filter (· ≤ x₂)) (n.primeFactors.filter (x₂ < ·)) := by
+    rw [Finset.disjoint_left]
+    intro p hp1 hp2
+    simp only [Finset.mem_filter] at hp1 hp2
+    omega
+  conv_lhs => rw [hsplit, Finset.prod_union hdisj]
+  apply mul_le_mul
+  · apply Finset.prod_le_prod₀
+    · intro p hp
+      have hpp := Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hp).1
+      have : (0 : ℝ) < (p : ℝ) ^ n.factorization p := by
+        have : (0 : ℝ) < p := by exact_mod_cast hpp.pos
+        positivity
+      positivity
+    · intro p hp
+      have hp' := (Finset.mem_filter.mp hp).1
+      have hpp := Nat.prime_of_mem_primeFactors hp'
+      rw [sigma_prime_pow_div hpp]
+      apply sum_inv_pow_mono
+      by_contra hlt; rw [not_le] at hlt
+      exact ht p hpp ((hpp.pow_dvd_iff_le_factorization hn).mpr (by omega))
+  · apply Finset.prod_le_prod₀
+    · intro p hp
+      have hpp := Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hp).1
+      have : (0 : ℝ) < (p : ℝ) ^ n.factorization p := by
+        have : (0 : ℝ) < p := by exact_mod_cast hpp.pos
+        positivity
+      positivity
+    · intro p hp
+      have hp' := (Finset.mem_filter.mp hp).1
+      have hgt : x₂ < p := (Finset.mem_filter.mp hp).2
+      have hpp := Nat.prime_of_mem_primeFactors hp'
+      rw [sigma_prime_pow_div hpp]
+      have hexp := h1 p hp' hgt
+      have hsub := sum_inv_pow_mono (p := p) (show n.factorization p + 1 ≤ 2 by omega)
+      have htwo : ∑ i ∈ range 2, ((p : ℝ)⁻¹) ^ i = 1 + (p : ℝ)⁻¹ := by
+        simp [Finset.sum_range_succ]
+      linarith
+  · apply Finset.prod_nonneg
+    intro p hp
+    have hpp := Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hp).1
+    have : (0 : ℝ) < (p : ℝ) ^ n.factorization p := by
+      have : (0 : ℝ) < p := by exact_mod_cast hpp.pos
+      positivity
+    positivity
+  · apply Finset.prod_nonneg
+    intro p _
+    positivity
+
 #print axioms sigma_prime_pow_div
 #print axioms sigma_div_le_of_tfree
 #print axioms robinHolds_of_tfree_bound
+#print axioms robinHolds_of_chord_bound
+#print axioms tca_layer_split
 
 end LeanVerifier.RobinKFree

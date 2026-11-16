@@ -26,6 +26,8 @@ SCRIPTS = [
     ("robin_ca_exact_control.py", "exact CA numbers at x1 ~ 1e8, 1e9, 1e10 vs every bound piece", "~60 s"),
     ("robin_arb_crosscheck.py", "main inequalities re-evaluated in Arb ball arithmetic", "~3 s"),
     ("robin_lagarias_corollary.py", "Lagarias / Kaneko-Lagarias corollary: small n checked directly", "~1 s"),
+    ("robin_tca_extremal_cert.py", "Attack R2: t-CA extremal hull & 43-free unconditional theorem", "~5 s"),
+    ("robin_zero_density_sliced_cert.py", "Attack R4 closed-form horizon & C2 two-zone zero-density", "~45 s"),
 ]
 
 
