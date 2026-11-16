@@ -49,8 +49,9 @@
    - Validates $L(s, \chi_{-4})$ and Davenport–Heilbronn (first off-line zero $0.808517182 + 85.699348485i$; DH form turns negative in $x \in [31.473, 32.234]$).
    - Demonstrates that omitting any single prime $p \le x$ from Connes' pole-included form $QW_x$ makes $\lambda_{\min}(QW_{S,x})$ immediately $-O(1)$ negative for $x \ge p$.
 
-4. **Infinite-Dimensional $L^2$ Weil Operator Positivity (`x = 2, 3`)** *([`weil_infinite_dim_positivity_cert.py`](research/verification/weil_infinite_dim_positivity_cert.py); Lean `PROVED-FORMAL` [`WeilFormReduction.lean`](research/LeanVerifier/LeanVerifier/WeilFormReduction.lean) `schur_three_block_lower_bound`)*:
+4. **Infinite-Dimensional $L^2$ Weil Operator Positivity (`x = 2, 3`) & Hadamard–Rellich Boundary Cancellation** *([`weil_infinite_dim_positivity_cert.py`](research/verification/weil_infinite_dim_positivity_cert.py), [`weil_hadamard_schur_rg_study.py`](research/verification/weil_hadamard_schur_rg_study.py); Lean `PROVED-FORMAL` [`WeilFormReduction.lean`](research/LeanVerifier/LeanVerifier/WeilFormReduction.lean) `schur_three_block_lower_bound`, `schur_rmode_positivity`)*:
    - Unconditional positivity of the full infinite-dimensional operator $A_x$ on $L^2_{\mathrm{even}}([-\frac{\log x}{2}, \frac{\log x}{2}])$ at $x=2$ ($\lambda_{\min}(A_2) \ge 0.00132635 > 0$) and $x=3$ ($\lambda_{\min}(A_3) \ge 1.0528\times 10^{-8} > 0$), via 3-block Feshbach–Schur complement, Hilbert's inequality on $(S(k)+S(j))/(\omega_k+\omega_j)$, and exact boundary-cancellation tail bounds.
+   - **Hadamard–Rellich Small-Denominator Cancellation (Week 1):** For $\zeta(s)$ across $x \in [2.2, 7.2]$, $\lambda_0(x)$ drops by $10^{24.6}$, while $C_{\mathrm{bdry}}(\eta_0)^2 / \lambda_0(x)$ remains bounded ($1.97 \to 29.14$); for Davenport–Heilbronn (`T1`), $C_{\mathrm{bdry}}^2/\lambda_0$ spikes $27.8\times$ approaching $x_{\mathrm{crit}} \approx 31.3$ before $\lambda_0$ turns negative.
 
 ---
 
@@ -59,4 +60,4 @@
 Stated against Mathlib's genuine objects or non-vacuous algebraic/spectral lemmas (zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only; full boundary audit in [`SCOPE.md`](research/LeanVerifier/SCOPE.md)):
 * [`Round9CriticalStripReduction.lean`](research/LeanVerifier/LeanVerifier/Round9CriticalStripReduction.lean): `RiemannHypothesis` (Mathlib) $\iff$ zeros in $0 < \operatorname{Re}s < 1$ satisfy $\operatorname{Re}s = 1/2$.
 * [`RobinKFree.lean`](research/LeanVerifier/LeanVerifier/RobinKFree.lean): `sigma_div_le_of_tfree`, `robinHolds_of_tfree_bound`, `robinHolds_of_chord_bound` (Robin 1984 Prop. 1 convexity interpolation), `tca_layer_split`, and `tca_three_layer_split` against Mathlib's `ArithmeticFunction.sigma` and `Real.eulerMascheroniConstant`.
-* [`WeilFormReduction.lean`](research/LeanVerifier/LeanVerifier/WeilFormReduction.lean): `weil_rayleigh_lower`, `weil_perturbation_bound`, `weil_positivity_iff_closeness`, and `schur_three_block_lower_bound`.
+* [`WeilFormReduction.lean`](research/LeanVerifier/LeanVerifier/WeilFormReduction.lean): `weil_rayleigh_lower`, `weil_perturbation_bound`, `weil_positivity_iff_closeness`, `schur_three_block_lower_bound`, and `schur_rmode_positivity`.

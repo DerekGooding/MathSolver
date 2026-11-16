@@ -98,9 +98,78 @@ theorem schur_three_block_lower_bound {lam0 lam1 M_N ρ_N β_N u v w : ℝ}
     nlinarith [sq_nonneg ρ_N]
   linarith
 
+/-- **r-Mode Rank-1 Feshbach–Schur Positivity Criterion (Week 1):**
+Given `r` orthogonal low modes with eigenvalues `lam i ≥ lam0 > 0`, higher block floor `lam_hi > lam0`,
+tail floor `M_N`, tail-to-high coupling `β_hi`, and mode-to-tail couplings `ρ i`, if
+`∑ i, (ρ i)^2 / lam i < D₂ := M_N - lam0 - β_hi^2 / (lam_hi - lam0)`,
+then the coupled quadratic form is strictly positive on every unit vector. -/
+theorem schur_rmode_positivity {r : ℕ} {lam ρ : Fin r → ℝ}
+    {lam0 lam_hi M_N β_hi : ℝ} {u : Fin r → ℝ} {v w : ℝ}
+    (hlam0_pos : 0 < lam0)
+    (hlam_ge : ∀ i, lam0 ≤ lam i)
+    (hgap : lam0 < lam_hi)
+    (hschur : ∑ i : Fin r, (ρ i) ^ 2 / lam i < M_N - lam0 - β_hi ^ 2 / (lam_hi - lam0))
+    (hunit : (∑ i : Fin r, (u i) ^ 2) + v ^ 2 + w ^ 2 = 1) :
+    0 < (∑ i : Fin r, lam i * (u i) ^ 2) + lam_hi * v ^ 2 + M_N * w ^ 2
+        - 2 * β_hi * v * w - 2 * w * (∑ i : Fin r, ρ i * u i) := by
+  have hpos : ∀ i, 0 < lam i := fun i => lt_of_lt_of_le hlam0_pos (hlam_ge i)
+  set D₁ := lam_hi - lam0
+  set D₂ := M_N - lam0 - β_hi ^ 2 / D₁
+  have hD₁ : 0 < D₁ := sub_pos.mpr hgap
+  have hsum_nonneg : 0 ≤ ∑ i : Fin r, (ρ i) ^ 2 / lam i :=
+    Finset.sum_nonneg fun i _ => div_nonneg (sq_nonneg _) (hpos i).le
+  have hD₂ : 0 < D₂ := lt_of_le_of_lt hsum_nonneg hschur
+  have h_vw : lam0 * v ^ 2 + lam0 * w ^ 2 + D₂ * w ^ 2 ≤
+      lam_hi * v ^ 2 + M_N * w ^ 2 - 2 * β_hi * v * w := by
+    have h_eq : (lam_hi * v ^ 2 + M_N * w ^ 2 - 2 * β_hi * v * w) -
+        (lam0 * v ^ 2 + lam0 * w ^ 2 + D₂ * w ^ 2) =
+        D₁ * (v - β_hi / D₁ * w) ^ 2 := by
+      have hlam1 : lam_hi = lam0 + D₁ := by dsimp [D₁]; ring
+      have hMN : M_N = lam0 + D₂ + β_hi ^ 2 / D₁ := by dsimp [D₂]; ring
+      rw [hlam1, hMN]
+      field_simp [hD₁.ne']
+      ring
+    have hsq : 0 ≤ D₁ * (v - β_hi / D₁ * w) ^ 2 := mul_nonneg hD₁.le (sq_nonneg _)
+    linarith
+  by_cases hw : w = 0
+  · subst hw
+    have hsum_u : ∑ i : Fin r, lam0 * (u i) ^ 2 ≤ ∑ i : Fin r, lam i * (u i) ^ 2 := by
+      apply Finset.sum_le_sum
+      intro i _
+      exact mul_le_mul_of_nonneg_right (hlam_ge i) (sq_nonneg _)
+    have hu1 : (∑ i : Fin r, (u i) ^ 2) + v ^ 2 = 1 := by linarith
+    have hlam_sum : lam0 * (∑ i : Fin r, (u i) ^ 2) = ∑ i : Fin r, lam0 * (u i) ^ 2 :=
+      Finset.mul_sum Finset.univ (fun i => (u i) ^ 2) lam0
+    nlinarith
+  · have hw2 : 0 < w ^ 2 := sq_pos_of_ne_zero hw
+    have h_mode : ∀ i : Fin r,
+        -((ρ i) ^ 2 / lam i * w ^ 2) ≤ lam i * (u i) ^ 2 - 2 * w * (ρ i * u i) := by
+      intro i
+      have hi : 0 < lam i := hpos i
+      have hsq : 0 ≤ lam i * (u i - ρ i * w / lam i) ^ 2 := mul_nonneg hi.le (sq_nonneg _)
+      have hid : lam i * (u i) ^ 2 - 2 * w * (ρ i * u i) + (ρ i) ^ 2 / lam i * w ^ 2 =
+          lam i * (u i - ρ i * w / lam i) ^ 2 := by
+        field_simp [hi.ne']
+        ring
+      linarith
+    have h_modes : -((∑ i : Fin r, (ρ i) ^ 2 / lam i) * w ^ 2) ≤
+        (∑ i : Fin r, lam i * (u i) ^ 2) - 2 * w * (∑ i : Fin r, ρ i * u i) := by
+      calc -((∑ i : Fin r, (ρ i) ^ 2 / lam i) * w ^ 2)
+          = ∑ i : Fin r, -((ρ i) ^ 2 / lam i * w ^ 2) := by
+            rw [Finset.sum_mul, Finset.sum_neg_distrib]
+        _ ≤ ∑ i : Fin r, (lam i * (u i) ^ 2 - 2 * w * (ρ i * u i)) :=
+            Finset.sum_le_sum fun i _ => h_mode i
+        _ = (∑ i : Fin r, lam i * (u i) ^ 2) - 2 * w * (∑ i : Fin r, ρ i * u i) := by
+            rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
+    have h_rem : 0 < (D₂ - ∑ i : Fin r, (ρ i) ^ 2 / lam i) * w ^ 2 :=
+      mul_pos (sub_pos.mpr hschur) hw2
+    have h_vw_nonneg : 0 ≤ lam0 * v ^ 2 + lam0 * w ^ 2 := by positivity
+    linarith
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
 #print axioms schur_three_block_lower_bound
+#print axioms schur_rmode_positivity
 
 end LeanVerifier.WeilFormReduction
