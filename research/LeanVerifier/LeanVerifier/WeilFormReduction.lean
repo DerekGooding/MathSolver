@@ -166,10 +166,23 @@ theorem schur_rmode_positivity {r : ℕ} {lam ρ : Fin r → ℝ}
     have h_vw_nonneg : 0 ≤ lam0 * v ^ 2 + lam0 * w ^ 2 := by positivity
     linarith
 
+/-- **Euler-Congruence Positivity Reduction (Week 3/4):**
+If a Weil quadratic form decomposes as `Q_full = Q_bulk + Q_bdry - Q_defect`
+with `Q_bulk ≥ 0` (e.g. `E^* M₀ E` for positive archimedean `M₀`),
+zero multiplicativity defect `Q_defect = 0` (valid for genuine Euler products),
+and `|Q_bdry| ≤ Q_bulk`, then `0 ≤ Q_full`. -/
+theorem euler_congruence_positivity {Q_full Q_bulk Q_bdry Q_defect : ℝ}
+    (hdecomp : Q_full = Q_bulk + Q_bdry - Q_defect)
+    (hnodef : Q_defect = 0)
+    (hbdry : -Q_bulk ≤ Q_bdry) :
+    0 ≤ Q_full := by
+  linarith
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
 #print axioms schur_three_block_lower_bound
 #print axioms schur_rmode_positivity
+#print axioms euler_congruence_positivity
 
 end LeanVerifier.WeilFormReduction
