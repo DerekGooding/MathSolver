@@ -102,8 +102,8 @@ def trivial_n_bound(T):
 def closed_form_horizon_beta_lt_1(T):
     """Closed-form analytical lower bound X0_closed(T) for the beta < 1 wall (Attack R4).
     For x >= 1e22, (f + K + |J_low| - S2_lb - D_lb) * sqrt(x) * log x <= -0.700 (verified below).
-    And 2*g(x)*S_high(T) <= 2*(1 + 1/L0)*S_high(T)/log x.
-    Thus U(x) < 0 whenever sqrt(x) < 0.700 / (2*(1 + 1/L0)*S_high(T))."""
+    And g_hi(x, T)*S_high(T) <= (1 + 1/L0 + (1 + 3/L0 + 4/L0^2)/T)*S_high(T)/log x.
+    Thus U(x) < 0 whenever sqrt(x) < 0.700 / ((1 + 1/L0 + (1 + 3/L0 + 4/L0^2)/T)*S_high(T))."""
     Tv = I(T)
     lT = iv.log(Tv)
     Q = 0.112 * lT + 0.278 * iv.log(lT) + 2.510 + 0.2 / Tv
@@ -111,7 +111,8 @@ def closed_form_horizon_beta_lt_1(T):
     s_high = 2 * ((iv.log(Tv / (2 * iv.pi)) + 1) / (2 * iv.pi * Tv) + Q / Tv**2 + q * (2 * lT + 1) / (2 * Tv**2))
     L0 = iv.log(I("1e22"))  # conservative lower bound on L = log x for x >= 1e22
     c_drift = I("0.700")
-    x_bound = (c_drift / (2 * (1 + 1 / L0) * s_high)) ** 2
+    g_factor = 1 + 1 / L0 + (1 + 3 / L0 + 4 / L0**2) / Tv
+    x_bound = (c_drift / (g_factor * s_high)) ** 2
     return lo(x_bound)
 
 
@@ -160,8 +161,9 @@ def two_zone_sliced_tail(T, ratio="1.25", span=10**8):
                 if up(sliced) < up(best_shell):
                     best_shell = sliced
             total_sum = total_sum + best_shell
-        # Factor 2 for +/- gamma, factor 2 for |c_rho| <= 2 g(x) x^{beta-1}/gamma^2
-        return 2 * g * 2 * total_sum
+        # Factor 2 for +/- gamma; IBP #2 gives |c_rho| <= g_hi(x, T) x^{beta-1}/(|rho||rho-1|)
+        g_hi = g + (1 / L + 3 / L**2 + 4 / L**3) / Tq
+        return g_hi * 2 * total_sum
 
     return tail
 
@@ -174,13 +176,13 @@ def main():
     print("\n[R4] Closed-form horizon theorem (beta < 1) vs box-certified walls")
     # Verify drift constant <= -0.700 at x = 1e22
     Lx = I(mpmath.log(10**22))
-    tail_1e22 = up(2 * (1 / Lx + 1 / Lx**2) * A.SHIGH)
+    tail_1e22 = up((1 / Lx + 1 / Lx**2 + (1 / Lx + 3 / Lx**2 + 4 / Lx**3) / I(T0)) * A.SHIGH)
     c_1e22 = (R.U_point(10**22) - tail_1e22) * mpmath.sqrt(10**22) * mpmath.log(10**22)
     print(f"    Verified drift constant at x = 1e22: {mpmath.nstr(c_1e22, 6)} <= -0.700")
     check(c_1e22 <= mpmath.mpf("-0.700"), "drift constant <= -0.700 at x = 1e22")
 
     A.HIGH_TAIL = None
-    prev = mpmath.mpf("1e22")
+    prev = mpmath.mpf("5e22")
     for T in (3 * 10**12, 10**13, 3 * 10**13, 10**14, 10**15):
         # Compute box-certified beta < 1 wall for this T
         T_iv = I(T)
@@ -203,7 +205,7 @@ def main():
     print("\n[C2] Two-zone sigma-sliced KLN tail vs MTY tail at T0 = 3e12")
     mty_tail = A.zfr_high_tail(T0)
     kln_tail = two_zone_sliced_tail(T0)
-    for x in (mpmath.mpf("1e22"), mpmath.mpf("2.65e22"), mpmath.mpf("1e23"), mpmath.mpf("1e24")):
+    for x in (mpmath.mpf("1e22"), mpmath.mpf("1.08872e23"), mpmath.mpf("5e23"), mpmath.mpf("1e24")):
         tm = up(mty_tail(I(x)))
         tk = up(kln_tail(I(x)))
         print(f"    x = {mpmath.nstr(x, 3)}: MTY tail = {mpmath.nstr(tm, 5)}  vs  2-zone KLN = {mpmath.nstr(tk, 5)}  (ratio {mpmath.nstr(tk / tm, 4)})")
@@ -211,10 +213,10 @@ def main():
 
     # Find conditional KLN-sliced wall
     A.HIGH_TAIL = kln_tail
-    w_kln, n_kln = E.cover(R.U_box, mpmath.mpf("2.65e22"), ratio="1.02")
-    print(f"\n    MTY unconditional wall:             2.6502e22")
+    w_kln, n_kln = E.cover(R.U_box, mpmath.mpf("1.08872e23"), ratio="1.02")
+    print(f"\n    MTY unconditional wall:             1.08872e23")
     print(f"    2-zone KLN wall (CONDITIONAL):      {mpmath.nstr(w_kln, 6)}  (+{n_kln} boxes)")
-    check(w_kln > mpmath.mpf("2.6502e22"), "[C3] Two-zone KLN slicing pushes wall past MTY wall (Probe C2 unstuck)")
+    check(w_kln > mpmath.mpf("1.08872e23"), "[C3] Two-zone KLN slicing pushes wall past MTY wall (Probe C2 unstuck)")
 
     print("\n" + "=" * 80)
     if failures:

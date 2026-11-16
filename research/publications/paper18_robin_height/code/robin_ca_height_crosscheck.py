@@ -52,7 +52,7 @@ iv.dps = 70
 B = mpmath.mpf("2.169e25")
 T0 = 3 * 10**12
 DUS = iv.mpf("1.405e-10")
-W_FIRST = mpmath.mpf("1.43006e22")
+W_FIRST = mpmath.mpf("5.75899e22")
 
 failures = 0
 
@@ -80,6 +80,10 @@ def vmax(*zs):
     return V([max(lw(z) for z in zs), max(hi(z) for z in zs)])
 
 
+def vmin(*zs):
+    return V([min(lw(z) for z in zs), min(hi(z) for z in zs)])
+
+
 def primes_upto(n):
     s = bytearray([1]) * (n + 1)
     s[0:2] = b"\x00\x00"
@@ -98,9 +102,29 @@ def E1_lo(z):
     return iv.exp(-z) / z * (1 - 1 / z)
 
 
+BKLNW_T14 = [
+    (100, V("2.4530e-12")),
+    (70, V("2.7930e-12")),
+    (65, V("3.5793e-12")),
+    (60, V("1.2312e-11")),
+    (58, V("2.8593e-11")),
+    (55, V("1.1374e-10")),
+]
+BKLNW_M1 = V("4.4627e-9")
+
+
 def ebut(x):
-    """Buthe: |theta(x) - x| <= ebut(x) for 599 <= x <= B, and DUS*x beyond (log x >= 55)."""
-    return vmax(iv.sqrt(x) * iv.log(x) ** 2 / (8 * iv.pi), DUS * x)
+    """Buthe for 599 <= x <= B, DUS*x beyond, and BKLNW (2021) Tables 14-15 for log x >= 55."""
+    L = iv.log(x)
+    best = vmax(iv.sqrt(x) * L ** 2 / (8 * iv.pi), DUS * x)
+    lw_L = lw(L)
+    for log_x0, m0 in BKLNW_T14:
+        if lw_L >= log_x0:
+            best = vmin(best, m0 * x)
+            break
+    if lw_L >= 56:
+        best = vmin(best, BKLNW_M1 * x / L)
+    return best
 
 
 def cstar():
@@ -150,7 +174,8 @@ def zfr_tail(T, R="5.558691"):
         s = beyond + rem_terms
         for j in range(290):
             s = s + iv.exp(-L / (Rv * le[j + 1])) * w[j]
-        return 4 * (1 / L + 1 / L**2) * s
+        g_hi = 1 / L + 1 / L**2 + (1 / L + 3 / L**2 + 4 / L**3) / Tv
+        return 2 * g_hi * s
 
     return tail
 
@@ -171,7 +196,8 @@ def Pprime_hi(x1v):
     dpsi = (ebut(x) + psi_minus_theta_hi(x)) / x
     f = vmax(fcan(dpsi, L), fcan(-dpsi, L))
     g = 1 / L + 1 / L**2
-    high = TAIL(x) if TAIL is not None else 2 * g * SH
+    g_hi = g + (1 / L + 3 / L**2 + 4 / L**3) / V(T0)
+    high = TAIL(x) if TAIL is not None else g_hi * SH
     Jabs = SIG0 * x ** V(-0.5) * (1 / L + 3 / L**2 + 4 / L**3) + high + (iv.log(2 * iv.pi) + 1 / x**2) / (x * L)
     # C(x): p in (sqrt x, x], k >= 2: <= (1/2)(1 + 2/sqrt x) p^-2 ; p <= sqrt x: <= (4/3) x^{-2/3}(1 + log L)
     r = iv.sqrt(x)

@@ -307,10 +307,124 @@ theorem tca_layer_split {t n x₂ : ℕ} (hn : n ≠ 0) (ht : TFree t n)
     intro p _
     positivity
 
+/-- **Three-Layer t-CA Partition Lemma (Cycle 6):**
+For `t`-free `n ≠ 0` and thresholds `x₃ ≤ x₂`, if prime factors in `(x₃, x₂]` have exponent `≤ 2`
+and prime factors `> x₂` have exponent `≤ 1`, then `σ₁(n)/n` splits into three bounded layer products. -/
+theorem tca_three_layer_split {t n x₃ x₂ : ℕ} (hn : n ≠ 0) (ht : TFree t n) (hx : x₃ ≤ x₂)
+    (h2 : ∀ p ∈ n.primeFactors, x₃ < p → p ≤ x₂ → n.factorization p ≤ 2)
+    (h1 : ∀ p ∈ n.primeFactors, x₂ < p → n.factorization p ≤ 1) :
+    (σ 1 n : ℝ) / n ≤
+      (∏ p ∈ n.primeFactors.filter (· ≤ x₃), ∑ i ∈ range t, ((p : ℝ)⁻¹) ^ i) *
+      (∏ p ∈ n.primeFactors.filter (fun p => x₃ < p ∧ p ≤ x₂),
+        (1 + (p : ℝ)⁻¹ + ((p : ℝ)⁻¹) ^ 2)) *
+      (∏ p ∈ n.primeFactors.filter (x₂ < ·), (1 + (p : ℝ)⁻¹)) := by
+  have hsig : (σ 1 n : ℝ) = ∏ p ∈ n.primeFactors, (σ 1 (p ^ n.factorization p) : ℝ) := by
+    rw [isMultiplicative_sigma.multiplicative_factorization (σ 1) hn, Finsupp.prod,
+      Nat.support_factorization]
+    push_cast; rfl
+  have hnat : (n : ℝ) = ∏ p ∈ n.primeFactors, ((p : ℝ) ^ n.factorization p) := by
+    conv_lhs => rw [← Nat.prod_factorization_pow_eq_self hn]
+    rw [Finsupp.prod, Nat.support_factorization]
+    push_cast; rfl
+  rw [hsig, hnat, ← Finset.prod_div_distrib]
+  set A := n.primeFactors.filter (· ≤ x₃)
+  set B := n.primeFactors.filter (fun p => x₃ < p ∧ p ≤ x₂)
+  set C := n.primeFactors.filter (x₂ < ·)
+  have hsplit1 : n.primeFactors = (A ∪ B) ∪ C := by
+    ext p
+    simp only [A, B, C, Finset.mem_union, Finset.mem_filter]
+    constructor
+    · intro hp
+      by_cases hle3 : p ≤ x₃
+      · exact Or.inl (Or.inl ⟨hp, hle3⟩)
+      · by_cases hle2 : p ≤ x₂
+        · exact Or.inl (Or.inr ⟨hp, Nat.lt_of_not_le hle3, hle2⟩)
+        · exact Or.inr ⟨hp, Nat.lt_of_not_le hle2⟩
+    · rintro ((⟨hp, _⟩ | ⟨hp, _⟩) | ⟨hp, _⟩) <;> exact hp
+  have hdisjAB : Disjoint A B := by
+    rw [Finset.disjoint_left]
+    intro p hp1 hp2
+    simp only [A, B, Finset.mem_filter] at hp1 hp2
+    omega
+  have hdisjABC : Disjoint (A ∪ B) C := by
+    rw [Finset.disjoint_left]
+    intro p hp1 hp2
+    simp only [A, B, C, Finset.mem_union, Finset.mem_filter] at hp1 hp2
+    rcases hp1 with ⟨_, _⟩ | ⟨_, _, _⟩ <;> omega
+  conv_lhs => rw [hsplit1, Finset.prod_union hdisjABC, Finset.prod_union hdisjAB]
+  have hterm_nonneg : ∀ S : Finset ℕ, S ⊆ n.primeFactors →
+      0 ≤ ∏ p ∈ S, (σ 1 (p ^ n.factorization p) : ℝ) / (p : ℝ) ^ n.factorization p := by
+    intro S hS
+    apply Finset.prod_nonneg
+    intro p hp
+    have hpp := Nat.prime_of_mem_primeFactors (hS hp)
+    have : (0 : ℝ) < (p : ℝ) ^ n.factorization p := by
+      have : (0 : ℝ) < p := by exact_mod_cast hpp.pos
+      positivity
+    positivity
+  apply mul_le_mul
+  · apply mul_le_mul
+    · apply Finset.prod_le_prod₀
+      · intro p hp
+        have hpp := Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hp).1
+        have : (0 : ℝ) < (p : ℝ) ^ n.factorization p := by
+          have : (0 : ℝ) < p := by exact_mod_cast hpp.pos
+          positivity
+        positivity
+      · intro p hp
+        have hp' := (Finset.mem_filter.mp hp).1
+        have hpp := Nat.prime_of_mem_primeFactors hp'
+        rw [sigma_prime_pow_div hpp]
+        apply sum_inv_pow_mono
+        by_contra hlt; rw [not_le] at hlt
+        exact ht p hpp ((hpp.pow_dvd_iff_le_factorization hn).mpr (by omega))
+    · apply Finset.prod_le_prod₀
+      · intro p hp
+        have hpp := Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hp).1
+        have : (0 : ℝ) < (p : ℝ) ^ n.factorization p := by
+          have : (0 : ℝ) < p := by exact_mod_cast hpp.pos
+          positivity
+        positivity
+      · intro p hp
+        have hp' := (Finset.mem_filter.mp hp).1
+        have hgt : x₃ < p := (Finset.mem_filter.mp hp).2.1
+        have hle : p ≤ x₂ := (Finset.mem_filter.mp hp).2.2
+        have hpp := Nat.prime_of_mem_primeFactors hp'
+        rw [sigma_prime_pow_div hpp]
+        have hexp := h2 p hp' hgt hle
+        have hsub := sum_inv_pow_mono (p := p) (show n.factorization p + 1 ≤ 3 by omega)
+        have hthree : ∑ i ∈ range 3, ((p : ℝ)⁻¹) ^ i = 1 + (p : ℝ)⁻¹ + ((p : ℝ)⁻¹) ^ 2 := by
+          simp [Finset.sum_range_succ, add_assoc]
+        linarith
+    · exact hterm_nonneg B (Finset.filter_subset _ _)
+    · apply Finset.prod_nonneg
+      intro p _
+      positivity
+  · apply Finset.prod_le_prod₀
+    · intro p hp
+      have hpp := Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hp).1
+      have : (0 : ℝ) < (p : ℝ) ^ n.factorization p := by
+        have : (0 : ℝ) < p := by exact_mod_cast hpp.pos
+        positivity
+      positivity
+    · intro p hp
+      have hp' := (Finset.mem_filter.mp hp).1
+      have hgt : x₂ < p := (Finset.mem_filter.mp hp).2
+      have hpp := Nat.prime_of_mem_primeFactors hp'
+      rw [sigma_prime_pow_div hpp]
+      have hexp := h1 p hp' hgt
+      have hsub := sum_inv_pow_mono (p := p) (show n.factorization p + 1 ≤ 2 by omega)
+      have htwo : ∑ i ∈ range 2, ((p : ℝ)⁻¹) ^ i = 1 + (p : ℝ)⁻¹ := by
+        simp [Finset.sum_range_succ]
+      linarith
+  · exact hterm_nonneg C (Finset.filter_subset _ _)
+  · apply mul_nonneg <;> apply Finset.prod_nonneg <;> intro q _ <;> positivity
+
 #print axioms sigma_prime_pow_div
 #print axioms sigma_div_le_of_tfree
 #print axioms robinHolds_of_tfree_bound
 #print axioms robinHolds_of_chord_bound
 #print axioms tca_layer_split
+#print axioms tca_three_layer_split
 
 end LeanVerifier.RobinKFree

@@ -128,6 +128,10 @@ def ivmax(*zs):
     return I([max(lo(z) for z in zs), max(up(z) for z in zs)])
 
 
+def ivmin(*zs):
+    return I([min(lo(z) for z in zs), min(up(z) for z in zs)])
+
+
 def e1_upper(z):
     """E1(z) <= e^-z/z (1 - 1/z + 2/z^2) for z > 0 (enveloping asymptotic series)."""
     return iv.exp(-z) / z * (1 - 1 / z + 2 / z**2)
@@ -219,15 +223,35 @@ def zfr_high_tail(T, R=MTY_R, ratio="1.2", span=10**10):
         s = remainder + err
         for j, wgt in enumerate(weights):
             s = s + iv.exp(-L / (R * lus[j + 1])) * wgt
-        g = 1 / L + 1 / L**2
-        return 2 * g * 2 * s
+        g_hi = 1 / L + 1 / L**2 + (1 / L + 3 / L**2 + 4 / L**3) / T
+        return g_hi * 2 * s
 
     return tail
 
 
 # --------------------------------------------------------------------------- bound pieces
+BKLNW_TABLE14 = [
+    (100, I("2.4530e-12")),
+    (70, I("2.7930e-12")),
+    (65, I("3.5793e-12")),
+    (60, I("1.2312e-11")),
+    (58, I("2.8593e-11")),
+    (55, I("1.1374e-10")),
+]
+BKLNW_M1_56 = I("4.4627e-9")
+
+
 def delta_star(x):
-    return ivmax(iv.log(x) ** 2 / (8 * iv.pi * iv.sqrt(x)), DUSART)
+    L = iv.log(x)
+    best = ivmax(L ** 2 / (8 * iv.pi * iv.sqrt(x)), DUSART)
+    lo_L = lo(L)
+    for log_x0, m0 in BKLNW_TABLE14:
+        if lo_L >= log_x0:
+            best = ivmin(best, m0)
+            break
+    if lo_L >= 56:
+        best = ivmin(best, BKLNW_M1_56 / L)
+    return best
 
 
 def f_cancel(D, L):
@@ -244,8 +268,9 @@ def pieces(xv):
     drift_cube = CSTAR * int_tc(x, I(5) / 3)
     drift_rest = CSTAR / iv.log(2) * (1 + 1 / L) * x ** I(-0.75) / I(0.75)
     g = 1 / L + 1 / L**2
+    g_hi = g + (1 / L + 3 / L**2 + 4 / L**3) / I(T0)
     osc_low = SIGMA0 * x ** I(-0.5) * (1 / L + 3 / L**2 + 4 / L**3)
-    osc_high = HIGH_TAIL(x) if HIGH_TAIL is not None else 2 * g * SHIGH
+    osc_high = HIGH_TAIL(x) if HIGH_TAIL is not None else g_hi * SHIGH
     rest = (iv.log(2 * iv.pi) + 1 / x**2) / (x * L)
     return {
         "prime_tail(4/x)": 4 / x,

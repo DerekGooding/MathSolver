@@ -44,8 +44,8 @@ iv.dps = 60
 mp.dps = 60
 
 T0 = 3 * 10**12
-W_MAIN = mpmath.mpf("1.43006e22")    # wall of robin_ca_height_cert.py (cover from 2e8, ratio 1.01)
-W_CROSS = mpmath.mpf("1.44436e22")   # wall of robin_ca_height_crosscheck.py (cover from 2e8)
+W_MAIN = mpmath.mpf("5.75899e22")    # wall of robin_ca_height_cert.py (cover from 2e8, ratio 1.01)
+W_CROSS = mpmath.mpf("5.81658e22")   # wall of robin_ca_height_crosscheck.py (cover from 2e8)
 BUTHE_B0 = mpmath.mpf("2.169e25")
 
 failures = 0
@@ -86,7 +86,8 @@ def buthe_B(T):
 
 def trivial_tail_main(x):
     L = iv.log(A.I(x))
-    return 2 * (1 / L + 1 / L**2) * A.SHIGH
+    g_hi = 1 / L + 1 / L**2 + (1 / L + 3 / L**2 + 4 / L**3) / A.I(T0)
+    return g_hi * A.SHIGH
 
 
 def main():

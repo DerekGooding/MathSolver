@@ -42,12 +42,12 @@ import robin_tfree_independent_audit as A  # noqa: E402
 import robin_ca_height_cert as R  # noqa: E402
 import robin_height_extensions as E  # noqa: E402
 
-mp.dps = 50
-iv.dps = 50
+mp.dps = 70
+iv.dps = 70
 
 I, up, lo = A.I, A.up, A.lo
 T0 = 3 * 10**12
-X_HI = mpmath.mpf("2.6502e22")
+X_HI = mpmath.mpf("1.08872e23")
 B = A.B
 
 failures = 0
@@ -60,9 +60,34 @@ def check(cond, msg):
         failures += 1
 
 
+def xk_of_x1(x1v, k):
+    """Rigorous enclosure [y_lo, y_hi] of x_k with F(x_k, k) = F(x1, 1)."""
+    eps = R.F(I(x1v), 1)
+    lo_y, hi_y = mpmath.mpf(2), mpmath.mpf(x1v) ** (mpmath.mpf(1) / k) * 4
+    for _ in range(200):
+        mid = (lo_y + hi_y) / 2
+        if mpmath.mpf(R.F(I(mid), k).a.a) > mpmath.mpf(eps.b.a):
+            lo_y = mid
+        else:
+            hi_y = mid
+        if hi_y - lo_y < mpmath.mpf(10) ** -20 * hi_y:
+            break
+    lo_y *= 1 - mpmath.mpf(10) ** -18
+    hi_y *= 1 + mpmath.mpf(10) ** -18
+    ok = lo(R.F(I(lo_y), k)) > up(eps) and up(R.F(I(hi_y), k)) < lo(eps)
+    if not ok:
+        raise RuntimeError(f"x{k} bracket not verified at x1 = {x1v}")
+    return lo_y, hi_y
+
+
 def x2_of_x1_point(x1v):
     """Rigorous enclosure [y_lo, y_hi] of x2(eps) with F(x2, 2) = F(x1, 1)."""
     return R.x2_of_x1(x1v)
+
+
+def x3_of_x1_point(x1v):
+    """Rigorous enclosure [y_lo, y_hi] of x3(eps) with F(x3, 3) = F(x1, 1)."""
+    return xk_of_x1(x1v, 3)
 
 
 def e_dusart(x):
@@ -71,10 +96,20 @@ def e_dusart(x):
 
 
 def e_general(x):
-    """|theta(x) - x| <= max(e_buthe(x), DUSART * x) valid for x >= 599 (uses Buthe below B, Dusart above)."""
+    """|theta(x) - x| <= min(Buthe/Dusart, BKLNW 2021 Tables 14-15) valid for x >= 599."""
+    L = iv.log(x)
     if up(x) <= up(I(B)):
-        return R.e_buthe(x)
-    return e_dusart(x)
+        best = R.e_buthe(x)
+    else:
+        best = e_dusart(x)
+    lo_L = lo(L)
+    for log_x0, m0 in A.BKLNW_TABLE14:
+        if lo_L >= log_x0:
+            best = A.ivmin(best, m0 * x)
+            break
+    if lo_L >= 56:
+        best = A.ivmin(best, A.BKLNW_M1_56 * x / L)
+    return best
 
 
 def s2_lower_extended(x1v, x2v):
@@ -101,24 +136,49 @@ def s2_lower_extended(x1v, x2v):
     return main - ex1 * phi(x1) - ex2 * phi(x2) - int_err
 
 
-def d_lower_extended(x1v, x2v):
+def s3_lower_extended(x2v, x3v):
+    """Lower bound on sum_{x3 < p <= x2} p^-3 valid for x3 >= 599."""
+    x2, x3 = I(x2v), I(x3v)
+    L2, L3 = iv.log(x2), iv.log(x3)
+    # Stieltjes: sum_{x3 < p <= x2} p^-3 = int_{x3}^{x2} dt/(t^3 log t) + [ (theta(t)-t)/(t^3 log t) ]_{x3}^{x2}
+    #            + int_{x3}^{x2} (theta(t)-t) (3 + 1/log t)/(t^4 log t) dt.
+    # int dt/(t^3 log t) = E1(2 log t)
+    main = A.e1_lower(2 * L3) - A.e1_upper(2 * L2)
+    phi3 = lambda x: 1 / (x**3 * iv.log(x))
+    ex2 = e_general(x2)
+    ex3 = e_general(x3)
+    # Since x3 < x2 < B for all x1 <= 1e27, Buthe holds on [x3, x2]:
+    # |theta(t)-t| <= sqrt(t) log^2 t / (8 pi), so integrand <= (3 + 1/L3)/(8 pi) t^{-3.5} log t.
+    # int_{x3}^oo t^{-3.5} log t dt = x3^{-2.5} (2/5) (L3 + 2/5).
+    int_err = (3 + 1 / L3) / (8 * iv.pi) * x3 ** I(-2.5) * (I(2) / 5) * (L3 + I(2) / 5)
+    return main - ex2 * phi3(x2) - ex3 * phi3(x3) - int_err
+
+
+def d_lower_extended(x1v, x2v, x3v=None):
     """Lower bound on D = log(1 + log(1 + r)/Lambda1) valid for all x1 >= 599^2."""
     x1, x2 = I(x1v), I(x2v)
     ex1 = e_general(x1)
     ex2 = e_general(x2)
-    r = (x2 - ex2) / (x1 + ex1)
+    num = x2 - ex2
+    if x3v is not None:
+        x3 = I(x3v)
+        num = num + (x3 - e_general(x3))
+    r = num / (x1 + ex1)
     Lam1 = iv.log(x1 + ex1)
     return iv.log(1 + iv.log(1 + r) / Lam1)
 
 
 def u_box_extended(a, b):
-    """Upper bound on P(x1) - S2(x1) - D(x1) over x1 in [a, b], valid beyond B."""
+    """Upper bound on P(x1) - S2(x1) - S3(x1) - D(x1) over x1 in [a, b], valid beyond B."""
     x2a_lo, _ = x2_of_x1_point(a)
     _, x2b_hi = x2_of_x1_point(b)
+    x3a_lo, _ = x3_of_x1_point(a)
+    _, x3b_hi = x3_of_x1_point(b)
     pos = up(R.positive_part(a))
     s2 = lo(s2_lower_extended(a, x2b_hi))
-    d = lo(d_lower_extended(b, x2a_lo))
-    return pos - s2 - d
+    s3 = lo(s3_lower_extended(x2a_lo, x3b_hi))
+    d = lo(d_lower_extended(b, x2a_lo, x3a_lo))
+    return pos - s2 - s3 - d
 
 
 def u_asymp_bound(x_start):
@@ -196,9 +256,9 @@ def control_direct_tca_hull():
 
 
 def control_exact_tca_pieces():
-    print("\n[C2] Exact sieved t-CA numbers (t = 43) vs analytic decomposition pieces")
+    print("\n[C2] Exact sieved t-CA numbers (t = 44) vs analytic decomposition pieces")
     primes = A.small_primes(10**7 + 200)
-    t = 43
+    t = 44
     for target in (400000, 1000000, 3000000, 9900000):
         p = next(q for q in primes if q >= target)
         eps = math.log1p(1.0 / p) / math.log(p)
@@ -221,11 +281,13 @@ def control_exact_tca_pieces():
         D = math.log(math.log(math.fsum(logN))) - llth
         logG = P + S - D
         x2lo, x2hi = x2_of_x1_point(p)
+        x3lo, x3hi = x3_of_x1_point(p)
         U_pt = (float(up(R.positive_part(p)))
                 - float(lo(s2_lower_extended(p, x2hi)))
-                - float(lo(d_lower_extended(p, x2lo))))
+                - float(lo(s3_lower_extended(x2lo, x3hi)))
+                - float(lo(d_lower_extended(p, x2lo, x3lo))))
         ub = U_pt - float(lo(A.log_zeta_lower(t))) + float(up(prime_tail_tca(x2lo, t)))
-        check(logG <= ub, f"x1 = {p:>8}: exact log G(N^(43)) = {logG:.4e} <= bound {ub:.4e}")
+        check(logG <= ub, f"x1 = {p:>8}: exact log G(N^(44)) = {logG:.4e} <= bound {ub:.4e}")
 
 
 def main():
@@ -256,9 +318,9 @@ def main():
     u_global = max(u_sup, u_tail)
 
     x2_hi_lo, _ = x2_of_x1_point(X_HI)
-    print(f"    Boxes covered [2.6502e22, 1e27]: {nbox}")
+    print(f"    Boxes covered [{mpmath.nstr(X_HI, 5)}, 1e27]: {nbox}")
     print(f"    sup U(x1) on [X_hi, 1e27]:       {mpmath.nstr(u_sup, 6)}")
-    print(f"    P_ub(1e27) (S2, D dropped):      {mpmath.nstr(u_tail, 6)}")
+    print(f"    P_ub(1e27) (S2, S3, D dropped):  {mpmath.nstr(u_tail, 6)}")
     print(f"    Global sup U(x1) for x1 >= X_hi: {mpmath.nstr(u_global, 6)}")
 
     # Find largest t* with u_global + prime_tail_tca(x2_hi_lo, t) < log_zeta_lower(t)
@@ -273,7 +335,7 @@ def main():
         if budget < lz:
             t_star = t
 
-    check(t_star >= 43, f"t-CA extremal reduction achieves t* = {t_star} (>= 43, up from 41)")
+    check(t_star >= 44, f"t-CA extremal reduction achieves t* = {t_star} (>= 44, up from 43)")
     # [C3] Ceiling control: t_star + 1 must fail
     ptail_next = float(up(prime_tail_tca(x2_hi_lo, t_star + 1)))
     lz_next = float(lo(A.log_zeta_lower(t_star + 1)))

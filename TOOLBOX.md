@@ -12,7 +12,7 @@
 
 | Manuscript | Source & Reproduction | Status | Verified Advances Over Published Literature |
 | :--- | :--- | :--- | :--- |
-| **Paper 18** | [`robin_height.tex`](research/publications/paper18_robin_height/robin_height.tex)<br>[`reproduce.py`](research/publications/paper18_robin_height/code/reproduce.py) (11/11 pass) | `PROVED-INFORMAL` (candidate, pending external review) | Unconditional RI for $5040 < n \le 10^{1.151\times 10^{22}}$ ($x_1 \le 2.6502\times 10^{22}$ with MTY; $1.4300\times 10^{22}$ with $\beta<1$; published: $10^{10^{13.11}}$); **43-free** $n>5040$ (37.9% margin via $t$-CA; 41-free via Solé–Planat; published: 21-free); global near-Robin $\exp(\min(8.1\cdot 10^{-14}, 4.7\cdot 10^{-12}/\log\log n))$; Nicolas' inequality to $p_k \le 1.89\times 10^{23}$; Lagarias & Kaneko–Lagarias corollaries; closed-form horizon $X_0^{\mathrm{closed}}(T)$. |
+| **Paper 18** | [`robin_height.tex`](research/publications/paper18_robin_height/robin_height.tex)<br>[`reproduce.py`](research/publications/paper18_robin_height/code/reproduce.py) (11/11 pass) | `PROVED-INFORMAL` (candidate, pending external review) | Unconditional RI for $5040 < n \le 10^{4.728\times 10^{22}}$ ($x_1 \le 1.08872\times 10^{23}$ with MTY; $5.75899\times 10^{22}$ with $\beta<1$; published: $10^{10^{13.11}}$); **44-free** $n>5040$ (39.5% margin via 3-layer $t$-CA; 42-free via Solé–Planat; published: 21-free); global near-Robin $\exp(\min(4.384\cdot 10^{-14}, 2.5614\cdot 10^{-12}/\log\log n))$; Nicolas' inequality to $p_k \le 7.7645\times 10^{23}$; Lagarias & Kaneko–Lagarias corollaries; closed-form horizon $X_0^{\mathrm{closed}}(T)$. |
 
 ---
 
@@ -24,14 +24,15 @@
 2. **Exact CA Decomposition & Prime-Square Deficit** *(Paper 18 Prop. 4.1; [`robin_ca_height_cert.py`](research/publications/paper18_robin_height/code/robin_ca_height_cert.py), [`robin_ca_height_crosscheck.py`](research/publications/paper18_robin_height/code/robin_ca_height_crosscheck.py), [`robin_arb_crosscheck.py`](research/publications/paper18_robin_height/code/robin_arb_crosscheck.py))*:
    $$\log G(N_\varepsilon) = P(x_1) + S - D \le f(\Delta, L) + K(x_1) + |J(x_1)| - S_2 - D,$$
    where $S_2 = \sum_{x_2<p\le x_1} p^{-2} \ge E_1(\log x_2) - E_1(\log x_1) - \text{Büthe/Dusart error}$ and $D \ge \log(1 + \log(1+r)/\log\vartheta(x_1))$. Overlaps the exact enumeration of all $50{,}852{,}490$ CA numbers with $x_1 \le 10^9$ ([`robin_ca_exact_enumeration.py`](research/publications/paper18_robin_height/code/robin_ca_exact_enumeration.py)).
-3. **Robin's Proposition 1 Convexity Interpolation & $t$-CA Extremal Reduction** *(Paper 18 §5; [`robin_tca_extremal_cert.py`](research/publications/paper18_robin_height/code/robin_tca_extremal_cert.py); Lean `PROVED-FORMAL` [`RobinKFree.lean`](research/LeanVerifier/LeanVerifier/RobinKFree.lean) `robinHolds_of_chord_bound`, `tca_layer_split`)*:
+3. **Robin's Proposition 1 Convexity Interpolation & 3-Layer $t$-CA Extremal Reduction** *(Paper 18 §5; [`robin_tca_extremal_cert.py`](research/publications/paper18_robin_height/code/robin_tca_extremal_cert.py); Lean `PROVED-FORMAL` [`RobinKFree.lean`](research/LeanVerifier/LeanVerifier/RobinKFree.lean) `robinHolds_of_chord_bound`, `tca_layer_split`, `tca_three_layer_split`)*:
    - Between consecutive CA or $t$-CA numbers $N_1 < N_2$, concavity of $\log\log u$ implies $G(n) \le \max(G(N_1), G(N_2))$.
-   - Partitioning primes of $N_\varepsilon^{(t)}$ ($t \ge 3$) at $x_2(\varepsilon)$ preserves $-S_2 - D$ and yields:
-     $$\log G(N_\varepsilon^{(t)}) \le U(x_1) - \log\zeta(t) + \frac{2}{(t-2)x_2^{t-2}}, \qquad \sup_{x_1\ge X_{\mathrm{hi}}} U(x_1) \le 7.064\times 10^{-14} < \log\zeta(43).$$
-4. **Closed-Form Horizon Law (R4) & Two-Zone $\sigma$-Sliced Zero-Density Engine (C2)** *(Paper 18 §7; [`robin_zero_density_sliced_cert.py`](research/publications/paper18_robin_height/code/robin_zero_density_sliced_cert.py))*:
+   - Three-layer partitioning of primes of $N_\varepsilon^{(t)}$ ($t \ge 4$) at $x_3 < x_2 < x_1$ preserves $-S_2 - S_3 - D$ (with BKLNW 2021 Tables 14–15 for $\log x \ge 55$) and yields:
+     $$\log G(N_\varepsilon^{(t)}) \le U(x_1) - \log\zeta(t) + \frac{2}{(t-2)x_2^{t-2}}, \qquad \sup_{x_1\ge X_{\mathrm{hi}}} U(x_1) \le 3.438\times 10^{-14} < 5.684\times 10^{-14} \le \log\zeta(44).$$
+4. **Second-Order Explicit-Formula High-Zero Bound (`IBP #2`), Closed-Form Horizon (R4), & Two-Zone $\sigma$-Slicing (C2)** *(Paper 18 §§3, 7; [`robin_tfree_independent_audit.py`](research/publications/paper18_robin_height/code/robin_tfree_independent_audit.py), [`robin_zero_density_sliced_cert.py`](research/publications/paper18_robin_height/code/robin_zero_density_sliced_cert.py))*:
+   - Integrating by parts twice with $t^\beta g''(t) \le x^{\beta-1} t g''(t)$ eliminates the $2\times$ high-zero slack without a $(1-\beta)^{-1}$ singularity: $|c_\rho| \le \frac{x^{\beta-1}}{|\rho||\rho-1|}\left(g(x) + \frac{L^{-1}+3L^{-2}+4L^{-3}}{T_0}\right)$.
    - Closed-form horizon ($\beta < 1$ above $T \ge 3\cdot 10^{12}$):
-     $$X_0^{\mathrm{closed}}(T) = \left(\frac{0.700}{2(1 + 1/\log 10^{22})\,S_{\mathrm{high}}(T)}\right)^2 \asymp \left(\frac{0.35\pi\,T}{\log(T/2\pi)+1}\right)^2.$$
-   - Two-zone $\sigma$-slicing uses the trivial count $N(T)$ for $\beta \le \sigma_*$ (weighted by $x^{\sigma_*-1}$) and explicit zero-density $N(\sigma, T)$ only for $\beta > \sigma_*$, cutting the high-zero tail by $\sim 237\times$ at $x = 2.65\cdot 10^{22}$ (conditional on primary-source verification of KLN 2018 Table 1).
+     $$X_0^{\mathrm{closed}}(T) = \left(\frac{0.700}{\left(1 + 1/L_0 + (1+3/L_0+4/L_0^2)/T\right)\,S_{\mathrm{high}}(T)}\right)^2 \asymp \left(\frac{0.70\pi\,T}{\log(T/2\pi)+1}\right)^2.$$
+   - Two-zone $\sigma$-slicing uses the trivial count $N(T)$ for $\beta \le \sigma_*$ (weighted by $x^{\sigma_*-1}$) and explicit zero-density $N(\sigma, T)$ only for $\beta > \sigma_*$ (conditional on primary-source verification of KLN 2018 Table 1).
 
 ---
 
@@ -48,11 +49,14 @@
    - Validates $L(s, \chi_{-4})$ and Davenport–Heilbronn (first off-line zero $0.808517182 + 85.699348485i$; DH form turns negative in $x \in [31.473, 32.234]$).
    - Demonstrates that omitting any single prime $p \le x$ from Connes' pole-included form $QW_x$ makes $\lambda_{\min}(QW_{S,x})$ immediately $-O(1)$ negative for $x \ge p$.
 
+4. **Infinite-Dimensional $L^2$ Weil Operator Positivity (`x = 2, 3`)** *([`weil_infinite_dim_positivity_cert.py`](research/verification/weil_infinite_dim_positivity_cert.py); Lean `PROVED-FORMAL` [`WeilFormReduction.lean`](research/LeanVerifier/LeanVerifier/WeilFormReduction.lean) `schur_three_block_lower_bound`)*:
+   - Unconditional positivity of the full infinite-dimensional operator $A_x$ on $L^2_{\mathrm{even}}([-\frac{\log x}{2}, \frac{\log x}{2}])$ at $x=2$ ($\lambda_{\min}(A_2) \ge 0.00132635 > 0$) and $x=3$ ($\lambda_{\min}(A_3) \ge 1.0528\times 10^{-8} > 0$), via 3-block Feshbach–Schur complement, Hilbert's inequality on $(S(k)+S(j))/(\omega_k+\omega_j)$, and exact boundary-cancellation tail bounds.
+
 ---
 
 ## 4. Verified Lean 4 Formal Kernel (`research/LeanVerifier/`)
 
 Stated against Mathlib's genuine objects or non-vacuous algebraic/spectral lemmas (zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only; full boundary audit in [`SCOPE.md`](research/LeanVerifier/SCOPE.md)):
 * [`Round9CriticalStripReduction.lean`](research/LeanVerifier/LeanVerifier/Round9CriticalStripReduction.lean): `RiemannHypothesis` (Mathlib) $\iff$ zeros in $0 < \operatorname{Re}s < 1$ satisfy $\operatorname{Re}s = 1/2$.
-* [`RobinKFree.lean`](research/LeanVerifier/LeanVerifier/RobinKFree.lean): `sigma_div_le_of_tfree`, `robinHolds_of_tfree_bound`, `robinHolds_of_chord_bound` (Robin 1984 Prop. 1 convexity interpolation), and `tca_layer_split` against Mathlib's `ArithmeticFunction.sigma` and `Real.eulerMascheroniConstant`.
-* [`WeilFormReduction.lean`](research/LeanVerifier/LeanVerifier/WeilFormReduction.lean): `weil_rayleigh_lower`, `weil_perturbation_bound`, `weil_positivity_iff_closeness`.
+* [`RobinKFree.lean`](research/LeanVerifier/LeanVerifier/RobinKFree.lean): `sigma_div_le_of_tfree`, `robinHolds_of_tfree_bound`, `robinHolds_of_chord_bound` (Robin 1984 Prop. 1 convexity interpolation), `tca_layer_split`, and `tca_three_layer_split` against Mathlib's `ArithmeticFunction.sigma` and `Real.eulerMascheroniConstant`.
+* [`WeilFormReduction.lean`](research/LeanVerifier/LeanVerifier/WeilFormReduction.lean): `weil_rayleigh_lower`, `weil_perturbation_bound`, `weil_positivity_iff_closeness`, and `schur_three_block_lower_bound`.

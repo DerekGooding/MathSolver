@@ -71,8 +71,8 @@ from mpmath import iv, mp
 sys.path.insert(0, __import__("os").path.dirname(__file__))
 import robin_tfree_independent_audit as A  # noqa: E402  (shared, audited bound pieces)
 
-mp.dps = 40
-iv.dps = 40
+mp.dps = 70
+iv.dps = 70
 
 X_LO = 2 * 10**8          # analytic bound negative without interruption from 1.519e8
 B = A.B
@@ -220,7 +220,8 @@ def main():
     vals = []
     for x in (10**10, 10**13, 10**16, 10**19, 10**22):
         Lx = I(mpmath.log(x))
-        tail = up(2 * (1 / Lx + 1 / Lx**2) * A.SHIGH)
+        g_hi = 1 / Lx + 1 / Lx**2 + (1 / Lx + 3 / Lx**2 + 4 / Lx**3) / I(A.T0)
+        tail = up(g_hi * A.SHIGH)
         c = (U_point(x) - tail) * mpmath.sqrt(x) * mpmath.log(x)
         vals.append(c)
         print(f"    x1 = {x:.0e}: {mpmath.nstr(c, 6)}")

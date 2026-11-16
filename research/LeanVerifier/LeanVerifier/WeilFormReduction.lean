@@ -59,8 +59,48 @@ theorem weil_positivity_iff_closeness {ε α β q_w Q_k δ : ℝ}
     ring
   linarith
 
+/-- **Three-Block Feshbach–Schur Complement Lower Bound (Cycle 6):**
+For a unit vector `(u, v, w)` (`u^2 + v^2 + w^2 = 1`) in a three-block decomposition
+with lowest block `λ₀`, intermediate block `λ₁ > λ₀`, tail block `M_N`, and couplings `ρ_N, β_N`,
+if the intermediate Schur complement `D₂ = M_N - λ₀ - β_N^2 / (λ₁ - λ₀) > 0`, then:
+`λ₀ - ρ_N^2 / D₂ ≤ λ₀ u^2 + λ₁ v^2 + M_N w^2 - 2 ρ_N u w - 2 β_N v w`. -/
+theorem schur_three_block_lower_bound {lam0 lam1 M_N ρ_N β_N u v w : ℝ}
+    (hunit : u ^ 2 + v ^ 2 + w ^ 2 = 1)
+    (hgap1 : lam0 < lam1)
+    (hschur1 : 0 < M_N - lam0 - β_N ^ 2 / (lam1 - lam0)) :
+    lam0 - ρ_N ^ 2 / (M_N - lam0 - β_N ^ 2 / (lam1 - lam0)) ≤
+      lam0 * u ^ 2 + lam1 * v ^ 2 + M_N * w ^ 2 - 2 * ρ_N * u * w - 2 * β_N * v * w := by
+  set D₁ := lam1 - lam0
+  set D₂ := M_N - lam0 - β_N ^ 2 / D₁
+  have hD₁ : 0 < D₁ := sub_pos.mpr hgap1
+  have hD₂ : 0 < D₂ := hschur1
+  have h_id :
+      (lam0 * u ^ 2 + lam1 * v ^ 2 + M_N * w ^ 2 - 2 * ρ_N * u * w - 2 * β_N * v * w) -
+        (lam0 - ρ_N ^ 2 * u ^ 2 / D₂) =
+        D₁ * (v - β_N / D₁ * w) ^ 2 + D₂ * (w - ρ_N * u / D₂) ^ 2 := by
+    have hlam0 : lam0 = lam0 * (u ^ 2 + v ^ 2 + w ^ 2) := by rw [hunit, mul_one]
+    have hlam1 : lam1 = lam0 + D₁ := by dsimp [D₁]; ring
+    have hMN : M_N = lam0 + D₂ + β_N ^ 2 / D₁ := by dsimp [D₂]; ring
+    rw [hlam1, hMN]
+    have h1 : (lam0 * u ^ 2 + (lam0 + D₁) * v ^ 2 + (lam0 + D₂ + β_N ^ 2 / D₁) * w ^ 2 -
+        2 * ρ_N * u * w - 2 * β_N * v * w) - (lam0 - ρ_N ^ 2 * u ^ 2 / D₂) =
+        (lam0 * u ^ 2 + (lam0 + D₁) * v ^ 2 + (lam0 + D₂ + β_N ^ 2 / D₁) * w ^ 2 -
+        2 * ρ_N * u * w - 2 * β_N * v * w) - (lam0 * (u ^ 2 + v ^ 2 + w ^ 2) - ρ_N ^ 2 * u ^ 2 / D₂) := by
+      rw [← hlam0]
+    rw [h1]
+    field_simp [hD₁.ne', hD₂.ne']
+    ring
+  have hsq1 : 0 ≤ D₁ * (v - β_N / D₁ * w) ^ 2 := mul_nonneg hD₁.le (sq_nonneg _)
+  have hsq2 : 0 ≤ D₂ * (w - ρ_N * u / D₂) ^ 2 := mul_nonneg hD₂.le (sq_nonneg _)
+  have hu2 : u ^ 2 ≤ 1 := by nlinarith [sq_nonneg v, sq_nonneg w]
+  have htail : ρ_N ^ 2 * u ^ 2 / D₂ ≤ ρ_N ^ 2 / D₂ := by
+    apply div_le_div_of_nonneg_right _ hD₂.le
+    nlinarith [sq_nonneg ρ_N]
+  linarith
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
+#print axioms schur_three_block_lower_bound
 
 end LeanVerifier.WeilFormReduction

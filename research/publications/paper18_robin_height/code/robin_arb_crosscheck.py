@@ -128,7 +128,8 @@ def zfr_tail_factory(T):
         s = rem + err
         for j, wj in enumerate(w):
             s = s + (-L / (R_MTY * lus[j + 1])).exp() * wj
-        return 4 * (1 / L + 1 / L**2) * s
+        g_hi = 1 / L + 1 / L**2 + (1 / L + 3 / L**2 + 4 / L**3) / T
+        return 2 * g_hi * s
 
     return tail
 
@@ -143,7 +144,8 @@ def positive_part(x, tail):
     K = ((1 + eps0) * int_tc(x, arb("1.5")) + CST * int_tc(x, arb(5) / 3)
          + CST / arb(2).log() * (1 + 1 / L) * x ** arb("-0.75") / arb("0.75"))
     g = 1 / L + 1 / L**2
-    high = tail(x) if tail is not None else 2 * g * SH
+    g_hi = g + (1 / L + 3 / L**2 + 4 / L**3) / arb(T0)
+    high = tail(x) if tail is not None else g_hi * SH
     J = SIG0 * x ** arb("-0.5") * (1 / L + 3 / L**2 + 4 / L**3) + high + ((2 * PI).log() + 1 / x**2) / (x * L)
     return fv + K + J
 
@@ -208,7 +210,7 @@ def main():
     zt = zfr_tail_factory(T0)
     # reconstruct the box grid of the main certificate
     grid = [mpmath.mpf(2) * 10**8]
-    while grid[-1] < mpmath.mpf("1.43006e22") * mpmath.mpf("0.999"):
+    while grid[-1] < mpmath.mpf("5.75899e22") * mpmath.mpf("0.999"):
         grid.append(grid[-1] * mpmath.mpf("1.01"))
     print(f"  beta<1 cover: {len(grid) - 1} boxes up to {mpmath.nstr(grid[-1], 6)}", flush=True)
     worst = 0
@@ -227,7 +229,7 @@ def main():
 
     # MTY extension
     g2 = [grid[-1]]
-    while g2[-1] < mpmath.mpf("2.6502e22") * mpmath.mpf("0.999"):
+    while g2[-1] < mpmath.mpf("1.08872e23") * mpmath.mpf("0.999"):
         g2.append(g2[-1] * mpmath.mpf("1.01"))
     worst = 0
     for i in range(0, len(g2) - 1):
@@ -241,15 +243,14 @@ def main():
     check(float(U_box(a, a * mpmath.mpf("1.01"), zt)) >= 0, "[A2] the next box above the MTY wall is not certified in Arb either")
 
     # t-free budget at the pivot
-    x = arb("2.6502e22")
+    x = arb("1.08872e23")
     Ecore = positive_part(x, zt) + 4 / x
-    lz41 = (1 + arb(2) ** -41 + arb(3) ** -41).log()
-    lz42 = (1 + arb(2) ** -42 + arb(3) ** -42)
+    lz42 = (1 + arb(2) ** -42 + arb(3) ** -42).log()
     A.HIGH_TAIL = A.zfr_high_tail(T0)
-    em = A.up(A.e_core(int(mpmath.mpf("2.6502e22"))))
+    em = A.up(A.e_core(int(mpmath.mpf("1.08872e23"))))
     A.HIGH_TAIL = None
-    print(f"  E_core(2.6502e22): Arb {float(up(Ecore)):.6e}, mpmath {float(em):.6e}; log zeta(41) >= {float(lo(lz41)):.6e}", flush=True)
-    check(up(Ecore) < lo(lz41), "[A3] 41-free budget certified in Arb")
+    print(f"  E_core(1.08872e23): Arb {float(up(Ecore)):.6e}, mpmath {float(em):.6e}; log zeta(42) >= {float(lo(lz42)):.6e}", flush=True)
+    check(up(Ecore) < lo(lz42), "[A3] 42-free budget certified in Arb")
     check(abs(float(up(Ecore)) / float(em) - 1) < 1e-6, "[A3] Arb and mpmath budgets agree")
 
     print("\n" + "=" * 80, flush=True)
