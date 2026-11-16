@@ -24,7 +24,7 @@ An open-source research log, Lean 4 verification library, and red-team audit sui
 |---|---|
 | what the project claims, at what status | [`STATUS.md`](STATUS.md) |
 | verified mathematical toolbox (surviving proofs & identities) | [`TOOLBOX.md`](TOOLBOX.md) |
-| per-paper forensic audit (Papers 1–18) | [`PAPER_AUDIT_2026.md`](research/publications/PAPER_AUDIT_2026.md) |
+| per-paper forensic audit & memorial archive (Papers 1–17) | [`PAPER_AUDIT_2026.md`](research/publications/PAPER_AUDIT_2026.md), [`research/publications/archive/README.md`](research/publications/archive/README.md) |
 | the strongest result, ready for review | [`research/publications/paper18_robin_height/`](research/publications/paper18_robin_height/): PDF, source, and a one-command reproduction |
 | what was tried and failed, and why | [`NEGATIVE_RESULTS.md`](NEGATIVE_RESULTS.md) |
 | what the Lean code does and does not prove | [`research/LeanVerifier/SCOPE.md`](research/LeanVerifier/SCOPE.md) |

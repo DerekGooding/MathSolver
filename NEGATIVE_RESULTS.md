@@ -212,3 +212,21 @@ The Robin height results (R1, `STATUS.md` §0.1 and §6) are finite-height theor
 - **Hypothesis (pre-registered):** restricting Connes' pole-included Weil form $QW_x$ to a proper prime subset $S \subsetneq \{p \le x\}$ (e.g., $S = \emptyset$, $\{2\}$, $\{2,3\}$) might preserve $\lambda_{\min}(QW_{S,x}) \ge 0$ across $x \le 17$ with a larger spectral gap.
 - **Result:** **REFUTED (`weil_form_semilocal_study.py`).** At $x = 2 < 3$, all four forms are positive ($\lambda_{\min} \approx +0.001335$). As soon as $x$ exceeds the smallest omitted prime ($2$ for $\emptyset$, $3$ for $\{2\}$, $5$ for $\{2,3\}$), $\lambda_{\min}(QW_{S,x})$ plunges to $-O(1)$ ($-0.2396$, $-0.0869$, $-0.3300$) and the minimal eigenvector loses zero tracking ($|r_1 - \gamma_1| > 0.1$ at $x=13$, vs $1.46\times10^{-43}$ for `full`).
 - **Reason:** In Connes' pole-included form $QW_\lambda$, positivity depends on exact cancellation of the $2|\hat g(i/2)|^2$ pole contribution by *every* prime power $p^m \le x$ in the support $[-L/2, L/2]$. Missing even one prime $p \le x$ leaves an $O(1)$ negative defect.
+
+---
+
+## Group VIII: Memorial of Archived Paper Dead Ends (Papers 1–17, November 2026)
+
+Following the Cycle 5 forensic audit ([`PAPER_AUDIT_2026.md`](research/publications/PAPER_AUDIT_2026.md)), Papers 1–17 were permanently moved to [`research/publications/archive/`](research/publications/archive/) (leaving [`paper18_robin_height/`](research/publications/paper18_robin_height/) as the sole active manuscript). The dead ends recorded in [`research/publications/archive/README.md`](research/publications/archive/README.md) must not be re-proposed:
+
+- **Papers 1, 2, 11 (Early Robin Drafts):** Superseded by Paper 18 ($n \le 10^{1.151\times 10^{22}}$ and 43-free). Paper 2/11's claimed "un-smoothing barrier at $4.7\times 10^{18}$" was an artefact of pointwise un-smoothing.
+- **Papers 3, 5, 6, 9 ($\Lambda_{\mathrm{dBN}}$ Staircase / Stieltjes Minorants):** Retracted ceilings ($0.1410, 0.0940, 0.1248, 0.1018$) resulted from substituting the positive Cauchy kernel $1/(u^2+y^2)$ in place of the signed Stieltjes Coulomb kernel $(u^2-y^2)/(u^2+y^2)^2$ (negative for inner shells $u < y$) and double-counting inner shells.
+- **Paper 4 (Superabundant $\{2,3\}$-Deviation Integer Program):** Contradicted by its own falsification script (`residual_deficit > 0`), used an incorrect CA exponent cutoff $\lfloor\log x_1/\log p\rfloor$, and is redundant with Robin (1984) Prop. 1.
+- **Papers 6, 7, 8, 9, 10 (Phase Velocity, Li Growth, Torus Transfer & Paley–Wiener Coercivity):** Assuming $v_\sigma(t) > 0$, $|S_\sigma(t)| < 1$, $\lambda_n = O(n\log n)$, or $\Delta_{\mathrm{NB}}(\zeta) = 0$ on $\sigma > 1/2$ is circular (each is equivalent to RH); Haar-a.s. convergence on $\mathbb{T}^\infty$ does not transfer to the measure-zero Kronecker line; and high-bandwidth $\Omega \sim 1/\delta_0$ tests omitted the $O(e^{\Omega/2})$ prime comb (in Paper 9's Python script, $L = 10\pi/\Omega < \log 2$ made the prime matrix `P == 0` identically).
+- **Paper 12 (Notched Krein Filter):** Theorem 3.2 is false: $\widehat{W}_{\mathrm{notch}}(i\delta_0) \approx -1.775 < 0$ is negative, not amplified.
+- **Papers 13–17 (Boundary Homotopy & Turán Derivative Descent Chain):**
+  1. *Top boundary (Paper 13 Prop. 4.4):* $\operatorname{Re}(\xi'/\xi) > 0$ on $[1/2, \sigma_R]\times\{T\}$ vanishes identically at $\sigma = 1/2$ and lacks $T\to\infty$ existence.
+  2. *Global Turán assumption & Ki's theorem (Paper 14):* Assumes $\Delta_1(t) > 0$ without proof and misapplies Ki (2006), which proves only *all but finitely many* zeros of $\xi^{(k)}$ are real.
+  3. *Horizontal drift & static lattice (Paper 15):* Solves $\operatorname{Im}(\Xi'/\Xi)(\gamma_0+i\delta_1) = 0$ while ignoring $\operatorname{Re}(\Xi'/\Xi) \ne 0$ ($\gamma_1 \ne \gamma_0$), and freezes $S_{\mathrm{lat}}(0)$ across differentiation steps $k$.
+  4. *Crystalline spacing (Paper 16):* Assumes uniform zero spacing, which fails at Lehmer pairs ($S_{\mathrm{lat}}(y) \sim M/y^2 \gg \pi/(dy)$).
+  5. *Stationary-phase lower bound (Paper 17 Lemma 6.4):* Claims $|\Delta_1(t)| \ge M_0/t > 0$ as $t\to\infty$, which is false even for a Gaussian ($\Phi(u)=e^{-u^2}$); by Stirling's formula $|\Delta_1(t)| = O(t^4 e^{-\pi t/2})$ decays exponentially.
