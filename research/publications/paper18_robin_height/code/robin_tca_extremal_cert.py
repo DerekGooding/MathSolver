@@ -18,7 +18,7 @@ THEOREM (t-CA Extremal Reduction & Improved t-Free Ceiling).
      log G(N_eps^(t)) <= U(x1) - log zeta(t) + 2 / ((t - 2) * x2^(t - 2)),
    where U(x1) = P_ub(x1) - S2_lb(x1) - D_lb(x1) retains both the prime-square deficit -S2
    and the log-log shift -D (using Buthe's bound on [X_hi, B] and Dusart's bound beyond B).
-   This reduces the t-free error budget from P(X_hi) ~ 3.255e-13 to sup_{x1>=X_hi} U(x1) <= 8.03e-14,
+   This reduces the t-free error budget from P(X_hi) ~ 3.255e-13 to sup_{x1>=X_hi} U(x1) <= 7.064e-14,
    proving Robin's inequality unconditionally for all t*-free integers n > 5040 (t* >= 43).
 
 CONTROLS (exit 1 on failure):

@@ -13,7 +13,7 @@ All results use RH verified to height $3\cdot10^{12}$ (Platt–Trudgian 2021) to
 | Result | Published benchmark it is compared with |
 |---|---|
 | Robin's inequality $\sigma(n) < e^\gamma n\log\log n$ for all $5040 < n \le 10^{1.151\times10^{22}}$ | $n \le 10^{10^{13.11485}}$ (Morrill–Platt 2021, Thm 13) |
-| The same for every 41-free $n > 5040$ | 21-free (Axler 2023) |
+| The same for every 43-free $n > 5040$ (41-free via Solé–Planat) | 21-free (Axler 2023) |
 | $\sigma(n) < e^\gamma n\log\log n\cdot\exp(\min(8.1\cdot10^{-14},\,4.7\cdot10^{-12}/\log\log n))$ for every $n>5040$ | Axler 2023 Thm 1.3, $1+0.0094243/(\log\log n)^3$; ours is sharper while $\log\log n<4.48\cdot10^4$ |
 | Nicolas' inequality for every primorial with $p_k \le 1.89\cdot10^{23}$ | none found |
 | Lagarias' and the Kaneko–Lagarias inequality over the same range (corollary of Robin) | follows from any Robin height |
@@ -42,7 +42,7 @@ No external computation of colossally abundant numbers is used. All 50,852,490 o
 ```
 cd code
 pip install -r requirements.txt     # mpmath, numpy, python-flint
-python reproduce.py                 # about 1.5 minutes; exits non-zero if any check fails
+python reproduce.py                 # about 5 minutes; exits non-zero if any check fails
 ```
 
 | Script | What it certifies |
@@ -51,7 +51,9 @@ python reproduce.py                 # about 1.5 minutes; exits non-zero if any c
 | `robin_ca_height_cert.py` | Theorem 1 box cover $[2\cdot10^8, 1.430\cdot10^{22}]$ |
 | `robin_ca_height_crosscheck.py` | an independently coded, $\psi$-based derivation of the same cover |
 | `robin_height_extensions.py` | zero-free region to $2.650\cdot10^{22}$; Theorem 3; horizon |
-| `robin_tfree_independent_audit.py` | the t-free reduction and its error budget |
+| `robin_tfree_independent_audit.py` | the Solé–Planat t-free reduction and its error budget (41-free) |
+| `robin_tca_extremal_cert.py` | Attack R2: $t$-CA extremal hull & 43-free unconditional theorem |
+| `robin_zero_density_sliced_cert.py` | Attack R4 closed-form horizon & Probe C2 two-zone zero-density (conditional) |
 | `robin_nicolas_cert.py` | Theorem 4 |
 | `robin_ca_exact_control.py` | exact CA numbers at $x_1\approx10^8,10^9,10^{10}$ against every bound piece |
 | `robin_arb_crosscheck.py` | the main inequalities re-evaluated in Arb (a second interval library) |

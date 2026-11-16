@@ -1,5 +1,8 @@
 # Paper 17 (Capstone): A Finite-Horizon Backward Homotopy Resolution of the Riemann Hypothesis
 
+> [!CAUTION]
+> **RETRACTED (Audited 2026-11-16):** Paper 17's claimed resolution of the Riemann Hypothesis (Theorem 1.2) is **RETRACTED**. Lemma 6.4 ($I_{\mathrm{diag}}^{(k)}(t) \ge M_k/t > 0$) is mathematically false (even for a Gaussian $\Phi(u) = e^{-u^2}$; for $\Xi(t)$, $\Delta_1(t) = O(t^4 e^{-\pi t/2})$), the crystalline $O(\log T)$ horizon fails on actual zeta zero clusters, Ki's theorem is misapplied globally, and the Python script performs an 8-point toy check rather than 50-digit interval arithmetic. See [`STATUS.md`](../../../STATUS.md) and [`PAPER_AUDIT_2026.md`](../PAPER_AUDIT_2026.md).
+
 ## Overview
 This directory contains the formal submission package for **Paper 17 (The Master Capstone Treatise)**:
 - **Title:** *A Finite-Horizon Backward Homotopy Resolution of the Riemann Hypothesis*

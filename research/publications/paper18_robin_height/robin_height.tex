@@ -18,7 +18,7 @@
 
 \newcommand{\eps}{\varepsilon}
 
-\title{\textbf{Robin's Inequality up to $10^{1.15\times 10^{22}}$ and for $41$-Free Integers\\ from Partial Verification of the Riemann Hypothesis}}
+\title{\textbf{Robin's Inequality up to $10^{1.15\times 10^{22}}$ and for $43$-Free Integers\\ from Partial Verification of the Riemann Hypothesis}}
 \author{MathSolver project \\ \small DRAFT for expert review --- not submitted; authorship to be confirmed}
 \date{November 2026}
 
@@ -26,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-Robin's inequality $\sigma(n) < e^\gamma n\log\log n$ is known for $5040 < n \le 10^{10^{13.11485}}$ (Morrill--Platt, by direct computation of colossally abundant numbers) and for all $21$-free $n>5040$ (Axler). We show that the Riemann hypothesis verified to height $T_0 = 3\cdot 10^{12}$ (Platt--Trudgian), together with only the trivial bound $\beta<1$ above $T_0$, implies Robin's inequality for every colossally abundant number whose first critical point satisfies $x_1 \le 1.430\times10^{22}$. Adding the Mossinghoff--Trudgian--Yang zero-free region raises this to $x_1 \le 2.65\times10^{22}$, hence to all $5040 < n \le 10^{1.151\times10^{22}}$. Feeding this height into the Sol\'e--Planat reduction gives Robin's inequality for all $41$-free integers $n > 5040$. The same bounds give $\sigma(n) < e^\gamma n\log\log n\cdot\exp(\min(8.1\cdot10^{-14},\,4.7\cdot10^{-12}/\log\log n))$ for every $n>5040$, and an explicit horizon $X_0(T)\approx 2.4(T/\log T)^2$ for any future verification height $T$. The method is an exact decomposition of $\log G(N_\eps)$ in which the first-order Chebyshev error cancels, followed by a smoothed explicit formula whose zero sum converges absolutely. All numerical inequalities are certified in interval arithmetic by two independently coded derivations.
+Robin's inequality $\sigma(n) < e^\gamma n\log\log n$ is known for $5040 < n \le 10^{10^{13.11485}}$ (Morrill--Platt, by direct computation of colossally abundant numbers) and for all $21$-free $n>5040$ (Axler). We show that the Riemann hypothesis verified to height $T_0 = 3\cdot 10^{12}$ (Platt--Trudgian), together with only the trivial bound $\beta<1$ above $T_0$, implies Robin's inequality for every colossally abundant number whose first critical point satisfies $x_1 \le 1.430\times10^{22}$. Adding the Mossinghoff--Trudgian--Yang zero-free region raises this to $x_1 \le 2.65\times10^{22}$, hence to all $5040 < n \le 10^{1.151\times10^{22}}$. Combining this height with a $t$-truncated colossally abundant ($t$-CA) extremal reduction gives Robin's inequality for all $43$-free integers $n > 5040$ ($41$-free via the coarser Sol\'e--Planat primorial reduction). The same bounds give $\sigma(n) < e^\gamma n\log\log n\cdot\exp(\min(8.1\cdot10^{-14},\,4.7\cdot10^{-12}/\log\log n))$ for every $n>5040$, and an explicit closed-form horizon $X_0(T)\approx 2.4(T/\log T)^2$ for any future verification height $T$. The method is an exact decomposition of $\log G(N_\eps)$ in which the first-order Chebyshev error cancels, followed by a smoothed explicit formula whose zero sum converges absolutely. All numerical inequalities are certified in interval arithmetic by two independently coded derivations.
 \end{abstract}
 
 \section{Introduction}
@@ -73,7 +73,7 @@ Throughout, $L = \log x$, $w(t) = (1+\log t)/(t^2\log^2 t)$, $g(t) = t^2 w(t) = 
 \item[(I5)] $N(T) = \frac{T}{2\pi}\log\frac{T}{2\pi e} + \frac78 + Q(T)$ with $|Q(T)| \le 0.112\log T + 0.278\log\log T + 2.510 + 0.2/T$ for $T\ge e$ \cite{trudgian2014}. (Only the main term matters numerically.)
 \item[(I6)] For $t\ge1$, $\psi_1(t) - t^2/2 = -\sum_\rho \frac{t^{\rho+1}}{\rho(\rho+1)} - t\log 2\pi + \frac{\zeta'(-1)}{\zeta(-1)} - \sum_{m\ge1}\frac{t^{1-2m}}{2m(2m-1)}$, absolutely convergent \cite[Thm.~28]{ingham}.
 \item[(I7)] Mertens' formula in Rosser--Schoenfeld form \cite[(4.20)]{rs1962}: $\sum_{p\le x}\frac1p = \log\log x + B_1 + \frac{\vartheta(x)-x}{x\log x} - \int_x^\infty(\vartheta(t)-t)w(t)\,dt$.
-\item[(I8)] (Used only for $X_{\rm hi} = 2.66\cdot10^{22}$, Theorem~\ref{thm:tfree} at $41$, and Theorem~\ref{thm:near}.) $\zeta(\sigma+it)\ne0$ for $\sigma\ge 1 - 1/(5.558691\log|t|)$, $|t|\ge2$ \cite{mty2024}. Hence $x^{\beta-1}\le\exp(-\log x/(5.558691\log|\gamma|))$ for every zero.
+\item[(I8)] (Used only for $X_{\rm hi} = 2.6502\cdot10^{22}$, Theorem~\ref{thm:tfree} at $41$/$43$, and Theorem~\ref{thm:near}.) $\zeta(\sigma+it)\ne0$ for $\sigma\ge 1 - 1/(5.558691\log|t|)$, $|t|\ge2$ \cite{mty2024}. Hence $x^{\beta-1}\le\exp(-\log x/(5.558691\log|\gamma|))$ for every zero.
 \end{enumerate}
 From (I2)--(I3) and a direct computation for $y<599$ we get $\vartheta(y)\le c_* y$ for all $y>0$ with $c_* = 1.06650$.
 
@@ -156,7 +156,7 @@ For $t$-free $n$, $\sigma(n)\le\Psi_t(n) = n\prod_{p\mid n}(1-p^{-t})/(1-p^{-1})
 \]
 which by Lemma~\ref{lem:mono} reduces to $x = X$, giving $41$-free.
 
-To reach $43$-free, replace the primorial reduction by $t$-truncated colossally abundant ($t$-CA) numbers $N_\eps^{(t)}$ with exponents $a_p^{(t)}(\eps) = \min(a_p(\eps), t-1)$. By convexity of $-\log u$ (Robin~\cite[Prop.~1]{robin1984}, formalized in Lean~4 as \texttt{RobinKFree.robinHolds\_of\_chord\_bound}), $G(n)\le\max(G(N_1^{(t)}),G(N_2^{(t)}))$ between consecutive $t$-CA numbers. For $x_1(\eps)\le X_{\rm hi}$, $N_\eps^{(t)}\le N_\eps\le 10^{1.151\times10^{22}}$ is covered by Theorem~\ref{thm:height}. For $x_1(\eps)>X_{\rm hi}$ and $t\ge 3$, primes $x_2<p\le x_1$ retain exponent $1$ while primes $p\le x_2$ satisfy $\log(1-p^{-a_p^{(t)}-1})\le\log(1-p^{-t})$, giving
+To reach $43$-free, replace the primorial reduction by $t$-truncated colossally abundant ($t$-CA) numbers $N_\eps^{(t)}$ with exponents $a_p^{(t)}(\eps) = \min(a_p(\eps), t-1)$. By convexity of $-\log u$ (Robin~\cite[Prop.~1]{robin1984}, formalized in Lean~4 as \texttt{RobinKFree.robinHolds\_of\_chord\_bound}), $G(n)\le\max(G(N_1^{(t)}),G(N_2^{(t)}))$ between consecutive $t$-CA numbers (with $n\in(5040,55440]$ verified directly in \texttt{robin\_ca\_exact\_enumeration.py}). For $x_1(\eps)\le X_{\rm hi}$, $N_\eps^{(t)}\le N_\eps\le 10^{1.151\times10^{22}}$ is covered by Theorem~\ref{thm:height}. For $x_1(\eps)>X_{\rm hi}$ and $t\ge 3$, primes $x_2<p\le x_1$ retain exponent $1$ while primes $p\le x_2$ satisfy $\log(1-p^{-a_p^{(t)}-1})\le\log(1-p^{-t})$, giving
 \[
 \log G(N_\eps^{(t)}) \le U(x_1) - \log\zeta(t) + \frac{2}{(t-2)x_2^{t-2}},
 \]
@@ -172,7 +172,7 @@ all other terms & $<10^{-16}$\\\midrule
 total & $3.255\times10^{-13}$\\
 $\log\zeta(41)$, $\log\zeta(42)$ & $4.547$, $2.274\ (\times10^{-13})$\\\bottomrule
 \end{tabular}
-\caption{Error budget for Theorem~\ref{thm:tfree} (certificate \texttt{robin\_tfree\_independent\_audit.py}).}\label{tab:budget}
+\caption{Sol\'e--Planat error budget for the $41$-free bound in Theorem~\ref{thm:tfree} (certificate \texttt{robin\_tfree\_independent\_audit.py}).}\label{tab:budget}
 \end{table}
 
 \section{Verification and controls}

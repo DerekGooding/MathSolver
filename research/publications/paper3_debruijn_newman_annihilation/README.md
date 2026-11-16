@@ -1,5 +1,8 @@
 # Paper 3: De Bruijn--Newman Heat Flow, Calogero--Moser Dynamics, and the Annihilation of Off-Line Zeros on the Riemann Hypothesis
 
+> [!CAUTION]
+> **RETRACTED (Audited 2026-11-16):** The claims below that $\Lambda_{\mathrm{dBN}} = 0$, $t^* \le 0.0993$, $\Lambda_{\mathrm{dBN}} \le 0.141024$, and "establishing the Riemann Hypothesis unconditionally" are **RETRACTED**. Vector A1 (1D Calogero/heat flow) is **KILLED** (`NEGATIVE_RESULTS.md` #1–2: blind to Davenport–Heilbronn; sub-equilibrium lattices collapse in finite backward time), and the discrete minorant relies on the wrong Cauchy kernel sign and unverified 2026 preprints. Only the Cole–Hopf Burgers PDE and Digamma lattice tension identities survive in [`TOOLBOX.md`](../../../TOOLBOX.md). See [`STATUS.md`](../../../STATUS.md) and [`PAPER_AUDIT_2026.md`](../PAPER_AUDIT_2026.md).
+
 ## Manuscript Details
 - **Title:** De Bruijn--Newman Heat Flow, Calogero--Moser Dynamics, and the Annihilation of Off-Line Zeros on the Riemann Hypothesis
 - **Authors:** Antigravity Research Group

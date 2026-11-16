@@ -15,7 +15,7 @@ This directory contains the formal submission packages, replication guides, inte
 > 
 > For complete technical details, see the [`RED_TEAM_FORENSIC_AUDIT_2026.md`](file:///c:/Users/dgooding/source/repos/MathSolver/research/publications/RED_TEAM_FORENSIC_AUDIT_2026.md) report.
 >
-> **Update (2026-11-13):** [`STATUS.md`](../../STATUS.md) is now the single source of truth. Papers 12–17 were written after this audit and are **SUSPENDED** (unaudited) despite the classifications below. Paper 2's headline is restricted to 34-free with $x_1 \le 2\times10^{18}$. Paper 6's package was renamed to `paper6_paley_wiener_weil_bridge/`.
+> **Update (2026-11-16):** [`STATUS.md`](../../STATUS.md) is the single source of truth, and [`PAPER_AUDIT_2026.md`](PAPER_AUDIT_2026.md) records the complete audit of **Papers 1–18**. **Paper 18 (`paper18_robin_height/`) is the only frontier-publishable manuscript** (superseding Papers 1, 2, and 11 on Robin's inequality). **Papers 12–17 have been audited and RETRACTED** as RH/homotopy/contraction/horizon claims (the table entries below for Papers 12–17 are historical and superseded by `STATUS.md` and `PAPER_AUDIT_2026.md`). Verified surviving lemmas and identities across all papers are catalogued in [`TOOLBOX.md`](../../TOOLBOX.md).
 
 ---
 
