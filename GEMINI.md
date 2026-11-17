@@ -13,6 +13,9 @@
 ## Presentation & Milestone Reporting
 - Maintain clickable markdown file links (`file:///...` with forward slashes) for all referenced files and code symbols.
 - End cycle and milestone reports with: what was proved (and at what status: formal, informal, numerical), what was attempted and failed, and the current audited RH status quoted from `STATUS.md`. Do not invent progress percentages or "distance remaining" metrics; the only quantitative RH metric is the published bound on the de Bruijn–Newman constant unless an audited project result improves it.
+- Whenever explaining a result's effect on RH or reporting a discovery, explicitly state:
+  1. **Self-Contained Frontier / Publishable Worth:** Whether any discovery is publishable or frontier mathematics on its own merits (independent of RH), rather than framing its value solely relative to RH.
+  2. **Discovery Classification (Axiomatic vs. Boundary Push):** Explicitly label whether the result is a **new axiomatic/structural understanding** (new operator structure, exact identity, mechanism, or formal equivalence) or a **push of an existing mathematical boundary** (tightening cutoffs, constants, or finite ranges).
 
 ## Formal Verification & Manuscript Claim Integrity
 - **Semantic Equivalence Invariant:** No manuscript theorem may be described as formally verified unless the Lean proposition is independently shown to imply the exact mathematical statement printed in the manuscript.
@@ -25,6 +28,7 @@
 - **Every numerical certificate must be able to fail:** it exits non-zero when any check fails, and never prints PASS/CONFIRMED unconditionally. Finite-sample numerics are evidence, not proof, and must be labelled as such.
 - **Before proposing a new attack vector,** check `NEGATIVE_RESULTS.md` and `STATUS.md`. Re-proposing a KILLED or REDUCED vector requires stating what new input overcomes the recorded obstruction.
 - **Before calling a bound a record,** cite the published benchmark it improves on, with a reference that has been checked.
+- **Identify and limit asymptotic bound grinding:** Explicitly flag and avoid cycles spent grinding incrementally larger bounds, cutoffs, or asymptotic constants along a method that structurally cannot close RH/GRH. Prioritize new axiomatic/structural mechanisms or self-contained frontier theorems unless a specific finite threshold unlocks a qualitatively new theorem.
 
 ## Lean 4 Proof Construction Guardrails
 - In algebraic reductions involving fractions and inverses, declare variables explicitly over `ℝ` rather than an arbitrary abstract field `F` to ensure characteristic-zero divisions simplify cleanly.
