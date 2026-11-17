@@ -262,10 +262,8 @@ def fast_arch_integrals(L, N_EXP, diag_check_hi):
         psi_hp = lambda t: (L_hp - (u0_hp + t)) * phi_hp(t)
         c_phi = mp.taylor(phi_hp, 0, deg)
         c_psi = mp.taylor(psi_hp, 0, deg)
-        const_part = (
-            mp.quad(lambda u: L_hp * (1 / u - 1 / mp.sinh(u)), [0, L_hp])
-            + L_hp * mp.log(mp.tanh(L_hp / 2))
-        )
+        # Closed-form infrared identity (Cycle 9): int_0^L (1/u - 1/sinh u) du + log tanh(L/2) = log(L/2)
+        const_part = L_hp * mp.log(L_hp / 2)
         # Rigorous internal check: polynomial error < 1e-24 across [-u0, u0]
         test_pts = [-u0_hp + mp.mpf("1e-5"), -u0_hp / 2, mp.mpf(0), u0_hp / 2, u0_hp - mp.mpf("1e-5")]
         max_poly_err = max(abs(phi_hp(t) - sum(c_phi[m] * (t**m) for m in range(deg + 1))) for t in test_pts)

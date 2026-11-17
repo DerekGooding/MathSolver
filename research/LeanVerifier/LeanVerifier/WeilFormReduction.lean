@@ -304,6 +304,70 @@ theorem three_chain_shift_quadratic_bound (x₀ x₁ x₂ : ℝ) :
       rw [hid]; exact add_nonneg (sq_nonneg _) (sq_nonneg _)
     nlinarith
 
+/-- **Strict Beurling–Deny Even-vs-Odd Parity Dominance (Cycle 9):**
+For a reflection involution `σ : Fin n → Fin n` on a finite-dimensional Z-matrix `Q`
+(`Q i j ≤ 0` for `i ≠ j`), the modulus map `i ↦ |u i|` carries any odd vector
+(`u (σ i) = -u i`) into the even subspace (`|u (σ i)| = |u i|`) with preserved ℓ² norm
+and **strictly smaller** quadratic form whenever `u k ≠ 0` and `Q k (σ k) < 0` (`k ≠ σ k`). -/
+theorem beurling_deny_even_strictly_dominates_odd {n : ℕ} (Q : Fin n → Fin n → ℝ)
+    (σ : Fin n → Fin n) (u : Fin n → ℝ)
+    (hoff : ∀ i j : Fin n, i ≠ j → Q i j ≤ 0)
+    (hodd : ∀ i : Fin n, u (σ i) = -u i)
+    (k : Fin n) (huk : u k ≠ 0) (hneg : Q k (σ k) < 0) :
+    (∀ i : Fin n, |u (σ i)| = |u i|) ∧
+      (∑ i : Fin n, |u i| ^ 2 = ∑ i : Fin n, u i ^ 2) ∧
+      (∑ i : Fin n, ∑ j : Fin n, Q i j * |u i| * |u j|) <
+        ∑ i : Fin n, ∑ j : Fin n, Q i j * u i * u j := by
+  refine ⟨fun i => by rw [hodd i, abs_neg], Finset.sum_congr rfl fun i _ => sq_abs (u i), ?_⟩
+  have hterm : ∀ i j : Fin n, Q i j * |u i| * |u j| ≤ Q i j * u i * u j := by
+    intro i j
+    by_cases hij : i = j
+    · subst hij
+      have hsq : |u i| * |u i| = u i * u i := by simp [← sq]
+      rw [mul_assoc, hsq, ← mul_assoc]
+    · have habs : u i * u j ≤ |u i| * |u j| := by
+        calc u i * u j ≤ |u i * u j| := le_abs_self _
+          _ = |u i| * |u j| := abs_mul (u i) (u j)
+      have hmul := mul_le_mul_of_nonpos_left habs (hoff i j hij)
+      linarith
+  apply Finset.sum_lt_sum
+  · intro i _
+    exact Finset.sum_le_sum fun j _ => hterm i j
+  · refine ⟨k, Finset.mem_univ k, ?_⟩
+    apply Finset.sum_lt_sum
+    · intro j _
+      exact hterm k j
+    · refine ⟨σ k, Finset.mem_univ (σ k), ?_⟩
+      have hpos : 0 < u k ^ 2 := sq_pos_of_ne_zero huk
+      have hLHS : Q k (σ k) * |u k| * |u (σ k)| = Q k (σ k) * u k ^ 2 := by
+        rw [hodd k, abs_neg, mul_assoc, ← sq, sq_abs]
+      have hRHS : Q k (σ k) * u k * u (σ k) = -(Q k (σ k) * u k ^ 2) := by
+        rw [hodd k]; ring
+      rw [hLHS, hRHS]
+      have hprod : Q k (σ k) * u k ^ 2 < 0 := mul_neg_of_neg_of_pos hneg hpos
+      linarith
+
+/-- **Loewner `c₀^⊥` Split-Endpoint Comparison Bound (Cycle 9):**
+Reduces continuous-interval positivity of `Q_L` across `L ∈ [L₁, L₂]` to the right endpoint
+`Q_L2` minus a pure rank-1 `(0,0)` correction `Δ₀₀ * u₀²`, absorbing cross-coupling `2 δ_c |u₀| vNorm`
+into the scale-invariant `α_diff = log(L₂/L)` drift. -/
+theorem loewner_c0_perp_interval_lower_bound
+    (Q_L Q_L2 α_diff q₀_L q₀_L2 ε_perp ε_0 δ_c Δ₀₀ u₀ vNorm : ℝ)
+    (hδc : 0 ≤ δ_c)
+    (hform : Q_L - Q_L2 ≥
+      (α_diff - ε_perp) * vNorm ^ 2 + (q₀_L - q₀_L2 - ε_0) * u₀ ^ 2 - 2 * δ_c * |u₀| * vNorm)
+    (hdrift : ε_perp + δ_c ≤ α_diff)
+    (hdiag : (q₀_L2 - q₀_L) + ε_0 + δ_c ≤ Δ₀₀) :
+    Q_L ≥ Q_L2 - Δ₀₀ * u₀ ^ 2 := by
+  have hcs : 2 * δ_c * |u₀| * vNorm ≤ δ_c * (u₀ ^ 2 + vNorm ^ 2) := by
+    have hsq : 0 ≤ δ_c * (|u₀| - vNorm) ^ 2 := mul_nonneg hδc (sq_nonneg _)
+    nlinarith [sq_abs u₀]
+  have hv : 0 ≤ (α_diff - ε_perp - δ_c) * vNorm ^ 2 :=
+    mul_nonneg (by linarith) (sq_nonneg vNorm)
+  have hu : -Δ₀₀ * u₀ ^ 2 ≤ (q₀_L - q₀_L2 - ε_0 - δ_c) * u₀ ^ 2 := by
+    exact mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg u₀)
+  linarith
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
@@ -313,5 +377,7 @@ theorem three_chain_shift_quadratic_bound (x₀ x₁ x₂ : ℝ) :
 #print axioms beurling_deny_zmatrix_contraction
 #print axioms disjoint_shift_quadratic_bound
 #print axioms three_chain_shift_quadratic_bound
+#print axioms beurling_deny_even_strictly_dominates_odd
+#print axioms loewner_c0_perp_interval_lower_bound
 
 end LeanVerifier.WeilFormReduction
