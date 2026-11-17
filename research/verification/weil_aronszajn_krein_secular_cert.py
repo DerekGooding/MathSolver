@@ -23,6 +23,9 @@ CONTROLS (exit 1 on failure):
   [AK2] Phi_x(0) < 0 across x in {2, 3, 5, 8}, exact secular root Phi_x(lam_0) = 0, and
         collinearity of eta_0 with (A_{no-pole, x} - lam_0 I)^{-1} b (angle < 1e-35).
   [AK3] Omitted-prime control: at x = 5 without p = 3, Phi_{omit 3}(0) > 0 and lam_0 < 0.
+  [AK4] Critical breakdown thresholds x_c(S) > q_next for S in {empty, {2}, {2,3}}:
+        Phi_{S, x}(0) crosses 0 inside (2.27, 2.28), (3.10, 3.15), and (5.05, 5.08)
+        while Morse index remains 1, and Morse index transitions to 2 for S={2,3} at x=5.15.
 ================================================================================
 """
 
@@ -166,6 +169,105 @@ def main():
         phi0_omit3 > 0 and lam0_omit3 < 0,
         "[AK3] Omitting p = 3 flips Phi(0) > 0 and drives lam0 < 0 as predicted",
     )
+
+    # [AK4] Exact Aronszajn-Krein secular breakdown thresholds x_c(S) > q_next
+    print("\n[AK4] Aronszajn-Krein secular breakdown thresholds x_c(S) (fast Taylor-moment build)")
+
+    def eval_subset_secular(x_str, active_primes, n=50):
+        x_mp = mp.mpf(x_str)
+        L = mp.log(x_mp)
+        u0 = L / 2
+        deg = 46
+        with mp.workdps(max(mp.dps + 30, 80)):
+            L_hp = mp.log(mp.mpf(x_str))
+            u0_hp = L_hp / 2
+            phi_hp = lambda t: (
+                mp.mpf("0.5") if (u0_hp + t) == 0 else mp.exp((u0_hp + t) / 2) / mp.sinh(u0_hp + t) - 1 / (u0_hp + t)
+            )
+            psi_hp = lambda t: (L_hp - (u0_hp + t)) * phi_hp(t)
+            c_phi = mp.taylor(phi_hp, 0, deg)
+            c_psi = mp.taylor(psi_hp, 0, deg)
+            const_p = mp.quad(lambda u: L_hp * (1 / u - 1 / mp.sinh(u)), [0, L_hp]) + L_hp * mp.log(mp.tanh(L_hp / 2))
+        c_phi = [+c for c in c_phi]
+        c_psi = [+c for c in c_psi]
+        const_p = +const_p
+        S = [mp.mpf(0)]
+        C_sub = []
+        for a in range(n + 1):
+            if a == 0:
+                I = [(u0 ** (m + 1) - (-u0) ** (m + 1)) / (m + 1) for m in range(deg + 1)]
+            else:
+                wa = 2 * mp.pi * a / L
+                sgn_a = -1 if (a % 2) else 1
+                iw = mp.mpc(0, wa)
+                I = [mp.mpc(0)]
+                for m in range(1, deg + 1):
+                    I.append((sgn_a / iw) * (u0**m - (-u0)**m) - (m / iw) * I[m - 1])
+            sgn_a = -1 if (a % 2) else 1
+            if a >= 1:
+                S.append(mp.si(2 * mp.pi * a) + sgn_a * mp.im(sum(c_phi[m] * I[m] for m in range(deg + 1))))
+            rem_c = sgn_a * mp.re(sum(c_psi[m] * I[m] for m in range(deg + 1)))
+            cin = mp.mpf(0) if a == 0 else (mp.ci(2 * mp.pi * a) - mp.euler - mp.log(2 * mp.pi * a))
+            C_sub.append(rem_c + L * cin - (L if a == 0 else mp.mpf(0)) + const_p)
+
+        w = [2 * mp.pi * a / L for a in range(n + 1)]
+        A = [1 / mp.sqrt(L)] + [mp.sqrt(2 / L)] * n
+        pp = []
+        for p in active_primes:
+            m = 1
+            pm = p
+            while mp.mpf(pm) < x_mp:
+                pp.append((p, m))
+                m += 1
+                pm *= p
+        eg = mp.log(4 * mp.pi) + mp.euler
+        sh = mp.sinh(L / 4)
+        terms = [(m * mp.log(p), 2 * mp.log(p) * mp.power(p, -mp.mpf(m) / 2)) for p, m in pp]
+        Sig = [mp.fsum(c * mp.sin(w[a] * u) for u, c in terms) for a in range(n + 1)]
+        Gam = [mp.fsum(c * (L - u) * mp.cos(w[a] * u) for u, c in terms) for a in range(n + 1)]
+        b_even = [A[0] * 4 * sh] + [A[j] * 2 * ((-1) ** j) * sh / (2 * (mp.mpf("0.25") + w[j] ** 2)) for j in range(1, n + 1)]
+        Q0 = mp.matrix(n + 1, n + 1)
+        Q1 = mp.matrix(n + 1, n + 1)
+        for j in range(n + 1):
+            for k in range(j, n + 1):
+                wj, wk = w[j], w[k]
+                s1, s2 = (-1) ** ((j - k) % 2), (-1) ** ((j + k) % 2)
+                if j == k:
+                    arch_sum = C_sub[k] + Gam[k]
+                    t2 = C_sub[0] + Gam[0] if j == 0 else -s2 * (S[k] + S[j] + Sig[k] + Sig[j]) / (wj + wk)
+                else:
+                    arch_sum = s1 * (S[k] - S[j] + Sig[k] - Sig[j]) / (wj - wk)
+                    t2 = -s2 * (S[k] + S[j] + Sig[k] + Sig[j]) / (wj + wk)
+                val0 = -((eg if j == k else mp.mpf(0)) + A[j] * A[k] / 2 * (arch_sum + t2))
+                Q0[j, k] = Q0[k, j] = val0
+                Q1[j, k] = Q1[k, j] = val0 + 2 * b_even[j] * b_even[k]
+        E0, V0 = mp.eigsy(Q0)
+        E1, _ = mp.eigsy(Q1)
+        phi0 = 1 + 2 * sum((sum(b_even[j] * V0[j, idx] for j in range(n + 1)) ** 2) / E0[idx] for idx in range(n + 1))
+        E0s = sorted(E0)
+        E1s = sorted(E1)
+        return E0s[0], E0s[1], phi0, E1s[0]
+
+    brackets = [
+        ("empty", [], "2.27", "2.28", 50),
+        ("{2}", [2], "3.10", "3.15", 55),
+        ("{2,3}", [2, 3], "5.05", "5.08", 65),
+    ]
+    for name, S_pr, x_lo, x_hi, n_dim in brackets:
+        mu0_lo, mu1_lo, phi_lo, lam_lo = eval_subset_secular(x_lo, S_pr, n=n_dim)
+        mu0_hi, mu1_hi, phi_hi, lam_hi = eval_subset_secular(x_hi, S_pr, n=n_dim)
+        print(
+            f"  S={name:6s} [{x_lo}, {x_hi}]: Phi({x_lo})={mp.nstr(phi_lo, 4)} (lam0={mp.nstr(lam_lo, 4)}, mu1={mp.nstr(mu1_lo, 3)})"
+            f" -> Phi({x_hi})={mp.nstr(phi_hi, 4)} (lam0={mp.nstr(lam_hi, 4)}, mu1={mp.nstr(mu1_hi, 3)})"
+        )
+        check(
+            mu0_lo < 0 < mu1_lo and mu0_hi < 0 < mu1_hi and phi_lo < 0 < phi_hi and lam_lo > 0 > lam_hi,
+            f"[AK4] S={name} secular threshold bracketed in ({x_lo}, {x_hi}) with Morse index 1",
+        )
+
+    mu0_2, mu1_2, phi_2, lam_2 = eval_subset_secular("5.15", [2, 3], n=65)
+    print(f"  S={{2,3}} x=5.15: mu0={mp.nstr(mu0_2, 4)}, mu1={mp.nstr(mu1_2, 4)}, lam0={mp.nstr(lam_2, 4)} (Morse index 2 transition)")
+    check(mu0_2 < 0 and mu1_2 < 0 and lam_2 < 0, "[AK4] S={2,3} at x=5.15 enters Morse index 2 (mu1 < 0, lam0 < 0)")
 
     print("\n" + "=" * 80)
     if failures:

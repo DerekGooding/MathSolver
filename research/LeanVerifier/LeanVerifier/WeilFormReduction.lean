@@ -272,6 +272,38 @@ theorem beurling_deny_zmatrix_contraction {n : ℕ} (Q : Fin n → Fin n → ℝ
       mul_le_mul_of_nonpos_left habs hq
     linarith
 
+/-- **Path-Graph Disjoint Shift Bound (`M = 2`):**
+For a compactly restricted prime shift with step `u ∈ [L/2, L)` (`M = 2` chain length),
+the fiberwise adjacency quadratic form satisfies `|2 x₀ x₁| ≤ x₀² + x₁²`, matching `2 cos(π / 3) = 1`. -/
+theorem disjoint_shift_quadratic_bound (x₀ x₁ : ℝ) :
+    |2 * (x₀ * x₁)| ≤ x₀ ^ 2 + x₁ ^ 2 := by
+  rw [abs_le]
+  constructor <;> nlinarith [sq_nonneg (x₀ + x₁), sq_nonneg (x₀ - x₁)]
+
+/-- **Path-Graph 3-Chain Shift Bound (`M = 3`):**
+For a compactly restricted prime shift with step `u ∈ [L/3, L/2)` (`M = 3` chain length),
+the fiberwise adjacency quadratic form satisfies `|2(x₀ x₁ + x₁ x₂)| ≤ √2 (x₀² + x₁² + x₂²)`,
+matching `2 cos(π / 4) = √2`. Proved via the two-square SOS factorization
+`(x₀ ∓ √2 x₁ + x₂)² + (x₀ - x₂)² = √2 (√2(x₀² + x₁² + x₂²) ∓ 2(x₀ x₁ + x₁ x₂))`. -/
+theorem three_chain_shift_quadratic_bound (x₀ x₁ x₂ : ℝ) :
+    |2 * (x₀ * x₁ + x₁ * x₂)| ≤ Real.sqrt 2 * (x₀ ^ 2 + x₁ ^ 2 + x₂ ^ 2) := by
+  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hs_pos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  rw [abs_le]
+  constructor
+  · have hid : Real.sqrt 2 * (Real.sqrt 2 * (x₀ ^ 2 + x₁ ^ 2 + x₂ ^ 2) + 2 * (x₀ * x₁ + x₁ * x₂)) =
+        (x₀ + Real.sqrt 2 * x₁ + x₂) ^ 2 + (x₀ - x₂) ^ 2 := by
+      nlinarith [hsq]
+    have hnn : 0 ≤ Real.sqrt 2 * (Real.sqrt 2 * (x₀ ^ 2 + x₁ ^ 2 + x₂ ^ 2) + 2 * (x₀ * x₁ + x₁ * x₂)) := by
+      rw [hid]; exact add_nonneg (sq_nonneg _) (sq_nonneg _)
+    nlinarith [mul_le_mul_of_nonneg_left (le_refl (0 : ℝ)) hs_pos.le]
+  · have hid : Real.sqrt 2 * (Real.sqrt 2 * (x₀ ^ 2 + x₁ ^ 2 + x₂ ^ 2) - 2 * (x₀ * x₁ + x₁ * x₂)) =
+        (x₀ - Real.sqrt 2 * x₁ + x₂) ^ 2 + (x₀ - x₂) ^ 2 := by
+      nlinarith [hsq]
+    have hnn : 0 ≤ Real.sqrt 2 * (Real.sqrt 2 * (x₀ ^ 2 + x₁ ^ 2 + x₂ ^ 2) - 2 * (x₀ * x₁ + x₁ * x₂)) := by
+      rw [hid]; exact add_nonneg (sq_nonneg _) (sq_nonneg _)
+    nlinarith
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
@@ -279,5 +311,7 @@ theorem beurling_deny_zmatrix_contraction {n : ℕ} (Q : Fin n → Fin n → ℝ
 #print axioms schur_rmode_positivity
 #print axioms aronszajn_krein_rank1_positivity
 #print axioms beurling_deny_zmatrix_contraction
+#print axioms disjoint_shift_quadratic_bound
+#print axioms three_chain_shift_quadratic_bound
 
 end LeanVerifier.WeilFormReduction

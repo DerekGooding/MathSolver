@@ -37,7 +37,7 @@ from mpmath import mp
 sys.path.insert(0, os.path.dirname(__file__))
 import weil_form_approximants as WF  # noqa: E402
 
-DPS = 25
+DPS = 30
 mp.dps = DPS
 WF.mp.dps = DPS
 
@@ -98,10 +98,19 @@ def analytic_tail_constants(x):
 
     pp = [pm for pm in WF.prime_powers(x) if pm[0] ** pm[1] < x]
     pp_off = [(p, m) for p, m in pp if (p ** m) ** 2 != x]
-    pp_diag = [(p, m) for p, m in pp if (p ** m) ** 2 == x]
     primes_off_op = sum(2 * mp.log(p) * mp.power(p, -mp.mpf(m) / 2) for p, m in pp_off)
-    primes_diag_half = sum(mp.log(p) * mp.power(p, -mp.mpf(m) / 2) for p, m in pp_diag)
-    primes_total_tail_op = primes_off_op + primes_diag_half
+    # Path-graph operator norm theorem: ||T_u||_op = 2 cos(pi / (M + 1)), M = ceil(L / u)
+    # Use exact integer comparison (p^m)^M >= x to avoid any floating-point ceiling ambiguity.
+    primes_total_tail_op = mp.mpf(0)
+    for p, m in pp:
+        pm_val = p ** m
+        M_len = 1
+        pow_val = pm_val
+        while pow_val < x:
+            pow_val *= pm_val
+            M_len += 1
+        path_norm = 2 * mp.cos(mp.pi / (M_len + 1))
+        primes_total_tail_op += path_norm * mp.log(p) * mp.power(p, -mp.mpf(m) / 2)
     return C0, C1, c_S, c_S1, c_S2, primes_total_tail_op, primes_off_op, pp
 
 
@@ -157,9 +166,10 @@ def s2_tail_hs_bound_odd(L, S_arr, b_odd_vec, N, K, c_S, primes_off_op):
 
 
 def mode_tail_norm_ub_even(L, pp, S_arr, b_vec, eta, N_dim, N_exp, c_S, c_S1, c_S2, primes_off_op):
-    """O(1/k^3) upper bound on ||P_{>N_exp} A_x^even eta||_2 separating 1/k and 1/k^2."""
+    """5th/6th-order boundary-cancellation upper bound on ||P_{>N_exp} A_x^even eta||_2."""
     denom_fac = 1 - (mp.mpf(N_dim) / N_exp) ** 2
     C_bdry = eta[0] / mp.sqrt(2) + sum((-1)**j * eta[j] for j in range(1, N_dim + 1))
+    C2_bdry = sum((-1)**j * (j**2) * eta[j] for j in range(1, N_dim + 1))
     S_max = mp.pi / 2 + c_S
     term_1k = (S_max + primes_off_op) * abs(C_bdry) / (mp.pi * mp.sqrt(N_exp))
 
@@ -171,26 +181,39 @@ def mode_tail_norm_ub_even(L, pp, S_arr, b_vec, eta, N_dim, N_exp, c_S, c_S1, c_
         for p, m in pp
     )
     b_dot_eta = sum(b_vec[j] * eta[j] for j in range(N_dim + 1))
-    c2_pole = 2 * b_dot_eta * mp.sqrt(2 / L) * mp.sinh(L / 4) * (L / (2 * mp.pi)) ** 2
+    sh_fac = 2 * mp.sqrt(2 / L) * mp.sinh(L / 4)
+    c2_pole = b_dot_eta * sh_fac * (L / (2 * mp.pi)) ** 2
     term_1k2 = abs(c2_arch + c2_pr + c2_pole) / mp.sqrt(3 * mp.mpf(N_exp) ** 3)
 
-    sum_j2_eta = sum(j**2 * abs(eta[j]) for j in range(1, N_dim + 1))
-    k3_coeff = (c_S2 * abs(C_bdry) / mp.pi
-                + (S_max + primes_off_op) * sum_j2_eta / (mp.pi * denom_fac))
-    term_1k3 = k3_coeff / mp.sqrt(5 * mp.mpf(N_exp) ** 5)
+    # Signed 1/k^3 boundary-derivative scalar (C2_bdry) + O(1/k^3) S_k curvature term
+    term_1k3 = (c_S2 * abs(C_bdry) + (S_max + primes_off_op) * abs(C2_bdry)) / (mp.pi * mp.sqrt(5 * mp.mpf(N_exp) ** 5))
 
-    sum_j3_S_eta = sum(j**3 * abs(S_arr[j]) * abs(eta[j]) for j in range(1, N_dim + 1))
-    sum_j3_eta = sum(j**3 * abs(eta[j]) for j in range(1, N_dim + 1))
-    pole_k4_coeff = 2 * abs(b_dot_eta) * mp.sqrt(2 / L) * mp.sinh(L / 4) * (L**4 / (64 * mp.pi**4))
-    k4_coeff = (sum_j3_S_eta + primes_off_op * sum_j3_eta) / (mp.pi * denom_fac) + pole_k4_coeff
-    term_1k4 = k4_coeff / mp.sqrt(7 * mp.mpf(N_exp) ** 7)
-    return term_1k + term_1k2 + term_1k3 + term_1k4
+    # Signed 1/k^4 term
+    c4_arch = -sum((-1)**j * (j**3) * S_arr[j] * eta[j] for j in range(1, N_dim + 1)) / mp.pi
+    c4_pr = -sum(
+        2 * mp.log(p) * mp.power(p, -mp.mpf(m) / 2)
+        * sum((-1)**j * (j**3) * mp.sin(2 * mp.pi * j / L * m * mp.log(p)) * eta[j] for j in range(1, N_dim + 1))
+        / mp.pi
+        for p, m in pp
+    )
+    c4_pole = -b_dot_eta * sh_fac / 4 * (L / (2 * mp.pi)) ** 4
+    term_1k4 = abs(c4_arch + c4_pr + c4_pole) / mp.sqrt(7 * mp.mpf(N_exp) ** 7)
+
+    # Unsigned 1/k^5 and 1/k^6 remainders
+    sum_j4_eta = sum(j**4 * abs(eta[j]) for j in range(1, N_dim + 1))
+    term_1k5 = ((S_max + primes_off_op) * sum_j4_eta / (mp.pi * denom_fac)) / mp.sqrt(9 * mp.mpf(N_exp) ** 9)
+
+    sum_j5_S_eta = sum(j**5 * abs(S_arr[j]) * abs(eta[j]) for j in range(1, N_dim + 1))
+    sum_j5_eta = sum(j**5 * abs(eta[j]) for j in range(1, N_dim + 1))
+    pole_k6 = abs(b_dot_eta) * sh_fac / 16 * (L / (2 * mp.pi)) ** 6
+    k6_coeff = (sum_j5_S_eta + primes_off_op * sum_j5_eta) / (mp.pi * denom_fac) + pole_k6
+    term_1k6 = k6_coeff / mp.sqrt(11 * mp.mpf(N_exp) ** 11)
+    return term_1k + term_1k2 + term_1k3 + term_1k4 + term_1k5 + term_1k6
 
 
 def mode_tail_norm_ub_odd(L, pp, S_arr, b_odd_vec, eta, N_odd, K_odd, c_S, primes_off_op):
-    """Upper bound on ||P_{>K_odd} A_x^odd eta||_2 separating the 1/k scalar."""
+    """4th/5th-order boundary-cancellation upper bound on ||P_{>K_odd} A_x^odd eta||_2."""
     denom_fac = 1 - (mp.mpf(N_odd) / K_odd) ** 2
-    # 1/k terms: arch k*S(j)/(k^2-j^2) ~ S(j)/k; primes ~ -k*sin(w_j u)/(k^2-j^2); pole 2*b_k*(b.eta) ~ O(1/k)
     c1_arch = -sum((-1)**j * S_arr[j] * eta[j - 1] for j in range(1, N_odd + 1)) / mp.pi
     c1_pr = -sum(
         2 * mp.log(p) * mp.power(p, -mp.mpf(m) / 2)
@@ -199,22 +222,33 @@ def mode_tail_norm_ub_odd(L, pp, S_arr, b_odd_vec, eta, N_odd, K_odd, c_S, prime
         for p, m in pp
     )
     b_dot_eta = sum(b_odd_vec[j - 1] * eta[j - 1] for j in range(1, N_odd + 1))
-    c1_pole = -4 * b_dot_eta * mp.sqrt(2 / L) * mp.sinh(L / 4) * (L / (2 * mp.pi))
+    sh_odd = mp.sqrt(2 / L) * mp.sinh(L / 4)
+    c1_pole = -4 * b_dot_eta * sh_odd * (L / (2 * mp.pi))
     term_1k = abs(c1_arch + c1_pr + c1_pole) / mp.sqrt(K_odd)
 
-    # O(1/k^2) remainders: j*S(k)/(k^2-j^2), j*primes/(k^2-j^2), j^2/(k*(k^2-j^2))
     S_max = mp.pi / 2 + c_S
-    sum_j_eta = sum(j * abs(eta[j - 1]) for j in range(1, N_odd + 1))
-    k2_coeff = (S_max + primes_off_op) * sum_j_eta / (mp.pi * denom_fac)
-    term_1k2 = k2_coeff / mp.sqrt(3 * mp.mpf(K_odd) ** 3)
+    C1_bdry = sum((-1)**j * j * eta[j - 1] for j in range(1, N_odd + 1))
+    term_1k2 = (S_max + primes_off_op) * abs(C1_bdry) / (mp.pi * mp.sqrt(3 * mp.mpf(K_odd) ** 3))
 
-    # O(1/k^3) remainders: j^2 S(j)/(k(k^2-j^2)) and pole 1/k^3 error
-    sum_j2_S_eta = sum(j**2 * abs(S_arr[j]) * abs(eta[j - 1]) for j in range(1, N_odd + 1))
-    sum_j2_pr_eta = sum(j**2 * abs(eta[j - 1]) for j in range(1, N_odd + 1))
-    pole_k3_coeff = abs(b_dot_eta) * mp.sqrt(2 / L) * mp.sinh(L / 4) * (L**3 / (8 * mp.pi**3))
-    k3_coeff = (sum_j2_S_eta + primes_off_op * sum_j2_pr_eta) / (mp.pi * denom_fac) + pole_k3_coeff
-    term_1k3 = k3_coeff / mp.sqrt(5 * mp.mpf(K_odd) ** 5)
-    return term_1k + term_1k2 + term_1k3
+    c3_arch = -sum((-1)**j * (j**2) * S_arr[j] * eta[j - 1] for j in range(1, N_odd + 1)) / mp.pi
+    c3_pr = -sum(
+        2 * mp.log(p) * mp.power(p, -mp.mpf(m) / 2)
+        * sum((-1)**j * (j**2) * mp.sin(2 * mp.pi * j / L * m * mp.log(p)) * eta[j - 1] for j in range(1, N_odd + 1))
+        / mp.pi
+        for p, m in pp
+    )
+    c3_pole = b_dot_eta * sh_odd * (L / (2 * mp.pi)) ** 3
+    term_1k3 = abs(c3_arch + c3_pr + c3_pole) / mp.sqrt(5 * mp.mpf(K_odd) ** 5)
+
+    sum_j3_eta = sum(j**3 * abs(eta[j - 1]) for j in range(1, N_odd + 1))
+    term_1k4 = ((S_max + primes_off_op) * sum_j3_eta / (mp.pi * denom_fac)) / mp.sqrt(7 * mp.mpf(K_odd) ** 7)
+
+    sum_j4_S_eta = sum(j**4 * abs(S_arr[j]) * abs(eta[j - 1]) for j in range(1, N_odd + 1))
+    sum_j4_eta = sum(j**4 * abs(eta[j - 1]) for j in range(1, N_odd + 1))
+    pole_k5 = abs(b_dot_eta) * sh_odd / 4 * (L / (2 * mp.pi)) ** 5
+    k5_coeff = (sum_j4_S_eta + primes_off_op * sum_j4_eta) / (mp.pi * denom_fac) + pole_k5
+    term_1k5 = k5_coeff / mp.sqrt(9 * mp.mpf(K_odd) ** 9)
+    return term_1k + term_1k2 + term_1k3 + term_1k4 + term_1k5
 
 
 def fast_arch_integrals(L, N_EXP, diag_check_hi):
@@ -389,23 +423,24 @@ def certified_eigh_subspace(Q_mp, r_modes):
 
 def fast_weil_slices(x, N_DIM, N_EXP, N_ODD, K_ODD):
     """Build both even and odd finite blocks and off-diagonal strips sharing S and C_sub quadratures."""
+    S_MAX = max(N_EXP, K_ODD)
     L = mp.log(x)
-    w = [2 * mp.pi * a / L for a in range(N_EXP + 1)]
-    A = [1 / mp.sqrt(L)] + [mp.sqrt(2 / L)] * N_EXP
+    w = [2 * mp.pi * a / L for a in range(S_MAX + 1)]
+    A = [1 / mp.sqrt(L)] + [mp.sqrt(2 / L)] * S_MAX
     pp = WF.prime_powers(x)
-    diag_check_hi = min(N_EXP, max(N_DIM, N_ODD) + 40)
-    S, C_sub = fast_arch_integrals(L, N_EXP, diag_check_hi)
+    diag_check_hi = min(S_MAX, max(N_DIM, N_ODD) + 40)
+    S, C_sub = fast_arch_integrals(L, S_MAX, diag_check_hi)
     eg = mp.log(4 * mp.pi) + mp.euler
     sh = mp.sinh(L / 4)
 
-    # Precompute O(N_EXP) arithmetic trig sums once instead of O(N^2) per matrix entry
+    # Precompute O(S_MAX) arithmetic trig sums once instead of O(N^2) per matrix entry
     terms = [(m * mp.log(p), 2 * mp.log(p) * mp.power(p, -mp.mpf(m) / 2)) for p, m in pp]
-    Sig = [mp.fsum(c * mp.sin(w[a] * u) for u, c in terms) for a in range(N_EXP + 1)]
+    Sig = [mp.fsum(c * mp.sin(w[a] * u) for u, c in terms) for a in range(S_MAX + 1)]
     Gam = [mp.fsum(c * (L - u) * mp.cos(w[a] * u) for u, c in terms) for a in range(diag_check_hi + 1)]
 
     b_even = [A[0] * 4 * sh]
     b_odd = []
-    for j in range(1, N_EXP + 1):
+    for j in range(1, S_MAX + 1):
         wj = w[j]
         denom = mp.mpf("0.25") + wj**2
         b_even.append(A[j] * 2 * ((-1)**j) * sh / (2 * denom))
@@ -483,7 +518,7 @@ def certify_x(x, N_DIM, N_EXP, r_modes, N_ODD, K_ODD, r_odd):
                             for k in range(N_DIM + 1, N_EXP + 1)))
         r_tail = mode_tail_norm_ub_even(L, pp, S_arr[:N_DIM + 1], b_even, eta_m, N_DIM, N_EXP,
                                         c_S, c_S1, c_S2, primes_off_op)
-        rhos.append(r_exp + r_tail)
+        rhos.append(mp.sqrt(r_exp**2 + r_tail**2))
 
     def strip_op_ub(rows_dict, row_start, row_end, ncols):
         hs_sq = sum(rows_dict[k][j] ** 2 for k in range(row_start, row_end + 1) for j in range(ncols))
@@ -542,7 +577,7 @@ def certify_x(x, N_DIM, N_EXP, r_modes, N_ODD, K_ODD, r_odd):
         r_exp = mp.sqrt(sum(sum(Q_strip_odd[k][j] * eta_m_odd[j] for j in range(N_ODD)) ** 2
                             for k in range(N_ODD + 1, K_ODD + 1)))
         r_tail = mode_tail_norm_ub_odd(L, pp, S_arr[:N_ODD + 1], b_odd, eta_m_odd, N_ODD, K_ODD, c_S, primes_off_op)
-        rhos_odd.append(r_exp + r_tail)
+        rhos_odd.append(mp.sqrt(r_exp**2 + r_tail**2))
 
     op_S1_odd = strip_op_ub(Q_strip_odd, N_ODD + 1, K_ODD, N_ODD)
     hs_S2_odd = s2_tail_hs_bound_odd(L, S_arr[:N_ODD + 1], b_odd, N_ODD, K_ODD, c_S, primes_off_op)
@@ -567,12 +602,13 @@ def certify_x(x, N_DIM, N_EXP, r_modes, N_ODD, K_ODD, r_odd):
 
 def main():
     print("=" * 80)
-    print(" STAGE 2 / CYCLE 7: INFINITE-DIM POSITIVITY & CONNES STEP 1 (x = 2, 3, 4)")
+    print(" STAGE 3 / CYCLE 8: INFINITE-DIM POSITIVITY & CONNES STEP 1 (x = 2, 3, 4, 5)")
     print("=" * 80)
 
     res2 = certify_x(2, 120, 220, 1, 120, 220, 1)
     res3 = certify_x(3, 200, 350, 2, 140, 300, 2)
     res4 = certify_x(4, 260, 650, 3, 220, 650, 3)
+    res5 = certify_x(5, 360, 1400, 6, 340, 1800, 6)
 
     # [W_INF_3] Non-vacuity control
     lam0, lam_hi, M_N, rho0, beta_N, _ = res2
@@ -585,7 +621,7 @@ def main():
         print(f" RESULT: {failures} check(s) FAILED")
         print("=" * 80)
         return 1
-    print(" RESULT: Infinite-dim Weil positivity & Connes Step 1 (simplicity + evenness) CERTIFIED at x = 2, 3, 4.")
+    print(" RESULT: Infinite-dim Weil positivity & Connes Step 1 (simplicity + evenness) CERTIFIED at x = 2, 3, 4, 5.")
     print("=" * 80)
     return 0
 
