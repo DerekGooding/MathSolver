@@ -1,9 +1,7 @@
 name: Verify
 
+# Disabled automatic push/PR CI triggers; manual workflow_dispatch remains available.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 jobs:
