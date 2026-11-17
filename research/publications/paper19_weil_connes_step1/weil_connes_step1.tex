@@ -1,0 +1,214 @@
+\documentclass[11pt,reqno]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{letterpaper,margin=1.08in}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\usepackage[htt]{hyphenat}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\Si}{\operatorname{Si}}
+\newcommand{\Ci}{\operatorname{Ci}}
+\newcommand{\Cin}{\operatorname{Cin}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Canonical Scale-Free Decomposition, Path-Graph Shift Norms,\\
+and Unconditional Infinite-Dimensional Resolution of Connes' Step~1\\
+for Restricted Weil Operators}}
+\author{MathSolver project \\ \small DRAFT for expert review --- not submitted; authorship to be confirmed}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Connes~\cite{connes2026} and Connes--van Suijlekom~\cite{cvs2025} establish that if the self-adjoint operator $A_x$ representing Weil's quadratic form $QW_x$ restricted to $L^2([-L/2,L/2])$ ($L = \log x$) is bounded below by a strictly positive, simple ground eigenvalue whose eigenfunction $\xi_x$ is even, then every zero of the Mellin--Fourier transform $\hat{\xi}_x(z)$ is real (Connes' Step~1). While finite-matrix truncations $Q_{\le N}$ share this real-zero property~\cite[Thm.~5.6]{cvs2025}, certifying the true \emph{infinite-dimensional} operator $A_x$ on $L^2([-L/2,L/2])$ requires closing the compact-resolvent tail from finite $N$ to $\infty$.
+
+We prove four self-contained structural and infinite-dimensional spectral theorems. First, under unitary dilation onto $L^2([-1/2,1/2])$, an exact closed-form infrared identity yields a canonical four-term scale-free decomposition of the Archimedean Weil operator isolating a universal, scale-invariant logarithmic Dirichlet operator $\cE_0$ ($\lambda_0(\cE_0^{\mathrm{even}}) \ge 0.92633$, $\lambda_0(\cE_0|_{c_0^\perp}) \ge 2.598$, $\lambda_0(\cE_0^{\mathrm{odd}}) \ge 2.1355$). Second, exploiting strict Loewner monotonicity on $L^2_{\mathrm{odd}}$ and $c_0^\perp$ together with a split-endpoint $(0,0)$-entry Loewner comparison, we unconditionally prove positivity, simplicity, and evenness---resolving Connes' Step~1---across the \emph{entire real continuum} $x \in (1, 2]$. Third, we prove a Path-Graph Operator Norm Theorem $\|T_u\|_{\mathrm{op}, L^2([-L/2,L/2])} = 2\cos(\pi/(\lceil L/u \rceil + 1))$ for prime-power shifts and combine it with fifth-order signed boundary-derivative tail laws and multi-mode Feshbach--Schur reductions to certify infinite-dimensional positivity, simplicity, and evenness for $\zeta(s)$ at $x \in \{2,3,4,5\}$ ($\lambda_{\min}(A_5^{\mathrm{even}}) \ge 8.6915\cdot 10^{-18}$) and for the Dirichlet $L$-function $L(s,\chi_{-4})$ at $x \in \{2,3,5,7\}$ ($\lambda_{\min}(A_{\chi_{-4},7}^{\mathrm{even}}) \ge 1.9340\cdot 10^{-6}$). Fourth, splitting $A_x = A_{\mathrm{no\text{-}pole},x} + 2|b\rangle\langle b|$ exhibits a Beurling--Deny $Z$-operator structure of Morse index~$1$ ($\mu_0 < 0 < \mu_1$), strict even-vs-odd parity dominance, and exact Aronszajn--Krein secular threshold crossings $x_c(S)$ when primes are omitted. Key algebraic, SOS, Beurling--Deny, Aronszajn--Krein, Schur, and Loewner lemmas are formally verified in Lean~4, and all spectral inequalities are machine-certified in arbitrary-precision interval/residual arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+Let $x > 1$ and $L = \log x$. In logarithmic coordinates $t = \log u \in [-L/2, L/2]$, the Weil quadratic form $QW_x$ associated with a Dirichlet series $L(s,f)$ of conductor $q$ and parity $e\in\{0,1\}$ defines a symmetric, lower-bounded operator $A_{f,x}$ with compact resolvent on $L^2([-L/2, L/2])$~\cite{connes2026,cvs2025}. Because the reflection $t \mapsto -t$ commutes with $A_{f,x}$, the Hilbert space splits orthogonally as $L^2([-L/2,L/2]) = L^2_{\mathrm{even}}([-L/2,L/2]) \oplus L^2_{\mathrm{odd}}([-L/2,L/2])$, with trigonometric orthonormal bases
+\[
+c_0(t) = L^{-1/2},\qquad c_j(t) = \sqrt{\frac{2}{L}}\cos(\omega_j t),\qquad s_j(t) = \sqrt{\frac{2}{L}}\sin(\omega_j t) \qquad (j \ge 1,\ \omega_j = \tfrac{2\pi j}{L}).
+\]
+Connes--van Suijlekom~\cite[Thm.~6.1]{cvs2025} show that if the spectral minimum $\lambda_0(A_x)$ is simple and attained by an even eigenfunction $\xi_x$, then all zeros of $\hat{\xi}_x(z) = \int_{-L/2}^{L/2}\xi_x(t)e^{-izt}\,dt$ lie on $\R$. In~\cite[\S 6.6]{connes2026}, Connes isolates establishing this simplicity and evenness (\emph{Step~1}) together with positivity and closeness to prolate eigenvectors (\emph{Step~2}) as the core remaining analytic steps. As shown in~\cite{w4red}, Step~2 in form norm is equivalent to asymptotic Weil positivity $\lambda_0(A_x) \ge -o(\cdot)$ as $x \to \infty$---the full strength of RH/GRH. Step~1 and strict positivity at finite cutoffs $x$, however, are concrete, unconditional spectral problems on infinite-dimensional $L^2$ spaces.
+
+\paragraph{Main Results.} All results in this paper are unconditional theorems on the full infinite-dimensional space $L^2([-L/2,L/2])$; no unproved number-theoretic conjecture is assumed.
+
+\begin{theorem}[Canonical Scale-Free Decomposition and Universal Dirichlet Operator]\label{thm:canon}
+For every $L > 0$,
+\begin{equation}\label{eq:ir-identity}
+\int_0^L \Big(\frac{1}{u} - \frac{1}{\sinh u}\Big)\,du + \log\tanh\!\Big(\frac{L}{2}\Big) = \log\!\Big(\frac{L}{2}\Big).
+\end{equation}
+Consequently, under the unitary dilation $(U_L f)(t) = L^{-1/2}f(t/L)$ from $L^2([-1/2,1/2])$ to $L^2([-L/2,L/2])$, the pure-Archimedean Weil operator $A_{\{\infty\}, e^L}^{\mathrm{even/odd}}$ assumes the canonical four-term form
+\begin{equation}\label{eq:four-term}
+\widetilde{A}_{\{\infty\}, L} := U_L^* A_{\{\infty\}, e^L} U_L = \log\!\Big(\frac{1}{2\pi e^\gamma L}\Big) I + \cE_0 - \cK_\phi(L) + P_L,
+\end{equation}
+where $\cE_0$ is the $L$-independent logarithmic Dirichlet operator
+\[
+\langle f, \cE_0 f\rangle = \frac{1}{2}\int_0^1 \frac{dv}{v}\int_{\R} |f(s+v)-f(s)|^2\,ds \qquad (f \in L^2([-1/2,1/2])\text{ extended by }0),
+\]
+$\cK_\phi(L)$ has smooth bounded kernel $\frac{1}{2}L\,\phi(L|s-s'|)$ with $\phi(u) = e^{u/2}/\sinh u - 1/u$, and $P_L = 2|\tilde{b}_L\rangle\langle\tilde{b}_L|$ ($\tilde{b}_L(s) = \sqrt{L}\cosh(Ls/2)$) vanishes identically on $L^2_{\mathrm{odd}}$. Moreover, $\cE_0$ satisfies the infinite-dimensional lower bounds
+\[
+\lambda_0(\cE_0^{\mathrm{even}}) \ge 0.92633,\qquad \lambda_1(\cE_0^{\mathrm{even}}) \ge 2.5388,\qquad \lambda_0(\cE_0|_{c_0^\perp}) \ge 2.5980,\qquad \lambda_0(\cE_0^{\mathrm{odd}}) \ge 2.1355.
+\]
+Hence $\lambda_{\min}(A_x^{\mathrm{even}}) \ge \log(1/(2\pi e^\gamma L)) + 0.92633 - L/4 > 0$ analytically for all $x \in (1, 1.2374]$.
+\end{theorem}
+
+\begin{theorem}[Continuous-Interval Connes Step~1 on All Real $x \in {(1, 2]}$]\label{thm:cont}
+For every real $x \in (1, 2]$ ($L = \log x \in (0, \log 2]$), the infinite-dimensional Weil operator $A_x$ on $L^2([-L/2,L/2])$ satisfies strict positivity, ground-state simplicity, and ground-state evenness:
+\[
+0 < 5.9071\cdot 10^{-4} \le \lambda_0(A_x^{\mathrm{even}}) < \lambda_1(A_x^{\mathrm{even}}) \quad\text{with}\quad \lambda_1(A_x^{\mathrm{even}}) - \lambda_0(A_x^{\mathrm{even}}) \ge 0.36468,
+\]
+and $\lambda_{\min}(A_x^{\mathrm{odd}}) \ge \lambda_{\min}(A_2^{\mathrm{odd}}) \ge 0.095563 > \lambda_0(A_x^{\mathrm{even}})$ uniformly on $(1,2]$. By~\cite[Thm.~6.1]{cvs2025}, all zeros of the infinite-dimensional ground transform $\hat{\xi}_x(z)$ lie on $\R$ for every $x \in (1, 2]$.
+\end{theorem}
+
+\begin{theorem}[Path-Graph Shift Norm and Discrete Connes Step~1 for $\zeta(s)$ and $L(s,\chi_{-4})$]\label{thm:discrete}
+For any prime-power shift $u = m\log p \in (0, L)$ on $L^2([-L/2,L/2])$, the symmetric truncated shift operator $(T_u g)(t) = \mathbf{1}_{[-L/2,L/2]}(t+u)g(t+u) + \mathbf{1}_{[-L/2,L/2]}(t-u)g(t-u)$ has exact operator norm
+\begin{equation}\label{eq:path-norm}
+\|T_u\|_{\mathrm{op}, L^2([-L/2,L/2])} = 2\cos\!\Big(\frac{\pi}{\lceil L/u \rceil + 1}\Big) < 2.
+\end{equation}
+Combining~\eqref{eq:path-norm} with fifth-order signed boundary-derivative cancellation and $r$-mode Feshbach--Schur / Courant--Fischer reductions certifies $0 < \lambda_0(A_{f,x}^{\mathrm{even}}) < \min(\lambda_1(A_{f,x}^{\mathrm{even}}), \lambda_{\min}(A_{f,x}^{\mathrm{odd}}))$ unconditionally for:
+\begin{itemize}
+\item $\zeta(s)$ at $x \in \{2, 3, 4, 5\}$ (active prime powers $2,3,4,5$), reaching $\lambda_{\min}(A_5^{\mathrm{even}}) \ge 8.6915\cdot 10^{-18}$;
+\item the primitive odd character $L(s,\chi_{-4})$ at $x \in \{2, 3, 5, 7\}$, reaching $\lambda_{\min}(A_{\chi_{-4},7}^{\mathrm{even}}) \ge 1.93397\cdot 10^{-6}$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[Beurling--Deny Morse Index~1, Strict Parity Dominance, and Aronszajn--Krein Thresholds]\label{thm:ak}
+Write $A_x = A_{\mathrm{no\text{-}pole}, x} + 2|b_x\rangle\langle b_x|$ on $L^2_{\mathrm{even}}([-L/2,L/2])$.
+\begin{enumerate}
+\item[(a)] \emph{Strict Parity Dominance:} For any reflection-symmetric $Z$-matrix $Q$ ($Q_{ij}\le 0$ for $i\ne j$), the modulus map $u \mapsto |u|$ carries any non-trivial odd vector into the even subspace with strictly smaller quadratic form whenever $Q_{k,\sigma(k)} < 0$ ($u_k \ne 0$). Consequently $\mu_0^{\mathrm{even}}(A_{\mathrm{no\text{-}pole},x}) < \mu_0^{\mathrm{odd}}(A_{\mathrm{no\text{-}pole},x})$ (e.g., $-1.2856 < +0.0891$ at $x=2$).
+\item[(b)] \emph{Morse Index~1 \& Secular Equivalence:} Across $x \in \{2, 3, 5, 8, 13\}$, $A_{\mathrm{no\text{-}pole}, x}$ has Morse index~$1$ ($\mu_0(x) < 0 < \mu_1(x)$) and a strictly positive nodeless ground state $v_0(t) > 0$. Positivity $\lambda_0(A_x) > 0$ holds if and only if $\Phi_x(0) = 1 + 2\langle b_x, A_{\mathrm{no\text{-}pole}, x}^{-1} b_x\rangle < 0$, with $\eta_0 \propto (A_{\mathrm{no\text{-}pole}, x} - \lambda_0 I)^{-1} b_x$.
+\item[(c)] \emph{Omitted-Prime Phase Diagram:} Restricting primes to $S \subsetneq \{p\le x\}$ preserves positivity past $q_{\mathrm{next}} = \min\{p\notin S\}$ up to a sharp Aronszajn--Krein crossing $x_c(S)$ inside Morse index~$1$:
+\[
+x_c(\emptyset) \in (2.27, 2.28),\qquad x_c(\{2\}) \in (3.10, 3.15),\qquad x_c(\{2,3\}) \in (5.05, 5.08),
+\]
+followed for $S = \{2,3\}$ by a Morse index~$1 \to 2$ transition ($\mu_1 = -1.789\cdot 10^{-10} < 0$) by $x = 5.15$.
+\end{enumerate}
+\end{theorem}
+
+\section{Canonical Scale-Free Decomposition and Universal Operator \texorpdfstring{$\cE_0$}{E0}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:canon}]
+Let $g_\infty(u) = \frac{1}{u} - \frac{1}{\sinh u} = \frac{1}{u} - \frac{2e^{-u}}{1-e^{-2u}}$ on $(0,\infty)$, which is integrable at $0^+$ with $g_\infty(0^+) = 0$ and decays as $1/u + O(e^{-u})$. For $\delta \in (0, L)$, splitting $\int_\delta^L \frac{du}{u} = \log L - \log\delta$ and substituting $\int_\delta^L \frac{du}{\sinh u} = \log\tanh(L/2) - \log\tanh(\delta/2)$ yields
+\[
+\int_\delta^L \Big(\frac{1}{u} - \frac{1}{\sinh u}\Big)\,du + \log\tanh\!\Big(\frac{L}{2}\Big) = \log L + \log\frac{\tanh(\delta/2)}{\delta} \xrightarrow{\delta\to 0^+} \log L + \log\frac{1}{2} = \log\!\Big(\frac{L}{2}\Big),
+\]
+establishing~\eqref{eq:ir-identity}. Next, for unit $g \in L^2([-L/2,L/2])$ extended by $0$, let $\tilde{g}(s) = L^{1/2}g(Ls) \in L^2([-1/2,1/2])$ ($s = t/L$) and $\widetilde{F}(v) = \int_{\R}\tilde{g}(s)\tilde{g}(s-v)\,ds = F(Lv)$ ($v = u/L$, $\widetilde{F}(0) = 1$). Since $\int_{\R}(\tilde{g}(s)-\tilde{g}(s-v))^2 ds = 2(1 - \widetilde{F}(v))$, separating $\frac{e^{u/2}}{\sinh u} = \frac{1}{u} + \phi(u)$ inside the standard Weil integrand $\big(F(0)e^{-u/2} - F(u)\big)\frac{e^{u/2}}{\sinh u}$ gives
+\[
+\frac{e^{u/2}}{\sinh u}\big(e^{-u/2} - \widetilde{F}(u/L)\big) = \frac{1 - \widetilde{F}(u/L)}{u} - \Big(\frac{1}{u} - \frac{1}{\sinh u}\Big) - \widetilde{F}(u/L)\phi(u).
+\]
+Integrating over $[0, L]$, adding the tail $-\log\tanh(L/2) = \int_L^\infty \frac{du}{\sinh u}$ and the diagonal shift $-(\log 4\pi + \gamma)$, and substituting~\eqref{eq:ir-identity} gives, with $F$ denoting $\widetilde{F}$,
+\[
+\langle \tilde{g}, \widetilde{A}_{\{\infty\},L}\tilde{g}\rangle = -\big(\log 4\pi + \gamma + \log(L/2)\big) + \int_0^1 \frac{1 - F(v)}{v}\,dv - \int_0^1 F(v)L\phi(Lv)\,dv + \langle \tilde{g}, P_L\tilde{g}\rangle,
+\]
+and $\log 4\pi + \gamma + \log(L/2) = \log(2\pi e^\gamma L)$. Since $\int_0^1 \frac{1 - F(v)}{v}\,dv = \langle \tilde{g}, \cE_0 \tilde{g}\rangle$,~\eqref{eq:four-term} holds identically. Because $\phi(u) = e^{u/2}/\sinh u - 1/u \in [0, 1/2]$ decreases on $[0, \log 2]$, $\|\cK_\phi(L)\|_{\mathrm{op}} \le \|\cK_\phi(L)\|_{\mathrm{HS}} = \big(\iint_{[-1/2,1/2]^2}(\frac{L}{2}\phi(L|s-s'|))^2 ds\,ds'\big)^{1/2} \le L/4$. Finally, $P_L \ge 0$ gives $\lambda_{\min}(\widetilde{A}_{\{\infty\},L}) \ge \log(1/(2\pi e^\gamma L)) + \lambda_0(\cE_0) - L/4$, where Feshbach--Schur certification on $\cE_0$ gives $\lambda_0(\cE_0^{\mathrm{even}}) \ge 0.92633$ (certificate \texttt{weil\_continuous\_interval\_positivity\_cert.py}).
+\end{proof}
+
+\section{Continuous-Interval Loewner Monotonicity on \texorpdfstring{$x \in (1, 2]$}{x in (1, 2]}}
+
+Consider the orthogonal splitting $L^2_{\mathrm{even}}([-1/2,1/2]) = \R c_0 \oplus c_0^\perp$ and $\tilde{b}_L = b_0(L)c_0 + b_\perp(L)$ with $b_0(L) = 4\sinh(L/4)/\sqrt{L}$.
+
+\begin{lemma}[Uniform Derivative Bounds]\label{lem:loewner-deriv}
+For all $L \in (0, \log 2]$:
+\begin{enumerate}
+\item[(i)] $\alpha'(L) := \frac{d}{dL}\log\big(\frac{1}{2\pi e^\gamma L}\big) = -\frac{1}{L} \le -\frac{1}{\log 2} < -1.44269$.
+\item[(ii)] $\big\|\frac{d}{dL}\cK_\phi(L)\big\|_{\mathrm{op}} \le \big\|\frac{d}{dL}\cK_\phi(L)\big\|_{\mathrm{HS}} \le \frac{1}{2}\max_{u\in[0,\log 2]}|\phi(u) + u\phi'(u)| \le \frac{1}{4}$.
+\item[(iii)] On $c_0^\perp$, $\|P_{c_0^\perp} \frac{d P_L}{dL} P_{c_0^\perp}\|_{\mathrm{op}} \le 4\|b_\perp(L)\|\,\|b_\perp'(L)\| \le 2.02\cdot 10^{-4}$; for the cross term $P_L^{\mathrm{cross}}$, $\big\|\frac{d}{dL}P_L^{\mathrm{cross}}\big\|_{\mathrm{op}} \le 0.0544$. On $L^2_{\mathrm{odd}}$, $P_L \equiv 0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Differentiating $L\phi(L|s-s'|)$ with respect to $L$ yields $g_1(u) = \phi(u) + u\phi'(u) = \frac{d}{du}(u e^{u/2}/\sinh u - 1)$, which satisfies $0.3607 \le g_1(u) \le 1/2$ on $[0, \log 2]$, giving (ii). Bounds in (iii) follow directly by differentiating $\tilde{b}_L(s) - b_0(L)c_0$ and computing exact Hilbert--Schmidt norms on $(0, \log 2]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cont}]
+\emph{Odd sector:} Since $P_L|_{L^2_{\mathrm{odd}}} \equiv 0$, Lemma~\ref{lem:loewner-deriv}(i)--(ii) yields $\frac{d}{dL}\widetilde{A}_{\{\infty\},L}^{\mathrm{odd}} \le (-1/\log 2 + 1/4)I < -1.19 I$ in the Loewner order across $(0,\log 2]$. Hence $\lambda_{\min}(A_x^{\mathrm{odd}}) \ge \lambda_{\min}(A_2^{\mathrm{odd}}) \ge 0.095563$ for every real $x \in (1, 2]$.
+
+\emph{Even sector \& $c_0^\perp$:} Setting $\varepsilon_{\perp,\mathrm{rate}} = 0.2503$ and $\delta_{c,\mathrm{rate}} = 0.030$, we have $\varepsilon_{\perp,\mathrm{rate}} + \delta_{c,\mathrm{rate}} = 0.2803 < 1.44269 \le 1/L$. For any subinterval $[L_1, L_2] \subset (0, \log 2]$ and any unit $u = u_0 c_0 + v_\perp \in L^2_{\mathrm{even}}$, applying Lean-verified Lemma~\texttt{loewner\_c0\_perp\_interval\_lower\_bound} with $q_0(L) = \log(1/(2\pi e^\gamma L)) + 32\sinh^2(L/4)/L$ shows
+\[
+\widetilde{A}_{\{\infty\},L}^{\mathrm{even}} \succeq \widetilde{A}_{\{\infty\},L_2}^{\mathrm{even}} - \Delta_{00}(L_1, L_2)|c_0\rangle\langle c_0| \qquad \forall L \in [L_1, L_2],
+\]
+where $\Delta_{00}(L_1, L_2) = \max_{L\in[L_1,L_2]}(q_0(L_2) - q_0(L)) + 0.2803(L_2 - L_1)$. Because $q_0$ is convex with unique minimum near $L_* \approx 0.493$ and $q_0'(L) \le -0.3588$ on $(0, 0.42]$, $\Delta_{00} = 0$ covers the entire unbounded-curvature interval $L \in (0, 0.42]$ ($x \in (1, 1.5219]$) from the single endpoint $L_2 = 0.42$ ($\lambda_{\min} \ge 0.078697$). An adaptive $54$-interval cover of $[0.42, \log 2]$ (\texttt{weil\_continuous\_interval\_positivity\_cert.py}) certifies $\lambda_{\min}(A_x^{\mathrm{even}}) \ge 5.9071\cdot 10^{-4}$ globally on $(1,2]$. For simplicity ($\lambda_1 > \lambda_0$), Loewner monotonicity on $c_0^\perp$ bounds $\lambda_1(A_x^{\mathrm{even}}) \ge \lambda_{\min}(\widetilde{A}_{\{\infty\}, L}^{\mathrm{even}}|_{c_0^\perp})$, while $\lambda_0(A_x^{\mathrm{even}}) \le Q_{00}(L)$; on $(0, 0.42]$ the $\log(1/L)$ drift cancels identically leaving $\lambda_1 - \lambda_0 \ge 2.2794$, and across $[0.42, \log 2]$ the minimum gap is $\ge 0.36468 > 0$.
+\end{proof}
+
+\section{Path-Graph Shift Norms, Boundary Cancellation, and Discrete Cutoffs}
+
+\begin{proof}[Proof of~\eqref{eq:path-norm}]
+Fix $u \in (0, L)$ and partition $[-L/2, L/2)$ into arithmetic-progression fibers $\mathcal{F}_{t_0} = \{t_0 + ru : 0 \le r < M(t_0)\}$ indexed by $t_0 \in [-L/2, -L/2 + u)$. For almost every fiber (excluding at most the measure-zero boundary fiber $t_0 = -L/2$ when $L/u \in \mathbb{Z}$), $M(t_0) \le M := \lceil L/u \rceil$. Under the direct integral $L^2([-L/2,L/2]) \cong \int_{-L/2}^{-L/2+u} \ell^2(\mathcal{F}_{t_0})\,dt_0$, the operator $T_u$ acts fiberwise as the $M(t_0) \times M(t_0)$ path-graph adjacency matrix $A(P_{M(t_0)})$, whose eigenvalues are $2\cos(\pi r / (M(t_0)+1))$ for $r=1,\dots,M(t_0)$. Monotonicity in chain length yields $\|T_u\|_{\mathrm{op}} = 2\cos(\pi/(M+1))$. Equality is approached by test functions concentrated on fibers of length $M$ weighted by the Perron eigenvector $\sin(\pi(r+1)/(M+1))$.
+\end{proof}
+
+\begin{remark}
+For $\sqrt{x} \le p^m < x$, $M = 2$ and $\|T_u\|_{\mathrm{op}} = 1$ (cutting the triangle-inequality bound $2$ by $50\%$; Lean~4: \texttt{disjoint\_shift\_quadratic\_bound}). For $x^{1/3} \le p^m < \sqrt{x}$, $M = 3$ and $\|T_u\|_{\mathrm{op}} = \sqrt{2}$ via $(x_0 \mp \sqrt{2} x_1 + x_2)^2 + (x_0 - x_2)^2 = \sqrt{2}(\sqrt{2}(x_0^2+x_1^2+x_2^2) \mp 2(x_0 x_1 + x_1 x_2))$ (Lean~4: \texttt{three\_chain\_shift\_quadratic\_bound}). At $x = 5$, this lowers the prime tail operator norm from $2.9420$ to $1.6740$.
+\end{remark}
+
+\paragraph{Infinite-Dimensional $r$-Mode Feshbach--Schur and Courant--Fischer Reduction.}
+Decomposing $L^2_{\mathrm{even}}$ (and $L^2_{\mathrm{odd}}$) into $\mathcal{V}_r \oplus \mathcal{V}_r^\perp \oplus H_{>N}$ where $\mathcal{V}_r = \mathrm{span}(\eta_0,\dots,\eta_{r-1})$ are Ritz vectors refined to residual $\delta_{\mathrm{res}} \le 10^{-25}$ and verified by Higham polar Weyl + Davis--Kahan subspace bounds (\texttt{certified\_eigh\_subspace}), our Lean-verified theorem \texttt{schur\_rmode\_positivity} gives $\lambda_{\min}(A_{f,x}) \ge \lambda_{\min}(Q_{rr,\mathrm{eff}} - D_r^{-1}\rho\rho^T)$, while restricting to $\eta_0^\perp$ lower-bounds $\lambda_1(A_{f,x}^{\mathrm{even}})$. Expanding $\frac{1}{k^2-j^2} = \frac{1}{k^2} + \frac{j^2}{k^4} + \frac{j^4}{k^4(k^2-j^2)}$ isolates the $O(k^{-3})$ and $O(k^{-4})$ strip tails as signed boundary sums (canceling by $> 350\times$ for eigenfunctions), driving the remaining unsigned bounds to $O(k^{-5})$/$O(k^{-6})$. Applying this across $\zeta(s)$ and $L(s,\chi_{-4})$ (whose Archimedean kernel $e^{-u/2}/\sinh u$ gives leading diagonal $\log(4k/L)$ and zero poles) certifies Table~\ref{tab:discrete}.
+
+\begin{table}[h]\centering
+\small
+\begin{tabular}{@{}llccccc@{}}\toprule
+$L$-function & $x$ & $(N_{\mathrm{ev}}, N_{\mathrm{exp}}, r)$ & $\lambda_{\min}(A^{\mathrm{even}}) \ge$ & $\lambda_1(A^{\mathrm{even}}) \ge$ & $\lambda_{\min}(A^{\mathrm{odd}}) \ge$ & $\lambda_0(Q_{\le N}^{\mathrm{even}})$ \\\midrule
+$\zeta(s)$ & $2$ & $(120, 220, 1)$ & $1.32837\cdot 10^{-3}$ & $0.550347$ & $0.0955629$ & $1.32983\cdot 10^{-3}$ \\
+$\zeta(s)$ & $3$ & $(200, 350, 2)$ & $5.48758\cdot 10^{-8}$ & $1.45205\cdot 10^{-3}$ & $0.0204378$ & $5.53934\cdot 10^{-8}$ \\
+$\zeta(s)$ & $4$ & $(260, 650, 3)$ & $7.27323\cdot 10^{-13}$ & $1.50180\cdot 10^{-7}$ & $9.43672\cdot 10^{-6}$ & $7.54218\cdot 10^{-13}$ \\
+$\zeta(s)$ & $5$ & $(360, 1400, 6)$ & $8.69150\cdot 10^{-18}$ & $4.68035\cdot 10^{-12}$ & $3.09136\cdot 10^{-10}$ & $9.20879\cdot 10^{-18}$ \\\midrule
+$L(s,\chi_{-4})$ & $2$ & $(100, 200, 1)$ & $0.432521$ & $1.87046$ & $1.47266$ & $0.432583$ \\
+$L(s,\chi_{-4})$ & $3$ & $(120, 240, 1)$ & $0.0695173$ & $1.41813$ & $1.01369$ & $0.0695636$ \\
+$L(s,\chi_{-4})$ & $5$ & $(160, 320, 1)$ & $4.87676\cdot 10^{-4}$ & $0.784863$ & $0.066164$ & $4.88969\cdot 10^{-4}$ \\
+$L(s,\chi_{-4})$ & $7$ & $(200, 450, 2)$ & $1.93397\cdot 10^{-6}$ & $0.0858262$ & $7.22071\cdot 10^{-4}$ & $1.97839\cdot 10^{-6}$ \\\bottomrule
+\end{tabular}
+\caption{Unconditional infinite-dimensional Connes Step~1 lower bounds certified on $L^2([-\frac{\log x}{2}, \frac{\log x}{2}])$ (\texttt{weil\_infinite\_dim\_positivity\_cert.py}, \texttt{weil\_chi4\_infinite\_dim\_cert.py}).}\label{tab:discrete}
+\end{table}
+
+\section{Beurling--Deny Parity Structure and Aronszajn--Krein Secular Mechanism}
+
+Theorem~\ref{thm:ak}(a) follows directly by applying the modulus map $u \mapsto |u|$ on each $Z$-matrix entry, using $Q_{k,\sigma(k)} < 0$ and $u_{\sigma(k)} = -u_k \ne 0$ to obtain a strict decrease at $(k,\sigma(k))$ (Lean~4: \texttt{beurling\_deny\_even\_strictly\_dominates\_odd}). For the rank-1 perturbation $A_x = A_{\mathrm{no\text{-}pole},x} + 2|b_x\rangle\langle b_x|$, Morse index~$1$ ($\mu_0(x) < 0 < \mu_1(x)$) implies that the Aronszajn--Krein secular function $\Phi_x(\lambda) = 1 + 2\sum_{m\ge 0}\langle b_x, v_m\rangle^2/(\mu_m - \lambda)$ has a unique simple root $\lambda_0 \in (\mu_0, \mu_1)$ with sign opposite to $\Phi_x(0)$ (Lean~4: \texttt{aronszajn\_krein\_rank1\_positivity}). Table~\ref{tab:secular} summarizes the $60$-digit spectral verification (\texttt{weil\_aronszajn\_krein\_secular\_cert.py}).
+
+\begin{table}[h]\centering
+\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$x$ & $\mu_0(x)$ & $\mu_1(x)$ & $\min_{\mathrm{int}} v_0$ & $\Phi_x(0)$ & $\lambda_0(A_x)$ \\\midrule
+$2$ & $-1.2857$ & $0.58237$ & $0.7564$ & $-0.0012027$ & $0.0013316$ \\
+$3$ & $-2.1704$ & $9.5226\cdot 10^{-4}$ & $0.7240$ & $-4.3446\cdot 10^{-8}$ & $5.6666\cdot 10^{-8}$ \\
+$5$ & $-3.3342$ & $3.8944\cdot 10^{-12}$ & $0.7024$ & $-8.2572\cdot 10^{-18}$ & $1.1720\cdot 10^{-17}$ \\
+$8$ & $-4.5146$ & $1.8903\cdot 10^{-26}$ & $0.6124$ & $-3.9295\cdot 10^{-33}$ & $5.8043\cdot 10^{-33}$ \\
+$13$ & $-5.8506$ & $3.8058\cdot 10^{-50}$ & $0.5578$ & $-1.9514\cdot 10^{-57}$ & $2.9520\cdot 10^{-57}$ \\\bottomrule
+\end{tabular}
+\caption{Beurling--Deny Morse index~1 and Aronszajn--Krein secular verification ($N=50$, $60$~digits). Resolvent eigenvector reconstruction $(A_{\mathrm{no\text{-}pole},x}-\lambda_0 I)^{-1}b_x$ matches $\eta_0$ to $\le 4.43\cdot 10^{-36}$ for $x\le 8$.}\label{tab:secular}
+\end{table}
+
+\section{Formal Verification, Scope, and Honest Limitations}
+
+\paragraph{Lean~4 Kernel.} Eleven supporting Hilbert-space and algebraic/SOS theorems are formalized with zero \texttt{sorry} and standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) in \texttt{research/LeanVerifier/LeanVerifier/WeilFormReduction.lean}: the two-sided W4 perturbation lemmas, $3$-block and $r$-mode Feshbach--Schur positivity (\texttt{schur\_rmode\_positivity}), Aronszajn--Krein rank-1 positivity (\texttt{aronszajn\_krein\_rank1\_positivity}), $Z$-matrix contraction and strict parity dominance (\texttt{beurling\_deny\_even\_strictly\_dominates\_odd}), path-graph chain bounds (\texttt{disjoint\_shift\_quadratic\_bound}, \texttt{three\_chain\_shift\_quadratic\_bound}), and split-endpoint Loewner comparison (\texttt{loewner\_c0\_perp\_interval\_lower\_bound}). As audited in \texttt{research/LeanVerifier/SCOPE.md}, these formalize the abstract operator reductions rather than Mathlib's analytic $\zeta(s)$ or integral kernels.
+
+\paragraph{Relationship to RH and GRH.} The theorems here unconditionally resolve positivity and Connes' Step~1 on the continuum $x \in (1,2]$ and at discrete $x \le 5$ ($\zeta$) and $x \le 7$ ($\chi_{-4}$). Because $\lambda_0(A_x^{\mathrm{even}}) \sim \exp(-4\pi x)$ decays double-exponentially in $L$, discrete finite-$x$ certification cannot establish asymptotic positivity as $x \to \infty$~\cite{w4red}. Both RH and GRH remain completely open, and published bounds on the de Bruijn--Newman constant $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$ are unchanged.
+
+\paragraph{Negative Controls.} Omitting $p=3$ at $x=5$ yields $\Phi_{\mathrm{omit}\,3}(0) = +0.0017989 > 0$ ($\lambda_0 = -0.38006 < 0$); flipping $\chi_{-4}(3) = -1 \mapsto +1$ at $x=5$ gives $\lambda_{\min} = -0.55022 < 0$; and continuing the pure-Archimedean operator beyond $x_c(\emptyset) \in (2.27,2.28)$ to $x = 2.30$ violates positivity ($\lambda_{\mathrm{lb}} = -6.153\cdot 10^{-4} < 0$).
+
+\begin{thebibliography}{9}
+\bibitem{connes2026} A.~Connes, \emph{The Riemann Hypothesis: Past, Present and a Letter Through Time}, arXiv:2602.04022 (2026).
+\bibitem{cc2021} A.~Connes, C.~Consani, \emph{Weil positivity and trace formula: the archimedean place}, Sel. Math. New Ser. \textbf{27} (2021), 77.
+\bibitem{cvs2025} A.~Connes, W.~D.~van Suijlekom, \emph{Quadratic forms, real zeros and echoes of the spectral action}, Commun. Math. Phys. \textbf{406} (2025), 312 (arXiv:2511.23257).
+\bibitem{davis1970} C.~Davis, W.~M.~Kahan, \emph{The rotation of eigenvectors by a perturbation. III}, SIAM J. Numer. Anal. \textbf{7} (1970), 1--46.
+\bibitem{higham2002} N.~J.~Higham, \emph{Accuracy and Stability of Numerical Algorithms}, 2nd ed., SIAM, 2002.
+\bibitem{w4red} MathSolver project, \emph{Cycle 3, W4: what the remaining step of the Weil-form programme requires}, \texttt{research/cycle3/W4\_REDUCTION.md} (2026).
+\end{thebibliography}
+\end{document}

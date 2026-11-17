@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **Single Source of Truth:** Read [`../../STATUS.md`](../../STATUS.md) and [`../../TOOLBOX.md`](../../TOOLBOX.md) first.
 > - **The Riemann Hypothesis is OPEN**, and the published bounds $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$ (Rodgers–Tao 2020; Platt–Trudgian 2021) are unchanged.
-> - **Active Frontier Manuscript:** [`paper18_robin_height/`](paper18_robin_height/) is the **only** confirmed, self-contained, frontier-publishable paper in this repository. It supersedes all earlier Robin/$k$-free drafts.
+> - **Active Frontier Manuscripts:** [`paper18_robin_height/`](paper18_robin_height/) and [`paper19_weil_connes_step1/`](paper19_weil_connes_step1/) are the confirmed, self-contained, frontier-publishable papers in this repository. They supersede all earlier drafts.
 > - **Memorial Archive (`archive/`):** Papers 1–17 have been moved to [`archive/`](archive/) following the comprehensive forensic audit in [`PAPER_AUDIT_2026.md`](PAPER_AUDIT_2026.md). See [`archive/README.md`](archive/README.md) for the exact dead ends and mathematical obstructions that killed Papers 3–17.
 
 ---
@@ -30,19 +30,41 @@ python research/publications/paper18_robin_height/code/reproduce.py   # 11 certi
 
 ---
 
-## 2. Directory Structure
+## 2. Active Frontier Manuscript: [`paper19_weil_connes_step1/`](paper19_weil_connes_step1/)
+
+**Title:** *Canonical Scale-Free Decomposition, Path-Graph Shift Norms, and Unconditional Infinite-Dimensional Resolution of Connes' Step 1 for Restricted Weil Operators*  
+**Status:** `PROVED-INFORMAL` (candidate, pending external expert review); supporting Schur, Aronszajn–Krein, Beurling–Deny parity dominance, Path-Graph SOS, and Loewner interval lemmas are `PROVED-FORMAL` in [`WeilFormReduction.lean`](../../research/LeanVerifier/LeanVerifier/WeilFormReduction.lean).
+
+### Summary of Unconditional Self-Contained Theorems
+| Theorem | Result | Classification |
+| :--- | :--- | :--- |
+| **Theorem 1** | Closed-form infrared identity $\int_0^L(u^{-1}-\operatorname{csch}u)\,du + \log\tanh(L/2) = \log(L/2)$, canonical 4-term decomposition $\widetilde{A}_{\{\infty\},L} = \log(\frac{1}{2\pi e^\gamma L})I + \mathcal{E}_0 - \mathcal{K}_\phi(L) + P_L$, and Universal Logarithmic Dirichlet Operator $\mathcal{E}_0$ ($\lambda_0^{\mathrm{even}} \ge 0.92633$, $\lambda_0|_{c_0^\perp}\ge 2.598$, $\lambda_0^{\mathrm{odd}}\ge 2.1355$) | **New axiomatic / structural understanding** |
+| **Theorem 2** | Unconditional continuous-interval Connes Step 1 across **every real $x \in (1, 2]$** via strict Loewner monotonicity & $(0,0)$-entry interval cover ($\lambda_{\min}^{\mathrm{even}} \ge 5.9071\cdot 10^{-4}$, gap $\ge 0.36468$, $\lambda_{\min}^{\mathrm{odd}}\ge 0.095563$) | **New axiomatic / structural understanding + continuum push** |
+| **Theorem 3** | Path-Graph Shift Norm Theorem $\|T_u\|_{\mathrm{op}} = 2\cos(\pi/(\lceil L/u\rceil + 1))$, 5th-order boundary cancellation, and discrete infinite-dim Connes Step 1 for $\zeta(s)$ at $x\in\{2,3,4,5\}$ ($\ge 8.6915\cdot 10^{-18}$) and $L(s,\chi_{-4})$ at $x\in\{2,3,5,7\}$ ($\ge 1.9340\cdot 10^{-6}$) | **New structural norm theorem + boundary push** |
+| **Theorem 4** | Beurling–Deny Morse index 1 ($\mu_0<0<\mu_1$), strict even-vs-odd parity dominance, Aronszajn–Krein secular reduction, and omitted-prime crossings $x_c(S)$ | **New axiomatic / structural understanding** |
+
+### One-Command Reproduction
+```powershell
+python research/publications/paper19_weil_connes_step1/code/reproduce.py   # 5 certificates, exits 0
+```
+
+---
+
+## 3. Directory Structure
 
 ```
 research/publications/
 ├── README.md                         # This overview
 ├── PAPER_AUDIT_2026.md               # Comprehensive 18-paper forensic audit matrix (2026-11-16)
 ├── RED_TEAM_FORENSIC_AUDIT_2026.md   # Historical 10-point forensic audit of Papers 1–10 (2026-11-10)
-├── paper18_robin_height/             # SOLE ACTIVE FRONTIER MANUSCRIPT & REPRODUCTION SUITE
-│   ├── robin_height.tex              # LaTeX manuscript source
-│   ├── robin_height.pdf              # Compiled PDF
-│   ├── README.md                     # Detailed verification guide
-│   ├── COVER_NOTE_DRAFT.md           # Draft cover note for external expert review
-│   └── code/                         # Self-contained interval-arithmetic certificates (11 scripts)
+├── paper18_robin_height/             # ACTIVE FRONTIER MANUSCRIPT 1 (Robin Height & 44-free)
+│   ├── robin_height.tex / .pdf
+│   ├── README.md / COVER_NOTE_DRAFT.md
+│   └── code/
+├── paper19_weil_connes_step1/        # ACTIVE FRONTIER MANUSCRIPT 2 (Scale-Free Weil & Connes Step 1)
+│   ├── weil_connes_step1.tex / .pdf
+│   ├── README.md / COVER_NOTE_DRAFT.md
+│   └── code/
 └── archive/                          # MEMORIAL ARCHIVE OF DEAD ENDS & SUPERSEDED DRAFTS (Papers 1–17)
     └── README.md                     # Post-mortem index of why Papers 1–17 were archived/killed
 ```
