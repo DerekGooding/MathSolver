@@ -709,6 +709,60 @@ theorem cauchy_compression_lower_bound {n m : ℕ}
     _ ≤ Q₂ w := hlb₂ w
     _ = Q₁ u := hq.symm
 
+/-- **Krein–Herglotz Pole-Residue Positivity Threshold (Cycle 13):**
+For a rank-1 augmented form `-m₀ x₀² + μ₁ x₁² + c (b₀ x₀ + b₁ x₁)²` with `m₀ > 0`, `μ₁ > 0`, `c > 0`,
+if the pole residue `b₀² / m₀` dominates `1 / c + b₁² / μ₁`, the form is everywhere non-negative. -/
+theorem krein_herglotz_pole_residue_threshold
+    (m₀ μ₁ c b₀ b₁ x₀ x₁ : ℝ)
+    (hm₀ : 0 < m₀) (hμ₁ : 0 < μ₁) (hc : 0 < c)
+    (hres : 1 / c + b₁ ^ 2 / μ₁ ≤ b₀ ^ 2 / m₀) :
+    0 ≤ -m₀ * x₀ ^ 2 + μ₁ * x₁ ^ 2 + c * (b₀ * x₀ + b₁ * x₁) ^ 2 := by
+  have hden : 0 < μ₁ + c * b₁ ^ 2 := by positivity
+  have hcm : 0 < c * m₀ * μ₁ := by positivity
+  have hdet_div : 0 ≤ b₀ ^ 2 / m₀ - (1 / c + b₁ ^ 2 / μ₁) := sub_nonneg.mpr hres
+  have hdet : 0 ≤ c * b₀ ^ 2 * μ₁ - m₀ * μ₁ - c * m₀ * b₁ ^ 2 := by
+    have hmul : 0 ≤ (c * m₀ * μ₁) * (b₀ ^ 2 / m₀ - (1 / c + b₁ ^ 2 / μ₁)) :=
+      mul_nonneg hcm.le hdet_div
+    have heq : (c * m₀ * μ₁) * (b₀ ^ 2 / m₀ - (1 / c + b₁ ^ 2 / μ₁)) =
+        c * b₀ ^ 2 * μ₁ - m₀ * μ₁ - c * m₀ * b₁ ^ 2 := by
+      field_simp
+      ring
+    linarith
+  have hid :
+      (μ₁ + c * b₁ ^ 2) * (-m₀ * x₀ ^ 2 + μ₁ * x₁ ^ 2 + c * (b₀ * x₀ + b₁ * x₁) ^ 2) =
+        ((μ₁ + c * b₁ ^ 2) * x₁ + c * b₀ * b₁ * x₀) ^ 2 +
+          (c * b₀ ^ 2 * μ₁ - m₀ * μ₁ - c * m₀ * b₁ ^ 2) * x₀ ^ 2 := by
+    ring
+  have hrhs :
+      0 ≤ ((μ₁ + c * b₁ ^ 2) * x₁ + c * b₀ * b₁ * x₀) ^ 2 +
+        (c * b₀ ^ 2 * μ₁ - m₀ * μ₁ - c * m₀ * b₁ ^ 2) * x₀ ^ 2 := by
+    nlinarith [sq_nonneg ((μ₁ + c * b₁ ^ 2) * x₁ + c * b₀ * b₁ * x₀), sq_nonneg x₀]
+  nlinarith
+
+/-- **Verblunsky–Schur Single-Step Contraction Bound (Cycle 13):**
+If `u² ≤ (1 - ε) * t * d` with `t > 0`, `d > 0`, then `t * x² + 2 * u * x * y + d * y² ≥ ε * d * y²`. -/
+theorem verblunsky_schur_contraction_step
+    (t d u ε x y : ℝ) (ht : 0 < t)
+    (hcontr : u ^ 2 ≤ (1 - ε) * t * d) :
+    ε * d * y ^ 2 ≤ t * x ^ 2 + 2 * u * x * y + d * y ^ 2 := by
+  have hmul :
+      t * (ε * d * y ^ 2) ≤ t * (t * x ^ 2 + 2 * u * x * y + d * y ^ 2) := by
+    nlinarith [sq_nonneg (t * x + u * y), sq_nonneg y]
+  exact le_of_mul_le_mul_left hmul ht
+
+/-- **Grommer–Hamburger Quartet Defect (Cycle 13):**
+For any non-real pair `w = u ± i*v` (`v ≠ 0`) with reciprocal moments `s₀ = 2`, `s₁ = 2*u`,
+`s₂ = 2*(u² - v²)`, the quadratic Hankel form evaluated at `c = (-u, 1)` is strictly negative
+(`-2 * v² < 0`). -/
+theorem grommer_hankel_quartet_defect (u v : ℝ) (hv : v ≠ 0) :
+    let s₀ : ℝ := 2
+    let s₁ : ℝ := 2 * u
+    let s₂ : ℝ := 2 * (u ^ 2 - v ^ 2)
+    (-u) ^ 2 * s₀ + 2 * (-u) * 1 * s₁ + 1 ^ 2 * s₂ < 0 := by
+  dsimp only
+  have hv2 : 0 < v ^ 2 := sq_pos_of_ne_zero hv
+  linarith
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
@@ -727,5 +781,8 @@ theorem cauchy_compression_lower_bound {n m : ℕ}
 #print axioms prolate_cluster_schur_separation
 #print axioms heat_barrier_positive_real_part
 #print axioms cauchy_compression_lower_bound
+#print axioms krein_herglotz_pole_residue_threshold
+#print axioms verblunsky_schur_contraction_step
+#print axioms grommer_hankel_quartet_defect
 
 end LeanVerifier.WeilFormReduction
