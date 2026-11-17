@@ -1,0 +1,119 @@
+\documentclass[11pt,reqno]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{letterpaper,margin=1.08in}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\usepackage[htt]{hyphenat}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{\textbf{Pontryagin $\Pi_1$ Sonin-Hyperplane Duality, Incommensurable Prime-Lattice\\
+Interference, and Birman--Schwinger / Schur--Cohn Stability\\
+for Restricted Weil Operators}}
+\author{MathSolver project \\ \small DRAFT for expert review --- not submitted; authorship to be confirmed}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Building on the canonical scale-free decomposition and finite-cutoff Step~1 foundations of~\cite{paper19}, we establish four structural, operator-theoretic, and harmonic-analytic theorems governing the restricted Weil operator $A_{f,x}$ on $L^2([-L/2,L/2])$ ($L = \log x$) for $\zeta(s)$, the Dirichlet $L$-function $L(s,\chi_{-4})$, and Davenport--Heilbronn negative controls ($L_{\mathrm{DH}}(s)$).
+
+First, viewing $(L^2_{\mathrm{even}}([-L/2,L/2]), \langle \cdot, A_{\mathrm{no\text{-}pole},x}\cdot\rangle)$ as a Pontryagin $\Pi_1$-space, we prove that Connes' Sonin hyperplane $\cS_x = b_x^\perp$ annihilates the rank-1 pole ($A_x|_{\cS_x} \equiv A_{\mathrm{no\text{-}pole},x}|_{\cS_x}$) and coincides with the infinite-coupling limit $\alpha\to+\infty$ of $A_{\mathrm{no\text{-}pole},x}+\alpha|b_x\rangle\langle b_x|$, yielding strict three-way interlacing $0<\lambda_0<\nu_0<\mu_1<\lambda_1<\nu_1<\mu_2$, infinite-dimensional Sonin spectral gaps up to $9.43\cdot 10^4\times \lambda_0$, and an explicit refutation of single-rank $O(1)$ stability for $x \ge 3$ due to an emerging Slepian prolate cluster aligned with $W_{c^*(x)}$ ($\overline{\cos^2\theta} = 0.9992$ at $x=2$ to $0.7929$ at $x=7$, with PSWF/Fourier tail crossover at $x=4$). Second, via the exact isometric Cauchy Domain-Inclusion Sandwich Principle $Q_{W,x_2}(\iota g) \equiv Q_{W,x_1}(g)$ ($x_1 \le x_2$), we extend unconditional infinite-dimensional Connes Step~1 across the full real continua $x \in (1,5]$ for $\zeta(s)$ ($\lambda_{\min}^{\mathrm{even}}(5)\ge 8.692\cdot 10^{-18}$) and $x \in (1,7]$ for $L(s,\chi_{-4})$ ($\lambda_{\min}^{\mathrm{even}}(7)\ge 1.871\cdot 10^{-6}$). Third, we prove that unique factorization prevents simultaneous alignment across prime-power shifts $T_{m\log p}$ on the discontinuity cell complex, cutting the path-graph triangle norm $S_{\mathrm{path}}(x)$ by $19.88\%$--$36.47\%$ across $x\in[4,13]$ ($25.17\times$ tail-cutoff compression at $x=13$) and $41.8\%$ at $x=200$ ($\lambda_{\mathrm{PF}}(200)/\sqrt{x} \approx 1.123 = 0.550\,S_{\mathrm{path}}(200)$). Fourth, we establish Krein / Weyl--Titchmarsh pole-residue positivity ($-\Phi_x(0) = R_{\mathrm{pole}}(x)-1-H_+(x) > 0$), a shifted Birman--Schwinger Fredholm determinant factorization $\det(A)/\det(B_\mu) = \det(I+K_{\mathrm{BS}})$ separating $\chi_{-4}$ ($1+\lambda_{\mathrm{BS}}=1.18\cdot 10^{-63}>0$) from Davenport--Heilbronn ($-0.1493<0$) at $x=60$, local $p$-adic Euler-circle Toeplitz positivity on $\R_+^\times/p^\Z$, and Schur--Cohn contraction ($\rho_k < 1$ across 57 modes for $\chi_{-4}$ vs.\ DH breach at $k=32$). Ten supporting spectral, Loewner, Krein, Schur, and Hankel lemmas are formally verified in Lean~4, and all numerical bounds are machine-certified in arbitrary-precision interval/residual arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+Let $x > 1$ and $L = \log x$. In logarithmic coordinates $t \in [-L/2, L/2]$, the restricted Weil quadratic form $Q_{W,x}$ defines a self-adjoint, compact-resolvent operator $A_{f,x}$ on $L^2([-L/2, L/2])$~\cite{connes2026,cvs2025}. In~\cite{paper19}, we isolated a canonical four-term scale-free decomposition on $L^2([-1/2,1/2])$, proved Connes' Step~1 on the prime-free continuum $x \in (1, 2]$ and at discrete cutoffs $x \in \{3,4,5\}$ for $\zeta(s)$ and $x \in \{2,3,5,7\}$ for $L(s,\chi_{-4})$, and established the rank-1 decomposition $A_x = A_{\mathrm{no\text{-}pole},x} + 2|b_x\rangle\langle b_x|$ of Morse index~$1$.
+
+The present manuscript develops the deeper spectral geometry, prime-lattice harmonic interference, and scattering/reflection stability of $A_{f,x}$ above the prime-entry threshold $x \ge 2$. All theorems are unconditional; neither RH nor GRH is assumed.
+
+\section{Pontryagin $\Pi_1$ Sonin-Hyperplane Duality and Prolate Cluster}
+
+Let $\cS_x = \{g \in L^2_{\mathrm{even}}([-L/2,L/2]) : \langle b_x, g \rangle = 0\}$ denote Connes' Sonin hyperplane, where $b_x(t) = \cosh(t/2)$ (normalized in the Fourier basis as the $s=0,1$ pole vector).
+
+\begin{theorem}[Pontryagin $\Pi_1$ Interlacing and Infinite-Coupling Limit]\label{thm:pontryagin}
+On $\cS_x$, the rank-1 pole vanishes identically, $A_x|_{\cS_x} \equiv A_{\mathrm{no\text{-}pole},x}|_{\cS_x}$. Equipping $L^2_{\mathrm{even}}$ with the indefinite inner product $\langle \cdot, A_{\mathrm{no\text{-}pole},x}\cdot\rangle$ yields a Pontryagin $\Pi_1$-space whenever $A_{\mathrm{no\text{-}pole},x}$ has Morse index~$1$ ($\mu_0 < 0 < \mu_1$). For every $\alpha > 0$, the ground eigenvalue $\lambda_0^{(\alpha)}$ of $A_{\mathrm{no\text{-}pole},x} + \alpha|b_x\rangle\langle b_x|$ increases monotonically toward $\nu_0(x) = \lambda_{\min}(A_x|_{\cS_x})$, which solves the dual secular equation $\Psi_x(\nu_0) = \langle b_x, (A_{\mathrm{no\text{-}pole},x} - \nu_0 I)^{-1} b_x \rangle = 0$, and obeys strict three-way interlacing:
+\[
+0 < \lambda_0(x) < \nu_0(x) < \mu_1(x) < \lambda_1(x) < \nu_1(x) < \mu_2(x).
+\]
+Furthermore:
+\begin{enumerate}
+    \item Infinite-dimensional Sonin spectral gaps satisfy $\nu_0^\infty(2) \ge 0.4642$ ($348\times \lambda_0$), $\nu_0^\infty(3) \ge 8.039\cdot 10^{-4}$ ($1.40\cdot 10^4\times \lambda_0$), and $\nu_0^\infty(4) \ge 8.389\cdot 10^{-8}$ ($9.43\cdot 10^4\times \lambda_0$).
+    \item Single-rank $O(1)$ stability of $\nu_0(x)$ fails for $x \ge 3$: a finite prolate cluster of dimension $K_{\mathrm{prol}}(x) \in \{0,1,2,3,5\}$ (for $x=2,3,4,5,7$) descends below $0.05$, while $\nu_{K_{\mathrm{prol}}(x)}(x) > 0.52$.
+    \item The prolate cluster aligns closely with Slepian's Sturm--Liouville operator $W_{c^*} = -\partial_y((1/4-y^2)\partial_y) + (2\pi c^*)^2 y^2$ ($\overline{\cos^2\theta} = 0.9992, 0.9921, 0.9275, 0.8144, 0.7929$ at $x=2,3,4,5,7$), compressing ground-state tails at $M=10$ by $10.79\times$ ($x=2$) and $5.27\times$ ($x=3$) before prime-shift kinks restore Fourier-cosine dominance at $x=4$ ($0.35\times$) and $x=5$ ($0.01\times$).
+\end{enumerate}
+\end{theorem}
+
+\section{Cauchy Domain-Inclusion Sandwich Principle and Continuous Step~1}
+
+\begin{theorem}[Cauchy Domain Inclusion and Continuous Step~1 on $(1,5]$ and $(1,7]$]\label{thm:cauchy-cont}
+For any $1 < x_1 \le x_2$, let $\iota: L^2([-L_1/2, L_1/2]) \to L^2([-L_2/2, L_2/2])$ be isometric extension by zero. Then $Q_{W, x_2}(\iota g) \equiv Q_{W, x_1}(g)$ identically, even when primes enter in $(x_1, x_2]$. Consequently, if $0 < \lambda_0(x_1) < \min(\lambda_1(x_2), \lambda_{\min}^{\mathrm{odd}}(x_2))$ and $\lambda_0(x_2) > 0$, then $0 < \lambda_0(x) < \min(\lambda_1(x), \lambda_{\min}^{\mathrm{odd}}(x))$ holds for every real $x \in [x_1, x_2]$.
+
+Evaluating infinite-dimensional Feshbach--Schur enclosures across the chain $[2.0, 2.45, 3.0, 3.5, 4.0, 5.0]$ for $\zeta(s)$ and across $(1, 1.6487]$ (analytic small-$L$) plus $[1.6, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]$ for $L(s,\chi_{-4})$ establishes Connes' Step~1 unconditionally for:
+\begin{itemize}
+    \item every real $x \in (1, 5]$ for $\zeta(s)$ ($\lambda_{\min}^{\mathrm{even}}(5) \ge 8.692\cdot 10^{-18}$, $\lambda_1(5)\ge 4.68\cdot 10^{-12}$, $\lambda_{\min}^{\mathrm{odd}}(5)\ge 3.091\cdot 10^{-10}$), and
+    \item every real $x \in (1, 7]$ for $L(s,\chi_{-4})$ ($\lambda_{\min}^{\mathrm{even}}(7) \ge 1.871\cdot 10^{-6}$, $\lambda_1(7)\ge 0.08379$, $\lambda_{\min}^{\mathrm{odd}}(7)\ge 6.6\cdot 10^{-4}$).
+\end{itemize}
+\end{theorem}
+
+\section{Incommensurable Prime-Lattice Interference and Scaling to $x=200$}
+
+In~\cite{paper19}, prime-power shifts $T_u$ ($u = m\log p < L$) were bounded individually by $\|T_u\|_{\mathrm{op}} = 2\cos(\pi/(\lceil L/u \rceil + 1))$ and summed via the triangle inequality to $S_{\mathrm{path}}(x)$. Because prime logarithms $\{\log p\}$ are linearly independent over $\mathbb{Q}$, the shift operators cannot share a common maximizer.
+
+\begin{theorem}[Cell-Complex Schur Interference and Asymptotic Scaling]\label{thm:quantum-graph}
+Partitioning $[-L/2, L/2]$ at the shift-discontinuity thresholds $\{ \pm (L/2 - m\log p) \}$ defines a finite elementary cell complex on which the continuous Schur potential strictly beats $S_{\mathrm{path}}(x)$:
+\begin{enumerate}
+    \item Across $x \in [4, 13]$, the cell-complex Schur bound cuts $S_{\mathrm{path}}(x)$ by $19.88\%$--$36.47\%$, compressing rigorous Feshbach--Schur tail thresholds $N^*(x)$ by $1.56\times$ ($x=4$) to $25.17\times$ ($x=13$).
+    \item Across $x \in [4, 200]$, $R_0(x) \le \lambda_{\mathrm{PF}}(x) \le W_{\mathrm{opt}}(x) \le W_{\cosh}(x) < W_1(x) \le S_{\mathrm{path}}(x)$ holds everywhere. At $x=200$, $\lambda_{\mathrm{PF}}(200) = 15.881 = 1.123\sqrt{x} = 0.550\,S_{\mathrm{path}}(200)$, outer-$20\%$ boundary collar mass reaches $40.3\%$, optimal Schur weighting achieves a $41.8\%$ reduction over $S_{\mathrm{path}}$, and the single-parameter $\cosh(\beta y)$ analytic weight achieves $25.3\%$--$38.7\%$ across $[10, 200]$.
+\end{enumerate}
+\end{theorem}
+
+\section{Shifted Birman--Schwinger Factorization, Schur--Cohn Flow, and $T_1$ Controls}
+
+Because $A_{\mathrm{ref}} = A_{\infty, x}|_{\cS_x}$ becomes indefinite for $x \ge 5$ ($\lambda_{\min}(A_{\mathrm{ref}}) = -0.3075$ at $x=5$), unshifted Birman--Schwinger inversion fails; shifting by $\mu > -\lambda_{\min}(A_{\mathrm{ref}})$ restores an exact factorization.
+
+\begin{theorem}[Krein Margin, Shifted Birman--Schwinger, and Schur--Cohn Stability]\label{thm:bs-schur}
+Let $B_\mu = A_{\mathrm{ref}} + \mu I \succ 0$ and $K_{\mathrm{BS}}(\mu) = B_\mu^{-1/2}(P_x - \mu I)B_\mu^{-1/2}$. Then:
+\begin{enumerate}
+    \item \textbf{Krein / Weyl--Titchmarsh Balance:} On $\zeta(s)$ ($x \in \{2,3,5,8,13\}$), $-\Phi_x(0) = R_{\mathrm{pole}}(x) - 1 - H_+(x) > 0$, where $R_{\mathrm{pole}}(x) = 2|\langle b_x, v_0\rangle|^2 / |\mu_0(x)|$ and $H_+(x) = 2\sum_{m\ge 1} |\langle b_x, v_m\rangle|^2/\mu_m(x)$. Omitting $p=3$ at $x=5$ reverses $-\Phi(0) = -0.001793 < 0$.
+    \item \textbf{Shifted Birman--Schwinger Separation:} $\det(A)/\det(B_\mu) = \det(I + K_{\mathrm{BS}}(\mu))$ holds to relative error $\le 5.4\cdot 10^{-19}$ on $\zeta$ ($x\le 8$) and $\chi_{-4}, L_{\mathrm{DH}}$ ($x\le 60$). At $x=60$, $1 + \lambda_{\min}(K_{\mathrm{BS}}) = 1.18\cdot 10^{-63} > 0$ for $L(s,\chi_{-4})$ whereas Davenport--Heilbronn crosses $-1$ to $-0.1493 < 0$.
+    \item \textbf{Local Euler Circle \& Schur--Cohn Flow:} On $\R_+^\times/p^\Z$ ($p\in\{2,3,5,7\}$), the local $p$-adic Euler-factor Toeplitz matrix satisfies $\lambda_{\min}(T_p) \ge (1+p^{-1/2})^{-1}$ with Schur--Cohn contraction ratios $\rho_k \le 0.1464$. On the full Weil form, $\chi_{-4}$ remains contracted ($\rho_k < 1$) across all 57 modes at $x \in \{15, 28, 60\}$, while Davenport--Heilbronn breaches $\rho_k \ge 1$ at mode $k = 32$ ($x = 60$).
+\end{enumerate}
+\end{theorem}
+
+\section{Formal Verification in Lean~4 and Reproducibility}
+
+Ten supporting algebraic, Loewner, Krein, Schur, and Hankel lemmas (\texttt{pontryagin\_sonin\_hyperplane\_positivity}, \texttt{pontryagin\_coupling\_sandwich}, \texttt{schur\_symmetric\_row\_sum\_bound}, \texttt{prime\_shift\_loewner\_interval\_bound}, \texttt{prolate\_cluster\_schur\_separation}, \texttt{heat\_barrier\_positive\_real\_part}, \texttt{cauchy\_compression\_lower\_bound}, \texttt{krein\_herglotz\_pole\_residue\_threshold}, \texttt{verblunsky\_schur\_contraction\_step}, \texttt{grommer\_hankel\_quartet\_defect}) are formally proved in \texttt{WeilFormReduction.lean} with zero \texttt{sorry} and standard axioms only. All numerical claims are reproduced by \texttt{code/reproduce.py} (9/9 certificates, zero failures). Both RH and GRH remain open.
+
+\begin{thebibliography}{9}
+\bibitem{connes2026}
+A.~Connes, \emph{Zeta functions, trace formulas and the Riemann Hypothesis}, arXiv:2602.04022 (2026).
+
+\bibitem{cvs2025}
+A.~Connes and W.~D.~van Suijlekom, \emph{Quadratic forms, real zeros and echo topography}, Commun.\ Math.\ Phys.\ (2025).
+
+\bibitem{paper19}
+MathSolver project, \emph{Canonical Scale-Free Decomposition, Path-Graph Shift Norms, and Unconditional Infinite-Dimensional Resolution of Connes' Step~1 for Restricted Weil Operators}, Paper~19 draft (2026).
+\end{thebibliography}
+
+\end{document}
