@@ -565,6 +565,109 @@ theorem schur_symmetric_row_sum_bound {M : ℕ} (B : Fin M → Fin M → ℝ) (u
       _ = S_max * ∑ b : Fin M, (u b) ^ 2 := (Finset.mul_sum _ _ _).symm
   linarith
 
+/-- **Prime-Shift Loewner `c₀^⊥` Interval Bound (Cycle 11):**
+Extends `loewner_c0_perp_interval_lower_bound` to active prime-shift intervals (such as `x ∈ (2, 3]`):
+absorbing both Archimedean cross-coupling `δ_c` and prime-shift Lipschitz coupling `ε_pr, δ_pr`
+into the scale-invariant drift `α_diff` isolates the pure rank-1 `(0,0)` drop `Δ₀₀ * u₀^2`. -/
+theorem prime_shift_loewner_interval_bound
+    (Q_L Q_L2 α_diff q₀_L q₀_L2 ε_perp ε_0 ε_pr δ_c δ_pr Δ₀₀ u₀ vNorm : ℝ)
+    (hδc : 0 ≤ δ_c) (hδpr : 0 ≤ δ_pr)
+    (hform : Q_L - Q_L2 ≥
+      (α_diff - ε_perp - ε_pr) * vNorm ^ 2 + (q₀_L - q₀_L2 - ε_0 - ε_pr) * u₀ ^ 2 -
+        2 * (δ_c + δ_pr) * |u₀| * vNorm)
+    (hdrift : ε_perp + ε_pr + δ_c + δ_pr ≤ α_diff)
+    (hdiag : (q₀_L2 - q₀_L) + ε_0 + ε_pr + δ_c + δ_pr ≤ Δ₀₀) :
+    Q_L ≥ Q_L2 - Δ₀₀ * u₀ ^ 2 := by
+  have hδ : 0 ≤ δ_c + δ_pr := add_nonneg hδc hδpr
+  have hcs : 2 * (δ_c + δ_pr) * |u₀| * vNorm ≤ (δ_c + δ_pr) * (u₀ ^ 2 + vNorm ^ 2) := by
+    have hsq : 0 ≤ (δ_c + δ_pr) * (|u₀| - vNorm) ^ 2 := mul_nonneg hδ (sq_nonneg _)
+    nlinarith [sq_abs u₀]
+  have hv : 0 ≤ (α_diff - ε_perp - ε_pr - (δ_c + δ_pr)) * vNorm ^ 2 :=
+    mul_nonneg (by linarith) (sq_nonneg vNorm)
+  have hu : -Δ₀₀ * u₀ ^ 2 ≤ (q₀_L - q₀_L2 - ε_0 - ε_pr - (δ_c + δ_pr)) * u₀ ^ 2 :=
+    mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg u₀)
+  linarith
+
+/-- **Prolate-Cluster Block Feshbach–Schur Separation Lower Bound (Cycle 11):**
+Given a `K`-dimensional prolate cluster with eigenvalues `λ_cl ≤ μ i` above candidate floor
+`lam_t < λ_cl`, separated from a post-prolate bulk `λ_bulk > λ_cl` and high-frequency tail
+`M_N`, if `∑ i, (ρ i)^2 / (μ i - lam_t) < M_N - lam_t - β_hi^2 / (λ_bulk - lam_t)`, then the
+full quadratic form strictly exceeds `lam_t` on every unit vector `(u, v, w)`. -/
+theorem prolate_cluster_schur_separation {K : ℕ} {μ ρ : Fin K → ℝ}
+    {lam_t lam_cl lam_bulk M_N β_hi : ℝ} {u : Fin K → ℝ} {v w : ℝ}
+    (hlam_cl : lam_t < lam_cl)
+    (hgap : lam_cl < lam_bulk)
+    (hμ_ge : ∀ i : Fin K, lam_cl ≤ μ i)
+    (hschur : ∑ i : Fin K, (ρ i) ^ 2 / (μ i - lam_t) <
+        M_N - lam_t - β_hi ^ 2 / (lam_bulk - lam_t))
+    (hunit : (∑ i : Fin K, (u i) ^ 2) + v ^ 2 + w ^ 2 = 1) :
+    lam_t < (∑ i : Fin K, μ i * (u i) ^ 2) + lam_bulk * v ^ 2 + M_N * w ^ 2
+        - 2 * β_hi * v * w - 2 * w * (∑ i : Fin K, ρ i * u i) := by
+  have hcl_pos : 0 < lam_cl - lam_t := sub_pos.mpr hlam_cl
+  have hμ_pos : ∀ i : Fin K, 0 < μ i - lam_t := fun i => lt_of_lt_of_le hcl_pos (by linarith [hμ_ge i])
+  set D₁ := lam_bulk - lam_t
+  set D₂ := M_N - lam_t - β_hi ^ 2 / D₁
+  have hD₁ : 0 < D₁ := by dsimp [D₁]; linarith
+  have hsum_nn : 0 ≤ ∑ i : Fin K, (ρ i) ^ 2 / (μ i - lam_t) :=
+    Finset.sum_nonneg fun i _ => div_nonneg (sq_nonneg _) (hμ_pos i).le
+  have hD₂ : 0 < D₂ := lt_of_le_of_lt hsum_nn hschur
+  have h_vw : lam_t * v ^ 2 + lam_t * w ^ 2 + D₂ * w ^ 2 ≤
+      lam_bulk * v ^ 2 + M_N * w ^ 2 - 2 * β_hi * v * w := by
+    have heq : (lam_bulk * v ^ 2 + M_N * w ^ 2 - 2 * β_hi * v * w) -
+        (lam_t * v ^ 2 + lam_t * w ^ 2 + D₂ * w ^ 2) =
+        D₁ * (v - β_hi / D₁ * w) ^ 2 := by
+      have h1 : lam_bulk = lam_t + D₁ := by dsimp [D₁]; ring
+      have h2 : M_N = lam_t + D₂ + β_hi ^ 2 / D₁ := by dsimp [D₂]; ring
+      rw [h1, h2]
+      field_simp [hD₁.ne']
+      ring
+    have hsq : 0 ≤ D₁ * (v - β_hi / D₁ * w) ^ 2 := mul_nonneg hD₁.le (sq_nonneg _)
+    linarith
+  by_cases hw : w = 0
+  · subst hw
+    have hu1 : (∑ i : Fin K, (u i) ^ 2) + v ^ 2 = 1 := by linarith
+    have hsum_u : lam_cl * ∑ i : Fin K, (u i) ^ 2 ≤ ∑ i : Fin K, μ i * (u i) ^ 2 := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hμ_ge i) (sq_nonneg _)
+    have hv_le : lam_cl * v ^ 2 ≤ lam_bulk * v ^ 2 := mul_le_mul_of_nonneg_right hgap.le (sq_nonneg _)
+    have hcl_eq : lam_cl = lam_cl * ∑ i : Fin K, (u i) ^ 2 + lam_cl * v ^ 2 := by
+      calc lam_cl = lam_cl * 1 := (mul_one lam_cl).symm
+        _ = lam_cl * ((∑ i : Fin K, (u i) ^ 2) + v ^ 2) := by rw [hu1]
+        _ = lam_cl * ∑ i : Fin K, (u i) ^ 2 + lam_cl * v ^ 2 := by ring
+    linarith
+  · have hw2 : 0 < w ^ 2 := sq_pos_of_ne_zero hw
+    have hmode : ∀ i : Fin K,
+        lam_t * (u i) ^ 2 - (ρ i) ^ 2 / (μ i - lam_t) * w ^ 2 ≤
+          μ i * (u i) ^ 2 - 2 * w * (ρ i * u i) := by
+      intro i
+      have hi : 0 < μ i - lam_t := hμ_pos i
+      have hsq : 0 ≤ (μ i - lam_t) * (u i - ρ i * w / (μ i - lam_t)) ^ 2 :=
+        mul_nonneg hi.le (sq_nonneg _)
+      have hid : (μ i * (u i) ^ 2 - 2 * w * (ρ i * u i)) -
+          (lam_t * (u i) ^ 2 - (ρ i) ^ 2 / (μ i - lam_t) * w ^ 2) =
+          (μ i - lam_t) * (u i - ρ i * w / (μ i - lam_t)) ^ 2 := by
+        field_simp [hi.ne']
+        ring
+      linarith
+    have hmodes : lam_t * (∑ i : Fin K, (u i) ^ 2) - (∑ i : Fin K, (ρ i) ^ 2 / (μ i - lam_t)) * w ^ 2 ≤
+        (∑ i : Fin K, μ i * (u i) ^ 2) - 2 * w * (∑ i : Fin K, ρ i * u i) := by
+      calc lam_t * (∑ i : Fin K, (u i) ^ 2) - (∑ i : Fin K, (ρ i) ^ 2 / (μ i - lam_t)) * w ^ 2
+          = ∑ i : Fin K, (lam_t * (u i) ^ 2 - (ρ i) ^ 2 / (μ i - lam_t) * w ^ 2) := by
+            rw [Finset.mul_sum, Finset.sum_mul, Finset.sum_sub_distrib]
+        _ ≤ ∑ i : Fin K, (μ i * (u i) ^ 2 - 2 * w * (ρ i * u i)) :=
+            Finset.sum_le_sum fun i _ => hmode i
+        _ = (∑ i : Fin K, μ i * (u i) ^ 2) - 2 * w * (∑ i : Fin K, ρ i * u i) := by
+            rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
+    have hrem : 0 < (D₂ - ∑ i : Fin K, (ρ i) ^ 2 / (μ i - lam_t)) * w ^ 2 :=
+      mul_pos (sub_pos.mpr hschur) hw2
+    have hlt_eq : lam_t = lam_t * (∑ i : Fin K, (u i) ^ 2) + lam_t * v ^ 2 + lam_t * w ^ 2 := by
+      calc lam_t = lam_t * 1 := (mul_one lam_t).symm
+        _ = lam_t * ((∑ i : Fin K, (u i) ^ 2) + v ^ 2 + w ^ 2) := by rw [hunit]
+        _ = lam_t * (∑ i : Fin K, (u i) ^ 2) + lam_t * v ^ 2 + lam_t * w ^ 2 := by ring
+    have hrem_eq : (D₂ - ∑ i : Fin K, (ρ i) ^ 2 / (μ i - lam_t)) * w ^ 2 =
+        D₂ * w ^ 2 - (∑ i : Fin K, (ρ i) ^ 2 / (μ i - lam_t)) * w ^ 2 := by ring
+    linarith
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
@@ -579,5 +682,7 @@ theorem schur_symmetric_row_sum_bound {M : ℕ} (B : Fin M → Fin M → ℝ) (u
 #print axioms pontryagin_sonin_hyperplane_positivity
 #print axioms pontryagin_coupling_sandwich
 #print axioms schur_symmetric_row_sum_bound
+#print axioms prime_shift_loewner_interval_bound
+#print axioms prolate_cluster_schur_separation
 
 end LeanVerifier.WeilFormReduction

@@ -477,6 +477,85 @@ def prime_threshold_cell_complex(x, n_uniform_half=25):
     }
 
 
+def rescaled_prime_shift_matrix(alpha, n_dim):
+    """Exact Fourier cosine matrix on L^2_even([-1/2, 1/2]) of the rescaled symmetric shift
+    (T_alpha f)(y) = 1_{y+alpha<=1/2} f(y+alpha) + 1_{y-alpha>=-1/2} f(y-alpha), 0 < alpha < 1."""
+    alp = mp.mpf(alpha)
+    w = [2 * mp.pi * a for a in range(n_dim + 1)]
+    A = [mp.mpf(1)] + [mp.sqrt(2)] * n_dim
+    sin_w = [mp.sin(w[a] * alp) for a in range(n_dim + 1)]
+    cos_w = [mp.cos(w[a] * alp) for a in range(n_dim + 1)]
+    T_mat = mp.matrix(n_dim + 1, n_dim + 1)
+    for j in range(n_dim + 1):
+        for k in range(j, n_dim + 1):
+            wj, wk = w[j], w[k]
+            s1, s2 = (-1) ** ((j - k) % 2), (-1) ** ((j + k) % 2)
+            t1 = (1 - alp) * cos_w[k] if j == k else s1 * (sin_w[k] - sin_w[j]) / (wj - wk)
+            t2 = (1 - alp) if (j == 0 and k == 0) else -s2 * (sin_w[k] + sin_w[j]) / (wj + wk)
+            val = A[j] * A[k] * (t1 + t2)
+            T_mat[j, k] = T_mat[k, j] = val
+    return T_mat
+
+
+def rescaled_prime_shift_deriv(alpha, n_dim):
+    """Exact d/d(alpha) of rescaled_prime_shift_matrix(alpha, n_dim) on L^2_even([-1/2, 1/2])."""
+    alp = mp.mpf(alpha)
+    w = [2 * mp.pi * a for a in range(n_dim + 1)]
+    A = [mp.mpf(1)] + [mp.sqrt(2)] * n_dim
+    sin_w = [mp.sin(w[a] * alp) for a in range(n_dim + 1)]
+    cos_w = [mp.cos(w[a] * alp) for a in range(n_dim + 1)]
+    D_mat = mp.matrix(n_dim + 1, n_dim + 1)
+    for j in range(n_dim + 1):
+        for k in range(j, n_dim + 1):
+            wj, wk = w[j], w[k]
+            s1, s2 = (-1) ** ((j - k) % 2), (-1) ** ((j + k) % 2)
+            if j == k:
+                dt1 = -cos_w[k] - (1 - alp) * wk * sin_w[k]
+            else:
+                dt1 = s1 * (wk * cos_w[k] - wj * cos_w[j]) / (wj - wk)
+            if j == 0 and k == 0:
+                dt2 = mp.mpf(-1)
+            else:
+                dt2 = -s2 * (wk * cos_w[k] + wj * cos_w[j]) / (wj + wk)
+            val = A[j] * A[k] * (dt1 + dt2)
+            D_mat[j, k] = D_mat[k, j] = val
+    return D_mat
+
+
+def slepian_differential_matrix(c, n_dim):
+    """Exact closed-form matrix of the rescaled Slepian-Pollak-Landau operator
+    W_c = -d_y((1/4 - y^2) d_y) + (2*pi*c)^2 y^2 on L^2_even([-1/2, 1/2])."""
+    c_mp = mp.mpf(c)
+    lam_c = (2 * mp.pi * c_mp) ** 2
+    w = [2 * mp.pi * a for a in range(n_dim + 1)]
+
+    def m2(m):
+        if m == 0:
+            return mp.mpf(1) / 12
+        return ((-1) ** m) / (2 * (mp.pi**2) * (m**2))
+
+    W_mat = mp.matrix(n_dim + 1, n_dim + 1)
+    for j in range(n_dim + 1):
+        for k in range(j, n_dim + 1):
+            if j == 0 and k == 0:
+                y2_jk = m2(0)
+            elif j == 0:
+                y2_jk = mp.sqrt(2) * m2(k)
+            else:
+                y2_jk = m2(abs(j - k)) + m2(j + k)
+
+            if j == 0 or k == 0:
+                kin_jk = mp.mpf(0)
+            elif j == k:
+                kin_jk = (mp.mpf(2) / 3) * (mp.pi**2) * (j**2) + mp.mpf("0.5")
+            else:
+                kin_jk = -w[j] * w[k] * (m2(abs(j - k)) - m2(j + k))
+
+            val = kin_jk + lam_c * y2_jk
+            W_mat[j, k] = W_mat[k, j] = val
+    return W_mat
+
+
 def self_test():
     mp.dps = 25
     WF.mp.dps = 25
@@ -505,9 +584,38 @@ def self_test():
     pcc = prime_threshold_cell_complex(5, n_uniform_half=25)
     assert pcc["opt_schur_bound"] < pcc["w1_bound"] < pcc["path_bound"]
 
+    # 5. Rescaled prime shift & Slepian differential matrices vs direct quadrature
+    alp_t = mp.mpf("0.71")
+    Tm = rescaled_prime_shift_matrix(alp_t, 3)
+    Dm = rescaled_prime_shift_deriv(alp_t, 3)
+    h_eps = mp.mpf("1e-7")
+    T_p = rescaled_prime_shift_matrix(alp_t + h_eps, 3)
+    T_m = rescaled_prime_shift_matrix(alp_t - h_eps, 3)
+    for j in range(4):
+        for k in range(j, 4):
+            phi_j = lambda y, j=j: mp.mpf(1) if j == 0 else mp.sqrt(2) * mp.cos(2 * mp.pi * j * y)
+            phi_k = lambda y, k=k: mp.mpf(1) if k == 0 else mp.sqrt(2) * mp.cos(2 * mp.pi * k * y)
+            t_quad = 2 * mp.quad(lambda y: phi_j(y) * phi_k(y + alp_t), [-mp.mpf("0.5"), mp.mpf("0.5") - alp_t])
+            assert abs(Tm[j, k] - t_quad) < mp.mpf("1e-20")
+            assert abs(Dm[j, k] - (T_p[j, k] - T_m[j, k]) / (2 * h_eps)) < mp.mpf("1e-10")
+
+    Wm = slepian_differential_matrix(mp.mpf("1.5"), 3)
+    lam_c = (3 * mp.pi) ** 2
+    for j in range(4):
+        for k in range(j, 4):
+            phi_j = lambda y, j=j: mp.mpf(1) if j == 0 else mp.sqrt(2) * mp.cos(2 * mp.pi * j * y)
+            phi_k = lambda y, k=k: mp.mpf(1) if k == 0 else mp.sqrt(2) * mp.cos(2 * mp.pi * k * y)
+            dphi_j = lambda y, j=j: mp.mpf(0) if j == 0 else -mp.sqrt(2) * 2 * mp.pi * j * mp.sin(2 * mp.pi * j * y)
+            dphi_k = lambda y, k=k: mp.mpf(0) if k == 0 else -mp.sqrt(2) * 2 * mp.pi * k * mp.sin(2 * mp.pi * k * y)
+            w_quad = mp.quad(
+                lambda y: (mp.mpf("0.25") - y**2) * dphi_j(y) * dphi_k(y) + lam_c * (y**2) * phi_j(y) * phi_k(y),
+                [-mp.mpf("0.5"), mp.mpf("0.5")],
+            )
+            assert abs(Wm[j, k] - w_quad) < mp.mpf("1e-20")
+
     print(
         "[ok] weil_spectral_toolbox.py self-tests CERTIFIED "
-        "(IR identity, path-graph norm, certified_eigh, E_0, Sonin projection, prime cell complex)."
+        "(IR, path-graph, certified_eigh, E_0, Sonin, cell complex, rescaled shift, Slepian W_c)."
     )
     return 0
 
