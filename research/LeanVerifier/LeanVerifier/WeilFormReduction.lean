@@ -668,6 +668,47 @@ theorem prolate_cluster_schur_separation {K : ℕ} {μ ρ : Fin K → ℝ}
         D₂ * w ^ 2 - (∑ i : Fin K, (ρ i) ^ 2 / (μ i - lam_t)) * w ^ 2 := by ring
     linarith
 
+/-- **Polymath15 Effective Heat-Barrier Phase Argument Lemma (Cycle 12):**
+If a phase-rotated exponential sum `S = (M_re + i M_im) + (R_re + i R_im)` satisfies
+`cos θ * M_re + sin θ * M_im ≥ m0 > 0` (`cos^2 θ + sin^2 θ = 1`) and the remainder norm satisfies
+`R_re^2 + R_im^2 < m0^2`, then `cos θ * (M_re + R_re) + sin θ * (M_im + R_im) > 0`, forbidding
+any zero of `H_t(z)` at that point. -/
+theorem heat_barrier_positive_real_part
+    {M_re M_im R_re R_im c s m0 : ℝ}
+    (hm0 : 0 < m0)
+    (hunit : c ^ 2 + s ^ 2 = 1)
+    (hmain : m0 ≤ c * M_re + s * M_im)
+    (hrem : R_re ^ 2 + R_im ^ 2 < m0 ^ 2) :
+    0 < c * (M_re + R_re) + s * (M_im + R_im) := by
+  have hcs_sq : (c * R_re + s * R_im) ^ 2 ≤ (c ^ 2 + s ^ 2) * (R_re ^ 2 + R_im ^ 2) := by
+    have hnn : 0 ≤ (c * R_im - s * R_re) ^ 2 := sq_nonneg _
+    nlinarith
+  rw [hunit, one_mul] at hcs_sq
+  have hlt : (c * R_re + s * R_im) ^ 2 < m0 ^ 2 := lt_of_le_of_lt hcs_sq hrem
+  have hbound : -m0 < c * R_re + s * R_im := by nlinarith
+  linarith
+
+/-- **Isometric Domain-Inclusion Min-Max Lower Bound (Cycle 12):**
+If `Q₁ : (Fin n → ℝ) → ℝ` is the pullback of `Q₂ : (Fin m → ℝ) → ℝ` along a zero-padding
+embedding `ι : Fin n → Fin m` (`Function.Injective ι`) preserving squared norm, and `Q₂`
+is everywhere bounded below by `λ₂ * ∑ j, (w j)^2`, then `Q₁` inherits the exact lower bound
+`λ₂ * ∑ i, (u i)^2 ≤ Q₁ u` (used for the Cauchy Domain-Inclusion Sandwich Principle on `(1, 7]`). -/
+theorem cauchy_compression_lower_bound {n m : ℕ}
+    (Q₁ : (Fin n → ℝ) → ℝ) (Q₂ : (Fin m → ℝ) → ℝ)
+    (ι : Fin n → Fin m) (hι : Function.Injective ι)
+    (lam₂ : ℝ)
+    (hpull : ∀ u : Fin n → ℝ, ∃ w : Fin m → ℝ,
+      Q₁ u = Q₂ w ∧ (∑ j : Fin m, (w j) ^ 2 = ∑ i : Fin n, (u i) ^ 2))
+    (hlb₂ : ∀ w : Fin m → ℝ, lam₂ * ∑ j : Fin m, (w j) ^ 2 ≤ Q₂ w)
+    (u : Fin n → ℝ) :
+    lam₂ * ∑ i : Fin n, (u i) ^ 2 ≤ Q₁ u := by
+  let _ := hι
+  obtain ⟨w, hq, hnorm⟩ := hpull u
+  calc lam₂ * ∑ i : Fin n, (u i) ^ 2
+      = lam₂ * ∑ j : Fin m, (w j) ^ 2 := by rw [← hnorm]
+    _ ≤ Q₂ w := hlb₂ w
+    _ = Q₁ u := hq.symm
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
@@ -684,5 +725,7 @@ theorem prolate_cluster_schur_separation {K : ℕ} {μ ρ : Fin K → ℝ}
 #print axioms schur_symmetric_row_sum_bound
 #print axioms prime_shift_loewner_interval_bound
 #print axioms prolate_cluster_schur_separation
+#print axioms heat_barrier_positive_real_part
+#print axioms cauchy_compression_lower_bound
 
 end LeanVerifier.WeilFormReduction
