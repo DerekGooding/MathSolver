@@ -166,23 +166,118 @@ theorem schur_rmode_positivity {r : ℕ} {lam ρ : Fin r → ℝ}
     have h_vw_nonneg : 0 ≤ lam0 * v ^ 2 + lam0 * w ^ 2 := by positivity
     linarith
 
-/-- **Euler-Congruence Positivity Reduction (Week 3/4):**
-If a Weil quadratic form decomposes as `Q_full = Q_bulk + Q_bdry - Q_defect`
-with `Q_bulk ≥ 0` (e.g. `E^* M₀ E` for positive archimedean `M₀`),
-zero multiplicativity defect `Q_defect = 0` (valid for genuine Euler products),
-and `|Q_bdry| ≤ Q_bulk`, then `0 ≤ Q_full`. -/
-theorem euler_congruence_positivity {Q_full Q_bulk Q_bdry Q_defect : ℝ}
-    (hdecomp : Q_full = Q_bulk + Q_bdry - Q_defect)
-    (hnodef : Q_defect = 0)
-    (hbdry : -Q_bulk ≤ Q_bdry) :
-    0 ≤ Q_full := by
-  linarith
+/-- **Aronszajn–Krein Rank-1 Secular Positivity Theorem (Cycle 7):**
+Given a pole-free self-adjoint operator with Morse index 1 (`μ0 < 0` and `0 < μ i` for `i : Fin r`)
+perturbed by a rank-1 pole term `+ 2 (b₀ u₀ + ∑ bᵢ uᵢ)²`, if the Aronszajn–Krein secular
+condition `1 + 2 ∑ bᵢ² / μᵢ < 2 b₀² / (-μ₀)` holds, then the perturbed quadratic form is
+strictly positive on every unit vector `(u₀, u)`. This formally reduces both positivity and
+ground-state simplicity of `A_x` to the single secular inequality `Φ_x(0) < 0`. -/
+theorem aronszajn_krein_rank1_positivity {r : ℕ} {μ b : Fin r → ℝ}
+    {μ0 b0 u0 : ℝ} {u : Fin r → ℝ}
+    (hμ0 : μ0 < 0)
+    (hμ : ∀ i, 0 < μ i)
+    (hsec : 1 + 2 * ∑ i : Fin r, (b i) ^ 2 / μ i < 2 * b0 ^ 2 / (-μ0))
+    (hunit : u0 ^ 2 + ∑ i : Fin r, (u i) ^ 2 = 1) :
+    0 < μ0 * u0 ^ 2 + (∑ i : Fin r, μ i * (u i) ^ 2) +
+        2 * (b0 * u0 + ∑ i : Fin r, b i * u i) ^ 2 := by
+  set m := -μ0
+  have hm : 0 < m := neg_pos.mpr hμ0
+  set R := ∑ i : Fin r, (b i) ^ 2 / μ i
+  set A := ∑ i : Fin r, μ i * (u i) ^ 2
+  set B := ∑ i : Fin r, b i * u i
+  have hR_nonneg : 0 ≤ R :=
+    Finset.sum_nonneg fun i _ => div_nonneg (sq_nonneg _) (hμ i).le
+  have hA_nonneg : 0 ≤ A :=
+    Finset.sum_nonneg fun i _ => mul_nonneg (hμ i).le (sq_nonneg _)
+  have hcs : B ^ 2 ≤ R * A := by
+    have h := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+      (fun i : Fin r => b i / Real.sqrt (μ i))
+      (fun i : Fin r => Real.sqrt (μ i) * u i)
+    have hfg : ∑ i : Fin r, (b i / Real.sqrt (μ i)) * (Real.sqrt (μ i) * u i) = B := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have hs : Real.sqrt (μ i) ≠ 0 := (Real.sqrt_pos.mpr (hμ i)).ne'
+      field_simp [hs]
+    have hf2 : ∑ i : Fin r, (b i / Real.sqrt (μ i)) ^ 2 = R := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [div_pow, Real.sq_sqrt (hμ i).le]
+    have hg2 : ∑ i : Fin r, (Real.sqrt (μ i) * u i) ^ 2 = A := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [mul_pow, Real.sq_sqrt (hμ i).le]
+    rw [hfg, hf2, hg2] at h
+    exact h
+  have hdet : m * (1 + 2 * R) < 2 * b0 ^ 2 := by
+    rw [lt_div_iff₀ hm] at hsec
+    linarith
+  have hm_lt : m < 2 * b0 ^ 2 := by nlinarith
+  by_cases hu0 : u0 = 0
+  · subst hu0
+    have hsum1 : ∑ i : Fin r, (u i) ^ 2 = 1 := by linarith
+    have hex : ∃ i : Fin r, u i ≠ 0 := by
+      by_contra hnone
+      push Not at hnone
+      have hz : ∑ i : Fin r, (u i) ^ 2 = 0 := Finset.sum_eq_zero fun i _ => by simp [hnone i]
+      linarith
+    obtain ⟨i0, hi0⟩ := hex
+    have hi0_pos : 0 < μ i0 * (u i0) ^ 2 := mul_pos (hμ i0) (sq_pos_of_ne_zero hi0)
+    have hterm_le : μ i0 * (u i0) ^ 2 ≤ A := Finset.single_le_sum
+      (f := fun i => μ i * (u i) ^ 2) (fun i _ => mul_nonneg (hμ i).le (sq_nonneg _))
+      (Finset.mem_univ i0)
+    have hA_pos : 0 < A := lt_of_lt_of_le hi0_pos hterm_le
+    nlinarith [sq_nonneg (0 + B)]
+  · have hu0_pos : 0 < u0 ^ 2 := sq_pos_of_ne_zero hu0
+    by_cases hR : R = 0
+    · have hB0 : B = 0 := by
+        have hB2 : B ^ 2 ≤ 0 := by nlinarith
+        nlinarith [sq_nonneg B]
+      have hQ : μ0 * u0 ^ 2 + A + 2 * (b0 * u0 + B) ^ 2 =
+          (2 * b0 ^ 2 - m) * u0 ^ 2 + A := by
+        dsimp [m]; rw [hB0]; ring
+      nlinarith
+    · have hR_pos : 0 < R := lt_of_le_of_ne hR_nonneg (Ne.symm hR)
+      have hid : R * (1 + 2 * R) * (μ0 * u0 ^ 2 + A + 2 * (b0 * u0 + B) ^ 2) =
+          (1 + 2 * R) * (R * A - B ^ 2) + ((2 * R + 1) * B + 2 * b0 * R * u0) ^ 2 +
+            R * (2 * b0 ^ 2 - m * (1 + 2 * R)) * u0 ^ 2 := by
+        dsimp [m]; ring
+      have ht1 : 0 ≤ (1 + 2 * R) * (R * A - B ^ 2) :=
+        mul_nonneg (by linarith) (sub_nonneg.mpr hcs)
+      have ht2 : 0 ≤ ((2 * R + 1) * B + 2 * b0 * R * u0) ^ 2 := sq_nonneg _
+      have ht3 : 0 < R * (2 * b0 ^ 2 - m * (1 + 2 * R)) * u0 ^ 2 :=
+        mul_pos (mul_pos hR_pos (sub_pos.mpr hdet)) hu0_pos
+      have hprod_pos : 0 < R * (1 + 2 * R) * (μ0 * u0 ^ 2 + A + 2 * (b0 * u0 + B) ^ 2) := by
+        linarith
+      have hfac_pos : 0 < R * (1 + 2 * R) := mul_pos hR_pos (by linarith)
+      nlinarith
+
+/-- **First Beurling–Deny Criterion for Z-Matrices (Stage 2):**
+For any matrix `Q` with non-positive off-diagonal entries (`Q i j ≤ 0` for `i ≠ j`),
+replacing `u` by `|u|` never increases the quadratic form:
+`∑ i, ∑ j, Q i j * |u i| * |u j| ≤ ∑ i, ∑ j, Q i j * u i * u j`. -/
+theorem beurling_deny_zmatrix_contraction {n : ℕ} (Q : Fin n → Fin n → ℝ) (u : Fin n → ℝ)
+    (hoff : ∀ i j : Fin n, i ≠ j → Q i j ≤ 0) :
+    (∑ i : Fin n, ∑ j : Fin n, Q i j * |u i| * |u j|) ≤
+      ∑ i : Fin n, ∑ j : Fin n, Q i j * u i * u j := by
+  apply Finset.sum_le_sum
+  intro i _
+  apply Finset.sum_le_sum
+  intro j _
+  by_cases hij : i = j
+  · subst hij
+    have hsq : |u i| * |u i| = u i * u i := by simp [← sq]
+    rw [mul_assoc, hsq, ← mul_assoc]
+  · have hq : Q i j ≤ 0 := hoff i j hij
+    have habs : u i * u j ≤ |u i| * |u j| := by
+      calc u i * u j ≤ |u i * u j| := le_abs_self _
+        _ = |u i| * |u j| := abs_mul (u i) (u j)
+    have hmul : Q i j * (|u i| * |u j|) ≤ Q i j * (u i * u j) :=
+      mul_le_mul_of_nonpos_left habs hq
+    linarith
 
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
 #print axioms schur_three_block_lower_bound
 #print axioms schur_rmode_positivity
-#print axioms euler_congruence_positivity
+#print axioms aronszajn_krein_rank1_positivity
+#print axioms beurling_deny_zmatrix_contraction
 
 end LeanVerifier.WeilFormReduction
