@@ -57,8 +57,10 @@ def trig_moments(L, a, deg=46):
     return I
 
 
-def fast_arch_integrals(L, N_exp, diag_hi, mode="zeta", deg=46):
+def fast_arch_integrals(L, N_exp, diag_hi, mode="zeta", deg=None):
     """High-precision Taylor + trig-moment integrals (S, C) for mode='zeta' or 'chi4'."""
+    if deg is None:
+        deg = max(46, int(14 + 22 * float(L)))
     u0 = L / 2
     with mp.workdps(max(mp.dps + 40, 65)):
         L_hp = +L
@@ -244,6 +246,237 @@ def is_z_matrix(Q, tol=mp.mpf(0)):
     return all(Q[i, j] <= tol for i in range(n) for j in range(n) if i != j)
 
 
+def householder_sonin_transform(b_vec):
+    """Exact Householder orthogonal transform H = I - beta v v^T mapping e_0 -> +-b/||b||.
+    Returns (u_b, sgn, v, beta, H_cols) where H_cols[1:] is an orthonormal basis of b^perp."""
+    n = len(b_vec)
+    b_norm = mp.sqrt(mp.fsum(x * x for x in b_vec))
+    u = [x / b_norm for x in b_vec]
+    sgn = mp.mpf(1) if u[0] >= 0 else mp.mpf(-1)
+    v = list(u)
+    v[0] += sgn
+    v_norm_sq = mp.fsum(x * x for x in v)
+    beta = mp.mpf(2) / v_norm_sq
+    return u, sgn, v, beta, b_norm
+
+
+def sonin_projected_matrix(A_mp, b_vec):
+    """Exact O(n^2) Householder projection of symmetric A_mp onto Connes' Sonin space b^perp.
+    Returns (A_sonin, P_b_perp_full, lift_fn) where A_sonin is (n-1)x(n-1) on b^perp,
+    P_b_perp_full = H A H has row/col 0 along b/||b||, and lift_fn(y) maps R^{n-1} -> b^perp."""
+    n = A_mp.rows
+    assert len(b_vec) == n
+    _, _, v, beta, _ = householder_sonin_transform(b_vec)
+
+    # Compute H * A_mp = A_mp - beta * v * (v^T * A_mp)
+    vA = [mp.fsum(v[k] * A_mp[k, j] for k in range(n)) for j in range(n)]
+    HA = mp.matrix(n, n)
+    for i in range(n):
+        for j in range(n):
+            HA[i, j] = A_mp[i, j] - beta * v[i] * vA[j]
+
+    # Compute H * A_mp * H = HA - beta * (HA * v) * v^T
+    HAv = [mp.fsum(HA[i, k] * v[k] for k in range(n)) for i in range(n)]
+    HAH = mp.matrix(n, n)
+    for i in range(n):
+        for j in range(i, n):
+            val = HA[i, j] - beta * HAv[i] * v[j]
+            HAH[i, j] = HAH[j, i] = val
+
+    A_sonin = mp.matrix(n - 1, n - 1)
+    for i in range(n - 1):
+        for j in range(i, n - 1):
+            A_sonin[i, j] = A_sonin[j, i] = HAH[i + 1, j + 1]
+
+    def lift_to_full(y):
+        # z = [0, y_0, ..., y_{n-2}]; return H z = z - beta (v^T z) v
+        dot = mp.fsum(v[k + 1] * y[k] for k in range(n - 1))
+        out = [-beta * dot * v[0]] + [y[k] - beta * dot * v[k + 1] for k in range(n - 1)]
+        return out
+
+    return A_sonin, HAH, lift_to_full
+
+
+def build_even_zeta_blocks(x, n_dim, n_exp=None, include_poles=True, omit_primes=None):
+    """Build even Fourier block Q_ev (and optional strip Q_strip) sharing fast_arch_integrals."""
+    if n_exp is None:
+        n_exp = n_dim
+    omit_set = set(omit_primes or [])
+    L = mp.log(mp.mpf(x))
+    w = [2 * mp.pi * a / L for a in range(n_exp + 1)]
+    A = [1 / mp.sqrt(L)] + [mp.sqrt(2 / L)] * n_exp
+    pp = [(p, m) for (p, m) in WF.prime_powers(int(mp.floor(x))) if p not in omit_set and mp.mpf(p**m) < mp.mpf(x)]
+    diag_hi = min(n_exp, n_dim + 40)
+    S, C_sub = fast_arch_integrals(L, n_exp, diag_hi, mode="zeta")
+    eg = mp.log(4 * mp.pi) + mp.euler
+    sh = mp.sinh(L / 4)
+
+    terms = [(m * mp.log(p), 2 * mp.log(p) * mp.power(p, -mp.mpf(m) / 2)) for p, m in pp]
+    Sig = [mp.fsum(c * mp.sin(w[a] * u) for u, c in terms) for a in range(n_exp + 1)]
+    Gam = [mp.fsum(c * (L - u) * mp.cos(w[a] * u) for u, c in terms) for a in range(diag_hi + 1)]
+
+    b_even = [A[0] * 4 * sh]
+    for j in range(1, n_exp + 1):
+        wj = w[j]
+        denom = mp.mpf("0.25") + wj**2
+        b_even.append(A[j] * 2 * ((-1) ** j) * sh / (2 * denom))
+
+    def entry_even(j, k):
+        wj, wk = w[j], w[k]
+        s1, s2 = (-1) ** ((j - k) % 2), (-1) ** ((j + k) % 2)
+        if j == k:
+            arch_sum = C_sub[k] + Gam[k]
+            t2 = C_sub[0] + Gam[0] if j == 0 else -s2 * (S[k] + S[j] + Sig[k] + Sig[j]) / (wj + wk)
+        else:
+            arch_sum = s1 * (S[k] - S[j] + Sig[k] - Sig[j]) / (wj - wk)
+            t2 = -s2 * (S[k] + S[j] + Sig[k] + Sig[j]) / (wj + wk)
+        fac = A[j] * A[k] / 2 * (arch_sum + t2)
+        F0 = mp.mpf(1) if j == k else mp.mpf(0)
+        pole_term = 2 * b_even[j] * b_even[k] if include_poles else mp.mpf(0)
+        return -(eg * F0 + fac) + pole_term
+
+    Q_ev = mp.matrix(n_dim + 1, n_dim + 1)
+    for j in range(n_dim + 1):
+        for k in range(j, n_dim + 1):
+            Q_ev[j, k] = Q_ev[k, j] = entry_even(j, k)
+    Q_strip = {k: [entry_even(j, k) for j in range(n_dim + 1)] for k in range(n_dim + 1, n_exp + 1)}
+    diag_tail = [entry_even(k, k) for k in range(n_dim + 1, diag_hi + 1)]
+    return L, S, b_even[: n_dim + 1], Q_ev, Q_strip, diag_tail
+
+
+def _dedup_sorted_pts(pts, tol):
+    pts_s = sorted(pts)
+    out = [pts_s[0]]
+    for pt in pts_s[1:]:
+        if pt - out[-1] > tol:
+            out.append(pt)
+    return out
+
+
+def eval_piecewise_schur_potential(L, shift_terms, z_pts, psi_vals):
+    """Exact essential supremum of the weighted continuous Schur potential
+    W_psi(t) = sum_u w(u) * (1_{t+u <= L/2} psi(t+u)/psi(t) + 1_{t-u >= -L/2} psi(t-u)/psi(t))
+    over t in [-L/2, L/2] by splitting into elementary constant subintervals."""
+    halfL = L / 2
+    disc = list(z_pts)
+    for z in z_pts:
+        for u, _ in shift_terms:
+            for pt in (z - u, z + u):
+                if -halfL <= pt <= halfL:
+                    disc.append(pt)
+    disc_pts = _dedup_sorted_pts(disc, mp.mpf("1e-22"))
+
+    def lookup_psi(t):
+        # Binary search in z_pts (all intervals strictly interior to disc_pts)
+        lo, hi = 0, len(psi_vals) - 1
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if t < z_pts[mid + 1]:
+                hi = mid
+            else:
+                lo = mid + 1
+        return psi_vals[lo]
+
+    w_max = mp.mpf(0)
+    cell_records = []
+    for k in range(len(disc_pts) - 1):
+        a_pt, b_pt = disc_pts[k], disc_pts[k + 1]
+        if b_pt - a_pt < mp.mpf("1e-20"):
+            continue
+        t_mid = (a_pt + b_pt) / 2
+        psi_t = lookup_psi(t_mid)
+        val = mp.mpf(0)
+        for u, w_u in shift_terms:
+            if t_mid + u < halfL:
+                val += w_u * lookup_psi(t_mid + u) / psi_t
+            if t_mid - u > -halfL:
+                val += w_u * lookup_psi(t_mid - u) / psi_t
+        if val > w_max:
+            w_max = val
+        cell_records.append((a_pt, b_pt, val))
+    return w_max, cell_records
+
+
+def prime_threshold_cell_complex(x, n_uniform_half=25):
+    """Construct exact threshold cell complex and optimize a symmetric piecewise-constant
+    Schur weight psi(t) via damped Collatz-Wielandt minimax balancing to rigorously
+    upper-bound ||P_primes(L)||_{op, L^2([-L/2, L/2])}.
+    Returns dict with path_bound, w1_bound, opt_schur_bound, deficit, n_cells."""
+    x_mp = mp.mpf(x)
+    L = mp.log(x_mp)
+    halfL = L / 2
+    pp = [(p, m) for (p, m) in WF.prime_powers(int(mp.floor(x_mp))) if mp.mpf(p**m) < x_mp]
+    shift_terms = [(m * mp.log(p), mp.log(p) * mp.power(p, -mp.mpf(m) / 2)) for p, m in pp]
+    path_bound = path_graph_prime_op_norm(pp, x)
+
+    # 1. Unweighted Schur potential W_1(t) with psi === 1 on [-L/2, L/2]
+    w1_bound, _ = eval_piecewise_schur_potential(L, shift_terms, [-halfL, halfL], [mp.mpf(1)])
+
+    # 2. Symmetric uniform cell partition for smooth Collatz-Wielandt Schur weight optimization
+    m_cells = 2 * n_uniform_half
+    z_pts = [-halfL + L * k / m_cells for k in range(m_cells + 1)]
+    z_pts[n_uniform_half] = mp.mpf(0)
+    z_f = np.linspace(-float(halfL), float(halfL), m_cells + 1)
+    u_f = [(float(u), float(w_u)) for u, w_u in shift_terms]
+    halfL_f = float(halfL)
+
+    # Collect discontinuity midpoints in float64 for Collatz minimax balancing
+    disc_f = list(z_f)
+    for pt in z_f:
+        for uf, _ in u_f:
+            for s in (-1.0, 1.0):
+                val = pt + s * uf
+                if -halfL_f <= val <= halfL_f:
+                    disc_f.append(val)
+    disc_f = sorted(disc_f)
+    clean_disc = [disc_f[0]]
+    for pt in disc_f[1:]:
+        if pt - clean_disc[-1] > 1e-13:
+            clean_disc.append(pt)
+    mids_f = np.array(
+        [(clean_disc[k] + clean_disc[k + 1]) * 0.5 for k in range(len(clean_disc) - 1) if clean_disc[k + 1] - clean_disc[k] > 1e-13],
+        dtype=np.float64,
+    )
+    cell_of_mid = np.clip(np.searchsorted(z_f[1:-1], mids_f), 0, m_cells - 1)
+
+    psi_f = np.ones(m_cells, dtype=np.float64)
+    for _ in range(45):
+        cell_max = np.zeros(m_cells, dtype=np.float64)
+        for t_mid, a in zip(mids_f, cell_of_mid):
+            val = 0.0
+            p_a = psi_f[a]
+            for uf, wf in u_f:
+                if t_mid + uf < halfL_f:
+                    b = min(int(np.searchsorted(z_f[1:-1], t_mid + uf)), m_cells - 1)
+                    val += wf * psi_f[b] / p_a
+                if t_mid - uf > -halfL_f:
+                    b = min(int(np.searchsorted(z_f[1:-1], t_mid - uf)), m_cells - 1)
+                    val += wf * psi_f[b] / p_a
+            if val > cell_max[a]:
+                cell_max[a] = val
+        wmax = float(np.max(cell_max))
+        if wmax <= 0:
+            break
+        psi_f = psi_f * np.power(np.maximum(cell_max, 1e-12) / wmax, 0.25)
+        psi_f = 0.5 * (psi_f + psi_f[::-1])
+        psi_f /= float(np.mean(psi_f))
+
+    psi_mp = [mp.mpf(float(v)) for v in psi_f]
+    cand_bound, cell_records = eval_piecewise_schur_potential(L, shift_terms, z_pts, psi_mp)
+    opt_schur_bound = min(cand_bound, w1_bound)
+
+    return {
+        "L": L,
+        "shift_terms": shift_terms,
+        "path_bound": path_bound,
+        "w1_bound": w1_bound,
+        "opt_schur_bound": opt_schur_bound,
+        "deficit": path_bound - opt_schur_bound,
+        "n_cells": m_cells,
+        "n_elementary": len(cell_records),
+    }
+
+
 def self_test():
     mp.dps = 25
     WF.mp.dps = 25
@@ -256,8 +489,6 @@ def self_test():
     pp5 = WF.prime_powers(5)
     pnorm5 = path_graph_prime_op_norm(pp5, 5)
     expected5 = mp.sqrt(2) * mp.log(2) / mp.sqrt(2) + 1 * mp.log(3) / mp.sqrt(3) + 1 * mp.log(2) / 2
-    # Wait: (log 4) / 2 = log(2), while pp5 lists (2, 1), (2, 2), (3, 1), (5, 1) (5 omitted since 5 >= 5)
-    # For (2, 2): log(2) * 2^{-1} * 2*cos(pi/3) = (log 2)/2. Total = log 2 + (log 3)/sqrt(3) + (log 2)/2 = 1.67400487...
     assert abs(pnorm5 - expected5) < mp.mpf("1e-20")
 
     # 3. certified_eigh_subspace on E_0 (n=30, r=1)
@@ -265,7 +496,19 @@ def self_test():
     _, Q_rr, d_res, lam0_ub, lam_hi_lb = certified_eigh_subspace(E_ev, 1)
     assert d_res < mp.mpf("1e-22") and Q_rr[0, 0] > mp.mpf("0.9") and lam_hi_lb > mp.mpf("2.5")
 
-    print("[ok] weil_spectral_toolbox.py self-tests CERTIFIED (IR identity, path-graph norm, certified_eigh, E_0).")
+    # 4. Householder Sonin projection + prime threshold cell complex
+    _, _, b_ev, Q_ev, _, _ = build_even_zeta_blocks(5, 16)
+    Q_son, _, lift = sonin_projected_matrix(Q_ev, b_ev)
+    y_test = [mp.mpf(1)] + [mp.mpf(0)] * (Q_son.rows - 1)
+    x_full = lift(y_test)
+    assert abs(mp.fsum(b_ev[i] * x_full[i] for i in range(len(b_ev)))) < mp.mpf("1e-22")
+    pcc = prime_threshold_cell_complex(5, n_uniform_half=25)
+    assert pcc["opt_schur_bound"] < pcc["w1_bound"] < pcc["path_bound"]
+
+    print(
+        "[ok] weil_spectral_toolbox.py self-tests CERTIFIED "
+        "(IR identity, path-graph norm, certified_eigh, E_0, Sonin projection, prime cell complex)."
+    )
     return 0
 
 

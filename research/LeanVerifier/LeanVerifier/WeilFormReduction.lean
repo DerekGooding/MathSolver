@@ -368,6 +368,203 @@ theorem loewner_c0_perp_interval_lower_bound
     exact mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg u₀)
   linarith
 
+/-- **Pontryagin `Π₁` Sonin-Hyperplane Positivity Theorem (Cycle 10):**
+In an indefinite Pontryagin `Π₁` space with 1 negative mode `μ0 < 0` and `r` positive modes
+`0 < μ_min ≤ μ i`, restricting a rank-1 pole-perturbed form
+`Q(u0, u) = μ0 u0^2 + ∑ μ i u_i^2 + 2 (b0 u0 + ∑ b i u_i)^2` to the **Sonin hyperplane**
+`b0 u0 + ∑ b i u_i = 0` annihilates the rank-1 pole term identically. Positivity with an
+explicit `O(1)` spectral gap holds whenever `b` is strictly negative in the inverse Krein
+metric `Φ(0) = ∑ b_i^2 / μ_i + b0^2 / μ0 < 0` (which is strictly weaker than full-space
+positivity `Φ(0) < -1/2`). -/
+theorem pontryagin_sonin_hyperplane_positivity {r : ℕ} {μ b : Fin r → ℝ}
+    {μ0 μ_min b0 u0 : ℝ} {u : Fin r → ℝ}
+    (hμ0 : μ0 < 0)
+    (hμ_min : 0 < μ_min)
+    (hμ_ge : ∀ i : Fin r, μ_min ≤ μ i)
+    (hb0 : b0 ≠ 0)
+    (hkrein : ∑ i : Fin r, (b i) ^ 2 / μ i < b0 ^ 2 / (-μ0))
+    (hsonin : b0 * u0 + ∑ i : Fin r, b i * u i = 0)
+    (hunit : u0 ^ 2 + ∑ i : Fin r, (u i) ^ 2 = 1) :
+    0 < μ_min * (b0 ^ 2 + μ0 * ∑ i : Fin r, (b i) ^ 2 / μ i) /
+          (b0 ^ 2 + ∑ i : Fin r, (b i) ^ 2) ∧
+      μ_min * (b0 ^ 2 + μ0 * ∑ i : Fin r, (b i) ^ 2 / μ i) /
+          (b0 ^ 2 + ∑ i : Fin r, (b i) ^ 2) ≤
+        μ0 * u0 ^ 2 + (∑ i : Fin r, μ i * (u i) ^ 2) +
+          2 * (b0 * u0 + ∑ i : Fin r, b i * u i) ^ 2 := by
+  set m := -μ0
+  have hm : 0 < m := neg_pos.mpr hμ0
+  have hμ : ∀ i : Fin r, 0 < μ i := fun i => lt_of_lt_of_le hμ_min (hμ_ge i)
+  set R := ∑ i : Fin r, (b i) ^ 2 / μ i
+  set S := ∑ i : Fin r, (b i) ^ 2
+  set A := ∑ i : Fin r, μ i * (u i) ^ 2
+  set B := ∑ i : Fin r, b i * u i
+  set U := ∑ i : Fin r, (u i) ^ 2
+  have hb0_pos : 0 < b0 ^ 2 := sq_pos_of_ne_zero hb0
+  have hS_nonneg : 0 ≤ S := Finset.sum_nonneg fun i _ => sq_nonneg (b i)
+  have hden_pos : 0 < b0 ^ 2 + S := add_pos_of_pos_of_nonneg hb0_pos hS_nonneg
+  have hgap_pos : 0 < b0 ^ 2 + μ0 * R := by
+    rw [lt_div_iff₀ hm] at hkrein
+    have hmul : R * m < b0 ^ 2 := hkrein
+    have hm_eq : μ0 * R = -(R * m) := by dsimp [m]; ring
+    linarith
+  have hgap_mul_pos : 0 < μ_min * (b0 ^ 2 + μ0 * R) := mul_pos hμ_min hgap_pos
+  have hlb_pos : 0 < μ_min * (b0 ^ 2 + μ0 * R) / (b0 ^ 2 + S) := div_pos hgap_mul_pos hden_pos
+  refine ⟨hlb_pos, ?_⟩
+  have hpole : 2 * (b0 * u0 + B) ^ 2 = 0 := by rw [hsonin]; ring
+  rw [hpole, add_zero]
+  have hBu : B = -(b0 * u0) := by linarith
+  have hcs_weighted : B ^ 2 ≤ R * A := by
+    have h := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+      (fun i : Fin r => b i / Real.sqrt (μ i))
+      (fun i : Fin r => Real.sqrt (μ i) * u i)
+    have hfg : ∑ i : Fin r, (b i / Real.sqrt (μ i)) * (Real.sqrt (μ i) * u i) = B := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have hs : Real.sqrt (μ i) ≠ 0 := (Real.sqrt_pos.mpr (hμ i)).ne'
+      field_simp [hs]
+    have hf2 : ∑ i : Fin r, (b i / Real.sqrt (μ i)) ^ 2 = R := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [div_pow, Real.sq_sqrt (hμ i).le]
+    have hg2 : ∑ i : Fin r, (Real.sqrt (μ i) * u i) ^ 2 = A := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [mul_pow, Real.sq_sqrt (hμ i).le]
+    rw [hfg, hf2, hg2] at h
+    exact h
+  have hcs_plain : B ^ 2 ≤ S * U := by
+    simpa [B, S, U] using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ b u
+  have hB2_eq : B ^ 2 = b0 ^ 2 * u0 ^ 2 := by rw [hBu]; ring
+  have hA_ge : μ_min * U ≤ A := by
+    calc μ_min * U = ∑ i : Fin r, μ_min * (u i) ^ 2 := Finset.mul_sum _ _ _
+      _ ≤ ∑ i : Fin r, μ i * (u i) ^ 2 :=
+          Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hμ_ge i) (sq_nonneg _)
+  have hU_ge : b0 ^ 2 ≤ (b0 ^ 2 + S) * U := by
+    have h1 : b0 ^ 2 * (u0 ^ 2 + U) = b0 ^ 2 * u0 ^ 2 + b0 ^ 2 * U := by ring
+    rw [hunit, mul_one] at h1
+    nlinarith
+  have hQ_ge_A : (b0 ^ 2 + μ0 * R) * A ≤ b0 ^ 2 * (μ0 * u0 ^ 2 + A) := by
+    have h_mul : μ0 * (R * A) ≤ μ0 * (b0 ^ 2 * u0 ^ 2) := by
+      rw [← hB2_eq]
+      exact mul_le_mul_of_nonpos_left hcs_weighted hμ0.le
+    linarith
+  have hA_mul : μ_min * b0 ^ 2 ≤ (b0 ^ 2 + S) * A := by
+    have h1 : μ_min * b0 ^ 2 ≤ μ_min * ((b0 ^ 2 + S) * U) :=
+      mul_le_mul_of_nonneg_left hU_ge hμ_min.le
+    have h2 : μ_min * ((b0 ^ 2 + S) * U) = (b0 ^ 2 + S) * (μ_min * U) := by ring
+    have h3 : (b0 ^ 2 + S) * (μ_min * U) ≤ (b0 ^ 2 + S) * A :=
+      mul_le_mul_of_nonneg_left hA_ge hden_pos.le
+    linarith
+  have h_prod : μ_min * (b0 ^ 2 + μ0 * R) * b0 ^ 2 ≤
+      b0 ^ 2 * (b0 ^ 2 + S) * (μ0 * u0 ^ 2 + A) := by
+    have h1 : μ_min * (b0 ^ 2 + μ0 * R) * b0 ^ 2 = (b0 ^ 2 + μ0 * R) * (μ_min * b0 ^ 2) := by ring
+    have h2 : (b0 ^ 2 + μ0 * R) * (μ_min * b0 ^ 2) ≤ (b0 ^ 2 + μ0 * R) * ((b0 ^ 2 + S) * A) :=
+      mul_le_mul_of_nonneg_left hA_mul hgap_pos.le
+    have h3 : (b0 ^ 2 + μ0 * R) * ((b0 ^ 2 + S) * A) = (b0 ^ 2 + S) * ((b0 ^ 2 + μ0 * R) * A) := by ring
+    have h4 : (b0 ^ 2 + S) * ((b0 ^ 2 + μ0 * R) * A) ≤ (b0 ^ 2 + S) * (b0 ^ 2 * (μ0 * u0 ^ 2 + A)) :=
+      mul_le_mul_of_nonneg_left hQ_ge_A hden_pos.le
+    have h5 : (b0 ^ 2 + S) * (b0 ^ 2 * (μ0 * u0 ^ 2 + A)) = b0 ^ 2 * (b0 ^ 2 + S) * (μ0 * u0 ^ 2 + A) := by ring
+    linarith
+  rw [div_le_iff₀ hden_pos]
+  nlinarith
+
+/-- **Pontryagin Coupling-Limit Sandwich Theorem (Cycle 10):**
+For the 1-negative / 1-positive Pontryagin reduction `(μ0 < 0 < μ1)` with pole vector
+`(b0, b1)` (`b0 ≠ 0`), the exact Sonin-hyperplane eigenvalue `ν₀ = μ1 + μ0 * (b1 / b0)^2`
+satisfies `0 < ν₀ ≤ μ1` (strictly `< μ1` when `b1 ≠ 0`), and for any vector `(u0, u1)` on
+the Sonin hyperplane `b0 u0 + b1 u1 = 0`, the α-coupled form `Q_α` is constant in `α` and
+equals `ν₀ * u1^2`. -/
+theorem pontryagin_coupling_sandwich {μ0 μ1 b0 b1 u0 u1 α : ℝ}
+    (hμ0 : μ0 < 0)
+    (hμ1 : 0 < μ1)
+    (hb0 : b0 ≠ 0)
+    (hkrein : b1 ^ 2 / μ1 < b0 ^ 2 / (-μ0))
+    (hsonin : b0 * u0 + b1 * u1 = 0) :
+    0 < μ1 + μ0 * (b1 / b0) ^ 2 ∧
+      μ1 + μ0 * (b1 / b0) ^ 2 ≤ μ1 ∧
+      μ0 * u0 ^ 2 + μ1 * u1 ^ 2 + α * (b0 * u0 + b1 * u1) ^ 2 =
+        (μ1 + μ0 * (b1 / b0) ^ 2) * u1 ^ 2 := by
+  have hm : 0 < -μ0 := neg_pos.mpr hμ0
+  have hb0_pos : 0 < b0 ^ 2 := sq_pos_of_ne_zero hb0
+  have h1 : b1 ^ 2 * (-μ0) < b0 ^ 2 * μ1 := by
+    rw [div_lt_div_iff₀ hμ1 hm] at hkrein
+    linarith
+  have hnu_pos : 0 < μ1 + μ0 * (b1 / b0) ^ 2 := by
+    have hmul : 0 < b0 ^ 2 * (μ1 + μ0 * (b1 / b0) ^ 2) := by
+      have hid : b0 ^ 2 * (μ1 + μ0 * (b1 / b0) ^ 2) = b0 ^ 2 * μ1 - b1 ^ 2 * (-μ0) := by
+        field_simp [hb0]
+        ring
+      linarith
+    exact pos_of_mul_pos_right hmul hb0_pos.le
+  have hnu_le : μ1 + μ0 * (b1 / b0) ^ 2 ≤ μ1 := by
+    have hnonpos : μ0 * (b1 / b0) ^ 2 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hμ0.le (sq_nonneg _)
+    linarith
+  have hu0 : u0 = -(b1 / b0 * u1) := by
+    have hmul : b0 * u0 = -(b1 * u1) := by linarith
+    field_simp [hb0]
+    linarith
+  refine ⟨hnu_pos, hnu_le, ?_⟩
+  rw [hsonin, hu0]
+  field_simp [hb0]
+  ring
+
+/-- **Symmetric Schur Row-Sum Operator Norm Bound (Cycle 10):**
+For any symmetric matrix `B : Fin M → Fin M → ℝ` whose absolute row sums are uniformly
+bounded by `S_max` (`∑ b, |B a b| ≤ S_max` for all `a`), the quadratic form satisfies
+`|∑ a, ∑ b, B a b * u a * u b| ≤ S_max * ∑ a, (u a)^2`. This certifies finite cell-complex
+bounds for the incommensurable multi-prime shift operator `P_primes(L)`. -/
+theorem schur_symmetric_row_sum_bound {M : ℕ} (B : Fin M → Fin M → ℝ) (u : Fin M → ℝ)
+    (S_max : ℝ)
+    (hsym : ∀ a b : Fin M, B a b = B b a)
+    (hrow : ∀ a : Fin M, (∑ b : Fin M, |B a b|) ≤ S_max) :
+    |∑ a : Fin M, ∑ b : Fin M, B a b * u a * u b| ≤ S_max * ∑ a : Fin M, (u a) ^ 2 := by
+  have htri : |∑ a : Fin M, ∑ b : Fin M, B a b * u a * u b| ≤
+      ∑ a : Fin M, ∑ b : Fin M, |B a b| * |u a| * |u b| := by
+    calc |∑ a : Fin M, ∑ b : Fin M, B a b * u a * u b|
+        ≤ ∑ a : Fin M, |∑ b : Fin M, B a b * u a * u b| := Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ a : Fin M, ∑ b : Fin M, |B a b * u a * u b| :=
+          Finset.sum_le_sum fun a _ => Finset.abs_sum_le_sum_abs _ _
+      _ = ∑ a : Fin M, ∑ b : Fin M, |B a b| * |u a| * |u b| :=
+          Finset.sum_congr rfl fun a _ =>
+            Finset.sum_congr rfl fun b _ => by rw [abs_mul, abs_mul]
+  have h2ab : ∀ a b : Fin M, 2 * (|B a b| * |u a| * |u b|) ≤ |B a b| * (u a) ^ 2 + |B a b| * (u b) ^ 2 := by
+    intro a b
+    have hsq : 2 * (|u a| * |u b|) ≤ (u a) ^ 2 + (u b) ^ 2 := by
+      have hnn : 0 ≤ (|u a| - |u b|) ^ 2 := sq_nonneg _
+      nlinarith [sq_abs (u a), sq_abs (u b)]
+    have hmul := mul_le_mul_of_nonneg_left hsq (abs_nonneg (B a b))
+    linarith
+  have hsum_2 : 2 * (∑ a : Fin M, ∑ b : Fin M, |B a b| * |u a| * |u b|) ≤
+      (∑ a : Fin M, ∑ b : Fin M, |B a b| * (u a) ^ 2) +
+        (∑ a : Fin M, ∑ b : Fin M, |B a b| * (u b) ^ 2) := by
+    calc 2 * (∑ a : Fin M, ∑ b : Fin M, |B a b| * |u a| * |u b|)
+        = ∑ a : Fin M, ∑ b : Fin M, 2 * (|B a b| * |u a| * |u b|) := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun a _ => Finset.mul_sum _ _ _
+      _ ≤ ∑ a : Fin M, ∑ b : Fin M, (|B a b| * (u a) ^ 2 + |B a b| * (u b) ^ 2) :=
+          Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun b _ => h2ab a b
+      _ = (∑ a : Fin M, ∑ b : Fin M, |B a b| * (u a) ^ 2) +
+            (∑ a : Fin M, ∑ b : Fin M, |B a b| * (u b) ^ 2) := by
+          simp_rw [Finset.sum_add_distrib]
+  have hrow_part : ∑ a : Fin M, ∑ b : Fin M, |B a b| * (u a) ^ 2 ≤
+      S_max * ∑ a : Fin M, (u a) ^ 2 := by
+    calc ∑ a : Fin M, ∑ b : Fin M, |B a b| * (u a) ^ 2
+        = ∑ a : Fin M, (∑ b : Fin M, |B a b|) * (u a) ^ 2 :=
+          Finset.sum_congr rfl fun a _ => (Finset.sum_mul _ _ _).symm
+      _ ≤ ∑ a : Fin M, S_max * (u a) ^ 2 :=
+          Finset.sum_le_sum fun a _ => mul_le_mul_of_nonneg_right (hrow a) (sq_nonneg _)
+      _ = S_max * ∑ a : Fin M, (u a) ^ 2 := (Finset.mul_sum _ _ _).symm
+  have hcol_part : ∑ a : Fin M, ∑ b : Fin M, |B a b| * (u b) ^ 2 ≤
+      S_max * ∑ b : Fin M, (u b) ^ 2 := by
+    rw [Finset.sum_comm]
+    calc ∑ b : Fin M, ∑ a : Fin M, |B a b| * (u b) ^ 2
+        = ∑ b : Fin M, (∑ a : Fin M, |B b a|) * (u b) ^ 2 := by
+          refine Finset.sum_congr rfl fun b _ => ?_
+          rw [← Finset.sum_mul]
+          congr 1
+          exact Finset.sum_congr rfl fun a _ => by rw [hsym a b]
+      _ ≤ ∑ b : Fin M, S_max * (u b) ^ 2 :=
+          Finset.sum_le_sum fun b _ => mul_le_mul_of_nonneg_right (hrow b) (sq_nonneg _)
+      _ = S_max * ∑ b : Fin M, (u b) ^ 2 := (Finset.mul_sum _ _ _).symm
+  linarith
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
@@ -379,5 +576,8 @@ theorem loewner_c0_perp_interval_lower_bound
 #print axioms three_chain_shift_quadratic_bound
 #print axioms beurling_deny_even_strictly_dominates_odd
 #print axioms loewner_c0_perp_interval_lower_bound
+#print axioms pontryagin_sonin_hyperplane_positivity
+#print axioms pontryagin_coupling_sandwich
+#print axioms schur_symmetric_row_sum_bound
 
 end LeanVerifier.WeilFormReduction
