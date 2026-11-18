@@ -3,6 +3,8 @@
 This registry tracks genuinely novel, independently verified frontier discoveries from Cycles 15–16 that have passed literature novelty checks (`search_web`), machine-checked Python interval/spectral certificates (`run_all_certificates.py`), and Lean 4 formal algebraic/spectral verification (`lake build`, zero `sorry`, zero custom axioms).
 
 > **RH Stance Check:** None of the Cycle 15–16 results alter the audited global status of RH ($0 \le \Lambda_{\mathrm{dBN}} \le 0.2$, `STATUS.md`) or GRH. Each result is frontier mathematics in its own right (unconditional finite-scale Connes spectral geometry for $GL(1)/GL(2)/$Dedekind $L$-functions and explicit Dedekind ideal Robin theory over quadratic number fields).
+>
+> **Consolidated Manuscript (`Paper 21`):** All three verified Cycle 15–16 tracks below are now packaged into the unified, red-teamed manuscript [`research/publications/paper21_universal_dedekind_gl2_weil_robin/universal_dedekind_gl2_weil_robin.tex`](research/publications/paper21_universal_dedekind_gl2_weil_robin/universal_dedekind_gl2_weil_robin.tex) with reproducible verification harness [`code/reproduce.py`](research/publications/paper21_universal_dedekind_gl2_weil_robin/code/reproduce.py).
 
 ---
 
@@ -10,9 +12,9 @@ This registry tracks genuinely novel, independently verified frontier discoverie
 
 | Paper / Track | Status | Discovery Classification | Core Certificates & Lean Theorems |
 | :--- | :--- | :--- | :--- |
-| **Paper 21 Candidate:** *Conductor-Universal & Real-Quadratic Infinite-Dimensional Connes Step 1* | **`[READY TO PUBLISH]`** | **Axiomatic + Boundary Push** | `weil_conductor_universal_step1_cert.py`, `weil_chi5_real_quadratic_step1_cert.py`; Lean: `conductor_shift_positivity_floor`, `real_quadratic_inert_channel_boost` |
-| **Paper 22 Candidate:** *Dedekind Ideal Robin's Inequality & Bifurcated Two-Island Violation Phenomena in Quadratic Number Fields ($\mathbb{Z}[i]$, $\mathbb{Z}[\omega]$, $\mathcal{O}_{\mathbb{Q}(\sqrt{5})}$)* | **`[READY TO PUBLISH]`** | **Axiomatic + Discovery + Boundary Push** | `dedekind_robin_ca_frontier_cert.py`, `dedekind_robin_qsqrt5_cert.py`; Lean: `dedekind_robin_ca_interpolation` |
-| **Paper 23 Candidate:** *Infinite-Dimensional Connes Step 1 and the BSD Rank-1 Parity-Crossing Bifurcation for $GL(2)$ Cusp Forms & Elliptic Curve $L$-Functions* | **`[READY TO PUBLISH]`** | **Axiomatic Structural Mechanism + Boundary Push** | `weil_gl2_automorphic_step1_cert.py`; Lean: `gl2_bsd_parity_crossing_separation`, `gl2_level_shift_deligne_floor` |
+| **Paper 21 Track 1:** *Conductor-Universal & Real-Quadratic Infinite-Dimensional Connes Step 1* | **`[DRAFTED / READY TO PUBLISH]`** | **Axiomatic + Boundary Push** | `weil_conductor_universal_step1_cert.py`, `weil_chi5_real_quadratic_step1_cert.py`; Lean: `conductor_shift_positivity_floor`, `real_quadratic_inert_channel_boost` |
+| **Paper 21 Track 2:** *Dedekind Ideal Robin's Inequality & Bifurcated Two-Island Violation Phenomena in Quadratic Number Fields ($\mathbb{Z}[i]$, $\mathbb{Z}[\omega]$, $\mathcal{O}_{\mathbb{Q}(\sqrt{5})}$)* | **`[DRAFTED / READY TO PUBLISH]`** | **Axiomatic + Discovery + Boundary Push** | `dedekind_robin_ca_frontier_cert.py`, `dedekind_robin_qsqrt5_cert.py`; Lean: `dedekind_robin_ca_interpolation` |
+| **Paper 21 Track 3:** *Infinite-Dimensional Connes Step 1 and the BSD Rank-1 Parity-Crossing Bifurcation for $GL(2)$ Cusp Forms & Elliptic Curve $L$-Functions* | **`[DRAFTED / READY TO PUBLISH]`** | **Axiomatic Structural Mechanism + Boundary Push** | `weil_gl2_automorphic_step1_cert.py`; Lean: `gl2_bsd_parity_crossing_separation`, `gl2_level_shift_deligne_floor` |
 
 *(Cycle 15–16 attacks whose scope initially hit numerical or horizon walls — such as `L(s, chi_5)` at $x=9$ where $M_N$ Feshbach–Schur headroom tightened, or naive $\Delta_K$ at $x_1=10^8$ prior to Kadiri ZFR integration — were either resolved by structural upgrades or cleanly bounded to exact verified ranges `(1, 7]` / `[10^{10}, 10^{12.5}]` without overclaiming.)*
 

@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **Single Source of Truth:** Read [`../../STATUS.md`](../../STATUS.md) and [`../../TOOLBOX.md`](../../TOOLBOX.md) first.
 > - **The Riemann Hypothesis is OPEN**, and the published bounds $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$ (Rodgers–Tao 2020; Platt–Trudgian 2021) are unchanged.
-> - **Active Frontier Manuscripts:** [`paper18_robin_height/`](paper18_robin_height/) and [`paper19_weil_connes_step1/`](paper19_weil_connes_step1/) are the confirmed, self-contained, frontier-publishable papers in this repository. They supersede all earlier drafts.
+> - **Active Frontier Manuscripts:** [`paper18_robin_height/`](paper18_robin_height/), [`paper19_weil_connes_step1/`](paper19_weil_connes_step1/), [`paper20_weil_sonin_spectral_geometry/`](paper20_weil_sonin_spectral_geometry/), and [`paper21_universal_dedekind_gl2_weil_robin/`](paper21_universal_dedekind_gl2_weil_robin/) are the confirmed, self-contained, frontier-publishable papers in this repository. They supersede all earlier drafts.
 > - **Memorial Archive (`archive/`):** Papers 1–17 have been moved to [`archive/`](archive/) following the comprehensive forensic audit in [`PAPER_AUDIT_2026.md`](PAPER_AUDIT_2026.md). See [`archive/README.md`](archive/README.md) for the exact dead ends and mathematical obstructions that killed Papers 3–17.
 
 ---
@@ -61,10 +61,18 @@ research/publications/
 │   ├── robin_height.tex / .pdf
 │   ├── README.md / COVER_NOTE_DRAFT.md
 │   └── code/
-├── paper19_weil_connes_step1/        # ACTIVE FRONTIER MANUSCRIPT 2 (Scale-Free Weil & Connes Step 1)
+├── paper19_weil_connes_step1/              # ACTIVE FRONTIER MANUSCRIPT 2 (Scale-Free Weil & Connes Step 1)
 │   ├── weil_connes_step1.tex / .pdf
 │   ├── README.md / COVER_NOTE_DRAFT.md
 │   └── code/
-└── archive/                          # MEMORIAL ARCHIVE OF DEAD ENDS & SUPERSEDED DRAFTS (Papers 1–17)
+├── paper20_weil_sonin_spectral_geometry/   # ACTIVE FRONTIER MANUSCRIPT 3 (Sonin Duality & Continuous Step 1)
+│   ├── weil_sonin_spectral_geometry.tex
+│   ├── README.md
+│   └── code/reproduce.py
+├── paper21_universal_dedekind_gl2_weil_robin/ # ACTIVE FRONTIER MANUSCRIPT 4 (Cycles 15–16: Universal GL(1), Real Quadratic, Dedekind Robin, GL(2)/BSD)
+│   ├── universal_dedekind_gl2_weil_robin.tex
+│   ├── README.md
+│   └── code/reproduce.py
+└── archive/                                # MEMORIAL ARCHIVE OF DEAD ENDS & SUPERSEDED DRAFTS (Papers 1–17)
     └── README.md                     # Post-mortem index of why Papers 1–17 were archived/killed
 ```
