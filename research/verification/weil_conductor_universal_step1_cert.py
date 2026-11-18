@@ -68,13 +68,24 @@ def build_arch_only(q, e, x, n):
     return WL.GeneralWeilForm(x, n, q, e, zeros, False).matrix()
 
 
+def sup_phi_certified(e, L):
+    """Rigorous continuous sup-norm enclosure for sup_{u in [0, L]} |phi_e(u)| via 200-step
+    midpoint + Lipschitz derivative bound (|phi'_e(u)| <= 0.25 on (0, oo))."""
+    phi_fn = WI.phi_fn if e == 0 else WC.phi_chi_fn
+    M = 200
+    h = L / M
+    mx = mp.mpf(0)
+    for k in range(M):
+        um = L * (mp.mpf(k) + mp.mpf("0.5")) / M
+        mx = max(mx, abs(phi_fn(um)) + mp.mpf("0.25") * (h / 2))
+    return mx
+
+
 def universal_margin_pos(q, e, x):
     """Rigorous infinite-dim lower bound on lambda_0(A_{chi, x}) for ANY primitive chi mod q."""
     L = mp.log(x)
     shift = mp.log(q / (2 * mp.pi * mp.exp(mp.euler) * L))
-    phi_fn = WI.phi_fn if e == 0 else WC.phi_chi_fn
-    phi_max = max(abs(phi_fn(L * k / 20)) for k in range(21))
-    normK_ub = L * phi_max
+    normK_ub = L * sup_phi_certified(e, L)
     pp = [(p, m) for (p, m) in WF.prime_powers(int(mp.floor(x))) if mp.mpf(p**m) < x]
     normP_ub = T.path_graph_prime_op_norm(pp, x) if pp else mp.mpf(0)
     return shift + mp.mpf("0.92633") - normK_ub - normP_ub, shift, normK_ub, normP_ub
@@ -127,7 +138,7 @@ def main():
     # On (1, 2], P_{chi, L} = 0 identically for every chi!
     # At L = log 2: ||K_{phi_e}(log 2)||_op <= log(2) * 0.5069 = 0.3514 < 0.5 * (2.1355 - 1.0)
     L2 = mp.log(2)
-    normK_L2 = L2 * max(abs(WC.phi_chi_fn(L2 * k / 20)) for k in range(21))
+    normK_L2 = L2 * max(sup_phi_certified(0, L2), sup_phi_certified(1, L2))
     gap_odd_unif = (mp.mpf("2.1355") - normK_L2) - (mp.mpf("1.0") + normK_L2)
     gap_even_unif = (mp.mpf("2.538") - normK_L2) - (mp.mpf("1.0") + normK_L2)
     min_pos_q12 = mp.log(12 / (2 * mp.pi * mp.exp(mp.euler) * L2)) + mp.mpf("0.92633") - normK_L2

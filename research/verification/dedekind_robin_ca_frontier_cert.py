@@ -417,7 +417,7 @@ def main():
     crit = []
     for q in iq_ca:
         for k in range(1, 22):
-            eps = math.log((q ** (k + 1) - 1) / (q ** (k + 1) - q)) / math.log(q)
+            eps = math.log1p((q - 1.0) / (q * (float(q) ** k - 1.0))) / math.log(q)
             crit.append((eps, q, k))
     crit.sort(reverse=True)
     logN = 0.0
@@ -431,7 +431,7 @@ def main():
             if qq == q and exps[idx] == k - 1:
                 exps[idx] = k
                 logN += math.log(q)
-                log_sig += math.log(((q ** (k + 1) - 1) / ((q - 1) * q**k)) / ((q**k - 1) / ((q - 1) * q ** (k - 1))))
+                log_sig += math.log1p((q - 1.0) / (q * (float(q) ** k - 1.0)))
                 break
         if logN >= math.log(608399):
             r = math.exp(log_sig) / (c_Zi * math.log(logN))

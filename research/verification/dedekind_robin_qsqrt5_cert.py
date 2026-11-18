@@ -295,9 +295,13 @@ def scan_ca_islands(iq, cK):
     crit = []
     for q in iq_s:
         for k in range(1, 22):
-            eps = math.log((q ** (k + 1) - 1) / (q ** (k + 1) - q)) / math.log(q)
+            eps = math.log1p((q - 1.0) / (q * (float(q) ** k - 1.0))) / math.log(q)
             crit.append((eps, q, k))
     crit.sort(reverse=True)
+    pos = defaultdict(list)
+    for idx, q in enumerate(iq_s):
+        pos[q].append(idx)
+    exps = [0] * len(iq_s)
     logN, log_sig = 0.0, 0.0
     islands = []
     in_isl = False
@@ -307,8 +311,15 @@ def scan_ca_islands(iq, cK):
     max_after_last = (0.0, 0.0)
     gap_max = 0.0
     for _, q, k in crit:
+        matched = False
+        for idx in pos[q]:
+            if exps[idx] == k - 1:
+                exps[idx] = k
+                matched = True
+                break
+        assert matched, f"Non-monotone CA exponent step (q={q}, k={k})"
         logN += math.log(q)
-        log_sig += math.log(((q ** (k + 1) - 1) / ((q - 1) * q**k)) / ((q**k - 1) / ((q - 1) * q ** (k - 1))))
+        log_sig += math.log1p((q - 1.0) / (q * (float(q) ** k - 1.0)))
         if logN > 1.2:
             r = math.exp(log_sig) / (cK * math.log(logN))
             if r >= 1.0:
