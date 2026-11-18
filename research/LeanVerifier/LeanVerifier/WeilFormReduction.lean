@@ -763,6 +763,53 @@ theorem grommer_hankel_quartet_defect (u v : ℝ) (hv : v ≠ 0) :
   have hv2 : 0 < v ^ 2 := sq_pos_of_ne_zero hv
   linarith
 
+/-- **Christoffel–Darboux Wronskian & Hermite–Biehler Identity (Cycle 14):**
+(1) Laguerre–Turán Wronskian positivity: if `(f')² - f * f'' = f² * S` with `S > 0` (the exact
+    Laguerre reciprocal sum `∑ (t - rₙ)⁻²`) and `f ≠ 0`, then `(f')² - f * f'' > 0`.
+(2) Real-component Hermite–Biehler modulus gap for `E(z) = A - i B` vs `E#(z) = A + i B`. -/
+theorem christoffel_darboux_wronskian_pos
+    (f fp fpp S : ℝ) (hS : 0 < S)
+    (hid : fp ^ 2 - f * fpp = f ^ 2 * S)
+    (hf : f ≠ 0) :
+    0 < fp ^ 2 - f * fpp := by
+  rw [hid]
+  exact mul_pos (sq_pos_of_ne_zero hf) hS
+
+theorem hermite_biehler_modulus_gap
+    (a₁ a₂ b₁ b₂ : ℝ) :
+    ((a₁ + b₂) ^ 2 + (a₂ - b₁) ^ 2) - ((a₁ - b₂) ^ 2 + (a₂ + b₁) ^ 2) =
+      4 * (a₁ * b₂ - a₂ * b₁) := by
+  ring
+
+/-- **Dedekind Two-Channel Weyl Lower Bound (Cycle 14):**
+For any decomposition `Q_K u = Q_ζ u + Q_χ u` on `Fin n → ℝ`, channel lower bounds `λ_ζ` and `λ_χ`
+combine additively: `(λ_ζ + λ_χ) * ∑ u_i² ≤ Q_K u`. -/
+theorem dedekind_two_channel_weyl_lower_bound {n : ℕ}
+    (Qζ Qχ : (Fin n → ℝ) → ℝ) (lamζ lamχ : ℝ)
+    (hζ : ∀ u, lamζ * ∑ i : Fin n, (u i) ^ 2 ≤ Qζ u)
+    (hχ : ∀ u, lamχ * ∑ i : Fin n, (u i) ^ 2 ≤ Qχ u)
+    (u : Fin n → ℝ) :
+    (lamζ + lamχ) * ∑ i : Fin n, (u i) ^ 2 ≤ Qζ u + Qχ u := by
+  have h1 := hζ u
+  have h2 := hχ u
+  linarith
+
+/-- **Linear Resolvent Perturbation Identity (Cycle 14):**
+For any mode `m > 0` and eigenvalue `0 ≤ lam₀ < m`, the resolvent discrepancy between the
+nonlinear shifted operator `(m - lam₀)⁻¹` and the unshifted `λ = 0` inverse `m⁻¹` equals
+`lam₀ / (m * (m - lam₀))` and is non-negative. -/
+theorem linear_resolvent_perturbation_bound
+    (m lam₀ : ℝ) (hm : 0 < m) (hgap : lam₀ < m) (h0 : 0 ≤ lam₀) :
+    (m - lam₀)⁻¹ - m⁻¹ = lam₀ / (m * (m - lam₀)) ∧
+      0 ≤ (m - lam₀)⁻¹ - m⁻¹ := by
+  have hml : 0 < m - lam₀ := sub_pos.mpr hgap
+  have hid : (m - lam₀)⁻¹ - m⁻¹ = lam₀ / (m * (m - lam₀)) := by
+    field_simp
+    ring
+  refine ⟨hid, ?_⟩
+  rw [hid]
+  exact div_nonneg h0 (mul_pos hm hml).le
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
@@ -784,5 +831,9 @@ theorem grommer_hankel_quartet_defect (u v : ℝ) (hv : v ≠ 0) :
 #print axioms krein_herglotz_pole_residue_threshold
 #print axioms verblunsky_schur_contraction_step
 #print axioms grommer_hankel_quartet_defect
+#print axioms christoffel_darboux_wronskian_pos
+#print axioms hermite_biehler_modulus_gap
+#print axioms dedekind_two_channel_weyl_lower_bound
+#print axioms linear_resolvent_perturbation_bound
 
 end LeanVerifier.WeilFormReduction
