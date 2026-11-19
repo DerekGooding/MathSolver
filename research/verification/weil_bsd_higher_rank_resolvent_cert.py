@@ -94,7 +94,7 @@ def certify_schur_resolvent_interval(x, N_level, ap_dict, N_DIM, N_EXP):
     L, S_a, Q_ev, Q_strip, _, _, _ = GL2.build_gl2_slices(x, N_level, 1, ap_dict, N_DIM, N_EXP, 4, 4)
 
     c0 = mp.matrix([mp.mpf(1)] + [mp.mpf(0)] * N_DIM)
-    inv_c0 = Q_ev**-1 * c0
+    inv_c0 = mp.lu_solve(Q_ev, c0)
     denom_c0 = (c0.T * inv_c0)[0, 0]
     R_ub = 1 / (L * denom_c0)
     # Normalized u_N in V_N satisfying hat(u_N)(0) = 1:
@@ -243,7 +243,7 @@ def main():
             ro_b = 3 if (N_lvl >= 389 and x >= 7) else 1
             _, lb0, _, lb_odd = GL2.certify_gl2_endpoint(x, N_lvl, 1, ap_d, nd, ne, rm_b, no, ko, ro_b)
             _, _, _, _, Q_od_chk, _, _ = GL2.build_gl2_slices(x, N_lvl, 1, ap_d, 20, 20, no, no)
-            lam_odd_ub = min(mp.eigsy(Q_od_chk)[0])
+            _, _, _, lam_odd_ub, _ = T.certified_eigh_subspace(Q_od_chk, 1)
             print(f"    {label} x={x:2d}: lam0_even >= {mp.nstr(lb0, 4)}, lam0_odd in [{mp.nstr(lb_odd, 4)}, {mp.nstr(lam_odd_ub, 4)}]")
             check(
                 lb0 > 0 and lb_odd > 0 and lam_odd_ub < lb0,
