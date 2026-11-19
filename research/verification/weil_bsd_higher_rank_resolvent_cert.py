@@ -33,10 +33,23 @@ sys.path.insert(0, os.path.dirname(__file__))
 import weil_gl2_automorphic_step1_cert as GL2  # noqa: E402
 import weil_spectral_toolbox as T  # noqa: E402
 
-DPS = 32
+DPS = 25
 mp.dps = DPS
 GL2.mp.dps = DPS
 T.mp.dps = DPS
+
+_ORIG_FAST_GL2_ARCH = GL2.fast_gl2_arch_integrals
+_BSD_ARCH_CACHE = {}
+
+
+def _cached_fast_gl2_arch(a, L, N_exp, diag_hi, deg=None):
+    key = (int(a), mp.nstr(L, 16), int(N_exp), int(diag_hi), deg)
+    if key not in _BSD_ARCH_CACHE:
+        _BSD_ARCH_CACHE[key] = _ORIG_FAST_GL2_ARCH(a, L, N_exp, diag_hi, deg=deg)
+    return _BSD_ARCH_CACHE[key]
+
+
+GL2.fast_gl2_arch_integrals = _cached_fast_gl2_arch
 
 failures = 0
 
