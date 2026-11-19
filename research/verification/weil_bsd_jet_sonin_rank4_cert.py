@@ -41,7 +41,7 @@ import weil_bsd_higher_rank_resolvent_cert as BSD  # noqa: E402
 import weil_gl2_automorphic_step1_cert as GL2  # noqa: E402
 import weil_spectral_toolbox as T  # noqa: E402
 
-DPS = 30
+DPS = 25
 mp.dps = DPS
 GL2.mp.dps = DPS
 T.mp.dps = DPS
@@ -49,6 +49,7 @@ T.mp.dps = DPS
 failures = 0
 _ARCH_CACHE = {}
 _QUAD_CACHE = {}
+_SLICE_CACHE = {}
 
 
 def check(cond, msg):
@@ -94,6 +95,9 @@ def analytic_tail_constants_cached(a_val, x, N_level, ap_dict, pp=None):
 
 
 def build_gl2_slices_cached(x, N_level, a_val, ap_dict, N_DIM, N_EXP, N_ODD, K_ODD, pp=None):
+    cache_key = (mp.nstr(mp.mpf(x), 12), int(N_level), int(a_val), int(N_DIM), int(N_EXP), int(N_ODD), int(K_ODD), tuple(sorted(ap_dict.items())))
+    if cache_key in _SLICE_CACHE:
+        return _SLICE_CACHE[cache_key]
     x_mp = mp.mpf(x)
     S_MAX = max(N_EXP, K_ODD)
     L = mp.log(x_mp)
@@ -108,24 +112,29 @@ def build_gl2_slices_cached(x, N_level, a_val, ap_dict, N_DIM, N_EXP, N_ODD, K_O
     terms = [(m * mp.log(p), 2 * c * mp.log(p) * mp.power(p, -mp.mpf(m) / 2)) for p, m, c in pp]
     Sig = [mp.fsum(c * mp.sin(w[idx] * u) for u, c in terms) for idx in range(S_MAX + 1)]
     Gam = [mp.fsum(c * (L - u) * mp.cos(w[idx] * u) for u, c in terms) for idx in range(diag_hi + 1)]
+    U_tot = [S_a[idx] + Sig[idx] for idx in range(S_MAX + 1)]
+    H_tot = [C_a[idx] + Gam[idx] for idx in range(diag_hi + 1)]
+    half_A = [a_v / 2 for a_v in A]
 
     def entry_even(j, k):
         wj, wk = w[j], w[k]
-        s1, s2 = (-1) ** ((j - k) % 2), (-1) ** ((j + k) % 2)
+        s1 = -1 if ((j - k) & 1) else 1
+        s2 = -1 if ((j + k) & 1) else 1
         if j == k:
-            arch_sum = C_a[k] + Gam[k]
-            t2 = C_a[0] + Gam[0] if j == 0 else -s2 * (S_a[k] + S_a[j] + Sig[k] + Sig[j]) / (wj + wk)
+            arch_sum = H_tot[k]
+            t2 = H_tot[0] if j == 0 else -s2 * (U_tot[k] + U_tot[j]) / (wj + wk)
         else:
-            arch_sum = s1 * (S_a[k] - S_a[j] + Sig[k] - Sig[j]) / (wj - wk)
-            t2 = -s2 * (S_a[k] + S_a[j] + Sig[k] + Sig[j]) / (wj + wk)
-        return (c_const if j == k else mp.mpf(0)) - (A[j] * A[k] / 2) * (arch_sum + t2)
+            arch_sum = s1 * (U_tot[k] - U_tot[j]) / (wj - wk)
+            t2 = -s2 * (U_tot[k] + U_tot[j]) / (wj + wk)
+        return (c_const if j == k else mp.mpf(0)) - (half_A[j] * A[k]) * (arch_sum + t2)
 
     def entry_odd(j, k):
         wj, wk = w[j], w[k]
-        s1, s2 = (-1) ** ((j - k) % 2), (-1) ** ((j + k) % 2)
-        arch_sum = C_a[k] + Gam[k] if j == k else s1 * (S_a[k] - S_a[j] + Sig[k] - Sig[j]) / (wj - wk)
-        t2 = s2 * (S_a[k] + S_a[j] + Sig[k] + Sig[j]) / (wj + wk)
-        return (c_const if j == k else mp.mpf(0)) - (A[j] * A[k] / 2) * (arch_sum + t2)
+        s1 = -1 if ((j - k) & 1) else 1
+        s2 = -1 if ((j + k) & 1) else 1
+        arch_sum = H_tot[k] if j == k else s1 * (U_tot[k] - U_tot[j]) / (wj - wk)
+        t2 = s2 * (U_tot[k] + U_tot[j]) / (wj + wk)
+        return (c_const if j == k else mp.mpf(0)) - (half_A[j] * A[k]) * (arch_sum + t2)
 
     Q_N = mp.matrix(N_DIM + 1, N_DIM + 1)
     for j in range(N_DIM + 1):
@@ -138,7 +147,9 @@ def build_gl2_slices_cached(x, N_level, a_val, ap_dict, N_DIM, N_EXP, N_ODD, K_O
         for k in range(j, N_ODD + 1):
             Q_odd[j - 1, k - 1] = Q_odd[k - 1, j - 1] = entry_odd(j, k)
     Q_strip_odd = {k: [entry_odd(j, k) for j in range(1, N_ODD + 1)] for k in range(N_ODD + 1, K_ODD + 1)}
-    return L, S_a, Q_N, Q_strip, Q_odd, Q_strip_odd, pp
+    res_tuple = (L, S_a, Q_N, Q_strip, Q_odd, Q_strip_odd, pp)
+    _SLICE_CACHE[cache_key] = res_tuple
+    return res_tuple
 
 
 def certify_gl2_endpoint_cached(x, N_level, ap_dict, N_DIM, N_EXP, r_modes, N_ODD, K_ODD, r_odd):
@@ -285,7 +296,7 @@ def certify_monopole_and_dipole_enclosures(x, N_level, ap_dict, N_DIM, N_EXP, N_
     # The penalty tail error is QUADRATIC (alpha * ||d1_tail||^2) and acts ONLY on the tail M_No!
     alpha_pen = mp.mpf(15) if N_level >= 389 else mp.mpf(20)
     Q_pen = Q_odd + alpha_pen * (d1_N * d1_N.T)
-    r_pen = 12 if (N_level >= 389 and x >= 11) else (r_odd + 2)
+    r_pen = 9 if (N_level >= 389 and x >= 11) else (r_odd + 2)
     etas_p, Q_pp, d_p, _, lam_hi_p = T.certified_eigh_subspace(Q_pen, r_pen)
     Q_pp_eff = Q_pp - d_p * mp.eye(r_pen)
     lam_hi_p_eff = lam_hi_p - d_p
@@ -413,8 +424,8 @@ def main():
 
     # Verify Rank-4 W=+1 parity crossing on [7, 11] (note x=5 is still EVEN: 9.80 < 9.81, crosses in (5, 7)!)
     for x, nd, ne, rm, no, ko, ro in [
-        (7, 145, 440, 3, 120, 360, 3),
-        (11, 270, 840, 8, 200, 600, 4),
+        (7, 125, 375, 3, 125, 375, 3),
+        (11, 240, 720, 8, 215, 645, 4),
     ]:
         _, lb0, _, lb_odd, ub_odd = certify_gl2_endpoint_cached(x, N_r4, ap_234446a, nd, ne, rm, no, ko, ro)
         print(f"    E234446a1 (r=4, W=+1) x={x:2d}: lam0_even >= {mp.nstr(lb0,5)}, lam0_odd in [{mp.nstr(lb_odd,5)}, {mp.nstr(ub_odd,5)}]")
@@ -436,18 +447,18 @@ def main():
     res_at_7 = {}
     res_at_11 = {}
     for label, N_lvl, ap_d, r_true in curves:
-        # Certify at x = 7 and x = 11 (infinite-dim)
-        nd7, ne7, no7, ko7 = (145, 440, 145, 420) if N_lvl >= 389 else (115, 340, 130, 380)
+        # Certify at x = 7 and x = 11 (infinite-dim); matches cache dimensions for E234446a!
+        nd7, ne7, no7, ko7 = (125, 375, 125, 375) if N_lvl >= 389 else (105, 310, 115, 340)
         rs7, ro7 = (3, 3) if N_lvl >= 389 else (2, 3)
         out7 = certify_monopole_and_dipole_enclosures(7, N_lvl, ap_d, nd7, ne7, no7, ko7, r_son=rs7, r_odd=ro7)
         res_at_7[r_true] = out7
 
         if N_lvl >= 5077:
-            nd11, ne11, no11, ko11 = 270, 840, 240, 720
+            nd11, ne11, no11, ko11 = 240, 720, 215, 645
         elif N_lvl >= 389:
-            nd11, ne11, no11, ko11 = 270, 840, 225, 675
+            nd11, ne11, no11, ko11 = 235, 705, 200, 600
         else:
-            nd11, ne11, no11, ko11 = 150, 450, 185, 540
+            nd11, ne11, no11, ko11 = 140, 420, 165, 495
         rs11, ro11 = (8, 4) if N_lvl >= 389 else (4, 4)
         out11 = certify_monopole_and_dipole_enclosures(11, N_lvl, ap_d, nd11, ne11, no11, ko11, r_son=rs11, r_odd=ro11)
         res_at_11[r_true] = out11

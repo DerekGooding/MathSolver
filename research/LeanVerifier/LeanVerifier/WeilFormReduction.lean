@@ -1023,6 +1023,91 @@ theorem sym2_morse_index_healing {n : ℕ}
   have hmul : 0 < (lam_sym2 - m₀) * ∑ i : Fin n, (u i) ^ 2 := mul_pos hgap hu
   linarith
 
+/-- **Cycle 19 (Attack 19.1): Sherman–Morrison BSD Central-Rank Extraction Identity:**
+For a rank-1 central-zero perturbation `A = r L |c₀⟩⟨c₀| + B` with `L > 0`, `r ≥ 0`, and
+non-central resolvent value `b_inv = ⟨c₀, B⁻¹ c₀⟩ > 0`, the Sherman–Morrison value
+`a_inv = b_inv / (1 + r L b_inv)` satisfies the exact additive rank-extraction identity
+`1 / (L * a_inv) = r + 1 / (L * b_inv)`, strictly exceeds `r`, and lies in `(r, r + 1)`
+whenever `L * b_inv > 1`. -/
+theorem bsd_sherman_morrison_rank_extraction
+    (L r b_inv : ℝ) (hL : 0 < L) (hr : 0 ≤ r) (hb : 0 < b_inv) :
+    let a_inv := b_inv / (1 + r * L * b_inv)
+    1 / (L * a_inv) = r + 1 / (L * b_inv) ∧
+      r < 1 / (L * a_inv) ∧
+      (1 < L * b_inv → 1 / (L * a_inv) < r + 1) := by
+  intro a_inv
+  have hLb : 0 < L * b_inv := mul_pos hL hb
+  have hden : 0 < 1 + r * L * b_inv := by nlinarith
+  have hid : 1 / (L * a_inv) = r + 1 / (L * b_inv) := by
+    dsimp only [a_inv]
+    have hLne : L ≠ 0 := hL.ne'
+    have hbne : b_inv ≠ 0 := hb.ne'
+    have hden_ne : 1 + r * L * b_inv ≠ 0 := hden.ne'
+    field_simp
+    ring
+  refine ⟨hid, ?_, ?_⟩
+  · rw [hid]
+    have hpos : 0 < 1 / (L * b_inv) := div_pos one_pos hLb
+    linarith
+  · intro hgt
+    rw [hid]
+    have hlt : 1 / (L * b_inv) < 1 := (div_lt_one hLb).mpr hgt
+    linarith
+
+/-- **Cycle 19 (Attack 19.1): Unconditional Variational Domain-Monotonicity Law:**
+If zero-extension `ι : α → β` preserves both the central Fourier-derivative feasibility
+constraints (`P₁ g → P₂ (ι g)`) and the Weil quadratic form (`Q₂ (ι g) = Q₁ g`), and `C₂`
+is a lower bound on `Q₂` over `P₂` while `C₁` is the infimum of `Q₁` over `P₁`, then
+`C₂ ≤ C₁` unconditionally. -/
+theorem bsd_variational_domain_monotonicity
+    {α β : Type*} (ι : α → β) (P₁ : α → Prop) (P₂ : β → Prop)
+    (Q₁ : α → ℝ) (Q₂ : β → ℝ) (C₁ C₂ : ℝ)
+    (h_embed : ∀ g, P₁ g → P₂ (ι g) ∧ Q₂ (ι g) = Q₁ g)
+    (h_lb2 : ∀ h, P₂ h → C₂ ≤ Q₂ h)
+    (h_inf1 : ∀ ε : ℝ, 0 < ε → ∃ g, P₁ g ∧ Q₁ g < C₁ + ε) :
+    C₂ ≤ C₁ := by
+  by_contra hlt
+  push_neg at hlt
+  set ε := C₂ - C₁
+  have hε : 0 < ε := sub_pos.mpr hlt
+  obtain ⟨g, hgP, hgQ⟩ := h_inf1 ε hε
+  obtain ⟨hιP, hιQ⟩ := h_embed g hgP
+  have h1 : C₂ ≤ Q₂ (ι g) := h_lb2 (ι g) hιP
+  linarith
+
+/-- **Cycle 19 (Attack 19.2): GL(5) Sym⁴ Clebsch–Gordan Positivity & Deligne Ceiling:**
+For any GL(2) Satake trace `t ∈ ℝ` satisfying Deligne's bound `|t| ≤ 2`, the tensor-fourth-power
+Clebsch–Gordan decomposition `V^⊗4 ≅ Sym⁴ V ⊕ 3 Sym² V ⊕ 2 · 1` satisfies
+`(t⁴ - 3t² + 1) + 3(t² - 1) + 2 = t⁴ ∈ [0, 16]`. -/
+theorem gl5_clebsch_gordan_sym4_positivity
+    (t : ℝ) (ht : |t| ≤ 2) :
+    (t ^ 4 - 3 * t ^ 2 + 1) + 3 * (t ^ 2 - 1) + 2 = t ^ 4 ∧
+      0 ≤ t ^ 4 ∧ t ^ 4 ≤ 16 := by
+  have hid : (t ^ 4 - 3 * t ^ 2 + 1) + 3 * (t ^ 2 - 1) + 2 = t ^ 4 := by ring
+  have htb := abs_le.mp ht
+  have hsq : t ^ 2 ≤ 4 := by nlinarith [htb.1, htb.2]
+  have hsq_nn : 0 ≤ t ^ 2 := sq_nonneg t
+  refine ⟨hid, ?_, ?_⟩
+  · have : t ^ 4 = (t ^ 2) ^ 2 := by ring
+    rw [this]; exact sq_nonneg _
+  · have : t ^ 4 = (t ^ 2) * (t ^ 2) := by ring
+    rw [this]; nlinarith
+
+/-- **Cycle 19 (Attack 19.3): Cubic Root-of-Unity Dual-Power Annihilation (`1 + ω + ω² = 0`):**
+For any primitive cubic root of unity `ω = c + i s` with `c = -1/2` and `c² + s² = 1`,
+both the linear trace `1 + 2 Re(ω)` (at `p¹`) and the quadratic trace `1 + 2 Re(ω²)` (at `p²`)
+vanish identically, while the cubic trace `1 + 2 Re(ω³)` (at `p³`) equals `3`. -/
+theorem cubic_dedekind_dual_power_annihilation
+    (c s : ℝ) (hc : c = -(1 / 2 : ℝ)) (hunit : c ^ 2 + s ^ 2 = 1) :
+    1 + 2 * c = 0 ∧
+      1 + 2 * (c ^ 2 - s ^ 2) = 0 ∧
+      1 + 2 * (c ^ 3 - 3 * c * s ^ 2) = 3 := by
+  have hs2 : s ^ 2 = 3 / 4 := by rw [hc] at hunit; linarith
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hc]; ring
+  · rw [hc, hs2]; ring
+  · rw [hc, hs2]; ring
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
@@ -1060,5 +1145,9 @@ theorem sym2_morse_index_healing {n : ℕ}
 #print axioms dedekind_tfree_extremal_slack
 #print axioms isobaric_rankin_selberg_tensor_square_nonneg
 #print axioms sym2_morse_index_healing
+#print axioms bsd_sherman_morrison_rank_extraction
+#print axioms bsd_variational_domain_monotonicity
+#print axioms gl5_clebsch_gordan_sym4_positivity
+#print axioms cubic_dedekind_dual_power_annihilation
 
 end LeanVerifier.WeilFormReduction
