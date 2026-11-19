@@ -1,6 +1,6 @@
 # STATUS.md: Riemann Hypothesis Program — Audited Claims Register
 
-**Last audited:** 2026-11-19 (Cycles 17–18 + Paper 22 + Red-Team R1–R6 passed; see [`PUBLISH_QUEUE.md`](PUBLISH_QUEUE.md) and [`redteam_cycles17_18_adversarial_audit.py`](research/verification/redteam_cycles17_18_adversarial_audit.py)). This file is the single source of truth for project claims. Where README, DEPENDENCIES, paper READMEs or cycle reports disagree with it, this file wins.
+**Last audited:** 2026-11-19 (Cycles 19–20 + Papers 23–24 + Red-Team R1–R6 passed; `280/280` certificates & `3942/3942` Lean jobs; see [`PUBLISH_QUEUE.md`](PUBLISH_QUEUE.md), [`redteam_cycle19_adversarial_audit.py`](research/verification/redteam_cycle19_adversarial_audit.py), and [`redteam_cycle20_adversarial_audit.py`](research/verification/redteam_cycle20_adversarial_audit.py)). This file is the single source of truth for project claims. Where README, DEPENDENCIES, paper READMEs or cycle reports disagree with it, this file wins.
 
 ## Bottom line
 - **The Riemann Hypothesis is OPEN.** No result in this repository proves it, and none improves the published bounds on the de Bruijn–Newman constant.
