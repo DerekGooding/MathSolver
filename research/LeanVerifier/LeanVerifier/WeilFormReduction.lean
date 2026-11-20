@@ -1294,6 +1294,83 @@ theorem window_commutator_sonin_compression_le
     c_son ^ 2 < c_full ^ 2 := by
   linarith
 
+/-- **Cycle 23 (Attack 23.1): Heat-Deformed Philip Hall Möbius Annihilation at `p`, `p²`, and `pq`:**
+Setting `μ_p = -w_p`, `μ_{p²} = w_p² - w_{p²}`, and `μ_{pq} = 2 w_p w_q - w_{pq}` annihilates the
+Dirichlet convolution coefficients `(μ_t * w_t)` identically at `n = p`, `n = p²`, and `n = pq`
+for every heat weight triple `(w_p, w_q, w_{p²}, w_{pq})`. -/
+theorem heat_deformed_mobius_prime_square_and_composite_law
+    (w_p w_q w_p2 w_pq : ℝ) :
+    let μ_p : ℝ := -w_p
+    let μ_q : ℝ := -w_q
+    let μ_p2 : ℝ := w_p ^ 2 - w_p2
+    let μ_pq : ℝ := 2 * w_p * w_q - w_pq
+    (w_p + μ_p = 0) ∧
+      (w_p2 + μ_p * w_p + μ_p2 = 0) ∧
+      (w_pq + μ_p * w_q + μ_q * w_p + μ_pq = 0) := by
+  dsimp only
+  refine ⟨by ring, by ring, by ring⟩
+
+/-- **Cycle 23 (Attack 23.2): Beurling–Krein Newton Sensitivity Phase-Boundary Step:**
+For a linear Krein margin model `φ(α) = φ₁ - s * (1 - α)` with positive sensitivity `s > 0`
+and rational-prime margin `φ₁ > 0`, the critical Beurling dilation root `α_c = 1 - φ₁ / s`
+satisfies `α_c < 1`, `φ(α_c) = 0`, and `φ(α) < 0` for every inward dilation `α < α_c`. -/
+theorem beurling_krein_newton_sensitivity_step
+    (φ₁ s α : ℝ) (hφ : 0 < φ₁) (hs : 0 < s) (hα : α < 1 - φ₁ / s) :
+    let α_c : ℝ := 1 - φ₁ / s
+    α_c < 1 ∧ (φ₁ - s * (1 - α_c) = 0) ∧ (φ₁ - s * (1 - α) < 0) := by
+  dsimp only
+  have hs0 : s ≠ 0 := ne_of_gt hs
+  have hdiv : 0 < φ₁ / s := div_pos hφ hs
+  have hzero : φ₁ - s * (1 - (1 - φ₁ / s)) = 0 := by
+    field_simp [hs0]
+    ring
+  have hneg : φ₁ - s * (1 - α) < 0 := by
+    have hdiff : 0 < (1 - φ₁ / s) - α := sub_pos.mpr hα
+    have hmul : 0 < s * ((1 - φ₁ / s) - α) := mul_pos hs hdiff
+    have hid : s * ((1 - φ₁ / s) - α) = -(φ₁ - s * (1 - α)) := by
+      field_simp [hs0]
+      ring
+    linarith
+  exact ⟨by linarith, hzero, hneg⟩
+
+/-- **Cycle 23 (Attack 23.3): Universal Sherman–Morrison Pole-Functional Trichotomy:**
+For `α = β / (1 + β)`:
+- Regime I (`0 < β`): `0 < α < 1` (Morse-index-0 super-positivity);
+- Regime II (`β < -1`): `1 < α` (Krein-pinned Morse-index-1 positivity);
+- Regime III (`-1 < β ∧ β < 0`): `α < 0` (Krein-collapse indefiniteness). -/
+theorem sherman_morrison_pole_functional_trichotomy (β : ℝ) :
+    (0 < β → 0 < β / (1 + β) ∧ β / (1 + β) < 1) ∧
+      (β < -1 → 1 < β / (1 + β)) ∧
+      (-1 < β ∧ β < 0 → β / (1 + β) < 0) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro hpos
+    have hden : 0 < 1 + β := by linarith
+    refine ⟨div_pos hpos hden, (div_lt_one hden).mpr (by linarith)⟩
+  · intro hlt
+    have hden : 1 + β < 0 := by linarith
+    have hden_ne : 1 + β ≠ 0 := ne_of_lt hden
+    have hsub : β / (1 + β) - 1 = -1 / (1 + β) := by
+      field_simp [hden_ne]
+      ring
+    have hpos_rhs : 0 < -1 / (1 + β) := div_pos_of_neg_of_neg (by norm_num) hden
+    linarith
+  · rintro ⟨hgt, hlt⟩
+    have hden : 0 < 1 + β := by linarith
+    exact div_neg_of_neg_of_pos hlt hden
+
+/-- **Cycle 23 (Attack 23.3): Inert-Prime Annihilation Sub-Critical Regime I Bound:**
+When inert-prime annihilation lifts `Q₀` to be strictly coercive (`μ₀ * n² ≤ Q₀`, `μ₀ > 0`, `n > 0`),
+the full rank-1 pole-augmented form `Q₀ + 2 * p²` stays strictly positive and any positive
+pole-free pairing `β > 0` lies strictly in Regime I (`0 < β / (1 + β) < 1`). -/
+theorem inert_annihilation_morse_index_zero_subcritical_alpha
+    (Q₀ μ₀ n p β : ℝ)
+    (hμ : 0 < μ₀) (hn : 0 < n) (hcoerc : μ₀ * n ^ 2 ≤ Q₀) (hβ : 0 < β) :
+    0 < Q₀ + 2 * p ^ 2 ∧ 0 < β / (1 + β) ∧ β / (1 + β) < 1 := by
+  have hq : 0 < μ₀ * n ^ 2 := mul_pos hμ (sq_pos_of_pos hn)
+  have hp : 0 ≤ 2 * p ^ 2 := by positivity
+  have hden : 0 < 1 + β := by linarith
+  exact ⟨by linarith, div_pos hβ hden, (div_lt_one hden).mpr (by linarith)⟩
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
@@ -1347,5 +1424,9 @@ theorem window_commutator_sonin_compression_le
 #print axioms double_obstruction_euler_and_krein_gate
 #print axioms krein_sherman_morrison_pole_resolvent_identity
 #print axioms window_commutator_sonin_compression_le
+#print axioms heat_deformed_mobius_prime_square_and_composite_law
+#print axioms beurling_krein_newton_sensitivity_step
+#print axioms sherman_morrison_pole_functional_trichotomy
+#print axioms inert_annihilation_morse_index_zero_subcritical_alpha
 
 end LeanVerifier.WeilFormReduction
