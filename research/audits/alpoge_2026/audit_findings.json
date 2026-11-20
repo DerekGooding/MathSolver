@@ -1,0 +1,1386 @@
+{
+  "repo_lean_dir": "C:\\Users\\dgooding\\source\\repos\\rh-redteam-audit\\rh\\lean",
+  "total_files": 175187,
+  "total_lines": 17374215,
+  "main_closure_files": 175187,
+  "main_closure_lines": 17374215,
+  "dead_files_outside_main": 0,
+  "external_imports_in_main_closure": [
+    "Batteries.Tactic.OpenPrivate",
+    "Lean",
+    "Lean.Elab.Command",
+    "Lean.LibrarySuggestions.Basic",
+    "Mathlib",
+    "Mathlib.Algebra.Algebra.Subalgebra.Centralizer",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.Category.CommAlgCat.FiniteType",
+    "Mathlib.Algebra.Category.Ring.Constructions",
+    "Mathlib.Algebra.Category.Ring.FilteredColimits",
+    "Mathlib.Algebra.Category.Ring.FinitePresentation",
+    "Mathlib.Algebra.DualNumber",
+    "Mathlib.Algebra.Homology.DerivedCategory.HomologySequence",
+    "Mathlib.Algebra.Homology.DerivedCategory.KInjective",
+    "Mathlib.Algebra.Homology.DerivedCategory.TStructure",
+    "Mathlib.Algebra.Homology.HomotopyCategory.Acyclic",
+    "Mathlib.Algebra.Homology.HomotopyCategory.KInjective",
+    "Mathlib.Algebra.Homology.Localization",
+    "Mathlib.Algebra.Module.Lattice",
+    "Mathlib.Algebra.Module.PID",
+    "Mathlib.Algebra.Module.Torsion.Basic",
+    "Mathlib.Algebra.Module.ZLattice.Covolume",
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.Algebra.MvPolynomial.Nilpotent",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.Field.Basic",
+    "Mathlib.Algebra.Polynomial.Degree.Defs",
+    "Mathlib.Algebra.Polynomial.Eval.Defs",
+    "Mathlib.Algebra.Polynomial.Eval.Irreducible",
+    "Mathlib.Algebra.Polynomial.Expand",
+    "Mathlib.Algebra.Polynomial.Lifts",
+    "Mathlib.Algebra.QuadraticAlgebra.Basic",
+    "Mathlib.AlgebraicGeometry.AffineSpace",
+    "Mathlib.AlgebraicGeometry.AffineTransitionLimit",
+    "Mathlib.AlgebraicGeometry.AlgClosed.Basic",
+    "Mathlib.AlgebraicGeometry.Geometrically.Connected",
+    "Mathlib.AlgebraicGeometry.Group.Abelian",
+    "Mathlib.AlgebraicGeometry.Group.Affine",
+    "Mathlib.AlgebraicGeometry.Morphisms.Affine",
+    "Mathlib.AlgebraicGeometry.Morphisms.Etale",
+    "Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation",
+    "Mathlib.AlgebraicGeometry.Morphisms.FiniteType",
+    "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+    "Mathlib.AlgebraicGeometry.Morphisms.FlatRank",
+    "Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified",
+    "Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent",
+    "Mathlib.AlgebraicGeometry.Morphisms.Proper",
+    "Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact",
+    "Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite",
+    "Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant",
+    "Mathlib.AlgebraicGeometry.Morphisms.Separated",
+    "Mathlib.AlgebraicGeometry.Morphisms.Smooth",
+    "Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen",
+    "Mathlib.AlgebraicGeometry.PullbackCarrier",
+    "Mathlib.AlgebraicGeometry.Sites.EtalePoint",
+    "Mathlib.AlgebraicGeometry.Sites.Proetale",
+    "Mathlib.AlgebraicGeometry.ValuativeCriterion",
+    "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic",
+    "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
+    "Mathlib.Analysis.CStarAlgebra.GelfandDuality",
+    "Mathlib.Analysis.CStarAlgebra.Matrix",
+    "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension",
+    "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+    "Mathlib.Analysis.Calculus.BumpFunction.Normed",
+    "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+    "Mathlib.Analysis.Calculus.Deriv.ZPow",
+    "Mathlib.Analysis.Calculus.FDeriv.Bilinear",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+    "Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.Calculus.SmoothSeries",
+    "Mathlib.Analysis.Complex.BorelCaratheodory",
+    "Mathlib.Analysis.Complex.Cardinality",
+    "Mathlib.Analysis.Complex.Conformal",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.Complex.HasPrimitives",
+    "Mathlib.Analysis.Complex.Liouville",
+    "Mathlib.Analysis.Complex.Polynomial.Basic",
+    "Mathlib.Analysis.Convex.Cone.Extension",
+    "Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff",
+    "Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality",
+    "Mathlib.Analysis.Fourier.FourierTransform",
+    "Mathlib.Analysis.Fourier.FourierTransformDeriv",
+    "Mathlib.Analysis.Fourier.Inversion",
+    "Mathlib.Analysis.Fourier.LpSpace",
+    "Mathlib.Analysis.Fourier.RiemannLebesgueLemma",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+    "Mathlib.Analysis.InnerProductSpace.JointEigenspace",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.Positive",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Spectrum",
+    "Mathlib.Analysis.InnerProductSpace.Subspace",
+    "Mathlib.Analysis.InnerProductSpace.TensorProduct",
+    "Mathlib.Analysis.LocallyConvex.Separation",
+    "Mathlib.Analysis.Matrix.Order",
+    "Mathlib.Analysis.Matrix.PosDef",
+    "Mathlib.Analysis.Matrix.Spectrum",
+    "Mathlib.Analysis.Normed.Module.Alternating.Curry",
+    "Mathlib.Analysis.Normed.Operator.Extend",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Log",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+    "Mathlib.Analysis.SpecialFunctions.JapaneseBracket",
+    "Mathlib.Analysis.SpecialFunctions.Log.Base",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.CategoryTheory.Abelian.Injective.Extend",
+    "Mathlib.CategoryTheory.CofilteredSystem",
+    "Mathlib.CategoryTheory.Functor.Flat",
+    "Mathlib.CategoryTheory.Limits.MorphismProperty",
+    "Mathlib.CategoryTheory.Limits.Preserves.Ulift",
+    "Mathlib.CategoryTheory.Monoidal.Cartesian.Grp",
+    "Mathlib.CategoryTheory.Triangulated.Orthogonal",
+    "Mathlib.Combinatorics.HalesJewett",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Finset.NoncommProd",
+    "Mathlib.Data.Finsupp.PWO",
+    "Mathlib.Data.Finsupp.WellFounded",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Matrix.Block",
+    "Mathlib.Data.Nat.Choose.Factorization",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Data.Sym.Card",
+    "Mathlib.Data.Sym.Sym2.Order",
+    "Mathlib.FieldTheory.Finite.Basic",
+    "Mathlib.FieldTheory.Finiteness",
+    "Mathlib.FieldTheory.Galois.Abelian",
+    "Mathlib.FieldTheory.Galois.Infinite",
+    "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+    "Mathlib.FieldTheory.IsAlgClosed.Basic",
+    "Mathlib.FieldTheory.KummerExtension",
+    "Mathlib.FieldTheory.Minpoly.Field",
+    "Mathlib.FieldTheory.PrimitiveElement",
+    "Mathlib.FieldTheory.PurelyInseparable.Basic",
+    "Mathlib.FieldTheory.Tower",
+    "Mathlib.Geometry.Manifold.PartitionOfUnity",
+    "Mathlib.GroupTheory.CosetCover",
+    "Mathlib.GroupTheory.FiniteAbelian.Duality",
+    "Mathlib.GroupTheory.Nilpotent",
+    "Mathlib.GroupTheory.Perm.Fin",
+    "Mathlib.GroupTheory.Perm.Support",
+    "Mathlib.GroupTheory.Sylow",
+    "Mathlib.LinearAlgebra.Basis.Defs",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.LinearAlgebra.Charpoly.BaseChange",
+    "Mathlib.LinearAlgebra.Charpoly.ToMatrix",
+    "Mathlib.LinearAlgebra.Dimension.Basic",
+    "Mathlib.LinearAlgebra.Dual.Lemmas",
+    "Mathlib.LinearAlgebra.Eigenspace.Pi",
+    "Mathlib.LinearAlgebra.Eigenspace.Triangularizable",
+    "Mathlib.LinearAlgebra.Eigenspace.Zero",
+    "Mathlib.LinearAlgebra.ExteriorAlgebra.Basis",
+    "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+    "Mathlib.LinearAlgebra.Lagrange",
+    "Mathlib.LinearAlgebra.LinearIndependent.Basic",
+    "Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff",
+    "Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap",
+    "Mathlib.LinearAlgebra.Matrix.Charpoly.Univ",
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.LinearAlgebra.Matrix.Permutation",
+    "Mathlib.LinearAlgebra.Matrix.SesquilinearForm",
+    "Mathlib.LinearAlgebra.Matrix.Swap",
+    "Mathlib.LinearAlgebra.Matrix.ToLinearEquiv",
+    "Mathlib.LinearAlgebra.Matrix.Transvection",
+    "Mathlib.LinearAlgebra.PiTensorProduct",
+    "Mathlib.LinearAlgebra.PiTensorProduct.Basis",
+    "Mathlib.LinearAlgebra.TensorProduct.Basis",
+    "Mathlib.LinearAlgebra.TensorProduct.RightExactness",
+    "Mathlib.LinearAlgebra.Trace",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.MeasureTheory.Constructions.Pi",
+    "Mathlib.MeasureTheory.Function.ContinuousMapDense",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Group.GeometryOfNumbers",
+    "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real",
+    "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+    "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+    "Mathlib.NumberTheory.Bertrand",
+    "Mathlib.NumberTheory.Chebyshev",
+    "Mathlib.NumberTheory.Cyclotomic.Gal",
+    "Mathlib.NumberTheory.GaussSum",
+    "Mathlib.NumberTheory.Harmonic.Bounds",
+    "Mathlib.NumberTheory.Height.NumberField",
+    "Mathlib.NumberTheory.LSeries.Positivity",
+    "Mathlib.NumberTheory.LSeries.PrimesInAP",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "Mathlib.NumberTheory.LegendreSymbol.Basic",
+    "Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol",
+    "Mathlib.NumberTheory.ModularForms.NormTrace",
+    "Mathlib.NumberTheory.Multiplicity",
+    "Mathlib.NumberTheory.NumberField.CMField",
+    "Mathlib.NumberTheory.NumberField.ClassNumber",
+    "Mathlib.NumberTheory.NumberField.Cyclotomic.Galois",
+    "Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal",
+    "Mathlib.NumberTheory.NumberField.Discriminant.Defs",
+    "Mathlib.NumberTheory.NumberField.Discriminant.Different",
+    "Mathlib.NumberTheory.NumberField.House",
+    "Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification",
+    "Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex",
+    "Mathlib.NumberTheory.NumberField.ProductFormula",
+    "Mathlib.NumberTheory.NumberField.Units.DirichletTheorem",
+    "Mathlib.NumberTheory.Padics.AddChar",
+    "Mathlib.NumberTheory.Padics.Hensel",
+    "Mathlib.NumberTheory.Padics.MahlerBasis",
+    "Mathlib.NumberTheory.Padics.PadicIntegers",
+    "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+    "Mathlib.NumberTheory.Padics.ProperSpace",
+    "Mathlib.NumberTheory.PrimesCongruentOne",
+    "Mathlib.NumberTheory.RamificationInertia.Galois",
+    "Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90",
+    "Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence",
+    "Mathlib.RepresentationTheory.Irreducible",
+    "Mathlib.RepresentationTheory.Maschke",
+    "Mathlib.RepresentationTheory.Semisimple",
+    "Mathlib.RingTheory.AdicCompletion.AsTensorProduct",
+    "Mathlib.RingTheory.AdicCompletion.Basic",
+    "Mathlib.RingTheory.AdicCompletion.Completeness",
+    "Mathlib.RingTheory.AdicCompletion.Functoriality",
+    "Mathlib.RingTheory.AdicCompletion.Noetherian",
+    "Mathlib.RingTheory.AdicCompletion.RingHom",
+    "Mathlib.RingTheory.AdjoinRoot",
+    "Mathlib.RingTheory.Algebraic.Integral",
+    "Mathlib.RingTheory.Algebraic.LinearIndependent",
+    "Mathlib.RingTheory.Artinian.Module",
+    "Mathlib.RingTheory.Artinian.Ring",
+    "Mathlib.RingTheory.DedekindDomain.AdicValuation",
+    "Mathlib.RingTheory.DedekindDomain.Different",
+    "Mathlib.RingTheory.DedekindDomain.Dvr",
+    "Mathlib.RingTheory.DedekindDomain.Instances",
+    "Mathlib.RingTheory.DedekindDomain.IntegralClosure",
+    "Mathlib.RingTheory.Derivation.ToSquareZero",
+    "Mathlib.RingTheory.DiscreteValuationRing.Basic",
+    "Mathlib.RingTheory.DiscreteValuationRing.TFAE",
+    "Mathlib.RingTheory.DualNumber",
+    "Mathlib.RingTheory.Etale.Field",
+    "Mathlib.RingTheory.Etale.StandardEtale",
+    "Mathlib.RingTheory.Filtration",
+    "Mathlib.RingTheory.FiniteStability",
+    "Mathlib.RingTheory.Flat.FaithfullyFlat.Basic",
+    "Mathlib.RingTheory.Flat.TorsionFree",
+    "Mathlib.RingTheory.GradedAlgebra.Radical",
+    "Mathlib.RingTheory.Henselian",
+    "Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra",
+    "Mathlib.RingTheory.Ideal.AssociatedPrime.Basic",
+    "Mathlib.RingTheory.Ideal.AssociatedPrime.Localization",
+    "Mathlib.RingTheory.Ideal.GoingDown",
+    "Mathlib.RingTheory.Ideal.GoingUp",
+    "Mathlib.RingTheory.Ideal.KrullsHeightTheorem",
+    "Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian",
+    "Mathlib.RingTheory.Ideal.Norm.AbsNorm",
+    "Mathlib.RingTheory.Ideal.Norm.RelNorm",
+    "Mathlib.RingTheory.IntegralClosure.IntegrallyClosed",
+    "Mathlib.RingTheory.IntegralDomain",
+    "Mathlib.RingTheory.Jacobson.Radical",
+    "Mathlib.RingTheory.Jacobson.Ring",
+    "Mathlib.RingTheory.LocalProperties.Reduced",
+    "Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic",
+    "Mathlib.RingTheory.LocalRing.ResidueField.Basic",
+    "Mathlib.RingTheory.LocalRing.ResidueField.Ideal",
+    "Mathlib.RingTheory.Localization.FractionRing",
+    "Mathlib.RingTheory.Localization.Integer",
+    "Mathlib.RingTheory.Localization.Integral",
+    "Mathlib.RingTheory.Localization.Module",
+    "Mathlib.RingTheory.Localization.NormTrace",
+    "Mathlib.RingTheory.MatrixAlgebra",
+    "Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem",
+    "Mathlib.RingTheory.MvPowerSeries.Derivative",
+    "Mathlib.RingTheory.MvPowerSeries.Equiv",
+    "Mathlib.RingTheory.MvPowerSeries.LinearTopology",
+    "Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors",
+    "Mathlib.RingTheory.Nakayama",
+    "Mathlib.RingTheory.Nilpotent.Exp",
+    "Mathlib.RingTheory.Norm.Defs",
+    "Mathlib.RingTheory.Norm.Transitivity",
+    "Mathlib.RingTheory.Nullstellensatz",
+    "Mathlib.RingTheory.PiTensorProduct",
+    "Mathlib.RingTheory.Polynomial.Cyclotomic.Basic",
+    "Mathlib.RingTheory.Polynomial.Cyclotomic.Roots",
+    "Mathlib.RingTheory.Polynomial.Resultant.Basic",
+    "Mathlib.RingTheory.Polynomial.ScaleRoots",
+    "Mathlib.RingTheory.Polynomial.UniqueFactorization",
+    "Mathlib.RingTheory.Polynomial.Vieta",
+    "Mathlib.RingTheory.PowerSeries.Binomial",
+    "Mathlib.RingTheory.PowerSeries.Derivative",
+    "Mathlib.RingTheory.PowerSeries.Evaluation",
+    "Mathlib.RingTheory.PowerSeries.Expand",
+    "Mathlib.RingTheory.PowerSeries.Ideal",
+    "Mathlib.RingTheory.PowerSeries.NoZeroDivisors",
+    "Mathlib.RingTheory.PowerSeries.Order",
+    "Mathlib.RingTheory.PowerSeries.Substitution",
+    "Mathlib.RingTheory.PowerSeries.WeierstrassPreparation",
+    "Mathlib.RingTheory.RingHom.Etale",
+    "Mathlib.RingTheory.RingHom.FaithfullyFlat",
+    "Mathlib.RingTheory.RingHom.Locally",
+    "Mathlib.RingTheory.RingHom.StandardSmooth",
+    "Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed",
+    "Mathlib.RingTheory.RootsOfUnity.Complex",
+    "Mathlib.RingTheory.SimpleModule.Basic",
+    "Mathlib.RingTheory.SimpleModule.Isotypic",
+    "Mathlib.RingTheory.Smooth.NoetherianDescent",
+    "Mathlib.RingTheory.Smooth.StandardSmoothOfFree",
+    "Mathlib.RingTheory.Spectrum.Prime.Jacobson",
+    "Mathlib.RingTheory.Spectrum.Prime.RingHom",
+    "Mathlib.RingTheory.Support",
+    "Mathlib.RingTheory.Teichmuller",
+    "Mathlib.RingTheory.TensorProduct.Finite",
+    "Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight",
+    "Mathlib.RingTheory.TensorProduct.Pi",
+    "Mathlib.RingTheory.TensorProduct.Quotient",
+    "Mathlib.RingTheory.Unramified.Field",
+    "Mathlib.RingTheory.Unramified.Finite",
+    "Mathlib.RingTheory.Unramified.LocalRing",
+    "Mathlib.RingTheory.Unramified.Pi",
+    "Mathlib.RingTheory.Valuation.Integers",
+    "Mathlib.RingTheory.Valuation.Integral",
+    "Mathlib.RingTheory.Valuation.LocalSubring",
+    "Mathlib.RingTheory.Valuation.RankOne",
+    "Mathlib.RingTheory.Valuation.ValuationSubring",
+    "Mathlib.RingTheory.ZMod.UnitsCyclic",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.ClopenNhdofOne",
+    "Mathlib.Topology.Algebra.Group.ClosedSubgroup",
+    "Mathlib.Topology.Algebra.Module.FiniteDimension",
+    "Mathlib.Topology.Algebra.MvPolynomial",
+    "Mathlib.Topology.Algebra.OpenSubgroup",
+    "Mathlib.Topology.ContinuousMap.StoneWeierstrass",
+    "Mathlib.Topology.Instances.Matrix",
+    "Mathlib.Topology.Instances.TrivSqZeroExt",
+    "Mathlib.Topology.JacobsonSpace",
+    "Mathlib.Topology.KrullDimension",
+    "Mathlib.Topology.Metrizable.Urysohn",
+    "Mathlib.Topology.NoetherianSpace",
+    "Mathlib.Topology.Sober"
+  ],
+  "read_errors": [],
+  "library_breakdown": {
+    "BuildAid": {
+      "total_files": 5,
+      "main_closure_files": 5,
+      "main_closure_lines": 20
+    },
+    "CompanionTheory": {
+      "total_files": 2027,
+      "main_closure_files": 2027,
+      "main_closure_lines": 194218
+    },
+    "Development": {
+      "total_files": 141928,
+      "main_closure_files": 141928,
+      "main_closure_lines": 12232663
+    },
+    "Formalism": {
+      "total_files": 18254,
+      "main_closure_files": 18254,
+      "main_closure_lines": 3200748
+    },
+    "GroundTheory": {
+      "total_files": 8507,
+      "main_closure_files": 8507,
+      "main_closure_lines": 1119138
+    },
+    "Lemmata": {
+      "total_files": 167,
+      "main_closure_files": 167,
+      "main_closure_lines": 9232
+    },
+    "Main": {
+      "total_files": 1,
+      "main_closure_files": 1,
+      "main_closure_lines": 12
+    },
+    "PositivityTheory": {
+      "total_files": 449,
+      "main_closure_files": 449,
+      "main_closure_lines": 55130
+    },
+    "ReciprocityTheory": {
+      "total_files": 3845,
+      "main_closure_files": 3845,
+      "main_closure_lines": 563016
+    },
+    "Statements": {
+      "total_files": 1,
+      "main_closure_files": 1,
+      "main_closure_lines": 16
+    },
+    "Supplements": {
+      "total_files": 3,
+      "main_closure_files": 3,
+      "main_closure_lines": 22
+    }
+  },
+  "counts_all": {
+    "custom_axiom": 0,
+    "env_manipulation": 7,
+    "metaprogramming": 91,
+    "native_decide_or_compiler": 0,
+    "sorry_or_admit": 0,
+    "target_shadowing": 0,
+    "unsafe_or_ffi": 0
+  },
+  "counts_main_closure": {
+    "custom_axiom": 0,
+    "env_manipulation": 7,
+    "metaprogramming": 91,
+    "native_decide_or_compiler": 0,
+    "sorry_or_admit": 0,
+    "target_shadowing": 0,
+    "unsafe_or_ffi": 0
+  },
+  "hits_main_closure": {
+    "custom_axiom": [],
+    "env_manipulation": [
+      {
+        "mod": "BuildAid.D1",
+        "rel": "BuildAid\\D1.lean",
+        "line": 4,
+        "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"CompanionTheory\""
+      },
+      {
+        "mod": "BuildAid.D2",
+        "rel": "BuildAid\\D2.lean",
+        "line": 4,
+        "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"CrystallineSemistableComparison\""
+      },
+      {
+        "mod": "BuildAid.D3",
+        "rel": "BuildAid\\D3.lean",
+        "line": 4,
+        "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"GlobalTheory\""
+      },
+      {
+        "mod": "BuildAid.D4",
+        "rel": "BuildAid\\D4.lean",
+        "line": 4,
+        "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"PositivityTheory\""
+      },
+      {
+        "mod": "BuildAid.D5",
+        "rel": "BuildAid\\D5.lean",
+        "line": 4,
+        "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"UpperTheory\""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.CutCptCopy",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CutCptCopy.lean",
+        "line": 78,
+        "snippet": "addDecl (.defnDecl { d with name := n', type := subst tainted d.type, value := subst tainted d.value })"
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.CutCptCopy",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CutCptCopy.lean",
+        "line": 82,
+        "snippet": "addDecl (.thmDecl { t with name := n', type := subst tainted t.type, value := subst tainted t.value })"
+      }
+    ],
+    "metaprogramming": [
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.GoodPartEq",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\GoodPartEq.lean",
+        "line": 16,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.PlaceModelImp",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\PlaceModelImp.lean",
+        "line": 26,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.RealIoX",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\RealIoX.lean",
+        "line": 89,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.RealIoX",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\RealIoX.lean",
+        "line": 98,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.RealIoX",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\RealIoX.lean",
+        "line": 110,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.GaloisGeometry.NegOnePowBoundaryTermsCancel",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\GaloisGeometry\\NegOnePowBoundaryTermsCancel.lean",
+        "line": 113,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsDlogAddCoboundaryAbLocus",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\ExistsDlogAddCoboundaryAbLocus.lean",
+        "line": 19,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsMeasY",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\ExistsMeasY.lean",
+        "line": 19,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsCechOneCoboundaryOfRefinement",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\IsCechOneCoboundaryOfRefinement.lean",
+        "line": 7,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsProperOfFiniteType",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\IsProperOfFiniteType.lean",
+        "line": 29,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.FormalGroupCharts.ExistsFormalBiextMap",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\ExistsFormalBiextMap.lean",
+        "line": 86,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.FormalGroupCharts.ExistsFormalBiextMap",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\ExistsFormalBiextMap.lean",
+        "line": 95,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.FormalGroupCharts.GermEvGermEvThreePoints",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\GermEvGermEvThreePoints.lean",
+        "line": 86,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.FormalGroupCharts.GermEvGermEvThreePoints",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\GermEvGermEvThreePoints.lean",
+        "line": 91,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.IsClassSystem",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\IsClassSystem.lean",
+        "line": 28,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.IsClassSystem",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\IsClassSystem.lean",
+        "line": 93,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.LiftSetupOverExtendedDataIntegralFormsEq",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\LiftSetupOverExtendedDataIntegralFormsEq.lean",
+        "line": 14,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.RatCopyIff",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\RatCopyIff.lean",
+        "line": 15,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.SetupRelIffSameData",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\SetupRelIffSameData.lean",
+        "line": 20,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.TieMove",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\TieMove.lean",
+        "line": 14,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.CharWSeedStd",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\CharWSeedStd.lean",
+        "line": 15,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.EqCjOneSmul",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\EqCjOneSmul.lean",
+        "line": 68,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsNormalisedReadingTransportedNewTwist",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ExistsNormalisedReadingTransportedNewTwist.lean",
+        "line": 13,
+        "snippet": "local macro:max \"kc% \" e:term:max : term => `((by kexactB $e))"
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsSelectedRealization",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ExistsSelectedRealization.lean",
+        "line": 42,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.FormGroupsModelsActionsMeasuresBasesCharacterise",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\FormGroupsModelsActionsMeasuresBasesCharacterise.lean",
+        "line": 17,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.FormGroupsModelsActionsMeasuresBasesCharacterise",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\FormGroupsModelsActionsMeasuresBasesCharacterise.lean",
+        "line": 29,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.FormGroupsModelsActionsMeasuresBasesCharacterise",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\FormGroupsModelsActionsMeasuresBasesCharacterise.lean",
+        "line": 80,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.LineModelTrueOfFalse",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\LineModelTrueOfFalse.lean",
+        "line": 8,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.RealDatumPrerequisitesUpdateModels",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\RealDatumPrerequisitesUpdateModels.lean",
+        "line": 17,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ReferenceTupleWeilDatumVectorPolynomialMapEnlarg",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+        "line": 17,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ReferenceTupleWeilDatumVectorPolynomialMapEnlarg",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+        "line": 24,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ReferenceTupleWeilDatumVectorPolynomialMapEnlarg",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+        "line": 29,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ReferenceTupleWeilDatumVectorPolynomialMapEnlarg",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+        "line": 160,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ReferenceTupleWeilDatumVectorPolynomialMapEnlarg",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+        "line": 212,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.RigidFrameSymmetricRatioSeries",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\RigidFrameSymmetricRatioSeries.lean",
+        "line": 48,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.RingSpecNormalisedCharacterEq",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\RingSpecNormalisedCharacterEq.lean",
+        "line": 74,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ThetaLiftAtReferenceTupleOverEnlargedBase",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+        "line": 18,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ThetaLiftAtReferenceTupleOverEnlargedBase",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+        "line": 52,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ThetaLiftAtReferenceTupleOverEnlargedBase",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+        "line": 71,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ThetaLiftAtReferenceTupleOverEnlargedBase",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+        "line": 182,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.JetHarmonics.IntegralChartFormalBiext",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\JetHarmonics\\IntegralChartFormalBiext.lean",
+        "line": 35,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.JetHarmonics.IntegralChartFormalBiext",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\JetHarmonics\\IntegralChartFormalBiext.lean",
+        "line": 45,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.ModuliProofs.ExistsUniqueRigMulRight",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\ModuliProofs\\ExistsUniqueRigMulRight.lean",
+        "line": 600,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.TwistedOperators.TransferBottom",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TransferBottom.lean",
+        "line": 23,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.TwistedOperators.TransferFlip",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TransferFlip.lean",
+        "line": 27,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.TwistedOperators.TwoLeMOf",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TwoLeMOf.lean",
+        "line": 71,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.TwistedOperators.TwoLeMOf",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TwoLeMOf.lean",
+        "line": 73,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.TwistedOperators.TwoLeMOf",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TwoLeMOf.lean",
+        "line": 77,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AutomorphicArithmetic.Foundations.Convolution.RealGroupAnalysis.UnitaryActions.ContinuousAdelicGL2OfContinuousEntries",
+        "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\RealGroupAnalysis\\UnitaryActions\\ContinuousAdelicGL2OfContinuousEntries.lean",
+        "line": 33,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AutomorphicArithmetic.Foundations.Convolution.RealGroupAnalysis.UnitaryActions.ContinuousAdelicGL2OfContinuousEntries",
+        "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\RealGroupAnalysis\\UnitaryActions\\ContinuousAdelicGL2OfContinuousEntries.lean",
+        "line": 36,
+        "snippet": "local macro \"gl2\" : tactic => `(tactic|"
+      },
+      {
+        "mod": "Development.AutomorphicArithmetic.Foundations.EtaleClopenDescent.ExistsHeckeCorrespondenceOnIntegralShimuraModel",
+        "rel": "Development\\AutomorphicArithmetic\\Foundations\\EtaleClopenDescent\\ExistsHeckeCorrespondenceOnIntegralShimuraModel.lean",
+        "line": 102,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.ExistsSelectionPairLocalLanglands",
+        "rel": "Development\\AutomorphicArithmetic\\ThetaCorrespondence\\ThetaPairLifts\\ThirdPlaceSeries\\ExistsSelectionPairLocalLanglands.lean",
+        "line": 29,
+        "snippet": "local macro:max \"kq% \" e:term:max : term => `((by kexactB $e))"
+      },
+      {
+        "mod": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.Cup1CoboundaryMemBoundaries",
+        "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\Cup1CoboundaryMemBoundaries.lean",
+        "line": 95,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.DFormMem",
+        "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\DFormMem.lean",
+        "line": 84,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.GradedFormCocycle",
+        "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\GradedFormCocycle.lean",
+        "line": 14,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.NewformHeckeEigenvalue",
+        "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\NewformHeckeEigenvalue.lean",
+        "line": 22,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.ShuffleCup1FormulaPositiveDegree",
+        "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\ShuffleCup1FormulaPositiveDegree.lean",
+        "line": 28,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.TaylorDifferentialRepresentative",
+        "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\TaylorDifferentialRepresentative.lean",
+        "line": 58,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.EtaleCohomology.EtaleSheaves.ChasePf",
+        "rel": "Development\\EtaleCohomology\\EtaleSheaves\\ChasePf.lean",
+        "line": 104,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.EtaleCohomology.TateTwists.EtaleTensorCycleLocallyLowersTopDegreeOfRowExact",
+        "rel": "Development\\EtaleCohomology\\TateTwists\\EtaleTensorCycleLocallyLowersTopDegreeOfRowExact.lean",
+        "line": 8,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.EtaleCohomology.TateTwists.EtaleTensorCycleLocallyLowersTopDegreeOfRowExact",
+        "rel": "Development\\EtaleCohomology\\TateTwists\\EtaleTensorCycleLocallyLowersTopDegreeOfRowExact.lean",
+        "line": 10,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.WeilBound.CoreStatements.HodgeTatePoints.CbBase",
+        "rel": "Development\\WeilBound\\CoreStatements\\HodgeTatePoints\\CbBase.lean",
+        "line": 33,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.WeilBound.CoreStatements.HodgeTatePoints.CbBase",
+        "rel": "Development\\WeilBound\\CoreStatements\\HodgeTatePoints\\CbBase.lean",
+        "line": 80,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.WeilBound.CoreStatements.HodgeTatePoints.CcBase",
+        "rel": "Development\\WeilBound\\CoreStatements\\HodgeTatePoints\\CcBase.lean",
+        "line": 41,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.WeilBound.CoreStatements.HodgeTatePoints.CcBase",
+        "rel": "Development\\WeilBound\\CoreStatements\\HodgeTatePoints\\CcBase.lean",
+        "line": 80,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.CechPairings.FaceMapCompSuccAboveCastSucc",
+        "rel": "Development\\WeilBound\\CoreStatements\\PadicHodgeComparison\\EtaleCohomologyComparison\\CechPairings\\FaceMapCompSuccAboveCastSucc.lean",
+        "line": 226,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.DistinguishedUnitIdeals.DistinguishedOrderProofs.RhoMapFunctorial",
+        "rel": "Formalism\\DistinguishedUnitIdeals\\DistinguishedOrderProofs\\RhoMapFunctorial.lean",
+        "line": 9,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.EllipticTorsion.EllipticTorsionProofs.Change",
+        "rel": "Formalism\\EllipticTorsion\\EllipticTorsionProofs\\Change.lean",
+        "line": 65,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.CoordinateCommuteRaisingConstant",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CoordinateCommuteRaisingConstant.lean",
+        "line": 572,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.CornerBlockActionInvariant",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CornerBlockActionInvariant.lean",
+        "line": 71,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.CutCptCopy",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CutCptCopy.lean",
+        "line": 86,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.EmbedLoweringConstant",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\EmbedLoweringConstant.lean",
+        "line": 11,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.LevelNablaStarRelations",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\LevelNablaStarRelations.lean",
+        "line": 352,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.LinearFormRadicalRankOne",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\LinearFormRadicalRankOne.lean",
+        "line": 54,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.RadicalUnipotentFirstBasisEqOne",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\RadicalUnipotentFirstBasisEqOne.lean",
+        "line": 411,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.RadicalUnipotentFirstBasisEqOne",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\RadicalUnipotentFirstBasisEqOne.lean",
+        "line": 525,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.RttUpperRelationsFromDescent",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\RttUpperRelationsFromDescent.lean",
+        "line": 29,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.LocalToGlobal.IndefiniteForms.IndefiniteTree.FunctionalLowerBoundOfConditionsNumeric",
+        "rel": "Formalism\\LocalToGlobal\\IndefiniteForms\\IndefiniteTree\\FunctionalLowerBoundOfConditionsNumeric.lean",
+        "line": 230,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.LocalToGlobal.IndefiniteForms.IndefiniteTree.FunctionalLowerBoundOfConditionsNumeric",
+        "rel": "Formalism\\LocalToGlobal\\IndefiniteForms\\IndefiniteTree\\FunctionalLowerBoundOfConditionsNumeric.lean",
+        "line": 233,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.LocalToGlobal.IndefiniteReal.HeckeNonvanishing.Imports",
+        "rel": "Formalism\\LocalToGlobal\\IndefiniteReal\\HeckeNonvanishing\\Imports.lean",
+        "line": 4,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.LocalToGlobal.NumberFieldFamilies.OwnStruct",
+        "rel": "Formalism\\LocalToGlobal\\NumberFieldFamilies\\OwnStruct.lean",
+        "line": 52,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.LocalToGlobal.NumberFieldFamilies.OwnStruct",
+        "rel": "Formalism\\LocalToGlobal\\NumberFieldFamilies\\OwnStruct.lean",
+        "line": 59,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.LocalToGlobal.TorsionIntegrality.TorsionTranslationPowers.NonsingularJetNorms.NonsingularNorm",
+        "rel": "Formalism\\LocalToGlobal\\TorsionIntegrality\\TorsionTranslationPowers\\NonsingularJetNorms\\NonsingularNorm.lean",
+        "line": 69,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.PeriodIntegrals.UnitaryGroupMassFormula.DensityLemma.PFibreBoundV",
+        "rel": "Formalism\\PeriodIntegrals\\UnitaryGroupMassFormula\\DensityLemma\\PFibreBoundV.lean",
+        "line": 174,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.PeriodIntegrals.UnitaryGroupMassFormula.GaussianUniqueness.MulMApply",
+        "rel": "Formalism\\PeriodIntegrals\\UnitaryGroupMassFormula\\GaussianUniqueness\\MulMApply.lean",
+        "line": 11,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.PeriodIntegrals.UnitaryGroupMassFormula.LevelImageArithmetic.GlevImageOf",
+        "rel": "Formalism\\PeriodIntegrals\\UnitaryGroupMassFormula\\LevelImageArithmetic\\GlevImageOf.lean",
+        "line": 11,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.SatakeDualWeyl.AdelicIwasawaHecke.FIwasawaC",
+        "rel": "Formalism\\SatakeDualWeyl\\AdelicIwasawaHecke\\FIwasawaC.lean",
+        "line": 6,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.SharpRestriction.Divisibility.GeneratorPowers.FBMapPf",
+        "rel": "Formalism\\SharpRestriction\\Divisibility\\GeneratorPowers\\FBMapPf.lean",
+        "line": 152,
+        "snippet": ""
+      },
+      {
+        "mod": "Formalism.SharpRestriction.Divisibility.LocalNonemptiness.SubsingletonRankIndicatorIff",
+        "rel": "Formalism\\SharpRestriction\\Divisibility\\LocalNonemptiness\\SubsingletonRankIndicatorIff.lean",
+        "line": 275,
+        "snippet": ""
+      },
+      {
+        "mod": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.DiscreteValuationRings.ExistsRosatiGen",
+        "rel": "ReciprocityTheory\\ReductiveGroups\\ArithmeticGeometry\\DiscreteValuationRings\\ExistsRosatiGen.lean",
+        "line": 33,
+        "snippet": ""
+      },
+      {
+        "mod": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.ExtensionDescent.Theta1",
+        "rel": "ReciprocityTheory\\ReductiveGroups\\ArithmeticGeometry\\ExtensionDescent\\Theta1.lean",
+        "line": 24,
+        "snippet": ""
+      }
+    ],
+    "native_decide_or_compiler": [],
+    "sorry_or_admit": [],
+    "target_shadowing": [],
+    "unsafe_or_ffi": []
+  },
+  "hits_all_sample": {
+    "custom_axiom": [],
+    "env_manipulation": [
+      {
+        "mod": "BuildAid.D1",
+        "rel": "BuildAid\\D1.lean",
+        "line": 4,
+        "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"CompanionTheory\""
+      },
+      {
+        "mod": "BuildAid.D2",
+        "rel": "BuildAid\\D2.lean",
+        "line": 4,
+        "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"CrystallineSemistableComparison\""
+      },
+      {
+        "mod": "BuildAid.D3",
+        "rel": "BuildAid\\D3.lean",
+        "line": 4,
+        "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"GlobalTheory\""
+      },
+      {
+        "mod": "BuildAid.D4",
+        "rel": "BuildAid\\D4.lean",
+        "line": 4,
+        "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"PositivityTheory\""
+      },
+      {
+        "mod": "BuildAid.D5",
+        "rel": "BuildAid\\D5.lean",
+        "line": 4,
+        "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"UpperTheory\""
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.CutCptCopy",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CutCptCopy.lean",
+        "line": 78,
+        "snippet": "addDecl (.defnDecl { d with name := n', type := subst tainted d.type, value := subst tainted d.value })"
+      },
+      {
+        "mod": "Formalism.HermitianCurvature.HermitianCurvatureProofs.CutCptCopy",
+        "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CutCptCopy.lean",
+        "line": 82,
+        "snippet": "addDecl (.thmDecl { t with name := n', type := subst tainted t.type, value := subst tainted t.value })"
+      }
+    ],
+    "metaprogramming": [
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.GoodPartEq",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\GoodPartEq.lean",
+        "line": 16,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.PlaceModelImp",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\PlaceModelImp.lean",
+        "line": 26,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.RealIoX",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\RealIoX.lean",
+        "line": 89,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.RealIoX",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\RealIoX.lean",
+        "line": 98,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.RealIoX",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\RealIoX.lean",
+        "line": 110,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Definitions.GaloisGeometry.NegOnePowBoundaryTermsCancel",
+        "rel": "Development\\AbelianVarietyTheory\\Definitions\\GaloisGeometry\\NegOnePowBoundaryTermsCancel.lean",
+        "line": 113,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsDlogAddCoboundaryAbLocus",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\ExistsDlogAddCoboundaryAbLocus.lean",
+        "line": 19,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsMeasY",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\ExistsMeasY.lean",
+        "line": 19,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsCechOneCoboundaryOfRefinement",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\IsCechOneCoboundaryOfRefinement.lean",
+        "line": 7,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.IsProperOfFiniteType",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\IsProperOfFiniteType.lean",
+        "line": 29,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.FormalGroupCharts.ExistsFormalBiextMap",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\ExistsFormalBiextMap.lean",
+        "line": 86,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.FormalGroupCharts.ExistsFormalBiextMap",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\ExistsFormalBiextMap.lean",
+        "line": 95,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.FormalGroupCharts.GermEvGermEvThreePoints",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\GermEvGermEvThreePoints.lean",
+        "line": 86,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.FormalGroupCharts.GermEvGermEvThreePoints",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\GermEvGermEvThreePoints.lean",
+        "line": 91,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.IsClassSystem",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\IsClassSystem.lean",
+        "line": 28,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.IsClassSystem",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\IsClassSystem.lean",
+        "line": 93,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.LiftSetupOverExtendedDataIntegralFormsEq",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\LiftSetupOverExtendedDataIntegralFormsEq.lean",
+        "line": 14,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.RatCopyIff",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\RatCopyIff.lean",
+        "line": 15,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.SetupRelIffSameData",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\SetupRelIffSameData.lean",
+        "line": 20,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.TieMove",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\TieMove.lean",
+        "line": 14,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.CharWSeedStd",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\CharWSeedStd.lean",
+        "line": 15,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.EqCjOneSmul",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\EqCjOneSmul.lean",
+        "line": 68,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsNormalisedReadingTransportedNewTwist",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ExistsNormalisedReadingTransportedNewTwist.lean",
+        "line": 13,
+        "snippet": "local macro:max \"kc% \" e:term:max : term => `((by kexactB $e))"
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ExistsSelectedRealization",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ExistsSelectedRealization.lean",
+        "line": 42,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.FormGroupsModelsActionsMeasuresBasesCharacterise",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\FormGroupsModelsActionsMeasuresBasesCharacterise.lean",
+        "line": 17,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.FormGroupsModelsActionsMeasuresBasesCharacterise",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\FormGroupsModelsActionsMeasuresBasesCharacterise.lean",
+        "line": 29,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.FormGroupsModelsActionsMeasuresBasesCharacterise",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\FormGroupsModelsActionsMeasuresBasesCharacterise.lean",
+        "line": 80,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.LineModelTrueOfFalse",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\LineModelTrueOfFalse.lean",
+        "line": 8,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.RealDatumPrerequisitesUpdateModels",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\RealDatumPrerequisitesUpdateModels.lean",
+        "line": 17,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ReferenceTupleWeilDatumVectorPolynomialMapEnlarg",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+        "line": 17,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ReferenceTupleWeilDatumVectorPolynomialMapEnlarg",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+        "line": 24,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ReferenceTupleWeilDatumVectorPolynomialMapEnlarg",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+        "line": 29,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ReferenceTupleWeilDatumVectorPolynomialMapEnlarg",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+        "line": 160,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ReferenceTupleWeilDatumVectorPolynomialMapEnlarg",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+        "line": 212,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.RigidFrameSymmetricRatioSeries",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\RigidFrameSymmetricRatioSeries.lean",
+        "line": 48,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.RingSpecNormalisedCharacterEq",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\RingSpecNormalisedCharacterEq.lean",
+        "line": 74,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ThetaLiftAtReferenceTupleOverEnlargedBase",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+        "line": 18,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ThetaLiftAtReferenceTupleOverEnlargedBase",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+        "line": 52,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ThetaLiftAtReferenceTupleOverEnlargedBase",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+        "line": 71,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.ThetaLiftAtReferenceTupleOverEnlargedBase",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+        "line": 182,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.JetHarmonics.IntegralChartFormalBiext",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\JetHarmonics\\IntegralChartFormalBiext.lean",
+        "line": 35,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.JetHarmonics.IntegralChartFormalBiext",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\JetHarmonics\\IntegralChartFormalBiext.lean",
+        "line": 45,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.ModuliProofs.ExistsUniqueRigMulRight",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\ModuliProofs\\ExistsUniqueRigMulRight.lean",
+        "line": 600,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.TwistedOperators.TransferBottom",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TransferBottom.lean",
+        "line": 23,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.TwistedOperators.TransferFlip",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TransferFlip.lean",
+        "line": 27,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.TwistedOperators.TwoLeMOf",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TwoLeMOf.lean",
+        "line": 71,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.TwistedOperators.TwoLeMOf",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TwoLeMOf.lean",
+        "line": 73,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AbelianVarietyTheory.Proofs.TwistedOperators.TwoLeMOf",
+        "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TwoLeMOf.lean",
+        "line": 77,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AutomorphicArithmetic.Foundations.Convolution.RealGroupAnalysis.UnitaryActions.ContinuousAdelicGL2OfContinuousEntries",
+        "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\RealGroupAnalysis\\UnitaryActions\\ContinuousAdelicGL2OfContinuousEntries.lean",
+        "line": 33,
+        "snippet": ""
+      },
+      {
+        "mod": "Development.AutomorphicArithmetic.Foundations.Convolution.RealGroupAnalysis.UnitaryActions.ContinuousAdelicGL2OfContinuousEntries",
+        "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\RealGroupAnalysis\\UnitaryActions\\ContinuousAdelicGL2OfContinuousEntries.lean",
+        "line": 36,
+        "snippet": "local macro \"gl2\" : tactic => `(tactic|"
+      }
+    ],
+    "native_decide_or_compiler": [],
+    "sorry_or_admit": [],
+    "target_shadowing": [],
+    "unsafe_or_ffi": []
+  }
+}

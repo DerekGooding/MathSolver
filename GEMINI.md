@@ -12,7 +12,7 @@
 
 ## Presentation & Milestone Reporting
 - Maintain clickable markdown file links (`file:///...` with forward slashes) for all referenced files and code symbols.
-- End cycle and milestone reports with: what was proved (and at what status: formal, informal, numerical), what was attempted and failed, and the current audited RH status quoted from `STATUS.md`. Do not invent progress percentages or "distance remaining" metrics; the only quantitative RH metric is the published bound on the de Bruijn–Newman constant unless an audited project result improves it.
+- End cycle and milestone reports with: what was proved (and at what status: formal, informal, numerical) and what was attempted and failed. Do not append boilerplate RH status updates or `STATUS.md` recaps (e.g., repeating that RH is open or restating published $\Lambda_{\mathrm{dBN}}$ bounds) unless the user explicitly asks or the status actually changed. Do not invent progress percentages or "distance remaining" metrics.
 - Whenever explaining a result's effect on RH or reporting a discovery, explicitly state:
   1. **Self-Contained Frontier / Publishable Worth:** Whether any discovery is publishable or frontier mathematics on its own merits (independent of RH), rather than framing its value solely relative to RH.
   2. **Discovery Classification (Axiomatic vs. Boundary Push):** Explicitly label whether the result is a **new axiomatic/structural understanding** (new operator structure, exact identity, mechanism, or formal equivalence) or a **push of an existing mathematical boundary** (tightening cutoffs, constants, or finite ranges).

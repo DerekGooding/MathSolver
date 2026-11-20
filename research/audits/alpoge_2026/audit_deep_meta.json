@@ -1,0 +1,1622 @@
+{
+  "elab_macro_syntax": [
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\GoodPartEq.lean",
+      "line": 17,
+      "snippet": "scoped macro \"tr_via \" P:term:max e:term:max h:term:max : tactic => `(tactic| kexactB (cast (congrArg $P $e) (kc% $h)))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\PlaceModelImp.lean",
+      "line": 27,
+      "snippet": "scoped macro:max \"kc% \" e:term:max : term => `((by kexactB $e))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\RealIoX.lean",
+      "line": 90,
+      "snippet": "scoped macro \"tr_delta\" : tactic => `(tactic|"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\RealIoX.lean",
+      "line": 99,
+      "snippet": "scoped macro \"tr_leaves \" a:term:max b:term:max : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Definitions\\AutomorphicMembership\\RealIoX.lean",
+      "line": 111,
+      "snippet": "scoped macro \"tr_clause \" a:term:max b:term:max h:term:max : tactic => `(tactic| (tr_delta; tr_leaves $a $b; kexactB $h))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Definitions\\GaloisGeometry\\NegOnePowBoundaryTermsCancel.lean",
+      "line": 114,
+      "snippet": "macro \"fin_index_simp\" : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\ExistsDlogAddCoboundaryAbLocus.lean",
+      "line": 20,
+      "snippet": "local macro \"opens_le\" : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\ExistsMeasY.lean",
+      "line": 20,
+      "snippet": "scoped macro \"obt \" p:Lean.Parser.Tactic.rcasesPatMed \" := \" e:term : tactic => `(tactic| (have x := $e; obtain $p := x))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\IsCechOneCoboundaryOfRefinement.lean",
+      "line": 8,
+      "snippet": "local macro \"opens_le\" : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\IsProperOfFiniteType.lean",
+      "line": 30,
+      "snippet": "macro \"lbt\" : tactic => `(tactic| (repeat (first | assumption | apply pull_isLB)))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\ExistsFormalBiextMap.lean",
+      "line": 87,
+      "snippet": "local macro \"no_const\" : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\ExistsFormalBiextMap.lean",
+      "line": 96,
+      "snippet": "local macro \"push_map\" h:ident : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\GermEvGermEvThreePoints.lean",
+      "line": 87,
+      "snippet": "local macro \"gp\" : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\FormalGroupCharts\\GermEvGermEvThreePoints.lean",
+      "line": 92,
+      "snippet": "local macro \"push_ev\" loc:(Lean.Parser.Tactic.location)? : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\IsClassSystem.lean",
+      "line": 29,
+      "snippet": "scoped macro \"geo_cases \" h:ident D:ident D':ident : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\IsClassSystem.lean",
+      "line": 94,
+      "snippet": "scoped macro \"base_cases \" r:ident B:ident B':ident : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\LiftSetupOverExtendedDataIntegralFormsEq.lean",
+      "line": 15,
+      "snippet": "local macro:max \"kc% \" e:term:max : term => `((by kexactB $e))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\RatCopyIff.lean",
+      "line": 16,
+      "snippet": "local macro:max \"kc% \" e:term:max : term => `((by kexactB $e))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\SetupRelIffSameData.lean",
+      "line": 21,
+      "snippet": "scoped macro \"set_cases \" h1:ident h2:ident N:ident N':ident X:ident X':ident : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\InertiaEigenvalues\\TieMove.lean",
+      "line": 15,
+      "snippet": "local macro:max \"kc% \" e:term:max : term => `((by kexactB $e))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\CharWSeedStd.lean",
+      "line": 16,
+      "snippet": "local macro \"qmove \" h:term : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\EqCjOneSmul.lean",
+      "line": 69,
+      "snippet": "local macro \"qmove \" h:term : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ExistsNormalisedReadingTransportedNewTwist.lean",
+      "line": 13,
+      "snippet": "local macro:max \"kc% \" e:term:max : term => `((by kexactB $e))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ExistsSelectedRealization.lean",
+      "line": 43,
+      "snippet": "local macro:max \"kq% \" e:term:max : term => `((by kexactB $e))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\FormGroupsModelsActionsMeasuresBasesCharacterise.lean",
+      "line": 18,
+      "snippet": "local macro \"ksub \" h:ident x:ident y:term : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\FormGroupsModelsActionsMeasuresBasesCharacterise.lean",
+      "line": 30,
+      "snippet": "local macro \"tie_cases\" : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\FormGroupsModelsActionsMeasuresBasesCharacterise.lean",
+      "line": 81,
+      "snippet": "local macro \"pre_cases\" : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\LineModelTrueOfFalse.lean",
+      "line": 9,
+      "snippet": "local macro \"opens_le_auto\" : tactic => `(tactic| (refine SetLike.le_def.2 fun z hz => ?_; simp only [TopologicalSpace.Opens.mem_inf] at hz \u22a2; tauto))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\RealDatumPrerequisitesUpdateModels.lean",
+      "line": 18,
+      "snippet": "scoped macro \"obt \" p:Lean.Parser.Tactic.rcasesPatMed \" := \" e:term : tactic => `(tactic| (have x := $e; obtain $p := x))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+      "line": 18,
+      "snippet": "local macro \"ksub \" h:ident x:ident y:term : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+      "line": 25,
+      "snippet": "local macro \"pre_sub\" : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+      "line": 30,
+      "snippet": "local macro \"keq \" n:ident x:term:max y:term:max h:term:max : tactic => `(tactic|"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+      "line": 161,
+      "snippet": "local macro \"tie_cases\" : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ReferenceTupleWeilDatumVectorPolynomialMapEnlarg.lean",
+      "line": 213,
+      "snippet": "local macro \"pre_cases\" : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\RigidFrameSymmetricRatioSeries.lean",
+      "line": 49,
+      "snippet": "macro \"jet_tac\" : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\RingSpecNormalisedCharacterEq.lean",
+      "line": 75,
+      "snippet": "scoped macro \"copy_cases \" h:ident D:ident D':ident : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+      "line": 19,
+      "snippet": "local macro \"ksub \" h:ident x:ident y:term : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+      "line": 53,
+      "snippet": "local macro \"tie_cases\" : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+      "line": 72,
+      "snippet": "local macro \"coef_cases\" : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\IwasawaDecomposition\\ThetaLiftAtReferenceTupleOverEnlargedBase.lean",
+      "line": 183,
+      "snippet": "local macro \"pre_cases\" : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\JetHarmonics\\IntegralChartFormalBiext.lean",
+      "line": 36,
+      "snippet": "local macro \"no_const\" : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\JetHarmonics\\IntegralChartFormalBiext.lean",
+      "line": 46,
+      "snippet": "local macro \"push_map\" : tactic =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\ModuliProofs\\ExistsUniqueRigMulRight.lean",
+      "line": 601,
+      "snippet": "local macro \"grp_comb \" e:term : tactic => `(tactic| ("
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TransferBottom.lean",
+      "line": 24,
+      "snippet": "local macro:max \"kc% \" e:term:max : term => `((by kexactB $e))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TransferFlip.lean",
+      "line": 28,
+      "snippet": "local macro:max \"kc% \" e:term:max : term => `((by kexactB $e))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TwoLeMOf.lean",
+      "line": 72,
+      "snippet": "local macro:max \"kd% \" e:term:max : term => `((by kexactB $e))"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TwoLeMOf.lean",
+      "line": 74,
+      "snippet": "local macro \"copyDec% \" d:term:max : term =>"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\TwistedOperators\\TwoLeMOf.lean",
+      "line": 78,
+      "snippet": "local macro \"copyIsV% \" h:term:max : term =>"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\RealGroupAnalysis\\UnitaryActions\\ContinuousAdelicGL2OfContinuousEntries.lean",
+      "line": 34,
+      "snippet": "local macro \"sl2\" : tactic => `(tactic|"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\RealGroupAnalysis\\UnitaryActions\\ContinuousAdelicGL2OfContinuousEntries.lean",
+      "line": 36,
+      "snippet": "local macro \"gl2\" : tactic => `(tactic|"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\EtaleClopenDescent\\ExistsHeckeCorrespondenceOnIntegralShimuraModel.lean",
+      "line": 103,
+      "snippet": "local macro \"cp \" m:term:max : term =>"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\ThetaCorrespondence\\ThetaPairLifts\\ThirdPlaceSeries\\ExistsSelectionPairLocalLanglands.lean",
+      "line": 29,
+      "snippet": "local macro:max \"kq% \" e:term:max : term => `((by kexactB $e))"
+    },
+    {
+      "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\Cup1CoboundaryMemBoundaries.lean",
+      "line": 96,
+      "snippet": "macro \"fin_order\" : tactic =>"
+    },
+    {
+      "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\DFormMem.lean",
+      "line": 85,
+      "snippet": "local macro \"fa\" : tactic =>"
+    },
+    {
+      "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\GradedFormCocycle.lean",
+      "line": 15,
+      "snippet": "local macro \"fa\" : tactic =>"
+    },
+    {
+      "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\NewformHeckeEigenvalue.lean",
+      "line": 23,
+      "snippet": "local macro \"gl2\" : tactic => `(tactic| (apply Units.ext; ext i j; fin_cases i <;> fin_cases j <;>"
+    },
+    {
+      "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\ShuffleCup1FormulaPositiveDegree.lean",
+      "line": 29,
+      "snippet": "macro \"fin_order'\" : tactic =>"
+    },
+    {
+      "rel": "Development\\AutomorphicSpectrum\\Proofs\\BlockDecomposition\\TaylorDifferentialRepresentative.lean",
+      "line": 59,
+      "snippet": "local macro \"fa\" : tactic =>"
+    },
+    {
+      "rel": "Development\\EtaleCohomology\\EtaleSheaves\\ChasePf.lean",
+      "line": 105,
+      "snippet": "macro \"meq\" : tactic => `(tactic| first"
+    },
+    {
+      "rel": "Development\\EtaleCohomology\\TateTwists\\EtaleTensorCycleLocallyLowersTopDegreeOfRowExact.lean",
+      "line": 9,
+      "snippet": "local macro \"TI \" w:term:max : term => `({p : \u2124 \u00d7 \u2124 // p.1 + p.2 = $w})"
+    },
+    {
+      "rel": "Development\\EtaleCohomology\\TateTwists\\EtaleTensorCycleLocallyLowersTopDegreeOfRowExact.lean",
+      "line": 11,
+      "snippet": "local macro \"TF \" C:term:max J:term:max U:term:max w:term:max : term =>"
+    },
+    {
+      "rel": "Development\\WeilBound\\CoreStatements\\HodgeTatePoints\\CbBase.lean",
+      "line": 34,
+      "snippet": "macro \"zz\" : tactic => `(tactic| repeat' with_reducible first"
+    },
+    {
+      "rel": "Development\\WeilBound\\CoreStatements\\HodgeTatePoints\\CbBase.lean",
+      "line": 81,
+      "snippet": "macro \"evs\" loc:(Lean.Parser.Tactic.location)? : tactic => `(tactic|"
+    },
+    {
+      "rel": "Development\\WeilBound\\CoreStatements\\HodgeTatePoints\\CcBase.lean",
+      "line": 42,
+      "snippet": "macro \"ztac\" : tactic => `(tactic| repeat' (first"
+    },
+    {
+      "rel": "Development\\WeilBound\\CoreStatements\\HodgeTatePoints\\CcBase.lean",
+      "line": 81,
+      "snippet": "macro \"evs\" \" at \" h:ident : tactic => `(tactic| simp (disch := ztac) only [FGLaw.add, ev_mul', ev_one, ev_ev, evV_cons,"
+    },
+    {
+      "rel": "Development\\WeilBound\\CoreStatements\\PadicHodgeComparison\\EtaleCohomologyComparison\\CechPairings\\FaceMapCompSuccAboveCastSucc.lean",
+      "line": 227,
+      "snippet": "macro \"fin_tac\" : tactic => `(tactic| (funext x; first | (apply Fin.ext; simp only [Function.comp_apply, vsA, vpA, Fin.val_succ, Fin.val_castSucc, Fin.val_zero, Fin.val_last, id]; split_ifs <;> omega)"
+    },
+    {
+      "rel": "Formalism\\DistinguishedUnitIdeals\\DistinguishedOrderProofs\\RhoMapFunctorial.lean",
+      "line": 10,
+      "snippet": "local macro \"modx\" : tactic =>"
+    },
+    {
+      "rel": "Formalism\\EllipticTorsion\\EllipticTorsionProofs\\Change.lean",
+      "line": 66,
+      "snippet": "macro \"change_aux_intm\" : tactic => `(tactic| (repeat (first"
+    },
+    {
+      "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CoordinateCommuteRaisingConstant.lean",
+      "line": 573,
+      "snippet": "local macro \"mx2_dg\" : tactic => `(tactic| (simp only [pA, pbA, cA, ciA, cbA, cbiA, zA, ziA, zbA, zbiA, ggA, ggiA, nabA_eq, nabsA_eq, sc, Matrix.scalar_apply, Matrix.diagonal_mul_diagonal, Matrix.diag"
+    },
+    {
+      "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CornerBlockActionInvariant.lean",
+      "line": 72,
+      "snippet": "local macro \"blks\" : tactic => `(tactic| simp only [Ux3.block3_apply, Matrix.fromBlocks_apply\u2081\u2081, Matrix.fromBlocks_apply\u2081\u2082,"
+    },
+    {
+      "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CutCptCopy.lean",
+      "line": 87,
+      "snippet": "elab \"cpt_copy_thms\" : command => do"
+    },
+    {
+      "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\EmbedLoweringConstant.lean",
+      "line": 12,
+      "snippet": "local macro \"noncomm_match_scalars\" : tactic => `(tactic|"
+    },
+    {
+      "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\LevelNablaStarRelations.lean",
+      "line": 353,
+      "snippet": "local macro \"mx2_dg\" : tactic => `(tactic| (simp only [pA, pbA, cA, ciA, cbA, cbiA, zA, ziA, zbA, zbiA, ggA, ggiA, nabA_eq, nabsA_eq, sc,"
+    },
+    {
+      "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\LinearFormRadicalRankOne.lean",
+      "line": 55,
+      "snippet": "local macro \"blks\" : tactic => `(tactic| simp only [Ux3.block3_apply, Matrix.fromBlocks_apply\u2081\u2081, Matrix.fromBlocks_apply\u2081\u2082,"
+    },
+    {
+      "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\RadicalUnipotentFirstBasisEqOne.lean",
+      "line": 412,
+      "snippet": "local macro \"blks\" : tactic => `(tactic| simp only [Ux3.block3_apply, Matrix.fromBlocks_apply\u2081\u2081, Matrix.fromBlocks_apply\u2081\u2082,"
+    },
+    {
+      "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\RadicalUnipotentFirstBasisEqOne.lean",
+      "line": 526,
+      "snippet": "local macro \"blks\" : tactic => `(tactic| simp only [Ux3.block3_apply, Matrix.fromBlocks_apply\u2081\u2081, Matrix.fromBlocks_apply\u2081\u2082,"
+    },
+    {
+      "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\RttUpperRelationsFromDescent.lean",
+      "line": 30,
+      "snippet": "macro \"distrib_module\" : tactic =>"
+    },
+    {
+      "rel": "Formalism\\LocalToGlobal\\IndefiniteForms\\IndefiniteTree\\FunctionalLowerBoundOfConditionsNumeric.lean",
+      "line": 231,
+      "snippet": "macro \"pos_tac\" : tactic =>"
+    },
+    {
+      "rel": "Formalism\\LocalToGlobal\\IndefiniteForms\\IndefiniteTree\\FunctionalLowerBoundOfConditionsNumeric.lean",
+      "line": 234,
+      "snippet": "macro \"onele_tac\" : tactic =>"
+    },
+    {
+      "rel": "Formalism\\LocalToGlobal\\IndefiniteReal\\HeckeNonvanishing\\Imports.lean",
+      "line": 5,
+      "snippet": "elab \"kexactB \" e:term : tactic => withMainContext do"
+    },
+    {
+      "rel": "Formalism\\LocalToGlobal\\NumberFieldFamilies\\OwnStruct.lean",
+      "line": 53,
+      "snippet": "elab \"kcopy \" t:term : tactic => withMainContext do"
+    },
+    {
+      "rel": "Formalism\\LocalToGlobal\\NumberFieldFamilies\\OwnStruct.lean",
+      "line": 60,
+      "snippet": "elab \"#kcopy_probe \" t:term \" : \" ty:term : command => Command.runTermElabM fun _ => do"
+    },
+    {
+      "rel": "Formalism\\LocalToGlobal\\TorsionIntegrality\\TorsionTranslationPowers\\NonsingularJetNorms\\NonsingularNorm.lean",
+      "line": 70,
+      "snippet": "macro \"integ\" : tactic =>"
+    },
+    {
+      "rel": "Formalism\\PeriodIntegrals\\UnitaryGroupMassFormula\\DensityLemma\\PFibreBoundV.lean",
+      "line": 175,
+      "snippet": "macro \"nbt\" : tactic => `(tactic| (simp only [unipotentBlockMatrix, Matrix.of_apply]; split_ifs <;>"
+    },
+    {
+      "rel": "Formalism\\PeriodIntegrals\\UnitaryGroupMassFormula\\GaussianUniqueness\\MulMApply.lean",
+      "line": 12,
+      "snippet": "macro \"lvo\" : tactic => `(tactic| (intro a b c h1 h2; (try dsimp only at h1 h2 \u22a2); omega))"
+    },
+    {
+      "rel": "Formalism\\PeriodIntegrals\\UnitaryGroupMassFormula\\LevelImageArithmetic\\GlevImageOf.lean",
+      "line": 12,
+      "snippet": "local macro \"ifarith\" : tactic =>"
+    },
+    {
+      "rel": "Formalism\\SatakeDualWeyl\\AdelicIwasawaHecke\\FIwasawaC.lean",
+      "line": 7,
+      "snippet": "macro \"fIwasawa_omega\" : tactic =>"
+    },
+    {
+      "rel": "Formalism\\SharpRestriction\\Divisibility\\GeneratorPowers\\FBMapPf.lean",
+      "line": 153,
+      "snippet": "local macro \"fbm\" : tactic => `(tactic| (simp only [map_mul, map_one, FGLaw.add, map_ev', mp_cons, mp_nil, mp_pt, mp_zero,"
+    },
+    {
+      "rel": "Formalism\\SharpRestriction\\Divisibility\\LocalNonemptiness\\SubsingletonRankIndicatorIff.lean",
+      "line": 276,
+      "snippet": "macro \"exists_prescribed_local_data\" : tactic => `(tactic| (intros; first | trivial | rfl | exact Subsingleton.elim _ _ | simp))"
+    },
+    {
+      "rel": "ReciprocityTheory\\ReductiveGroups\\ArithmeticGeometry\\DiscreteValuationRings\\ExistsRosatiGen.lean",
+      "line": 34,
+      "snippet": "macro \"secTac\" : tactic => `(tactic| (simp [Sum.forall, Fin.forall_fin_succ, Over.w, Over.w_assoc, eSec, Matrix.cons_val_zero, Matrix.cons_val_succ]))"
+    },
+    {
+      "rel": "ReciprocityTheory\\ReductiveGroups\\ArithmeticGeometry\\ExtensionDescent\\Theta1.lean",
+      "line": 25,
+      "snippet": "macro \"ones\" : tactic => `(tactic| (repeat (first | erw [map_one] | erw [one_zpow] | erw [one_pow] | erw [inv_one] | erw [_root_.mul_one] | erw [_root_.one_mul])))"
+    }
+  ],
+  "open_private": [
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\AdmissibleFamilyValuationPlaces.lean",
+      "line": 16,
+      "snippet": "open private place from Development.AutomorphicArithmetic.LocalEmbeddings.PairMain"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\DivisorProofs\\SymplecticGroupGeneratedLeviLowerUnipotentWeyl.lean",
+      "line": 6,
+      "snippet": "open private exists_symmetric_X_isUnit_det_add_mul_of_symplectic from Mathlib.LinearAlgebra.SymplecticGroup"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\FlagMeasures\\CmEulerProductDiscrUnramified.lean",
+      "line": 17,
+      "snippet": "open private euler_factor_log_bound partial_sums_log_euler_factor_le from Formalism.GL3MeanSquares.HookFormulaTorsion.SumWeightsOverPrimeLeHalfDegree"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\FlagMeasures\\LValEtaBounds.lean",
+      "line": 12,
+      "snippet": "open private euler_factor_log_bound partial_sums_log_euler_factor_le from Formalism.GL3MeanSquares.HookFormulaTorsion.SumWeightsOverPrimeLeHalfDegree"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\FoundationProofs\\ExistsIsSymplecticBasisToMatrixOffDiagDvd.lean",
+      "line": 6,
+      "snippet": "open private exists_symmetric_X_invertible_add_mul_of_ker_inter_eq_bot from"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\GlobalInterpolation\\HasProdQuadExtLocalEulerFactorInvInv.lean",
+      "line": 16,
+      "snippet": "open private euler_factor_log_bound partial_sums_log_euler_factor_le from Formalism.GL3MeanSquares.HookFormulaTorsion.SumWeightsOverPrimeLeHalfDegree"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\GlobalInterpolation\\MultipliableEulerFac.lean",
+      "line": 13,
+      "snippet": "open private euler_factor_log_bound partial_sums_log_euler_factor_le from Formalism.GL3MeanSquares.HookFormulaTorsion.SumWeightsOverPrimeLeHalfDegree"
+    },
+    {
+      "rel": "Development\\AbelianVarietyTheory\\Proofs\\SiegelThetaTransformation\\SymplecticEqParabolicJParabolicJParabolic.lean",
+      "line": 6,
+      "snippet": "open private exists_symmetric_X_isUnit_det_add_mul_of_symplectic from Mathlib.LinearAlgebra.SymplecticGroup"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\JumpsOpen.lean",
+      "line": 6,
+      "snippet": "open private UpperTheory.V.Af.JumpsAbove.char_mult UpperTheory.V.Af.JumpsAbove.flag_mult from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.JumpsAbove"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\HeckeAdjoints\\SatLocFree.lean",
+      "line": 8,
+      "snippet": "open private UpperTheory.V.Af.RealLocalComponent.exists_comp UpperTheory.V.Af.RealLocalComponent.isotypic from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\HermitianTwists\\CentChar.lean",
+      "line": 5,
+      "snippet": "open private main sc_comm fin_sc from Development.AutomorphicArithmetic.AutomorphicVarieties.IdeleGenerators.ShortLatticeUnitarize.CompactBoxLattices.CentChar"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\HermitianTwists\\Descend2.lean",
+      "line": 4,
+      "snippet": "open private bound cas wt_low from Development.AutomorphicArithmetic.AutomorphicVarieties.GaloisLibrary.CrystallineBaseChange.Sl2Low"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\HermitianTwists\\EigOfLow.lean",
+      "line": 7,
+      "snippet": "open private untwist eig_unique level_zero_eq_maximal_compact ev_not_dvd from Development.AutomorphicArithmetic.AutomorphicVarieties.GaloisLibrary.CrystallineBaseChange.RepEig"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\HermitianTwists\\EvPl.lean",
+      "line": 4,
+      "snippet": "open private normV_inj normV_surj from Development.AutomorphicArithmetic.AutomorphicVarieties.GaloisLibrary.CrystallineBaseChange.CharEq"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\HermitianTwists\\HermOf.lean",
+      "line": 5,
+      "snippet": "open private lie_one from Development.AutomorphicArithmetic.AutomorphicVarieties.GaloisLibrary.CrystallineBaseChange.RepEig"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\HermitianTwists\\HolTwo.lean",
+      "line": 4,
+      "snippet": "open private eps eps_Eop from Development.AutomorphicArithmetic.AutomorphicVarieties.GaloisLibrary.CrystallineBaseChange.HolVec"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\StrongMultiplicityOne\\Compl.lean",
+      "line": 12,
+      "snippet": "open private stab_orthRel from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.SmoothRepresentationsGL.InnerZero"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\TemperedLocalComponents\\AutNewform.lean",
+      "line": 17,
+      "snippet": "open private UpperTheory.V.Af.infOf_of_weights UpperTheory.V.Af.exists_over from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.LevelQ"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\AutomorphicForms\\TemperedLocalComponents\\AutNewform.lean",
+      "line": 18,
+      "snippet": "open private UpperTheory.V.Af.NewformAutomorphy.ev_not_mem UpperTheory.V.Af.NewformAutomorphy.normV_eq UpperTheory.V.Af.NewformAutomorphy.scale_charpoly"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\CurveDVRSpecialization\\FinCrit.lean",
+      "line": 9,
+      "snippet": "open private UpperTheory.V.Pr.npe_dim_one from Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.NicePrimeEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\GaloisLibrary\\CrystallineBaseChange\\CharpolySmul.lean",
+      "line": 18,
+      "snippet": "open private UpperTheory.V.Af.infOf_of_weights UpperTheory.V.Af.exists_over from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.LevelQ"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\GaloisLibrary\\CrystallineBaseChange\\CharpolySmul.lean",
+      "line": 19,
+      "snippet": "open private UpperTheory.V.Af.NewformAutomorphy.ev_not_mem UpperTheory.V.Af.NewformAutomorphy.scale_charpoly"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\HeightAndVanishing\\HeightVanishingHypotheses.lean",
+      "line": 23,
+      "snippet": "import Batteries.Tactic.OpenPrivate"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\LiteratureResults\\SymmetricAdjointFrobenius\\UnitTw.lean",
+      "line": 9,
+      "snippet": "open private orb orb_comm annPart exists_type decomp continuous_pInf from Development.AutomorphicArithmetic.AutomorphicVarieties.IdeleGenerators.ShortLatticeUnitarize.CompactBoxLattices.CentChar"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\LiteratureResults\\SymmetricAdjointFrobenius\\UnitTw.lean",
+      "line": 10,
+      "snippet": "open private UpperTheory.V.Lit.JL.abs_pow from Development.AutomorphicArithmetic.AutomorphicVarieties.LiteratureResults.JacquetLanglandsLattices.DiscOfCusp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\AutomorphyDescent\\AutEnd2.lean",
+      "line": 6,
+      "snippet": "open private kills_pow pairing2 from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.RankTwoDescentImagQuadratic"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\AutomorphyDescent\\AutEnd2.lean",
+      "line": 7,
+      "snippet": "open private kills_open exists_two flag det_one sq_of_trace norm_lt' cont_val cont_of_open irr_sub comm_mem isIrr_of tw_tw det_star conj_mat from Development.AutomorphicArithmetic.AutomorphicVarieties"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\LocalConditionCharacters\\AutNewformAOfEx.lean",
+      "line": 21,
+      "snippet": "open private UpperTheory.V.Af.infOf_of_weights UpperTheory.V.Af.exists_over from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.LevelQ"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\LocalConditionCharacters\\AutNewformAOfEx.lean",
+      "line": 22,
+      "snippet": "open private UpperTheory.V.Af.NewformAutomorphy.ev_not_mem from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.NewformAut"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\LocalConditionCharacters\\AutNewformAOfEx.lean",
+      "line": 23,
+      "snippet": "open private UpperTheory.V.Br.AutomorphicNewformFromAlmostEverywhere.flag_stable UpperTheory.V.Br.AutomorphicNewformFromAlmostEverywhere.dual_det UpperTheory.V.Br.AutomorphicNewformFromAlmostEverywher"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\LocalConditionCharacters\\AutNewformAOfEx.lean",
+      "line": 24,
+      "snippet": "open private cc_ex kills_cc kills_pow pairing2 from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.RankTwoDescentSplit"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\LocalConditionCharacters\\AutNewformAOfEx.lean",
+      "line": 25,
+      "snippet": "open private UpperTheory.V.Z.Win.polarized_of_att from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.AutomorphyLifting.PolarizedLinkage.AUpDownOf"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\LocalConditionCharacters\\AutNewformAOfEx.lean",
+      "line": 26,
+      "snippet": "open private UpperTheory.V.Z.Win.tw_tw_inv from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.AutomorphyLifting.PolarizedLinkage.AIsoTwOf"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\LocalConditionCharacters\\LocalConditionOfFlagOfCharactersNotCyclotomicShi.lean",
+      "line": 17,
+      "snippet": "open private ex_elt algPow_const flag_cont cyc_cont from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.PurityTempered.AlgPowConst"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\LocalConditionCharacters\\LocalConditionOfFlagOfCharactersNotCyclotomicShi.lean",
+      "line": 18,
+      "snippet": "open private ratio_lt from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.PurLocSW"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\LocalConditionCharacters\\LocalConditionOfFlagOfCharactersNotCyclotomicShi.lean",
+      "line": 19,
+      "snippet": "open private place_under pow_eq_one_of_kills charpoly_of_flag from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.WinFreePU"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PAdicTorsionHoms\\SplitTr.lean",
+      "line": 19,
+      "snippet": "open private UpperTheory.V.Af.RealLocalComponent.exists_comp UpperTheory.V.Af.RealLocalComponent.isotypic from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PAdicTorsionHoms\\SplitTr.lean",
+      "line": 20,
+      "snippet": "open private satLocFree from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.HeckeAdjoints.SatLocFree"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PAdicTorsionHoms\\SplitTr.lean",
+      "line": 21,
+      "snippet": "open private isotypic from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.TraceFormula.GL1SpectralBounds.OneSat"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PolarizedLinkage\\AAcrossOf.lean",
+      "line": 12,
+      "snippet": "open private across_cc across_pair across_up across_irr across_tf from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.CentralResidueGroups.Across"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PolarizedLinkage\\FirstConditionUp.lean",
+      "line": 12,
+      "snippet": "open private across_cc across_pair across_up across_irr from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.CentralResidueGroups.Across"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PolarizedLinkage\\LocDataT.lean",
+      "line": 17,
+      "snippet": "open private rel_of_chars chi_unit from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.LLocData"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PolarizedLinkage\\LocDataT.lean",
+      "line": 18,
+      "snippet": "open private charpoly_smul_prod absPow_neg_nat from Development.AutomorphicArithmetic.AutomorphicVarieties.PatchingModules.NilpotentLevelLowering.NuChar"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PrimeIndexConstruction\\CuspidalRankFourRegularAlgebraicTotallyComplex.lean",
+      "line": 7,
+      "snippet": "open private half_pow from Development.AutomorphicArithmetic.AutomorphicVarieties.WeakShimuraTheory.ResidueFlagPoints.HalfPow"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PrimeIndexConstruction\\LocTransAlt.lean",
+      "line": 12,
+      "snippet": "open private UpperTheory.V.Sd.Wc.sep_of_sum from Development.AutomorphicArithmetic.AutomorphicVarieties.IdeleGenerators.ShortLatticeUnitarize.CompactBoxLattices.FinProj"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PrimeIndexConstruction\\LocTransAlt.lean",
+      "line": 13,
+      "snippet": "open private UpperTheory.V.Af.Nf.satLoc' from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.NewformCoefficients.SatOfVec"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PrimeIndexConstruction\\LocTransAlt.lean",
+      "line": 14,
+      "snippet": "open private UpperTheory.V.Af.RealLocalComponent.exists_comp UpperTheory.V.Af.RealLocalComponent.isotypic from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PrimeIndexConstruction\\PlainAtRTwist.lean",
+      "line": 10,
+      "snippet": "open private expo_intR sys_twist from Development.AutomorphicArithmetic.AutomorphicVarieties.IdeleGenerators.HolomorphicIrreducibility.DenseRangeUnitsR"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PrimeIndexConstruction\\PsOfForm.lean",
+      "line": 3,
+      "snippet": "import Batteries.Tactic.OpenPrivate"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PrimeIndexConstruction\\PsOfForm.lean",
+      "line": 12,
+      "snippet": "open private UpperTheory.V.Sd.cent UpperTheory.V.Sd.reps UpperTheory.V.Sd.pi_mem UpperTheory.V.Sd.pi_pow UpperTheory.V.Sd.pi_dec UpperTheory.V.Sd.tors"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PrimeIndexConstruction\\SphPlain.lean",
+      "line": 15,
+      "snippet": "open private UpperTheory.V.Af.RealLocalComponent.isotypic from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.LocCompR"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\PrimeIndexConstruction\\SphPlain.lean",
+      "line": 16,
+      "snippet": "open private satLocFree from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.HeckeAdjoints.SatLocFree"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\QuadraticCharpolySplitting\\QuadFamSplit.lean",
+      "line": 5,
+      "snippet": "open private card_bad irr_inf from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.CentralResidueGroups.EqOfRes"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\AutomorphyLifting\\UnitaryGaloisFamilies\\PlainGd.lean",
+      "line": 12,
+      "snippet": "open private UpperTheory.V.Z.Win.MonodromyFreeReciprocity.isL_chars UpperTheory.V.Z.Win.MonodromyFreeReciprocity.monodromy_free_sum_list UpperTheory.V.Z.Win.MonodromyFreeReciprocity.monodromy_free_of_"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\CuspidalDescent\\GLDenseRanges\\InertiaPartMaps\\AbsSpec2.lean",
+      "line": 9,
+      "snippet": "open private spec_intIff spec_int spec_unit spec_chi spec_cl from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.SpecIntIff"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\CuspidalDescent\\GLDenseRanges\\InertiaPartMaps\\EPartPi.lean",
+      "line": 19,
+      "snippet": "open private vs_ne part_eq rank_of from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.LinkedUnramifiedChains.TeichmullerParts.SubalgebraIntegrality.ZeroDimMemIwahoriFixed"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\CuspidalDescent\\GLDenseRanges\\InertiaPartMaps\\MuHeckeE.lean",
+      "line": 8,
+      "snippet": "open private exists_semi joint_gen act_lam from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.LinkedUnramifiedChains.TeichmullerParts.SubalgebraIntegrality.FieldNontrivial"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\CuspidalDescent\\GLDenseRanges\\InertiaPartMaps\\ZEqDimE.lean",
+      "line": 16,
+      "snippet": "open private au_isTeich from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\CuspidalDescent\\SphericalTwists\\JTwist.lean",
+      "line": 14,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\CuspidalTwists\\AlgPosOfExpo.lean",
+      "line": 15,
+      "snippet": "open private cent charEig_cyc_inv algSat_eq from Development.AutomorphicArithmetic.AutomorphicVarieties.LiteratureResults.SymmetricAdjointFrobenius.AdAutQ"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\CuspidalTwists\\AlgPosOfExpo.lean",
+      "line": 16,
+      "snippet": "open private diagR infDiag_eqR diagR_mk ev_notMem from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.DenseRangeUnitsR"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\GammaLaurentFactors\\LocalEmbeddingNorms\\MatchBCOf.lean",
+      "line": 13,
+      "snippet": "open private normV_absNorm absNorm_pow exists_over finite_above pick pick_spec sat_unique sat_card bound_cx unr_cancel"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\InductionEstimates\\SpectralOperatorNorms\\ChebyshevNormEstimates\\Exponents3.lean",
+      "line": 9,
+      "snippet": "open private pow_le_exp_eventually err_bound2 solve_bound2 from Development.AutomorphicArithmetic.Foundations.Convolution.PolynomialCoefficientBounds.PowLeExpEventually"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\KatoQuadraticCharacters\\NewformTwistNorms\\AutomorphicNewformOfHyp.lean",
+      "line": 19,
+      "snippet": "open private UpperTheory.V.Af.infOf_of_weights UpperTheory.V.Af.exists_over from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.LevelQ"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\KatoQuadraticCharacters\\NewformTwistNorms\\AutomorphicNewformOfHyp.lean",
+      "line": 20,
+      "snippet": "open private UpperTheory.V.Af.NewformAutomorphy.ev_not_mem UpperTheory.V.Af.NewformAutomorphy.normV_eq UpperTheory.V.Af.NewformAutomorphy.scale_charpoly"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\KatoQuadraticCharacters\\NewformTwistNorms\\NewVec.lean",
+      "line": 7,
+      "snippet": "open private UpperTheory.V.Af.Nf.liftHol from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.NewformRepOf"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\KatoQuadraticCharacters\\SphericalDecomposition\\TypeIIOfBlochKatoLocalPoint.lean",
+      "line": 5,
+      "snippet": "open private bk_map IsBlockSL2Embedding pA sA pB sB pC decomp ad_sA pA_ad wOf wOf_eq pB_ad ad_sB pC_ad ad_pC pA_ad_one pA_ad_c repA pair_eq isBlock_reducible_three_dim pC_mem cont_pA cont_pB cont_pC f"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\LeviSmoothLocalization\\PrincipalSeriesMatching\\AdSysOf.lean",
+      "line": 10,
+      "snippet": "open private Ad3P.SEGAux.frobenius_eigenvalues_trace_zero_adjoint Ad3P.SEGAux.charEig_cyc_inv Ad3P.SEGAux.algSat_eq from PositivityTheory.AutomorphicForms.PublishedInputs.CuspidalContinuity.Archimedea"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\LeviSmoothLocalization\\PrincipalSeriesMatching\\MatchIndX.lean",
+      "line": 15,
+      "snippet": "open private absNorm_pow exists_over finite_above pick pick_spec sat_unique sat_card bound_cx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\LeviSmoothLocalization\\PrincipalSeriesMatching\\MatchIndX.lean",
+      "line": 18,
+      "snippet": "open private pol_one cnt_of_pol comp_cancel from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.LeviSmoothLocalization.PrincipalSeriesMatching.MatchBCX"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\LinkedUnramifiedChains\\LogarithmicNormBounds\\LinkedUnitaryEndsOfInputs.lean",
+      "line": 27,
+      "snippet": "open private UpperTheory.V.J.oe_big UpperTheory.V.J.oe_res UpperTheory.V.J.oe_modIn from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.LinkedUnramifiedChains.DerivativeDivi"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\LinkedUnramifiedChains\\WeightInfinitesimalCharacters\\OneCharU.lean",
+      "line": 5,
+      "snippet": "open private chHom gd_chHom exists_unram isPush_push trace_reducible_three_dim from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.OneChar"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\LinkedUnramifiedChains\\WeightInfinitesimalCharacters\\PtHypU.lean",
+      "line": 4,
+      "snippet": "open private isLocPt_toBar map_reducible_three_dim coboundary_of_mem_B1 isPush_push from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.MapReducibleT"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\LinkedUnramifiedChains\\WeightInfinitesimalCharacters\\TypeIIOfBlochKatoLocalPoint.lean",
+      "line": 4,
+      "snippet": "open private bk_map IsBlockSL2Embedding pA sA pB sB pC decomp ad_sA pA_ad wOf wOf_eq pB_ad ad_sB pC_ad ad_pC pA_ad_one pA_ad_c repA pair_eq isBlock_reducible_three_dim pC_mem cont_pA cont_pB cont_pC f"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\OrdinaryJacquetModules\\FiniteOverL.lean",
+      "line": 12,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\OrdinaryJacquetModules\\OrdJac.lean",
+      "line": 11,
+      "snippet": "open private UpperTheory.V.Hi.OrdB.inv_inj UpperTheory.V.Hi.OrdB.exists_form UpperTheory.V.Hi.OrdB.num UpperTheory.V.Hi.OrdB.tc_single from Development.AutomorphicArithmetic.AutomorphicVarieties.Hecke"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\OrdinaryJacquetModules\\PartPt.lean",
+      "line": 3,
+      "snippet": "import Batteries.Tactic.OpenPrivate"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\OrdinaryJacquetModules\\PartPt.lean",
+      "line": 9,
+      "snippet": "open private cl_one cl_mem classical_fixed_by_iwahori cl_gen cl_stab cl_Yuz from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.ClParts"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\OrdinaryJacquetModules\\PartPt.lean",
+      "line": 10,
+      "snippet": "open private pa_fin pa_part from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.PartAct0"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\OrdinaryJacquetModules\\PlainTorOfPs.lean",
+      "line": 14,
+      "snippet": "open private ex_emb from Development.AutomorphicArithmetic.AutomorphicVarieties.BuildingsResidueChars.HodgeTateWeightsOfLocalGlobal"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AdjointVanishingGsp4RigidPoint.lean",
+      "line": 19,
+      "snippet": "open private factor_abs irr_conj free_up par' from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.ExistsPlaceAbovePrime"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AdmissibleOfTypeII.lean",
+      "line": 9,
+      "snippet": "open private cls_eq_one block_form conj_mat eigvec exists_two from Development.AutomorphicArithmetic.AutomorphicVarieties.UnitaryThreeGroups.AdmissibleOfTypeII"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AlgPosOfExpo.lean",
+      "line": 17,
+      "snippet": "open private charEig_cyc_inv algSat_eq from Development.AutomorphicArithmetic.AutomorphicVarieties.LiteratureResults.SymmetricAdjointFrobenius.AdAutQ"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AlgPosOfExpo.lean",
+      "line": 18,
+      "snippet": "open private diagR infDiag_eqR diagR_mk ev_notMem from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.DenseRangeUnitsR"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutAway.lean",
+      "line": 25,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutAway.lean",
+      "line": 26,
+      "snippet": "open private absPt ss_comp iso_of_det ss_of_irr irr_of_comp irr_iso from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.IrrOfComp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutCsdIso.lean",
+      "line": 13,
+      "snippet": "open private ss_conj from Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.GdMain"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutCsdIso.lean",
+      "line": 14,
+      "snippet": "open private isIrr_iso from Development.AutomorphicArithmetic.AutomorphicVarieties.BuildingsResidueChars.SymmetricCubeIrreducible"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutCsdIso.lean",
+      "line": 15,
+      "snippet": "open private charpoly_conj_gl from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.CharpolyConjugation.CharpolyConjGlAlt"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutEnd2.lean",
+      "line": 17,
+      "snippet": "open private kills_pow pairing2 from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.RankTwoDescentImagQuadratic"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutEnd2.lean",
+      "line": 18,
+      "snippet": "open private kills_open exists_two flag det_one sq_of_trace norm_lt' cont_val cont_of_open irr_sub comm_mem isIrr_of tw_tw det_star conj_mat from Development.AutomorphicArithmetic.AutomorphicVarieties"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutEnd3Alt.lean",
+      "line": 11,
+      "snippet": "open private norm_le_one_of_integral_padic continuous_padic_embedding_rep continuous_units_of_continuous_coe orthogonal_pairing_from_intertwiner irreducible_of_scalar_multiples from Development.Automo"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutNewformAOfEx.lean",
+      "line": 20,
+      "snippet": "open private UpperTheory.V.Af.infOf_of_weights UpperTheory.V.Af.exists_over from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.LevelQ"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutNewformAOfEx.lean",
+      "line": 21,
+      "snippet": "open private UpperTheory.V.Af.NewformAutomorphy.ev_not_mem from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.NewformAut"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutNewformAOfEx.lean",
+      "line": 22,
+      "snippet": "open private UpperTheory.V.Br.AutomorphicNewformFromAlmostEverywhere.flag_stable UpperTheory.V.Br.AutomorphicNewformFromAlmostEverywhere.dual_det UpperTheory.V.Br.AutomorphicNewformFromAlmostEverywher"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutNewformAOfEx.lean",
+      "line": 23,
+      "snippet": "open private cc_ex kills_cc kills_pow pairing2 from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.RankTwoDescentSplit"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutNewformAOfEx.lean",
+      "line": 24,
+      "snippet": "open private UpperTheory.V.Z.Win.tw_tw_inv from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.AutomorphyLifting.PolarizedLinkage.AIsoTwOf"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutomorphyDescentSolvableCMToImaginaryQuadraticA.lean",
+      "line": 11,
+      "snippet": "open private cc_ex from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.CentralResidueGroups.CcEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutomorphyU3OfEndoscopy.lean",
+      "line": 15,
+      "snippet": "open private tw_iso conj_left matIrr_conj att_iso dg corner_conj from Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.GdMain"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutUOT.lean",
+      "line": 23,
+      "snippet": "open private ev_offL unram_ev ss_irr irr_conj iso_deg_one from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.SpehInfLenOne"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutUOT.lean",
+      "line": 24,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutUOT.lean",
+      "line": 25,
+      "snippet": "open private split_l from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.FiniteOverL"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\AutUpA.lean",
+      "line": 23,
+      "snippet": "open private tf cyc_conj isIrr_of_matIrr matIrr_tw pair_of cont_hom lc_of_ker ad_down left_conj from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.I"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\BcOf.lean",
+      "line": 20,
+      "snippet": "open private ss_irr irr_conj iso_split ev_away from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.LinkedUnramifiedChains.TeichmullerParts.SubalgebraIntegrality.SpehInfRankO"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\BcOf.lean",
+      "line": 21,
+      "snippet": "open private unram_ev from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.SpehInfLenOne"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\BirthMix.lean",
+      "line": 16,
+      "snippet": "open private attR_tw_cyc norm_of_cong U1 cong_iff cyc_mem ordAt_tw irrOpen_of cont_units from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.BaseChangeNorms."
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\BirthSeedB.lean",
+      "line": 13,
+      "snippet": "open private half_pow from Development.AutomorphicArithmetic.AutomorphicVarieties.WeakShimuraTheory.ResidueFlagPoints.HalfPow"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\CountS.lean",
+      "line": 12,
+      "snippet": "open private count_norm_int count_chi count_pow count_trace from Development.AutomorphicArithmetic.AutomorphicVarieties.SymplecticGSp4.CountNormInt"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\DnDown.lean",
+      "line": 16,
+      "snippet": "open private tf algClo cyc_cont cyc_conj from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.DownCsd"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\DnHost.lean",
+      "line": 14,
+      "snippet": "open private val_of_even from Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.LkHost"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\EndoscopyRank2Ordinary.lean",
+      "line": 27,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\EndoscopyRank2Ordinary.lean",
+      "line": 28,
+      "snippet": "open private absPt ss_comp iso_of_det ss_of_irr irr_of_comp irr_iso from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.IrrOfComp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\EndPtOf.lean",
+      "line": 15,
+      "snippet": "open private det_comap tw_flag unramified_at_base_place irr_of_mat pt_flag w_ne from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.LinkedUnramifiedChains.ScalarIrreducibili"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\ExistsCmFieldTwistH1.lean",
+      "line": 22,
+      "snippet": "open private factor_abs irr_conj free_up par' from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.ExistsPlaceAbovePrime"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\FirstConditionUp.lean",
+      "line": 16,
+      "snippet": "open private across_cc across_pair across_up across_irr from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.CentralResidueGroups.Across"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\FOneCharU.lean",
+      "line": 15,
+      "snippet": "open private chHom gd_chHom exists_unram isPush_push trace_reducible_three_dim from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.OneChar"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\FPtHypU.lean",
+      "line": 12,
+      "snippet": "open private isLocPt_toBar map_reducible_three_dim coboundary_of_mem_B1 isPush_push from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.MapReducibleT"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\FrobLG.lean",
+      "line": 33,
+      "snippet": "open private ev_offL unram_ev ss_irr irr_conj iso_deg_one from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.SpehInfLenOne"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\FrobLG.lean",
+      "line": 34,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\FrobLG.lean",
+      "line": 35,
+      "snippet": "open private split_l from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.FiniteOverL"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\FrobOfProps.lean",
+      "line": 20,
+      "snippet": "open private UpperTheory.V.Af.exists_sign from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.ExistenceOfGaloisRepresentationsOfHyp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\GdEndOf.lean",
+      "line": 17,
+      "snippet": "open private fix_iff from Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.GdEndOf"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\JEnd.lean",
+      "line": 19,
+      "snippet": "open private ev_offL unram_ev ss_irr irr_conj iso_deg_one from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.SpehInfLenOne"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\JEnd.lean",
+      "line": 20,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\JEnd.lean",
+      "line": 21,
+      "snippet": "open private split_l from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.FiniteOverL"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\JEnd1W.lean",
+      "line": 16,
+      "snippet": "open private unr_of ss_comp from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.IrrOfComp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\JEndOf.lean",
+      "line": 24,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\JEndOf.lean",
+      "line": 25,
+      "snippet": "open private absPt ss_comp iso_of_det ss_of_irr irr_of_comp irr_iso from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.IrrOfComp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\KeepIrrOpenW.lean",
+      "line": 10,
+      "snippet": "open private gram_at isIrr_iff_span from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.LinkedUnramifiedChains.DerivativeDivisibility.IrrOpen"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\KeepLevel.lean",
+      "line": 23,
+      "snippet": "open private infOf_of_weights not_mem_of_not_dvd from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.SemisimpleLevels.LevelKO"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\Link2.lean",
+      "line": 20,
+      "snippet": "open private ev_offL unram_ev ss_irr irr_conj iso_deg_one from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.SpehInfLenOne"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\Link2.lean",
+      "line": 21,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\Link2.lean",
+      "line": 22,
+      "snippet": "open private split_l from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.FiniteOverL"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\LinkTwo.lean",
+      "line": 10,
+      "snippet": "open private exists_conj ne_top val_nat fin_nat eq_of_mem from Development.AutomorphicArithmetic.AutomorphicVarieties.WeakShimuraTheory.UnipotentIdempotents.EqOfMem"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\LinkTwo.lean",
+      "line": 11,
+      "snippet": "open private bu bu_val bu_open eq_of_ker dec_of from Development.AutomorphicArithmetic.AutomorphicVarieties.WeakShimuraTheory.UnipotentIdempotents.EqOfKer"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\LinkTwo.lean",
+      "line": 12,
+      "snippet": "open private pre_ex from Development.AutomorphicArithmetic.AutomorphicVarieties.WeakShimuraTheory.CompactIntegralFields.LinkEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\OrdAtLOf.lean",
+      "line": 15,
+      "snippet": "open private ex_emb from Development.AutomorphicArithmetic.AutomorphicVarieties.BuildingsResidueChars.HodgeTateWeightsOfLocalGlobal"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\OrdOrdJac.lean",
+      "line": 15,
+      "snippet": "open private UpperTheory.V.Hi.OrdB.inv_inj UpperTheory.V.Hi.OrdB.exists_form UpperTheory.V.Hi.OrdB.num UpperTheory.V.Hi.OrdB.tc_single from Development.AutomorphicArithmetic.AutomorphicVarieties.Hecke"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\OrdPartPt.lean",
+      "line": 16,
+      "snippet": "open private cl_mem classical_fixed_by_iwahori cl_gen cl_stab from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.ClParts"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\OrdPartPt.lean",
+      "line": 17,
+      "snippet": "open private pa_fin from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.PartAct0"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\ProjectedFormsLinkOfPrintedHida.lean",
+      "line": 23,
+      "snippet": "open private ev_offL unram_ev ss_irr irr_conj iso_deg_one from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.SpehInfLenOne"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\ProjectedFormsLinkOfPrintedHida.lean",
+      "line": 24,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\ProjectedFormsLinkOfPrintedHida.lean",
+      "line": 25,
+      "snippet": "open private split_l from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.FiniteOverL"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\RigidEndTwoWOfPrintedAdjointLifting.lean",
+      "line": 23,
+      "snippet": "open private irr2 pair2 freeRes from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.CharpolyPowTwoByTwo"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\RigidityEndomorphismWeightTwo.lean",
+      "line": 9,
+      "snippet": "open private irr2 pair2 freeRes from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.CharpolyPowTwoByTwo"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\RRFree.lean",
+      "line": 19,
+      "snippet": "open private ex_elt algPow_const flag_cont cyc_cont from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.PurityTempered.AlgPowConst"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\RRFree.lean",
+      "line": 20,
+      "snippet": "open private ratio_lt from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.PurLocSW"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\RRFree.lean",
+      "line": 21,
+      "snippet": "open private place_under pow_eq_one_of_kills charpoly_of_flag from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.WinFreePU"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\RROrdAbove.lean",
+      "line": 16,
+      "snippet": "open private UpperTheory.V.Sd.OrdinaryAbove.unr_val UpperTheory.V.Sd.OrdinaryAbove.abs_val UpperTheory.V.Sd.OrdinaryAbove.det_flag from Development.AutomorphicArithmetic.AutomorphicVarieties.IdeleGene"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\RROrdAbove.lean",
+      "line": 17,
+      "snippet": "open private embAt_of_induced from Development.AutomorphicArithmetic.AutomorphicVarieties.BuildingsResidueChars.LocalGlobalCompatibilityGl2"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\RROrdAway.lean",
+      "line": 16,
+      "snippet": "open private UpperTheory.V.Sd.OrdinaryAwayPlaces.rep_retr UpperTheory.V.Sd.OrdinaryAwayPlaces.map_dc UpperTheory.V.Sd.OrdinaryAwayPlaces.exists_ps UpperTheory.V.Sd.OrdinaryAwayPlaces.charPol_lpTw Uppe"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\RRRigII.lean",
+      "line": 18,
+      "snippet": "open private loc_of_int exists_fac from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.IntIffNorm"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\SVPatch.lean",
+      "line": 19,
+      "snippet": "open private UpperTheory.V.Z.Win.SplitTorusFixedPoints.plainTor_of_iso from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.AutomorphyLifting.PAdicTorsionHoms.SplitTr"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\TAAcrossOf.lean",
+      "line": 15,
+      "snippet": "open private across_cc across_pair across_up across_irr across_tf from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.BaseChangeUnits.CentralResidueGroups.Across"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\TLocDataT.lean",
+      "line": 16,
+      "snippet": "open private rel_of_chars chi_unit from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.LLocData"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\TLocDataT.lean",
+      "line": 17,
+      "snippet": "open private charpoly_smul_prod absPow_neg_nat from Development.AutomorphicArithmetic.AutomorphicVarieties.PatchingModules.NilpotentLevelLowering.NuChar"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\TSeedInW.lean",
+      "line": 17,
+      "snippet": "open private UpperTheory.V.Z.Sym.W.adjoint_zero_twist from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.SymmetricPowerTransfer.WeilDeligneUnramified.WeilCharpolySupport.Se"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\TwoRuns.lean",
+      "line": 15,
+      "snippet": "open private ap_norm ap_field ap_coef ap_local ap_adic ap_det ap_locAlg apExt ap_lift ap_psi from Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.AutPtOf"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\TypeIIOfBlochKatoLocalPoint.lean",
+      "line": 12,
+      "snippet": "open private bk_map IsBlockSL2Embedding pA sA pB sB pC decomp ad_sA pA_ad wOf wOf_eq pB_ad ad_sB pC_ad ad_pC pA_ad_one pA_ad_c repA pair_eq isBlock_reducible_three_dim pC_mem cont_pA cont_pB cont_pC f"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\TZEqDimE.lean",
+      "line": 25,
+      "snippet": "open private au_isTeich from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\UnitaryRankTwoFlags.lean",
+      "line": 22,
+      "snippet": "open private UpperTheory.V.J.oe_big UpperTheory.V.J.oe_res from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.LinkedUnramifiedChains.DerivativeDivisibility.OpenEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\UpCsd0.lean",
+      "line": 13,
+      "snippet": "open private tf cyc_conj isIrr_of_matIrr matIrr_tw pair_of from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.IsIrrOfMatIrr"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\VWBridge.lean",
+      "line": 10,
+      "snippet": "open private not_both regInf_iff regInf_iff_real from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.AutBridge"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\VWitApi.lean",
+      "line": 17,
+      "snippet": "open private isIrr_iso from Development.AutomorphicArithmetic.AutomorphicVarieties.BuildingsResidueChars.SymmetricCubeIrreducible"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\VWPtAut.lean",
+      "line": 18,
+      "snippet": "open private half_pow from Development.AutomorphicArithmetic.AutomorphicVarieties.WeakShimuraTheory.ResidueFlagPoints.HalfPow"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\ThresholdArguments\\DenseThresholdCases\\WJTwist.lean",
+      "line": 32,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\TraceFormula\\GaloisFromTraceFormula\\SigmaEq.lean",
+      "line": 14,
+      "snippet": "open private sat_part from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.TraceFormula.GL1SpectralBounds.OneSat"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\TraceFormula\\GaloisFromTraceFormula\\SigmaEq.lean",
+      "line": 15,
+      "snippet": "open private conj_eq from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.TraceFormula.GL1SpectralBounds.CsdSat"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\TraceFormula\\GaloisFromTraceFormula\\SigmaEq.lean",
+      "line": 16,
+      "snippet": "open private isDiscrete_of_norm' from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.TraceFormula.GlobalTraceComparison.CuspidalContribution.CuspFin"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\TraceFormula\\GL1SpectralBounds\\OneSat.lean",
+      "line": 8,
+      "snippet": "open private iso_comm iso_act from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.LocCompC"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\TraceFormula\\GL1SpectralBounds\\OneSat.lean",
+      "line": 9,
+      "snippet": "open private satLocFree from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.HeckeAdjoints.SatLocFree"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\TraceFormula\\GlobalTraceComparison\\CuspidalContribution\\RtEig.lean",
+      "line": 8,
+      "snippet": "open private kgl_eq loc_comm from Development.AutomorphicArithmetic.AutomorphicVarieties.ConjugateRepresentations.CuspidalSupport.LocComm"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\UpperTriangularPlaces\\BigOm.lean",
+      "line": 8,
+      "snippet": "open private dirG_pow dirG_one dirG_frob psi_exp from Development.AutomorphicArithmetic.AutomorphicVarieties.WeakShimuraTheory.FrobeniusFields.ExistsDecompositionElementAtLXiPowFourNeOne"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\UpperTriangularPlaces\\OddAOfUnl.lean",
+      "line": 15,
+      "snippet": "open private infOf_of_weights not_mem_of_not_dvd from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.SemisimpleLevels.LevelKO"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\UpperTriangularPlaces\\NormalValuationBounds\\NeOfPair.lean",
+      "line": 8,
+      "snippet": "open private spl_bar from Development.AutomorphicArithmetic.AutomorphicVarieties.PadicHodgeTheory.SplAdjUnit"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\SmallClassNumbers\\OnePoint.lean",
+      "line": 3,
+      "snippet": "open private isPush_push from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.OneChar"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\DivisorFrames\\NormsGiveRationalSections.lean",
+      "line": 11,
+      "snippet": "open private UpperTheory.VertGlob.exists_lift from Development.AutomorphicArithmetic.DivisorFrames.ArithmeticFunctionInducedBound"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\BlockHeckeSlices\\CuspidalNormBounds\\RepOps.lean",
+      "line": 6,
+      "snippet": "open private kgl_eq tj_eq hop_apply mem_fixL from Development.AutomorphicArithmetic.Foundations.Convolution.CentreSplitting.TsphVec"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\CentreSplitting\\OrthOrIso.lean",
+      "line": 9,
+      "snippet": "open private stab_orthRel from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.SmoothRepresentationsGL.InnerZero"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\RealGroupAnalysis\\IsotypicQuotients\\Isotyp.lean",
+      "line": 8,
+      "snippet": "open private UpperTheory.V.Af.RealLocalComponent.isotypic from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.LocCompR"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\RealGroupAnalysis\\IsotypicQuotients\\WfEig.lean",
+      "line": 9,
+      "snippet": "open private eig_int from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.SmoothRepresentationsGL.EigMap"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\RealGroupAnalysis\\UnramifiedSplitting\\UnrSplit.lean",
+      "line": 14,
+      "snippet": "open private satLocFree from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.HeckeAdjoints.SatLocFree"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\Convolution\\RealGroupAnalysis\\UnramifiedSplitting\\UnrSplit.lean",
+      "line": 15,
+      "snippet": "open private UpperTheory.V.Af.RealLocalComponent.exists_comp UpperTheory.V.Af.RealLocalComponent.isotypic from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AdmissibleResidues\\AutEnd2OfAutPt.lean",
+      "line": 4,
+      "snippet": "open private kills_open exists_two flag det_one sq_of_trace norm_lt' cont_val cont_of_open irr_sub comm_mem isIrr_of tw_tw det_star conj_mat from Development.AutomorphicArithmetic.AutomorphicVarieties"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AdmissibleResidues\\GalUnitaryW.lean",
+      "line": 20,
+      "snippet": "open private ev_notMem from Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.TemperedLocalComponents.GalUnitary"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AdmissibleResidues\\MonodromyFreeOfType.lean",
+      "line": 13,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AdmissibleResidues\\PolarizedAutomorphicOfAutP.lean",
+      "line": 13,
+      "snippet": "open private ss_conj from Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.GdMain"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AdmissibleResidues\\PolarizedAutomorphicOfAutP.lean",
+      "line": 14,
+      "snippet": "open private isIrr_iso from Development.AutomorphicArithmetic.AutomorphicVarieties.BuildingsResidueChars.SymmetricCubeIrreducible"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AdmissibleResidues\\PolarizedAutomorphicOfAutP.lean",
+      "line": 15,
+      "snippet": "open private charpoly_conj_gl from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.CharpolyConjugation.CharpolyConjGlAlt"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AdmissibleResidues\\PurLocSW.lean",
+      "line": 12,
+      "snippet": "open private ex_elt algPow_const flag_cont cyc_cont from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.PurityTempered.AlgPowConst"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AdmissibleResidues\\RigEnd2W.lean",
+      "line": 3,
+      "snippet": "open private irr2 pair2 freeRes from Development.AutomorphicArithmetic.AutomorphicVarieties.TheoremsMuLinked.GaloisRepresentationTypes.CharpolyPowTwoByTwo"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AdmissibleResidues\\RwOfOrdForm.lean",
+      "line": 10,
+      "snippet": "open private rep_retr iwahori_level_zero_eq from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.ROrdAway"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AdmissibleResidues\\WitApi.lean",
+      "line": 18,
+      "snippet": "open private isIrr_iso from Development.AutomorphicArithmetic.AutomorphicVarieties.BuildingsResidueChars.SymmetricCubeIrreducible"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\AnnihilatorModels\\MEsNorm.lean",
+      "line": 12,
+      "snippet": "open private isDomain_of_isReduced_of_isIntegrallyClosed from Development.AutomorphicArithmetic.CommutativeAlgebra.FiniteFlatCoverModelIntegral"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\FiniteEtaleModels\\BSecInj.lean",
+      "line": 12,
+      "snippet": "open private half_ker from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AnnihilatorModels.MSecInj"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\FiniteEtaleModels\\TjExGOf.lean",
+      "line": 12,
+      "snippet": "open private et_of from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AnnihilatorModels.MTjExF"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\IntegralStructures\\CrystallineDescent\\ExistsQuadraticCMExtSplitAt.lean",
+      "line": 9,
+      "snippet": "open private UpperTheory.Gal.UnramifiedFromSplittingCriterion.WeylLatticeInDetCoeffSpan.normV_mem' UpperTheory.Gal.UnramifiedFromSplittingCriterion.WeylLatticeInDetCoeffSpan.normV_pos' UpperTheory.Gal"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\IntegralStructures\\InertCharpoly\\CharPolOfInert.lean",
+      "line": 23,
+      "snippet": "open private UpperTheory.Zero.LLC.AbC.dim_one from Development.AutomorphicArithmetic.Foundations.LocalLanglands.LocalCentralUnits.AbConv"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\PlainTorsionPairs\\CRealAv.lean",
+      "line": 6,
+      "snippet": "open private toZMod_one_iff exists_kernel_element_nontrivial_cyclotomic val_dvd cr_unr cr_mu ne_top cr_tame cr_split from Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization."
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\PlainTorsionPairs\\EndoscopyRank2Ordinary.lean",
+      "line": 32,
+      "snippet": "open private au_isTeich au_open from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.AuTeichEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\PlainTorsionPairs\\EndoscopyRank2Ordinary.lean",
+      "line": 33,
+      "snippet": "open private absPt ss_comp iso_of_det ss_of_irr irr_of_comp irr_iso from Development.AutomorphicArithmetic.AutomorphicVarieties.HeckeAlgebras.OrdinaryHeckeCharacters.IrrOfComp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\PlainTorsionPairs\\LinkTwo.lean",
+      "line": 4,
+      "snippet": "open private exists_conj ne_top val_nat fin_nat eq_of_mem from Development.AutomorphicArithmetic.AutomorphicVarieties.WeakShimuraTheory.UnipotentIdempotents.EqOfMem"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\PlainTorsionPairs\\LinkTwo.lean",
+      "line": 5,
+      "snippet": "open private bu bu_val bu_open eq_of_ker dec_of from Development.AutomorphicArithmetic.AutomorphicVarieties.WeakShimuraTheory.UnipotentIdempotents.EqOfKer"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\PlainTorsionPairs\\LinkTwo.lean",
+      "line": 6,
+      "snippet": "open private pre_ex from Development.AutomorphicArithmetic.AutomorphicVarieties.WeakShimuraTheory.CompactIntegralFields.LinkEx"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\PlainTorsionPairs\\OffSelf.lean",
+      "line": 10,
+      "snippet": "open private det_comap tw_flag unramified_at_base_place irr_of_mat pt_flag w_ne from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.LinkedUnramifiedChains.ScalarIrreducibili"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\RankTwoPatching\\FrobOfProps.lean",
+      "line": 16,
+      "snippet": "open private UpperTheory.V.Af.exists_sign from Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.AdmissibleResidues.ExistenceOfGaloisRepresentationsOfHyp"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\RankTwoPatching\\GaloisRankTwoAutomorphyOfPatching.lean",
+      "line": 18,
+      "snippet": "open private UpperTheory.V.Z.Win.SplitTorusFixedPoints.plainTor_of_iso from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.AutomorphyLifting.PAdicTorsionHoms.SplitTr"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\RankTwoPatching\\PsForm.lean",
+      "line": 16,
+      "snippet": "open private UpperTheory.V.Z.Win.MonodromyFreeReciprocity.isL_chars UpperTheory.V.Z.Win.MonodromyFreeReciprocity.monodromy_free_sum_list UpperTheory.V.Z.Win.MonodromyFreeReciprocity.monodromy_free_of_"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\GaloisRepresentations\\RankTwoPatching\\PsForm.lean",
+      "line": 18,
+      "snippet": "open private UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.link_iff from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.LeviSmoothLocalization.PrincipalSeriesMatching.Plain"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\UnitarySphericalFixing\\SatakeParameters\\ClsEqOfLocVEqG.lean",
+      "line": 15,
+      "snippet": "open private hasSupport_contra from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.ConjTor"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\Foundations\\UnitarySphericalFixing\\SatakeParameters\\ClsEqOfLocVEqG.lean",
+      "line": 16,
+      "snippet": "open private goodCusp_dualCl from Development.AutomorphicArithmetic.Foundations.LocalLanglands.LocalCentralUnits.ClBasic"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\LocalEmbeddings\\CovCmpMain.lean",
+      "line": 22,
+      "snippet": "open private comb from Development.AutomorphicArithmetic.DivisorFrames.NormalModelComplexCompatAlt"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\ThetaCorrespondence\\AlgebraicCharacters\\WdAtModel.lean",
+      "line": 8,
+      "snippet": "open private ex_bridge from Development.AutomorphicArithmetic.AutomorphicVarieties.GaloisLibrary.CrystallineBaseChange.PotRes"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\ThetaCorrespondence\\CuspidalSupport\\FillOdd.lean",
+      "line": 9,
+      "snippet": "open private UpperTheory.Lit.Car.regAlg_of_coh UpperTheory.Lit.Car.mem_of_induces from Development.AutomorphicArithmetic.ThetaCorrespondence.CuspidalSupport.MemOfInduces"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\ThetaCorrespondence\\ThetaPairLifts\\ThirdPlaceSeries\\MTwinA.lean",
+      "line": 17,
+      "snippet": "open private hasSupport_contra from Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.OrdinaryJacquetModules.ConjTor"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\ThetaCorrespondence\\ThetaPairLifts\\ThirdPlaceSeries\\MTwinA.lean",
+      "line": 18,
+      "snippet": "open private goodCusp_dualCl from Development.AutomorphicArithmetic.Foundations.LocalLanglands.LocalCentralUnits.ClBasic"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\WhittakerHecke\\EigAtCmDatumOperatorOfEigAt.lean",
+      "line": 11,
+      "snippet": "open private UpperTheory.ConvolutionTheory.R2.H.WhittakerCoefficientEigen.eig_int UpperTheory.ConvolutionTheory.R2.H.WhittakerCoefficientEigen.cont_n UpperTheory.ConvolutionTheory.R2.H.WhittakerCoeffi"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\WhittakerHecke\\IdeleEmbeddingUniformizerOfSplitPlacePair.lean",
+      "line": 11,
+      "snippet": "open private UpperTheory.ConvolutionTheory.R2.H.nearSquareValuations.val_iota UpperTheory.ConvolutionTheory.R2.H.nearSquareValuations.finrank_two from Development.AutomorphicArithmetic.Foundations.Con"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\WhittakerHecke\\InertOrSplitOfGoodDeltaRat.lean",
+      "line": 11,
+      "snippet": "open private UpperTheory.ConvolutionTheory.R2.H.nearSquareValuations.inert_of UpperTheory.ConvolutionTheory.R2.H.nearSquareValuations.split_of UpperTheory.ConvolutionTheory.R2.H.nearSquareValuations.n"
+    },
+    {
+      "rel": "Development\\AutomorphicArithmetic\\WhittakerHecke\\MeasurableWhittakerIdeleDiagTorusMul.lean",
+      "line": 9,
+      "snippet": "open private UpperTheory.ConvolutionTheory.R2.H.WhittakerCoefficientEigen.cont_n UpperTheory.ConvolutionTheory.R2.H.WhittakerCoefficientEigen.cont_mkE UpperTheory.ConvolutionTheory.R2.H.WhittakerCoeff"
+    },
+    {
+      "rel": "Formalism\\GL3MeanSquares\\HookFormulaTorsion\\GlobalBoundRefinements.lean",
+      "line": 19,
+      "snippet": "open private gl2a4_root gl2a4_rho_pos gl2a4_rho_mono gl2a4_weight gl2a4_E_lower gl2a4_E_upper Li_le_three_mul_div_log"
+    },
+    {
+      "rel": "Formalism\\GL3MeanSquares\\HookFormulaTorsion\\GlobalBoundRefinements.lean",
+      "line": 1250,
+      "snippet": "open private euler_factor_log_bound partial_sums_log_euler_factor_le from Formalism.GL3MeanSquares.HookFormulaTorsion.SumWeightsOverPrimeLeHalfDegree"
+    },
+    {
+      "rel": "Formalism\\SharpRestriction\\GlobalSchurBounds\\FirstClaimLemmaTwoFourOfLemmaTwoThree.lean",
+      "line": 1307,
+      "snippet": "open private Emain_lower_bound from Formalism.GL3MeanSquares.HookFormulaTorsion.PrimesInProgressionCountLowerBound"
+    }
+  ],
+  "partial_decl": [
+    {
+      "rel": "Formalism\\HermitianCurvature\\HermitianCurvatureProofs\\CutCptCopy.lean",
+      "line": 41,
+      "snippet": "partial def go (env : Environment) (n : Name) (st : NameSet \u00d7 NameSet \u00d7 Array Name) : NameSet \u00d7 NameSet \u00d7 Array Name :="
+    },
+    {
+      "rel": "Formalism\\LocalToGlobal\\NumberFieldFamilies\\OwnStruct.lean",
+      "line": 18,
+      "snippet": "partial def copyAt (probe : Bool) (e tgt : Expr) (path : String) (fuel : Nat) : StateT (Array String) MetaM Expr := do"
+    }
+  ],
+  "run_cmd_or_init": [
+    {
+      "rel": "BuildAid\\D1.lean",
+      "line": 4,
+      "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"CompanionTheory\""
+    },
+    {
+      "rel": "BuildAid\\D2.lean",
+      "line": 4,
+      "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"CrystallineSemistableComparison\""
+    },
+    {
+      "rel": "BuildAid\\D3.lean",
+      "line": 4,
+      "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"GlobalTheory\""
+    },
+    {
+      "rel": "BuildAid\\D4.lean",
+      "line": 4,
+      "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"PositivityTheory\""
+    },
+    {
+      "rel": "BuildAid\\D5.lean",
+      "line": 4,
+      "snippet": "run_cmd Lean.modifyEnv fun env => Lean.LibrarySuggestions.nameDenyListExt.addEntry env \"UpperTheory\""
+    }
+  ],
+  "suspicious_set_option": [
+    {
+      "rel": "Development\\AutomorphicArithmetic\\AutomorphicVarieties\\ModularityArgument\\LinkedUnramifiedChains\\TeichmullerParts\\SubalgebraIntegrality\\Decomp.lean",
+      "line": 167,
+      "snippet": "set_option Elab.async false in"
+    }
+  ]
+}

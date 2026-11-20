@@ -1371,6 +1371,95 @@ theorem inert_annihilation_morse_index_zero_subcritical_alpha
   have hden : 0 < 1 + β := by linarith
   exact ⟨by linarith, div_pos hβ hden, (div_lt_one hden).mpr (by linarith)⟩
 
+/-- **Cycle 24 (Attack 24.1): Prime-Power Heat-Möbius Polynomial Law & Strict Negativity (k = 2, 3):**
+For `q = exp((t/4) (log p)^2) > 1` (`t > 0`), the exact Dirichlet-inverse prime-square and
+prime-cube Heat-Möbius values `μ₂ = q^2 - q^4` and `μ₃ = -q^3 + 2q^5 - q^9` factor as
+`-q^2 (q^2 - 1)` and `-q^3 (q^2 - 1) (q^4 + q^2 - 1)` and are strictly negative for every `q > 1`. -/
+theorem prime_power_heat_mobius_negativity_k2_k3
+    (q : ℝ) (hq : 1 < q) :
+    (q ^ 2 - q ^ 4 = -(q ^ 2 * (q ^ 2 - 1))) ∧
+    (-q ^ 3 + 2 * q ^ 5 - q ^ 9 = -(q ^ 3 * (q ^ 2 - 1) * (q ^ 4 + q ^ 2 - 1))) ∧
+    (q ^ 2 - q ^ 4 < 0) ∧
+    (-q ^ 3 + 2 * q ^ 5 - q ^ 9 < 0) := by
+  have hq_pos : 0 < q := by linarith
+  have hq2_gt : 1 < q ^ 2 := by nlinarith
+  have hq2_pos : 0 < q ^ 2 := by positivity
+  have hq3_pos : 0 < q ^ 3 := by positivity
+  have hq2_m1 : 0 < q ^ 2 - 1 := by linarith
+  have hq4_gt : 1 < q ^ 4 := by nlinarith [hq2_gt]
+  have hfac3 : 0 < q ^ 4 + q ^ 2 - 1 := by linarith
+  have h2 : q ^ 2 - q ^ 4 = -(q ^ 2 * (q ^ 2 - 1)) := by ring
+  have h3 : -q ^ 3 + 2 * q ^ 5 - q ^ 9 = -(q ^ 3 * (q ^ 2 - 1) * (q ^ 4 + q ^ 2 - 1)) := by ring
+  have hneg2 : q ^ 2 - q ^ 4 < 0 := by
+    rw [h2]
+    exact neg_neg_of_pos (mul_pos hq2_pos hq2_m1)
+  have hneg3 : -q ^ 3 + 2 * q ^ 5 - q ^ 9 < 0 := by
+    rw [h3]
+    exact neg_neg_of_pos (mul_pos (mul_pos hq3_pos hq2_m1) hfac3)
+  exact ⟨h2, h3, hneg2, hneg3⟩
+
+/-- **Cycle 24 (Attack 24.2): Rotating Krein Hyperplane & Dipolar Beurling Pinch:**
+If a dipolar Beurling shift `(δ₁, δ₂)` is tangent to the Krein hyperplane at cutoff `x₁`
+(`s₁ * δ₁ + s₂ * δ₂ = 0`, `s₁ > 0`) with `δ₂ < 0`, and the relative sensitivity ratio rotates
+upward at cutoff `x₂` (`s₂ / s₁ < s₂' / s₁'`, `s₁' > 0`), then the directional shift
+`s₁' * δ₁ + s₂' * δ₂` is strictly negative, shearing the Krein margin `φ₂ + (s₁' * δ₁ + s₂' * δ₂)`
+strictly negative whenever `φ₂ < -(s₁' * δ₁ + s₂' * δ₂)`. -/
+theorem beurling_rotating_hyperplane_dipolar_pinch
+    (s₁ s₂ s₁' s₂' δ₁ δ₂ φ₂ : ℝ)
+    (hs₁ : 0 < s₁) (hs₁' : 0 < s₁')
+    (htang : s₁ * δ₁ + s₂ * δ₂ = 0)
+    (hδ₂ : δ₂ < 0)
+    (hrot : s₂ / s₁ < s₂' / s₁')
+    (hslab : φ₂ < -(s₁' * δ₁ + s₂' * δ₂)) :
+    (s₁' * δ₁ + s₂' * δ₂ < 0) ∧ (φ₂ + (s₁' * δ₁ + s₂' * δ₂) < 0) := by
+  have hcross : s₂ * s₁' < s₂' * s₁ := by
+    have h1 := (div_lt_div_iff₀ hs₁ hs₁').mp hrot
+    linarith
+  have hdiff_pos : 0 < s₁ * s₂' - s₁' * s₂ := by linarith
+  have hscaled : s₁ * (s₁' * δ₁ + s₂' * δ₂) = (s₁ * s₂' - s₁' * s₂) * δ₂ := by
+    have hd1 : s₁ * δ₁ = -(s₂ * δ₂) := by linarith
+    calc s₁ * (s₁' * δ₁ + s₂' * δ₂)
+        = s₁' * (s₁ * δ₁) + s₁ * s₂' * δ₂ := by ring
+      _ = s₁' * (-(s₂ * δ₂)) + s₁ * s₂' * δ₂ := by rw [hd1]
+      _ = (s₁ * s₂' - s₁' * s₂) * δ₂ := by ring
+  have hscaled_neg : s₁ * (s₁' * δ₁ + s₂' * δ₂) < 0 := by
+    rw [hscaled]
+    exact mul_neg_of_pos_of_neg hdiff_pos hδ₂
+  have hdir_neg : s₁' * δ₁ + s₂' * δ₂ < 0 := by
+    by_contra h
+    push_neg at h
+    have := mul_nonneg hs₁.le h
+    linarith
+  exact ⟨hdir_neg, by linarith⟩
+
+/-- **Cycle 24 (Attack 24.3): Universal Nonsingular Kernel-Extraction Identity:**
+For any operator `A = A₀ + 2 |b><b|` with nonsingular solve `A w = A₀ w + (2 <b, w>) b = b`
+and pole functional `α = 2 <b, w>`, we have `A₀ w = (1 - α) b` identically; hence at the
+smooth crossing `α = 1`, `w = A⁻¹ b` is an exact null vector `A₀ w = 0`. -/
+theorem nonsingular_pole_solve_kernel_extraction {n : ℕ}
+    (A₀w b : Fin n → ℝ) (b_ip α : ℝ)
+    (hα : α = 2 * b_ip)
+    (hsolve : ∀ i : Fin n, A₀w i + (2 * b_ip) * b i = b i) :
+    (∀ i : Fin n, A₀w i = (1 - α) * b i) ∧ (α = 1 → ∀ i : Fin n, A₀w i = 0) := by
+  have hid : ∀ i : Fin n, A₀w i = (1 - α) * b i := by
+    intro i
+    have hi := hsolve i
+    rw [← hα] at hi
+    linarith
+  refine ⟨hid, ?_⟩
+  intro h1 i
+  rw [hid i, h1]
+  ring
+
+/-- **Cycle 24 (Attack 24.3): Secular Threshold Regime Separation:**
+At an intermediate cutoff `x ∈ (x_c(K₁), x_c(K₂))` where `0 < α₂(x) < 1 < α₁(x)`,
+field `K₂` satisfies `1 - α₂ > 0` (Regime I) while field `K₁` satisfies `1 - α₁ < 0`
+and positive Krein margin `1 / (α₁ - 1) > 0` (Regime II). -/
+theorem secular_threshold_regime_separation
+    (α₁ α₂ : ℝ) (h₂_pos : 0 < α₂) (h₂_lt : α₂ < 1) (h₁_gt : 1 < α₁) :
+    (0 < 1 - α₂) ∧ (1 - α₁ < 0) ∧ (0 < 1 / (α₁ - 1)) := by
+  exact ⟨by linarith, by linarith, one_div_pos.mpr (by linarith)⟩
+
 #print axioms weil_rayleigh_lower
 #print axioms weil_perturbation_bound
 #print axioms weil_positivity_iff_closeness
@@ -1428,5 +1517,9 @@ theorem inert_annihilation_morse_index_zero_subcritical_alpha
 #print axioms beurling_krein_newton_sensitivity_step
 #print axioms sherman_morrison_pole_functional_trichotomy
 #print axioms inert_annihilation_morse_index_zero_subcritical_alpha
+#print axioms prime_power_heat_mobius_negativity_k2_k3
+#print axioms beurling_rotating_hyperplane_dipolar_pinch
+#print axioms nonsingular_pole_solve_kernel_extraction
+#print axioms secular_threshold_regime_separation
 
 end LeanVerifier.WeilFormReduction
