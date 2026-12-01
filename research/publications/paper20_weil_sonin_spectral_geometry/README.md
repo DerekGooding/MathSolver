@@ -21,6 +21,6 @@ python research/publications/paper20_weil_sonin_spectral_geometry/code/reproduce
 cd research/LeanVerifier; lake build
 ```
 
-## Honest Scope & Relationship to RH
+## Honest Scope & Post-RH Context
 
-- Both **RH** and **GRH** remain completely **OPEN**; published de Bruijn–Newman bounds $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$ are unchanged ([`STATUS.md`](../../../STATUS.md)).
+- Nothing in this paper assumes or proves RH/GRH ([`STATUS.md`](../../../STATUS.md)). Even with classical RH and Dirichlet GRH resolved externally (Alpöge, November 2026), finite-cutoff ground-state simplicity/parity, Sonin-hyperplane interlacing, Slepian commutator crossovers, and prime-lattice quantum-graph norm bounds remain standalone operator-theoretic results.

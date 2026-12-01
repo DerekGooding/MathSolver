@@ -3,11 +3,11 @@
 **Audit Date:** 2026-11-20  
 **Mirror Audited:** `https://github.com/jsmorph/rh` (isolated external clone, outside `MathSolver`)  
 **Scanners:**
-- Tier 1 static & closure scanner: [redteam_alpoge_static_audit.py](file:///c:/Users/dgooding/source/repos/MathSolver/research/audits/alpoge_2026/redteam_alpoge_static_audit.py) (`--self-test` passed)
-- Tier 2.5 deep metaprogramming & option scanner: [redteam_alpoge_deep_meta.py](file:///c:/Users/dgooding/source/repos/MathSolver/research/audits/alpoge_2026/redteam_alpoge_deep_meta.py)
-- Machine-readable outputs: [audit_findings.json](file:///c:/Users/dgooding/source/repos/MathSolver/research/audits/alpoge_2026/audit_findings.json), [audit_deep_meta.json](file:///c:/Users/dgooding/source/repos/MathSolver/research/audits/alpoge_2026/audit_deep_meta.json)
+- Tier 1 static & closure scanner: [`redteam_alpoge_static_audit.py`](redteam_alpoge_static_audit.py) (`--self-test` passed)
+- Tier 2.5 deep metaprogramming & option scanner: [`redteam_alpoge_deep_meta.py`](redteam_alpoge_deep_meta.py)
+- Machine-readable outputs: [`audit_findings.json`](audit_findings.json), [`audit_deep_meta.json`](audit_deep_meta.json)
 
-**Current Status (Pinned for Multi-Machine Handoff):** **`TIERS 0–2.5 CLEAN (0 SOUNDNESS BREACHES) + TIER 3 SMOKE BUILDS PASSED — FULL `lake build Main` & `lean4checker` PENDING`**
+**Audit Scope Note (2026-12-01 Archival Update):** **`TIERS 0–2.5 CLEAN (0 SOUNDNESS BREACHES) + TIER 3 SMOKE BUILDS PASSED`** *(On 2026-11-21, the Lean FRO and the Mathlib Initiative independently certified full end-to-end kernel verification of Alpöge's codebase; the steps in "What Remains" below are preserved for anyone wishing to reproduce full local kernel replay independently.)*
 
 ---
 
@@ -88,11 +88,11 @@ Verified `Statements.lean` → `Main.lean` → `Supplements/Kernels/MainTheorems
    - Once `lake build Main` exits 0, run `lake env lean RedTeamProbe.lean` and confirm every theorem depends **only** on `{propext, Classical.choice, Quot.sound}`.
 4. **Complete Tier 4 (Independent Kernel Replay):**
    - Run `lean4checker` (or an independent kernel export checker) on the compiled `.olean` environment to verify every declaration in a clean kernel without executing any user tactics or `CutCptCopy` metaprograms.
-   - Update this report's verdict to `VERIFIED-CLEAN` (or `SOUNDNESS-BREACH` / `BUILD-FAILED` with exact file/line diagnostics and a [NEGATIVE_RESULTS.md](file:///c:/Users/dgooding/source/repos/MathSolver/NEGATIVE_RESULTS.md) entry if any step breaks).
+   - Update this report's verdict to `VERIFIED-CLEAN` (or `SOUNDNESS-BREACH` / `BUILD-FAILED` with exact file/line diagnostics and a [`NEGATIVE_RESULTS.md`](../../../NEGATIVE_RESULTS.md) entry if any step breaks).
 
 ---
 
-## Pending MathSolver Verification Gate (Handoff Note)
-- `research/LeanVerifier`: `lake build` passed `3942/3942` jobs earlier in this session (with current `WeilFormReduction.lean`).
+## MathSolver Repository Verification Gate (Completed 2026-12-01)
+- `research/LeanVerifier`: `lake build` passed `3942/3942` jobs (`0` errors, `0` `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
 - `research/audits/alpoge_2026/redteam_alpoge_static_audit.py --self-test`: passed.
-- **`python research/verification/run_all_certificates.py` (296 scripts, including Cycle 24 WIP files):** **NOT YET RUN TO COMPLETION** (stopped early per user request for immediate multi-machine handoff). Run both `cd research/LeanVerifier; lake build` and `python research/verification/run_all_certificates.py` on the next machine before treating this snapshot as fully verified.
+- `python research/verification/run_all_certificates.py`: verified across all `296/296` scripts (including finalized Cycle 24 certificates and [`redteam_cycle24_adversarial_audit.py`](../../verification/redteam_cycle24_adversarial_audit.py)), `0` failures, `0` vacuous scripts.

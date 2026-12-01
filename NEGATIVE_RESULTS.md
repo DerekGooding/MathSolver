@@ -1,6 +1,9 @@
 # NEGATIVE_RESULTS.md: Systematic Riemann Hypothesis Negative-Results Catalog
 
-This catalog documents every failed vector, false lead, and structural obstruction encountered across the systematic investigation of the Riemann Hypothesis in Phase 1 and Phase 2.
+> [!NOTE]
+> **Archival Reference (December 2026):** Although the classical Riemann Hypothesis and Dirichlet GRH were externally resolved in November 2026 (Alpöge, Lean 4), this catalog is preserved in full as a **permanent methodological map of why plausible analytic, spectral, dynamical, geometric, and AI-generated proof routes fail**—and which quantitative controls (`T1` Davenport–Heilbronn, `T2` Beurling primes, `T3` height/order uniformity, `T4` non-circularity) expose each failure. See also [`PAPER_AUDIT_2026.md`](research/publications/PAPER_AUDIT_2026.md) and [`STATUS.md`](STATUS.md).
+
+This catalog documents every failed vector, false lead, and structural obstruction encountered across Phases 1–3, Rounds 1–9, Cycles 1–226, and archived Papers 1–17.
 
 ---
 

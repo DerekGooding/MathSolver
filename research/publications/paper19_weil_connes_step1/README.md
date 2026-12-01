@@ -22,7 +22,7 @@ python research/publications/paper19_weil_connes_step1/code/reproduce.py
 cd research/LeanVerifier; lake build
 ```
 
-## Honest Scope & Relationship to RH
+## Honest Scope & Post-RH Context
 
-- Both **RH** and **GRH** remain completely **OPEN**; published de Bruijn–Newman bounds $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$ are unchanged ([`STATUS.md`](../../../STATUS.md)).
-- Discrete integer grinding for $\zeta(s)$ is halted at $x = 5$ because $\lambda_0(A_x) \sim e^{-4\pi x}$ decays double-exponentially; establishing positivity as $x \to \infty$ requires genuine semilocal/trace-formula input as $x \to \infty$ (`W4_REDUCTION.md`).
+- Nothing in this paper assumes or proves RH/GRH ([`STATUS.md`](../../../STATUS.md)). Even after Alpöge's November 2026 formal proof of classical RH and Dirichlet GRH (which implies non-negativity $A_x \succeq 0$), **finite-window ground-state simplicity and evenness ("Connes' Step 1") do not follow from RH alone**, so the theorems here remain standalone spectral geometry results.
+- Discrete integer grinding for $\zeta(s)$ is halted at $x = 5$ because $\lambda_0(A_x) \sim e^{-4\pi x}$ decays double-exponentially; see [`paper20_weil_sonin_spectral_geometry/`](../paper20_weil_sonin_spectral_geometry/) for the continuous $(1, 5]$ extension.

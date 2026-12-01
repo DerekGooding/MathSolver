@@ -1,4 +1,7 @@
-# Riemann Hypothesis Research Handoff
+# Riemann Hypothesis Research Handoff (Historical Initial Brief — 2026-09-22)
+
+> [!NOTE]
+> **Historical Document:** This file is the original September 22, 2026 project brief written before the research cycles began and prior to Levent Alpöge's November 2026 formal Lean 4 proof of RH and Dirichlet GRH. It is preserved unmodified below for historical provenance. For the final concluded state of this repository and its reusable findings, start at [`README.md`](README.md), [`STATUS.md`](STATUS.md), and [`TOOLBOX.md`](TOOLBOX.md).
 
 **Research date:** 2026-09-22
 **Objective:** Attempt an original mathematical attack on the Riemann Hypothesis (RH) using the current research frontier as the starting point.

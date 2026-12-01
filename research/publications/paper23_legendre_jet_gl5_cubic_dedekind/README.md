@@ -15,5 +15,5 @@ python research\publications\paper23_legendre_jet_gl5_cubic_dedekind\code\reprod
 cd research\LeanVerifier; lake build
 ```
 
-## Audited RH Stance
-Neither RH, GRH, nor BSD is proved; the published bounds $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$ remain unchanged ([`STATUS.md`](../../../STATUS.md)).
+## Audited Scope & Post-RH Context
+Nothing in this paper assumes or proves RH, GRH, or BSD ([`STATUS.md`](../../../STATUS.md)). All three tracks—Sherman–Morrison BSD rank extraction, the $\mathrm{GL}(4)/\mathrm{GL}(5)$ $\operatorname{Sym}^m$ Step 1 tower, and non-abelian cubic / $h_K=2$ class-group Dedekind theory—remain non-redundant following Alpöge's November 2026 proof of classical RH and Dirichlet GRH.

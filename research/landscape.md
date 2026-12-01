@@ -1,4 +1,7 @@
-# Riemann Hypothesis Research Landscape
+# Riemann Hypothesis Research Landscape (Historical Snapshot — Cycle 52)
+
+> [!NOTE]
+> **Historical Snapshot:** Written after Cycle 52 (autumn 2026), prior to Levent Alpöge's November 2026 formal resolution of RH/Dirichlet-GRH and prior to this project's audited standalone work in `Papers 18–27`. Preserved as a readable summary of classical Genericity Barriers (`T1` Davenport–Heilbronn / `T2` Beurling countermodels). For the final repository overview, see [`../README.md`](../README.md) and [`../STATUS.md`](../STATUS.md).
 
 **Status:** Updated after Cycle 52
 **Core Finding:** The vast majority of 20th and 21st-century approaches to RH are mathematically isomorphic reformulations of the exact same barrier: *Weil Positivity*. They translate the explicit formula into spectral traces, heat-flow parameters ($\Lambda$), moment bounds, or Colossally Abundant (CA) prime-layer workloads. All of these coordinate systems are perfectly mathematically valid, but they introduce *no new arithmetic rigidity*. They merely restate the problem.

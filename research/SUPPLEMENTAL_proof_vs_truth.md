@@ -6,7 +6,7 @@
 
 This document clarifies a pervasive logical error in the Cycles 65–69 research reports and establishes the correct interpretive framework for all prior and future results.
 
-See also: [ERRATA_cycles_65_69.md](file:///c:/Users/dgooding/source/repos/MathSolver/research/ERRATA_cycles_65_69.md)
+See also: [`ERRATA_cycles_65_69.md`](ERRATA_cycles_65_69.md)
 
 ---
 

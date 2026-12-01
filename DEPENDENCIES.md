@@ -1,7 +1,7 @@
-# DEPENDENCIES.md: Riemann Hypothesis Research Dependencies & Assumed Inputs
+# DEPENDENCIES.md: Literature Inputs, Historical Dependencies, & Circularity Audit
 
 > [!IMPORTANT]
-> Statuses below were re-audited on 2026-11-13. `STATUS.md` is the single source of truth; "FORMALLY VERIFIED" here means only that a Lean statement compiles, not that it captures the mathematical claim.
+> **Archival Note (2026-12-01):** Statuses below reflect the audited provenance of this repository's historical and surviving tracks ([`STATUS.md`](STATUS.md) is the single source of truth; for active `Papers 18–27` constant provenance, see [`research/verification/constants_provenance.md`](research/verification/constants_provenance.md)). "FORMALLY VERIFIED" in legacy entries below means only that a Lean module compiles—see [`research/LeanVerifier/SCOPE.md`](research/LeanVerifier/SCOPE.md) for which modules are non-vacuous algebra versus `TRIVIAL-FORMAL`.
 
 
 This document logs all foundational mathematical inputs, assumed theorems, and literature dependencies used across the attack vectors. Each entry specifies the exact mathematical statement, its formal status (unconditional vs. RH-conditional), and provenance.

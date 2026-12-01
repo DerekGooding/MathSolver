@@ -15,5 +15,5 @@ python research\publications\paper24_mestre_optimal_dh_euler_cayley_robin\code\r
 cd research\LeanVerifier; lake build
 ```
 
-## Audited RH Stance
-Neither RH, GRH, nor BSD is proved; the published bounds $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$ remain unchanged ([`STATUS.md`](../../../STATUS.md)).
+## Audited Scope & Post-RH Context
+Nothing in this paper assumes or proves RH, GRH, or BSD ([`STATUS.md`](../../../STATUS.md)). Global $L^2$ optimality over Mestre–Odlyzko BSD rank bounds, Davenport–Heilbronn composite negativity, and the finite abelian Class-Group Cayley-Graph Shortest-Path Theorem remain standalone results independent of classical RH and Dirichlet GRH.

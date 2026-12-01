@@ -1,6 +1,7 @@
-# Research Master Index
+# Research Master Index (Historical Log — Cycles 50–84)
 
-This file indexes the state of the active research program.
+> [!NOTE]
+> **Historical Log:** This file records intermediate exploratory cycles (Cycles 50–84, autumn 2026). Several intermediate claims labelled "BREAKTHROUGH" or "COMPLETE" below were subsequently superseded or retracted during the November 2026 forensic audit. For the final audited claims register and reusable results (`Cycles 6–24`, `Papers 18–27`), consult [`../STATUS.md`](../STATUS.md), [`../TOOLBOX.md`](../TOOLBOX.md), and [`../README.md`](../README.md).
 
 ## Architecture Search: COMPLETED (Cycles 50–63)
 

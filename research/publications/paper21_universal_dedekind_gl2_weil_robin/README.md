@@ -21,7 +21,7 @@ python research/publications/paper21_universal_dedekind_gl2_weil_robin/code/repr
 cd research/LeanVerifier; lake build
 ```
 
-## Honest Scope & Relationship to RH
+## Honest Scope & Post-RH Context
 
-- **RH**, **GRH**, and **BSD** remain completely **OPEN**; published de Bruijn–Newman bounds $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$ are unchanged ([`STATUS.md`](../../../STATUS.md)).
-- Finite intermediate CA ranges in Theorem 3 between direct scans ($x_1 = 10^5$ / $5\cdot 10^5$) and `IBP #2` onset ($x_1 = 10^{10}$) remain unbridged and are stated explicitly.
+- Nothing in this paper assumes or proves RH, GRH, or BSD ([`STATUS.md`](../../../STATUS.md)). $\mathrm{GL}(2)$ automorphic/elliptic Step 1, BSD rank-1 parity crossing, and the finite violation landscapes of quadratic Dedekind–Robin (`46800` in $\mathbb{Z}[i]$ and two-island re-entry in $\mathcal{O}_{\mathbb{Q}(\sqrt{5})}$) remain non-redundant even after Alpöge's November 2026 proof of classical RH and Dirichlet GRH.
+- The intermediate CA gaps in Theorem 3 between direct scans ($x_1 = 10^5$ / $5\cdot 10^5$) and `IBP #2` onset ($x_1 = 10^{10}$) are subsequently closed 100% gap-free in [`paper22_bsd_jet_gl3_dedekind_tfree/`](../paper22_bsd_jet_gl3_dedekind_tfree/).

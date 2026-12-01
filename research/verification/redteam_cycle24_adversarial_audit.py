@@ -83,29 +83,44 @@ def main():
     check(cube_err < mp.mpf("1e-27") and res16_err < mp.mpf("1e-27") and neg_mu16 > 0,
           f"[R2] M_P^(3) annihilates 27, 125, 343 (max={mp.nstr(cube_err, 3)}) and leaves c_tilde(16) == -mu_t(16) = {mp.nstr(neg_mu16, 6)} > 0 (err={mp.nstr(res16_err, 3)})")
 
-    # --- [R3] Central FD verification of analytical individual prime Krein sensitivity at x = 5 ---
-    print("\n--- [R3] Central FD Verification of Individual Prime Krein Sensitivity s_p(5) ---")
-    mp.dps = 55
-    BTC.WF.mp.dps = 55
+    # --- [R3] FD verification of analytical individual prime Krein sensitivity at x = 5 ---
+    print("\n--- [R3] FD Verification of Individual Prime Krein Sensitivity s_p(5) ---")
+    mp.dps = 70
+    BTC.WF.mp.dps = 70
     W5, Q_arch5, b5 = BTC.precompute_arch_and_pole(5, 14)
     zeros = [mp.mpf(0)] * len(BTC.RAT_PRIMES)
-    _, u5, _, _ = BTC.eval_multi_beurling(W5, Q_arch5, b5, zeros)
-    h_fd = mp.mpf("1e-18")
+    f0_5, u5, _, _ = BTC.eval_multi_beurling(W5, Q_arch5, b5, zeros)
+    h_fd = mp.mpf("1e-22")
     max_r3_err = mp.mpf(0)
+    # Interior primes p in {2, 3} (p^m < 5) are C^oo two-sided; boundary prime p = 5 == x has
+    # exact inward left-derivative s_5(5) > 0 and exact outward right-derivative 0 (since 5*e^h > 5).
     for idx, p in enumerate([2, 3, 5]):
         s_ana = BTC.prime_sensitivity_analytical(W5, u5, p)
-        dp = list(zeros)
-        dm = list(zeros)
-        dp[idx] = h_fd
-        dm[idx] = -h_fd
-        fp, _, _, _ = BTC.eval_multi_beurling(W5, Q_arch5, b5, dp)
-        fm, _, _, _ = BTC.eval_multi_beurling(W5, Q_arch5, b5, dm)
-        s_fd = (fp - fm) / (2 * h_fd)
+        if p < 5:
+            dp = list(zeros)
+            dm = list(zeros)
+            dp[idx] = h_fd
+            dm[idx] = -h_fd
+            fp, _, _, _ = BTC.eval_multi_beurling(W5, Q_arch5, b5, dp)
+            fm, _, _, _ = BTC.eval_multi_beurling(W5, Q_arch5, b5, dm)
+            s_fd = (fp - fm) / (2 * h_fd)
+        else:
+            dm1 = list(zeros)
+            dm2 = list(zeros)
+            dp1 = list(zeros)
+            dm1[idx] = -h_fd
+            dm2[idx] = -2 * h_fd
+            dp1[idx] = h_fd
+            fm1, _, _, _ = BTC.eval_multi_beurling(W5, Q_arch5, b5, dm1)
+            fm2, _, _, _ = BTC.eval_multi_beurling(W5, Q_arch5, b5, dm2)
+            fp1, _, _, _ = BTC.eval_multi_beurling(W5, Q_arch5, b5, dp1)
+            s_fd = (3 * f0_5 - 4 * fm1 + fm2) / (2 * h_fd)
+            assert fp1 == f0_5, "Outward shift at p=x=5 must exit window identically"
         rel = abs(s_ana - s_fd) / abs(s_ana)
         if rel > max_r3_err:
             max_r3_err = rel
     check(max_r3_err < mp.mpf("1e-18"),
-          f"[R3] Analytical s_p(5) matches central FD across p in {{2,3,5}}: max rel err = {mp.nstr(max_r3_err, 4)} < 1e-18")
+          f"[R3] Analytical s_p(5) matches central/inward FD + exact boundary kink across p in {{2,3,5}}: max rel err = {mp.nstr(max_r3_err, 4)} < 1e-18")
 
     # --- [R4] Synthetic Singular Rank-Deficient Matrix Kernel-Extraction Audit ---
     print("\n--- [R4] Synthetic Singular Matrix Audit of A_0 (A^{-1} b) == (1 - alpha) b ---")

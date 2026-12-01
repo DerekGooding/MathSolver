@@ -15,5 +15,5 @@ python research\publications\paper22_bsd_jet_gl3_dedekind_tfree\code\reproduce.p
 cd research\LeanVerifier; lake build
 ```
 
-## Audited RH Stance
-Neither RH, GRH, nor BSD is proved; the published bounds $0 \le \Lambda_{\mathrm{dBN}} \le 0.2$ remain unchanged ([`STATUS.md`](../../../STATUS.md)).
+## Audited Scope & Post-RH Context
+Nothing in this paper assumes or proves RH, GRH, or BSD ([`STATUS.md`](../../../STATUS.md)). Following Alpöge's November 2026 formal proof of classical RH and Dirichlet GRH, the 5-rank BSD Jet-Sonin resolvents, $\mathrm{GL}(3)$/Rankin–Selberg Connes Step 1, and quadratic UFD multi-island / gap-free Dedekind–Robin results remain standalone mathematics (and combining Theorem 2's gap-free CA bridge with Dirichlet GRH directly pins the exact finite exception sets in $\mathbb{Z}[i]$ and $\mathcal{O}_{\mathbb{Q}(\sqrt{5})}$).

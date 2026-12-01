@@ -88,6 +88,8 @@ def eval_multi_beurling(W, Q_arch, b, deltas, need_Q1=False):
     for idx, p_int in enumerate(RAT_PRIMES):
         d = deltas[idx] if idx < len(deltas) else mp.mpf(0)
         lq = mp.log(mp.mpf(p_int)) + d
+        if lq <= 0:
+            raise ValueError(f"Invalid Beurling prime log(q)={lq} <= 0 for p={p_int}, delta={d}")
         q = mp.exp(lq)
         if q > x:
             continue
@@ -148,13 +150,16 @@ def main():
     print("THE ROTATING HYPERPLANE DIPOLAR PINCH THEOREM FOR BEURLING PRIMES")
     print("=" * 80)
 
-    # Cutoffs with adaptive precision matching Cycle 23 Attack 23.2
+    # Cutoffs with adaptive basis/precision matching Cycle 23 Attack 23.2
+    # Note: at integer prime-power thresholds p^m == x, -Phi_x(q; 0) has a piecewise-smooth
+    # corner (left/inward derivative d^-/d(log q_p) = s_p(x) > 0 for q_p^m <= x, right/outward
+    # derivative = 0 for q_p^m > x), so inward 2nd-order backward FD tests the active cone q <= p.
     configs = [
-        (3, 12, 50),
-        (4, 14, 55),
-        (5, 16, 65),
-        (8, 22, 75),
-        (13, 30, 85),
+        (3,  26, 60, mp.mpf("1e-16")),
+        (4,  28, 65, mp.mpf("1e-20")),
+        (5,  28, 75, mp.mpf("1e-25")),
+        (8,  30, 90, mp.mpf("1e-40")),
+        (13, 34, 115, mp.mpf("1e-60")),
     ]
 
     # --- [BTC1] Exact Individual Prime Sensitivities & Euler-Homogeneity Sum Rule ---
@@ -169,7 +174,7 @@ def main():
     max_euler_err = mp.mpf(0)
     max_fd_err = mp.mpf(0)
 
-    for x, n, dps in configs:
+    for x, n, dps, h_a in configs:
         mp.dps = dps
         WF.mp.dps = dps
         W, Q_arch, b = precompute_arch_and_pole(x, n)
@@ -188,29 +193,28 @@ def main():
                 all_s_pos = False
         sens_table[x] = s_vec
 
-        # Euler-Homogeneity Sum Rule: sum_{p<=x} (log p) s_p(x) == d(-Phi_x(p^alpha; 0))/d_alpha|_{alpha=1}
+        # Inward Euler-Homogeneity Sum Rule: sum_{p<=x} (log p) s_p(x) == d^-(-Phi_x(p^alpha; 0))/d_alpha|_{alpha=1^-}
         euler_lhs = sum(mp.log(mp.mpf(p)) * s_vec[p] for p in active_primes)
-        h_a = mp.mpf("1e-22") if dps >= 65 else mp.mpf("1e-16")
-        d_plus = [h_a * mp.log(mp.mpf(p)) for p in RAT_PRIMES]
-        d_minus = [-h_a * mp.log(mp.mpf(p)) for p in RAT_PRIMES]
-        fp, _, _, _ = eval_multi_beurling(W, Q_arch, b, d_plus)
-        fm, _, _, _ = eval_multi_beurling(W, Q_arch, b, d_minus)
-        euler_rhs = (fp - fm) / (2 * h_a)
+        d_m1 = [-h_a * mp.log(mp.mpf(p)) for p in RAT_PRIMES]
+        d_m2 = [-2 * h_a * mp.log(mp.mpf(p)) for p in RAT_PRIMES]
+        fm1, _, _, _ = eval_multi_beurling(W, Q_arch, b, d_m1)
+        fm2, _, _, _ = eval_multi_beurling(W, Q_arch, b, d_m2)
+        euler_rhs = (3 * neg_phi0 - 4 * fm1 + fm2) / (2 * h_a)
         rel_err = abs(euler_lhs - euler_rhs) / abs(euler_lhs)
         if rel_err > max_euler_err:
             max_euler_err = rel_err
 
-        # Cross-check individual s_p(x) vs central FD at x = 5
+        # Cross-check individual s_p(x) vs 2nd-order inward FD at x = 5
         if x == 5:
-            h_p = mp.mpf("1e-20")
+            h_p = mp.mpf("1e-24")
             for idx, p in enumerate(active_primes):
-                dp = [mp.mpf(0)] * len(RAT_PRIMES)
-                dm = [mp.mpf(0)] * len(RAT_PRIMES)
-                dp[idx] = h_p
-                dm[idx] = -h_p
-                f_p, _, _, _ = eval_multi_beurling(W, Q_arch, b, dp)
-                f_m, _, _, _ = eval_multi_beurling(W, Q_arch, b, dm)
-                s_fd = (f_p - f_m) / (2 * h_p)
+                dm1 = [mp.mpf(0)] * len(RAT_PRIMES)
+                dm2 = [mp.mpf(0)] * len(RAT_PRIMES)
+                dm1[idx] = -h_p
+                dm2[idx] = -2 * h_p
+                f_m1, _, _, _ = eval_multi_beurling(W, Q_arch, b, dm1)
+                f_m2, _, _, _ = eval_multi_beurling(W, Q_arch, b, dm2)
+                s_fd = (3 * neg_phi0 - 4 * f_m1 + f_m2) / (2 * h_p)
                 err_p = abs(s_vec[p] - s_fd) / abs(s_vec[p])
                 if err_p > max_fd_err:
                     max_fd_err = err_p
@@ -227,7 +231,7 @@ def main():
     check(all_s_pos,
           "[BTC1a] Strict positivity of every individual prime Krein sensitivity s_p(x) > 0 across all p <= x, x in {3,4,5,8,13}!")
     check(max_fd_err < mp.mpf("1e-20"),
-          f"[BTC1b] Analytical s_p(x) matches central finite differences at x=5 to {mp.nstr(max_fd_err, 4)} < 1e-20!")
+          f"[BTC1b] Analytical s_p(x) matches 2nd-order inward finite differences at x=5 to {mp.nstr(max_fd_err, 4)} < 1e-20!")
     check(max_euler_err < mp.mpf("1e-18"),
           f"[BTC1c] Exact Euler-Homogeneity Sum Rule sum (log p) s_p(x) == d(-Phi)/d(alpha) across x in {{3,4,5,8,13}}: max rel err = {mp.nstr(max_euler_err, 4)} < 1e-18!")
 
@@ -246,22 +250,22 @@ def main():
     # --- [BTC3] Dipolar Pinch Theorem (Shearing of x=3-Tangent Dipolar Shifts) ---
     print("\n--- [BTC3] The Dipolar Pinch Theorem (x=3-Tangent Dipolar Shift Sheared at x in {5, 8, 13}) ---")
     # Choose dipolar shift (delta_1, delta_2) on (p_1=2, p_2=3) EXACTLY tangent at x = 3:
-    #   s_2(3) * delta_1 + s_3(3) * delta_2 == 0  =>  delta_2 = - (s_2(3) / s_3(3)) * delta_1 = -delta_1 / rho_{3/2}(3).
-    # Choose sign of delta_1 so that directional derivative at x = 5 is strictly negative:
-    #   s_2(5) * delta_1 + s_3(5) * delta_2 = s_2(5) * delta_1 * (1 - rho_{3/2}(5) / rho_{3/2}(3)).
-    # If rho_{3/2}(5) > rho_{3/2}(3), then delta_1 > 0 (so delta_2 < 0) makes it negative;
-    # if rho_{3/2}(5) < rho_{3/2}(3), then delta_1 < 0 (so delta_2 > 0) makes it negative!
-    mp.dps = 85
-    WF.mp.dps = 85
+    #   s_2(3) * delta_1 + s_3(3) * delta_2 == 0  =>  delta_1 = -rho_{3/2}(3) * delta_2.
+    # Normalize by |delta_2| = 1e-4 (so both |delta_1|, |delta_2| <= 1e-4 << log 2 and q_2 < 3
+    # stays strictly inside the x=3 window when delta_2 < 0!).
+    # Since rho_{3/2}(x) > rho_{3/2}(3) for x in {5, 8, 13}, setting delta_2 = -1e-4 < 0 and
+    # delta_1 = +rho_{3/2}(3) * 1e-4 > 0 yields s_2(x)*delta_1 + s_3(x)*delta_2 < 0!
+    mp.dps = 115
+    WF.mp.dps = 115
     rho3 = rho_table[3]
     rho5 = rho_table[5]
     amp = mp.mpf("1e-4")
     if rho5 > rho3:
-        delta1 = amp
-        delta2 = -amp / rho3
+        delta2 = -amp
+        delta1 = rho3 * amp
     else:
-        delta1 = -amp
-        delta2 = amp / rho3
+        delta2 = amp
+        delta1 = -rho3 * amp
 
     # Verify exact tangency at x = 3 and opposite signs
     tangency_x3 = abs(sens_table[3][2] * delta1 + sens_table[3][3] * delta2)
@@ -284,7 +288,7 @@ def main():
                 all_sheared = False
 
     check(all_sheared,
-          "[BTC3b] Dipolar Pinch Theorem: x=3-tangent dipolar Beurling shift (|delta_1|=1e-4) is sheared STRICTLY NEGATIVE "
+          "[BTC3b] Dipolar Pinch Theorem: x=3-tangent dipolar Beurling shift (|delta_2|=1e-4) is sheared STRICTLY NEGATIVE "
           "(-Phi_x < 0 AND lam_min(A) < 0) across x in {5, 8, 13} despite exact Euler product!")
 
     print(f"\n  Elapsed: {time.time() - t0:.2f}s  |  Failures: {failures}")
