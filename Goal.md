@@ -19,22 +19,22 @@ $$
 has real part
 
 $$
-\boxed{\operatorname{Re}(s)=\frac12}.
+\boxed{\mathrm{Re}(s)=\frac12}.
 $$
 
 The nontrivial zeros lie in the critical strip
 
 $$
-0 < \operatorname{Re}(s) < 1.
+0 < \mathrm{Re}(s) < 1.
 $$
 
 The target is therefore
 
 $$
 \boxed{
-\zeta(\rho)=0,\ 0<\operatorname{Re}(\rho)<1
+\zeta(\rho)=0,\ 0<\mathrm{Re}(\rho)<1
 \implies
-\operatorname{Re}(\rho)=\frac12
+\mathrm{Re}(\rho)=\frac12
 }.
 $$
 
@@ -96,7 +96,7 @@ The Euler product connects the zeta function directly to the primes:
 
 $$
 \zeta(s)=\prod_p(1-p^{-s})^{-1},
-\qquad \operatorname{Re}(s)>1.
+\qquad \mathrm{Re}(s)>1.
 $$
 
 Thus any successful proof is likely to reveal some deep relationship between:
@@ -117,7 +117,7 @@ Thus any successful proof is likely to reveal some deep relationship between:
 A major current line of research proves that a large proportion of zeros lie on
 
 $$
-\operatorname{Re}(s)=\frac12.
+\mathrm{Re}(s)=\frac12.
 $$
 
 The current frontier exceeds:
@@ -560,7 +560,7 @@ $$
 but not:
 
 $$
-\boxed{\forall\rho,\ \operatorname{Re}(\rho)=1/2}.
+\boxed{\forall\rho,\ \mathrm{Re}(\rho)=1/2}.
 $$
 
 The key research problem is therefore not merely obtaining more evidence.
@@ -776,7 +776,7 @@ $$
 \boxed{
 \text{global positivity/spectral property}
 \implies
-\operatorname{Re}(\rho)=\frac12
+\mathrm{Re}(\rho)=\frac12
 }
 $$
 

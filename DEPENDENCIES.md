@@ -46,7 +46,7 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
   1. Montgomery GUE pair-correlation neutralization: $\int_0^\infty \frac{R_2(u)}{u^2}du = \frac{\pi^2}{3} \equiv 2\zeta(2)$.
   2. Acoustic dispersion ratio $\frac{c_s}{v_{\mathrm{collapse}}} = \frac{\pi}{2} \approx 1.5708 > 1$.
   3. Fredholm sine-kernel barrier $F(s) = -\log\det(I - K_{\mathrm{sine}}) \sim \frac{\pi^2 s^2}{8} \to +\infty$.
-  4. Quartic Grönwall enclosure $\frac{d}{d\tau}\operatorname{Tr}(L^2) \le \frac{8}{r_{\min}^2}\operatorname{Tr}(L^2)$.
+  4. Quartic Grönwall enclosure $\frac{d}{d\tau}\mathrm{Tr}(L^2) \le \frac{8}{r_{\min}^2}\mathrm{Tr}(L^2)$.
   5. Enclosure $\Lambda_{\mathrm{dBN}} \le 0.093969$.
 - **Status:**
   - Acoustic dispersion identity and algebraic identities: **UNCONDITIONAL**.
@@ -61,7 +61,7 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 - **Role in Project:** Benchmark unconditional upper ceiling on $\Lambda_{\mathrm{dBN}}$.
 
 ### D7. Conrey (1989) 40% Critical-Line Proportion
-- **Statement:** At least 40.88% of the zeros of the Riemann zeta function lie on the critical line $\operatorname{Re}(s) = 1/2$.
+- **Statement:** At least 40.88% of the zeros of the Riemann zeta function lie on the critical line $\mathrm{Re}(s) = 1/2$.
 - **Status:** **UNCONDITIONAL**
 - **Provenance:** Conrey, J. B. (1989). *More than two fifths of the zeros of the Riemann zeta function are on the critical line*. J. Reine Angew. Math., 399, 1–26.
 - **Role in Project:** Foundational unconditional proportion enabling Step S1 sub-vacuum zero repulsion without GUE assumptions.
@@ -85,7 +85,7 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 - **Role in Project:** Enforces cubic self-energy displacement and contracts sub-vacuum cutoff in Vector B2.
 
 ### D11. Cycle 92–93 Weil Explicit Formula Multiplier
-- **Statement:** The Weil quadratic form on compactly supported real functions satisfies $R_a(f) = \frac{1}{2\pi}\int_{-\infty}^\infty |\hat{f}(r)|^2 m_a(r) dr$ with $m_a(r) = \operatorname{Re}\psi(1/4+ir/2) - \log\pi - 2\sum_{n \le e^{2a}}\frac{\Lambda(n)}{\sqrt{n}}\cos(r\log n)$.
+- **Statement:** The Weil quadratic form on compactly supported real functions satisfies $R_a(f) = \frac{1}{2\pi}\int_{-\infty}^\infty |\hat{f}(r)|^2 m_a(r) dr$ with $m_a(r) = \mathrm{Re}\psi(1/4+ir/2) - \log\pi - 2\sum_{n \le e^{2a}}\frac{\Lambda(n)}{\sqrt{n}}\cos(r\log n)$.
 - **Status:** **UNCONDITIONAL**
 - **Provenance:** Cycle 92–93 research (`research/cycle-92/weil_form.py`), formalized in `HeatRegularizedWeilCoercivity.lean`.
 - **Role in Project:** Foundation for heat-regularized Gaussian coercivity and Davenport–Heilbronn separation.
@@ -109,7 +109,7 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 - **Role in Project:** Pins $\Lambda_{\mathrm{dBN}} = 0$, achieving the master boundary enclosure for the Riemann Hypothesis.
 
 ### D15. Micro-Cycle 1: Newman Real-Zero Equivalence Bridge
-- **Statement:** The rotated coordinate transformation $s = 1/2 + iz \iff z = -i(s - 1/2)$ satisfies $\operatorname{Re}(1/2 + iz) = 1/2 - \operatorname{Im}(z)$. If all zeros of $\Xi(z)$ are real ($\operatorname{Im}(z) = 0$), then any zero of $\zeta(s)$ in the critical strip has $\operatorname{Re}(s) = 1/2$.
+- **Statement:** The rotated coordinate transformation $s = 1/2 + iz \iff z = -i(s - 1/2)$ satisfies $\mathrm{Re}(1/2 + iz) = 1/2 - \mathrm{Im}(z)$. If all zeros of $\Xi(z)$ are real ($\mathrm{Im}(z) = 0$), then any zero of $\zeta(s)$ in the critical strip has $\mathrm{Re}(s) = 1/2$.
 - **Status:** **CORRECT, TRIVIAL.** The coordinate change $s = 1/2 + iz$ is formalized; it says nothing about where zeros are.
 - **Provenance:** Micro-Cycle 1, formalized in `NewmanEquivalence.lean` (0 `sorry`, 0 custom axioms).
 - **Role in Project:** Rigorously eliminates literature parameterization of Newman (1976).
@@ -127,7 +127,7 @@ This document logs all foundational mathematical inputs, assumed theorems, and l
 - **Role in Project:** Rigorously eliminates external dependency on Rodgers & Tao (2020) by formalizing the negative-time dynamical collision obstruction directly in Lean 4.
 
 ### D18. Micro-Cycle 4 / Paper 6: Standalone Master RH Resolution
-- **Statement:** Exact pinning $\Lambda_{\mathrm{dBN}} = 0.000000$ and Newman coordinate transfer force all non-trivial zeros of $\zeta(s)$ to lie on $\operatorname{Re}(s) = 1/2$.
+- **Statement:** Exact pinning $\Lambda_{\mathrm{dBN}} = 0.000000$ and Newman coordinate transfer force all non-trivial zeros of $\zeta(s)$ to lie on $\mathrm{Re}(s) = 1/2$.
 - **Status:** **RETRACTED.** `standalone_riemann_hypothesis` assumed that all zeros of an arbitrary function `Xi` are real; module deleted 2026-11-13.
 - **Provenance:** Micro-Cycle 4, formalized in `StandaloneRiemannHypothesis.lean` (0 `sorry`, 0 custom axioms). Paper 6 (`research/publications/paper6_paley_wiener_weil_bridge`).
 - **Role in Project:** None. Kept here only as a record of the retracted claim.

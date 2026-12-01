@@ -89,7 +89,7 @@ This catalog documents every failed vector, false lead, and structural obstructi
 - **Test Failed:** **T2 (Positive Control: Isolation of Frobenius Absence)**.
 - **Nature of Failure:** **STRUCTURAL**.
   - In $\mathbb{F}_q(C)$, the geometric Frobenius $\pi$ is an exact finite-dimensional unitary endomorphism on $H^1(\bar{C}, \mathbb{Q}_\ell)$ whose eigenvalues satisfy $|\alpha_j| = q^{1/2}$ by the Hodge index theorem on the surface $C \times C$.
-  - In $\mathbb{Q}$, $\operatorname{Spec}\mathbb{Z}$ has no base field $\mathbb{F}_1$, no Frobenius automorphism generating a compact Galois group, and no 2D surface $\operatorname{Spec}\mathbb{Z} \times_{\mathbb{F}_1} \operatorname{Spec}\mathbb{Z}$ supporting an intersection pairing.
+  - In $\mathbb{Q}$, $\mathrm{Spec}\mathbb{Z}$ has no base field $\mathbb{F}_1$, no Frobenius automorphism generating a compact Galois group, and no 2D surface $\mathrm{Spec}\mathbb{Z} \times_{\mathbb{F}_1} \mathrm{Spec}\mathbb{Z}$ supporting an intersection pairing.
 - **Additional Input Required:** A rigorous category of schemes over $\mathbb{F}_1$ with a proven Hodge index theorem on 2-cycles (Connes–Consani), or a Kähler foliation structure with skew-adjoint flow generator $\Theta^* = -\Theta$ (Deninger).
 
 ### 9. Vector B7: Adelic Trace Formula Non-Compactness Positivity Defect
@@ -161,7 +161,7 @@ The Round 9 plan proposed unifying the Round 8 mechanisms through a trace formul
 - **Certificate:** `research/verification/xp_truncation_experiment.py`.
 
 ### Formal companion (Lean 4)
-`research/LeanVerifier/LeanVerifier/Round9CriticalStripReduction.lean` proves, against Mathlib's own `riemannZeta` and `RiemannHypothesis`, that every non-trivial zero has $\operatorname{Re} s > 0$ and that `RiemannHypothesis` $\iff$ (every zero with $0 < \operatorname{Re} s < 1$ has $\operatorname{Re} s = 1/2$). Standard axioms only. This is a faithful reduction of the statement, not progress on RH.
+`research/LeanVerifier/LeanVerifier/Round9CriticalStripReduction.lean` proves, against Mathlib's own `riemannZeta` and `RiemannHypothesis`, that every non-trivial zero has $\mathrm{Re} s > 0$ and that `RiemannHypothesis` $\iff$ (every zero with $0 < \mathrm{Re} s < 1$ has $\mathrm{Re} s = 1/2$). Standard axioms only. This is a faithful reduction of the statement, not progress on RH.
 
 ---
 
@@ -228,8 +228,8 @@ Following the Cycle 5 forensic audit ([`PAPER_AUDIT_2026.md`](research/publicati
 - **Papers 6, 7, 8, 9, 10 (Phase Velocity, Li Growth, Torus Transfer & Paley–Wiener Coercivity):** Assuming $v_\sigma(t) > 0$, $|S_\sigma(t)| < 1$, $\lambda_n = O(n\log n)$, or $\Delta_{\mathrm{NB}}(\zeta) = 0$ on $\sigma > 1/2$ is circular (each is equivalent to RH); Haar-a.s. convergence on $\mathbb{T}^\infty$ does not transfer to the measure-zero Kronecker line; and high-bandwidth $\Omega \sim 1/\delta_0$ tests omitted the $O(e^{\Omega/2})$ prime comb (in Paper 9's Python script, $L = 10\pi/\Omega < \log 2$ made the prime matrix `P == 0` identically).
 - **Paper 12 (Notched Krein Filter):** Theorem 3.2 is false: $\widehat{W}_{\mathrm{notch}}(i\delta_0) \approx -1.775 < 0$ is negative, not amplified.
 - **Papers 13–17 (Boundary Homotopy & Turán Derivative Descent Chain):**
-  1. *Top boundary (Paper 13 Prop. 4.4):* $\operatorname{Re}(\xi'/\xi) > 0$ on $[1/2, \sigma_R]\times\{T\}$ vanishes identically at $\sigma = 1/2$ and lacks $T\to\infty$ existence.
+  1. *Top boundary (Paper 13 Prop. 4.4):* $\mathrm{Re}(\xi'/\xi) > 0$ on $[1/2, \sigma_R]\times\{T\}$ vanishes identically at $\sigma = 1/2$ and lacks $T\to\infty$ existence.
   2. *Global Turán assumption & Ki's theorem (Paper 14):* Assumes $\Delta_1(t) > 0$ without proof and misapplies Ki (2006), which proves only *all but finitely many* zeros of $\xi^{(k)}$ are real.
-  3. *Horizontal drift & static lattice (Paper 15):* Solves $\operatorname{Im}(\Xi'/\Xi)(\gamma_0+i\delta_1) = 0$ while ignoring $\operatorname{Re}(\Xi'/\Xi) \ne 0$ ($\gamma_1 \ne \gamma_0$), and freezes $S_{\mathrm{lat}}(0)$ across differentiation steps $k$.
+  3. *Horizontal drift & static lattice (Paper 15):* Solves $\mathrm{Im}(\Xi'/\Xi)(\gamma_0+i\delta_1) = 0$ while ignoring $\mathrm{Re}(\Xi'/\Xi) \ne 0$ ($\gamma_1 \ne \gamma_0$), and freezes $S_{\mathrm{lat}}(0)$ across differentiation steps $k$.
   4. *Crystalline spacing (Paper 16):* Assumes uniform zero spacing, which fails at Lehmer pairs ($S_{\mathrm{lat}}(y) \sim M/y^2 \gg \pi/(dy)$).
   5. *Stationary-phase lower bound (Paper 17 Lemma 6.4):* Claims $|\Delta_1(t)| \ge M_0/t > 0$ as $t\to\infty$, which is false even for a Gaussian ($\Phi(u)=e^{-u^2}$); by Stirling's formula $|\Delta_1(t)| = O(t^4 e^{-\pi t/2})$ decays exponentially.
